@@ -994,3 +994,186 @@ Un centre sanitari gestiona els seus pacients i ingressos:
 
 - a) Redacta l'**esquema relacional formal complet** identificant totes les entitats febles i claus compostes.
 - b) Indique les **restriccions** que acompanyen l'esquema (claus alternatives, atributs obligatoris, regles de domini) i la **política d'esborrat** de cada clau forana, justificant-la.
+
+
+---
+
+## Entenent un esquema: el joc de les quatre preguntes
+
+{{< practica num="3.7" tipo="Guiada" duracion="1 sessió" nivel="1" ra="RA6: b, c, d" sgbd="Paper" entrega="Full de respostes" >}}
+
+#### Objectiu
+
+Llegir un esquema relacional ja fet i **deduir la cardinalitat** de la relació que amaga, raonant amb les restriccions (CP, CAlt, CAj i VNN). És el camí invers a la transformació E/R → relacional.
+
+#### Les regles del joc
+
+Cada restricció contesta dues preguntes: es poden **repetir** valors en eixa columna? Pot quedar **buida** (nul·la)?
+
+| Restricció | Duplicats? | Nuls? |
+|---|---|---|
+| CP (clau primària) | NO | NO |
+| CAlt (clau alternativa) | NO | NO |
+| CAj (clau aliena) | SÍ\* | SÍ\* |
+| VNN (valor no nul) | — | NO |
+
+\* Llevat que una altra restricció sobre la mateixa columna ho impedisca (per exemple, una CAj que a més és CAlt no admet duplicats).
+
+> [!TIP]
+> **El truc.** Que una CAj admeta **duplicats** vol dir que moltes files poden apuntar a la mateixa fila de l'altra taula (màxim N). Que admeta **nuls** vol dir que una fila pot no apuntar a cap (mínim 0).
+
+#### Escalfament: un esquema abstracte
+
+```text
+T1 (A, B, C)    CP(A)
+T2 (E, F)       CP(E)   CAj(F) → T1
+```
+
+Quant valen `Card(T1, R)` i `Card(T2, R)`? Recorda el conveni: la parella al costat d'una taula indica amb quantes files d'**eixa** taula es relaciona una fila de l'altra.
+
+{{% details title="Pista" %}}
+Fixa't només en la columna `F`. Es pot repetir? Pot ser nul·la? Quants valors de `T1` pot guardar alhora?
+{{% /details %}}
+
+{{% details title="Solució de l'escalfament" %}}
+- `Card(T1, R) = (0, 1)`: una fila de `T2` guarda en `F` **un únic** valor de `T1`, i pot estar buit perquè la CAj admet nuls.
+- `Card(T2, R) = (0, N)`: un valor d'`A` pot aparéixer en la columna `F` de **moltes** files de `T2` (la CAj admet duplicats) o de cap.
+
+> [!NOTE]
+> En el material original la solució s'escriu al revés, `Card(T1, R) = (0, N)` i `Card(T2, R) = (0, 1)`, llegint «una fila de T1 es relaciona amb 0..N files de T2». Les dues lectures descriuen la mateixa relació 1:N; en aquests apunts usem el conveni de la UD02 (la parella al costat de l'entitat que es compta).
+{{% /details %}}
+
+#### Pas a pas: alumnes i assignatures
+
+Hi ha una certa relació entre alumne i assignatura: *els alumnes es matriculen d'assignatures*.
+
+```text
+ASIGNATURA (codigo, nombre, curso)   CP(codigo)
+ALUMNO     (dni, nombre)             CP(dni)
+```
+
+Com es pot representar? Per a decidir-ho cal contestar quatre preguntes:
+
+1. De quantes assignatures es pot matricular un alumne?
+2. Està obligat l'alumne a matricular-se d'alguna assignatura?
+3. Quants alumnes pot tindre una assignatura?
+4. És necessari que les assignatures tinguen alumnes?
+
+Una primera proposta és afegir a `ALUMNO` una columna `asig` que apunte a l'assignatura:
+
+```text
+ASIGNATURA (codigo, nombre, curso)   CP(codigo)
+ALUMNO     (dni, nombre, asig)       CP(dni)   CAj(asig) → ASIGNATURA
+```
+
+Omplim les taules amb dades i anem contestant.
+
+**Pregunta 4 · És necessari que les assignatures tinguen alumnes? NO.** Podem donar d'alta una assignatura sense que existisca encara cap alumne:
+
+| ASIGNATURA | | | | ALUMNO | | |
+|---|---|---|---|---|---|---|
+| **codigo** | nombre | curso | | **dni** | nombre | asig |
+| FBD | Fonaments | 1 | | *(buida)* | | |
+
+**Pregunta 2 · Està obligat l'alumne a matricular-se d'alguna assignatura? NO.** La CAj `asig` admet nuls:
+
+| ASIGNATURA | | | | ALUMNO | | |
+|---|---|---|---|---|---|---|
+| **codigo** | nombre | curso | | **dni** | nombre | asig |
+| FBD | Fonaments | 1 | | 21 | Ana | *(null)* |
+| DBD | Disseny | 2 | | 52 | Pepe | FBD |
+
+**Pregunta 1 · De quantes assignatures es pot matricular un alumne? UNA.** La columna `asig` només guarda un valor. Per a matricular Pepe d'una altra assignatura caldria repetir el seu `dni`, i això ho prohibeix la CP:
+
+| ALUMNO | | |
+|---|---|---|
+| **dni** | nombre | asig |
+| 21 | Ana | *(null)* |
+| 52 | Pepe | FBD |
+| ~~52~~ | ~~Pepe~~ | ~~DBD~~ ← rebutjada: CP duplicada |
+
+**Pregunta 3 · Quants alumnes pot tindre una assignatura? MOLTS.** La CAj admet duplicats: diversos alumnes poden tindre `asig = FBD`.
+
+{{% details title="Resultat del pas a pas" %}}
+- `Card(ASIGNATURA, matrícula) = (0, 1)`: *cada alumne pot triar, com a molt, una assignatura*.
+- `Card(ALUMNO, matrícula) = (0, N)`: una assignatura pot tindre molts alumnes o cap.
+
+És una relació **1:N** amb participació opcional en els dos costats.
+{{% /details %}}
+
+#### Ara tu: cinc esquemes
+
+Per a cada exemple, contesta les quatre preguntes i escriu la cardinalitat de cada costat. Justifica cada resposta amb la restricció que la provoca.
+
+1. De quantes assignatures es pot matricular un alumne?
+2. Està obligat l'alumne a matricular-se d'alguna assignatura?
+3. Quants alumnes pot tindre una assignatura?
+4. És necessari que les assignatures tinguen alumnes?
+
+**Exemple 1**
+
+```text
+ASIGNATURA (codigo, nombre, curso)   CP(codigo)
+ALUMNO     (dni, nombre, asig)       CP(dni)
+                                     CAj(asig) → ASIGNATURA
+                                     VNN(asig)
+```
+
+**Exemple 2**
+
+```text
+ASIGNATURA (codigo, nombre, curso, dni)   CP(codigo)
+                                          CAlt(dni)
+                                          CAj(dni) → ALUMNO
+ALUMNO     (dni, nombre)                  CP(dni)
+```
+
+**Exemple 3**
+
+```text
+ASIGNATURA (codigo, nombre, curso)   CP(codigo)
+ALUMNO     (dni, nombre)             CP(dni)
+MATRICULA  (dni, asig)               CP(dni, asig)
+                                     CAj(dni)  → ALUMNO
+                                     CAj(asig) → ASIGNATURA
+```
+
+**Exemple 4**
+
+```text
+MATRICULA (codigo, nombre, curso, dni, nombre_alumno)   CP(codigo)
+                                                        CAlt(dni)
+```
+
+**Exemple 5**
+
+```text
+ASIGNATURA (codigo, nombre, curso)   CP(codigo)
+ALUMNO     (dni, nombre)             CP(dni)
+MATRICULA  (dni, asig)               CP(dni)
+                                     CAj(dni)  → ALUMNO
+                                     CAj(asig) → ASIGNATURA
+```
+
+{{% details title="Pistes (obri-les només si t'encallas)" %}}
+- **Exemple 1:** compara'l amb el pas a pas. Quina pregunta canvia en afegir `VNN(asig)`?
+- **Exemple 2:** ara la CAj està en `ASIGNATURA`. Què impedeix `CAlt(dni)`?
+- **Exemple 3:** la taula `MATRICULA` permet repetir el `dni` sempre que canvie l'assignatura.
+- **Exemple 4:** no hi ha taula `ALUMNO`. Pot existir un alumne sense assignatura? Es pot repetir un alumne?
+- **Exemple 5:** és igual que el 3 llevat de la CP de `MATRICULA`. Quantes files pot tindre un mateix `dni`?
+{{% /details %}}
+
+#### Comprovació
+
+{{% comprobacion %}}
+- [ ] Has contestat les quatre preguntes en els cinc exemples.
+- [ ] Cada resposta cita la restricció (CP, CAlt, CAj o VNN) que la justifica.
+- [ ] Has escrit la cardinalitat (mín, màx) de cada costat i el tipus de relació (1:1, 1:N o N:M).
+{{% /comprobacion %}}
+
+#### Errors habituals
+
+> [!WARNING]
+> - Creure que una CAj no admet duplicats: el que no es repeteix és la **CP** de la taula referenciada, no la columna que la referencia.
+> - Pensar que una taula intermèdia significa sempre N:M: depén de la seua clau primària (compara els exemples 3 i 5).
+> - Oblidar que, sense VNN, la CAj pot quedar buida i el mínim és 0.

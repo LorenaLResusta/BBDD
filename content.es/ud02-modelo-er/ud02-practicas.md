@@ -2424,46 +2424,51 @@ Un detenido puede pertenecer a **varias bandas** a lo largo del tiempo. ¿Qué a
 
 ---
 
-### Ejercicio 25 · Club hípico de La Promesa: caballos, boxes y lecciones
+### Ejercicio 25 · Escuela de equitación de La Promesa: alumnos, monitores y caballos
 
-{{< practica num="25" etiqueta="Ejercicio" tipo="Autónoma" duracion="2 sesiones" nivel="2" ra="RA6: a, d, e, h" sgbd="draw.io o papel" entrega="Diagrama EER + diccionario + restricciones" >}}
+{{< practica num="25" etiqueta="Ejercicio" tipo="Autónoma" duracion="1 sesión" nivel="2" ra="RA6: a, d, e, h" sgbd="draw.io o papel" entrega="Diagrama EER + cardinalidades + supuestos" >}}
 
 {{% details title="Objetivo de aprendizaje (léelo al terminar)" %}}
 
 
-Modelar dos especializaciones, una genealogía reflexiva, una cadena de entidad débil y una ternaria de lecciones.
+Modelar una especialización total y disjunta, decidir si una relación sale de la superclase o de una subclase y distinguir dos relaciones distintas entre las mismas entidades (montar un caballo y ser su dueño).
 
 {{% /details %}}
 
 #### Contexto
 
-El palacio de *La Promesa* gestiona su cuadra, sus socios, sus instructores y las clases de equitación.
+El palacio de *La Promesa* abre una escuela de equitación en sus cuadras y quiere organizar alumnos, monitores y caballos sin depender del cuaderno del mayordomo.
 
 #### Enunciado
 
-> El palacio de *La Promesa* ha abierto un club hípico y quiere dejar el cuaderno de los marqueses para llevar sus datos en una base de datos. De cada caballo conocemos el microchip, el nombre, la raza y cuándo nació. Unos son del club, y de ellos apuntamos cuándo se compraron y lo que cuesta mantenerlos al mes; otros son de un socio que paga por tenerlos en el club, y entonces importa cuánto paga de pupilaje y quién es el dueño. También queremos saber de quién descienden: el padre y la madre de un potro, cuando nació aquí, deben poder consultarse, y un mismo caballo puede ser padre de muchos potros.
+> El palacio de *La Promesa* ha abierto una escuela de equitación en sus cuadras y quiere dejar de apuntarlo todo en el cuaderno del mayordomo. De cada alumno se guarda el DNI, el nombre, un teléfono de contacto y la fecha en que se inscribió. Los monitores se identifican por un código interno y de ellos interesa el nombre y la especialidad (doma, salto o paseo).
 >
-> Las instalaciones están organizadas en pabellones con código y nombre. En cada pabellón hay boxes que se numeran desde el 1 dentro del suyo, así que hay un box 1 en cada pabellón. Cada caballo vive en un único box y nunca compartirá con otro.
+> Cada alumno recibe clases de uno o varios monitores, y un monitor puede tener a su cargo muchos alumnos. Un monitor recién contratado puede no tener todavía ninguno.
 >
-> Los socios aportan su DNI y su nombre. Quienes dan clase son instructores, que tienen número de colegiado, DNI, nombre y titulación; unos ya son titulares y otros están en prácticas, y estos últimos siempre trabajan bajo la tutela de un titular. Por último, las clases: en cada una participan un socio, un instructor y un caballo, y se anota el día, la hora, la pista y el nivel, que sólo puede ser iniciación, doma o salto.
+> De cada caballo se conoce el número de microchip, el nombre, la raza y la fecha de nacimiento. Todos los caballos de la cuadra son de uno de estos dos tipos, y nunca de los dos a la vez: caballos de la academia, propiedad del palacio, de los que se guarda la fecha de compra y el coste mensual de mantenimiento; y caballos propios, que pertenecen a un alumno y por los que este paga una cuota mensual de pupilaje.
+>
+> Para las clases, a cada alumno se le asigna un único caballo, que puede ser de la academia o propio. Un mismo caballo puede estar asignado a varios alumnos, y puede haber caballos que no monte nadie, por ejemplo mientras se recuperan de una lesión.
+>
+> Por último, cada caballo propio pertenece a un único alumno, que se hace responsable de su cuidado, y ningún alumno puede tener más de un caballo propio en la cuadra. Muchos alumnos, como los del servicio, no tienen caballo.
 
 {{% details title="Tareas (despliégalas tras leer el enunciado)" %}}
 
 
 1. Dibuja el diagrama EER en notación de Chen.
-2. Clasifica las dos jerarquías y justifica por qué la relación con el socio propietario sale de una subclase y no de `CABALLO`.
-3. Modela la lección como ternaria y calcula sus cardinalidades.
-4. Escribe el diccionario de datos de `CABALLO` y tres restricciones (dos progenitores como máximo, instructor en prácticas supervisado, box libre).
+2. Clasifica la jerarquía de `CABALLO` (total o parcial, disjunta o solapada) y justifícalo con una frase del enunciado.
+3. Explica por qué la relación de propiedad sale de la subclase de caballos propios y no de `CABALLO`, y por qué la asignación para montar sí sale de la superclase.
+4. Escribe las cardinalidades de las tres relaciones y dos supuestos semánticos.
 
 {{% /details %}}
 
 {{% details title="Comprobación (úsala al terminar tu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] Hay dos jerarquías **totales y disjuntas**.
-- [ ] La genealogía es una reflexiva con máximo 2 progenitores por potro.
-- [ ] `BOX` es débil de `PABELLÓN`.
-- [ ] *Supervisa* sale de la subclase *en prácticas* hacia *titular*.
+- [ ] La jerarquía de `CABALLO` es **total y disjunta**, con dos subclases.
+- [ ] La asignación para montar une `ALUMNO` con `CABALLO` (superclase) y es **1:N**.
+- [ ] La propiedad une `ALUMNO` con la subclase de caballos propios y es **1:1**.
+- [ ] La relación entre `ALUMNO` y `MONITOR` es **N:M**.
+- [ ] `fecha_compra` y `coste_mantenimiento` están en la subclase de la academia, y `cuota_pupilaje`, en la de caballos propios.
 {{% /comprobacion %}}
 
 {{% /details %}}
@@ -2472,60 +2477,71 @@ El palacio de *La Promesa* gestiona su cuadra, sus socios, sus instructores y la
 
 
 > [!WARNING]
-> - Relacionar `SOCIO` con todos los caballos: solo con los que son de socio.
-> - Dibujar la genealogía como 1:N: un potro tiene dos progenitores.
+> - Unir la propiedad con `CABALLO`: un caballo de la academia no tiene dueño entre los alumnos.
+> - Confundir montar y ser dueño: son dos relaciones distintas entre las mismas entidades; un alumno puede montar un caballo que no es suyo.
+> - Poner mínimo 1 junto a `ALUMNO` en la asignación: hay caballos que no monta nadie.
 
 {{% /details %}}
 
 #### Ampliación
 
-Un caballo cambia de box con el tiempo y se quiere conservar el **historial de ubicaciones**. ¿Qué relación pasa a ser N:M y con qué atributos?
+La escuela quiere registrar cada **clase** concreta: qué día y a qué hora coinciden un alumno, un monitor y un caballo. ¿Qué tipo de relación necesitas? ¿Siguen haciendo falta las dos relaciones binarias de montar y enseñar?
 
 {{< solucion id="ud02-041" title="Solución: diagrama EER en notación de Chen (inténtalo antes de abrirla)" />}}
 
 
 ---
 
-### Ejercicio 26 · Balneario de Los Serrano: alojados, habitaciones y tratamientos
+### Ejercicio 26 · Hotel balneario de Los Serrano: clientes, habitaciones, actividades y tarjetas
 
-{{< practica num="26" etiqueta="Ejercicio" tipo="Autónoma" duracion="2 sesiones" nivel="2" ra="RA6: a, d, e, h" sgbd="draw.io o papel" entrega="Diagrama EER + diccionario + restricciones" >}}
+{{< practica num="26" etiqueta="Ejercicio" tipo="Autónoma" duracion="2 sesiones" nivel="2" ra="RA6: a, d, e, h" sgbd="draw.io o papel" entrega="Diagrama EER + identificadores + supuestos" >}}
 
 {{% details title="Objetivo de aprendizaje (léelo al terminar)" %}}
 
 
-Combinar dos especializaciones, una especialización parcial con reflexiva, una entidad débil y una ternaria con atributos.
+Combinar una entidad débil especializada, tres jerarquías, relaciones N:M con atributos y una ternaria con cardinalidades máximas 1.
 
 {{% /details %}}
 
 #### Contexto
 
-Un hotel-balneario termal, al que se van de vacaciones *Los Serrano*, automatiza la gestión de huéspedes, instalaciones y tratamientos.
+*Los Serrano* se van de vacaciones a un hotel balneario que quiere informatizar sus plantas, habitaciones, actividades y tarjetas de acceso.
 
 #### Enunciado
 
-> Los Serrano se van de vacaciones a un hotel con balneario, que quiere controlar quién se aloja y qué tratamientos recibe, porque la última vez alguien se coló en el spa sin reserva. De cada cliente se guarda DNI, nombre, apellidos y fecha de nacimiento. Los que duermen en el hotel dejan una tarjeta de crédito y la fecha en que piensan irse; los que sólo vienen a pasar el día dejan un teléfono por si hay una urgencia. Nadie es las dos cosas a la vez.
+> Los Serrano se van de vacaciones a un hotel con balneario que quiere informatizarse, porque la última vez Santi y Guille se colaron en el spa sin pagar. De cada cliente se guarda el DNI, el nombre, los apellidos y la fecha de nacimiento.
 >
-> El hotel tiene plantas, cada una con su número, un nombre y la cantidad de habitaciones que alberga. Las habitaciones se numeran dentro de su planta, de modo que la habitación 1 de la tercera y la habitación 1 de la octava son habitaciones distintas, y de cada una conocemos cuántas personas caben. Las hay de lujo, con sus jacuzzis y sus metros cuadrados, y las normales, donde interesa si admiten una cama extra y qué tipo de baño tienen. Cada vez que un cliente se aloja se anota la habitación y la fecha.
+> El hotel está organizado en plantas. Cada planta tiene un nombre que la identifica (Coral, Neptuno, Brisa…), el número de planta y cuántas habitaciones contiene. Las habitaciones se numeran dentro de su planta, de manera que la habitación 1 de la planta Coral y la habitación 1 de la planta Neptuno son habitaciones distintas; una habitación no existe sin su planta y cada planta tiene al menos una. De cada habitación interesa cuántas personas caben.
 >
-> El personal tiene código, nombre y puesto. Algunos son terapeutas, y entre ellos hay quien coordina a otros: un terapeuta de categoría senior se encarga de varios junior. Los tratamientos (código y nombre) se reciben siempre de un terapeuta, por parte de un cliente, y del servicio queda constancia de la fecha, la hora, lo que dura y cualquier observación médica.
+> Toda habitación es de uno de estos dos tipos, y solo de uno: las suites, de las que se guarda el número de jacuzzis, los metros cuadrados y las actividades que incluyen sin coste; y las estándar, de las que interesa si admiten cama extra y el tipo de baño.
+>
+> Un cliente puede reservar una o varias habitaciones (por ejemplo, una para los padres y otra para los chicos), y cada habitación queda reservada a nombre de un único cliente. En la habitación se anota la fecha en que se asignó.
+>
+> Al ocupar una habitación, el cliente puede recibir una tarjeta de acceso, como mucho una por cliente y habitación. Cada tarjeta tiene un número que la identifica, el número de plaza de garaje asociada y el trastero que permite usar, y se entrega a un único cliente para una única habitación. Las tarjetas son premium o normales, nunca de ambos tipos.
+>
+> El cliente puede llamar a recepción tantas veces como quiera. De cada llamada se registra la necesidad que se plantea y el tiempo que tarda el personal en responder; cada llamada la hace un único cliente.
+>
+> El balneario ofrece actividades (circuito termal, masajes, yoga…) con un código, una descripción y un precio. Un cliente hace una o varias actividades, y cada vez que hace una se anota la fecha y la hora; cada actividad la hace al menos un cliente. Las actividades las atienden uno o varios empleados, y un empleado atiende una o varias actividades. De cada empleado se guarda el código, el nombre, los apellidos y el puesto. Todo empleado es interno (de plantilla), externo (de una empresa subcontratada) o especial (fisioterapeutas y médicos de apoyo), y solo uno de los tres.
 
 {{% details title="Tareas (despliégalas tras leer el enunciado)" %}}
 
 
 1. Dibuja el diagrama EER en notación de Chen.
-2. Clasifica las tres jerarquías (cliente, habitación, empleado) y justifica cada clasificación con una frase del enunciado.
-3. Razona por qué el número de habitaciones de la planta es un atributo derivado y por qué la habitación es débil.
-4. Escribe el diccionario de datos de `CLIENTE` y tres restricciones (solo los alojados se asignan a habitación, capacidad, fecha de salida).
+2. Identifica la entidad débil, su relación identificadora y su identificador completo.
+3. Clasifica las tres jerarquías (tarjeta, habitación y empleado) y justifica cada clasificación con una frase del enunciado.
+4. Modela la entrega de tarjetas como ternaria y razona sus cardinalidades.
+5. ¿Qué entidad no tiene identificador en el enunciado? Propón uno.
 
 {{% /details %}}
 
 {{% details title="Comprobación (úsala al terminar tu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] La jerarquía de empleados es **parcial** y las otras dos son **totales y disjuntas**.
-- [ ] *Asignación* sale de la subclase `ALOJADO`.
-- [ ] `HABITACIÓN` es débil de `PLANTA`.
-- [ ] *Presta* es una ternaria con cuatro atributos.
+- [ ] `HABITACIÓN` es **débil** de `PLANTA` y se identifica por (`nombre_planta`, `num_habitacion`).
+- [ ] Las tres jerarquías son **totales y disjuntas**.
+- [ ] Las relaciones de `CLIENTE` con `HABITACIÓN` (reserva) y con `LLAMADA` son **1:N**.
+- [ ] La relación entre `CLIENTE` y `ACTIVIDAD` es **N:M** con el atributo `fecha_hora`; la de `ACTIVIDAD` con `EMPLEADO`, también N:M.
+- [ ] La tarjeta se entrega mediante una **ternaria** `CLIENTE`–`HABITACIÓN`–`TARJETA`.
 {{% /comprobacion %}}
 
 {{% /details %}}
@@ -2534,60 +2550,85 @@ Un hotel-balneario termal, al que se van de vacaciones *Los Serrano*, automatiza
 
 
 > [!WARNING]
-> - Relacionar la habitación con `CLIENTE` en lugar de con `ALOJADO`: un ambulante no tiene habitación.
-> - Hacer que todos los empleados sean terapeutas: la jerarquía es parcial.
+> - Tomar el número de planta como identificador: el enunciado dice que la planta se identifica por su nombre.
+> - Poner los jacuzzis o la cama extra en `HABITACIÓN`: solo tienen sentido en una de las subclases.
+> - Descomponer la ternaria en binarias: se pierde qué tarjeta corresponde a qué cliente y a qué habitación.
+> - Colgar `fecha_hora` de `CLIENTE` o de `ACTIVIDAD`: depende de la pareja cliente-actividad.
 
 {{% /details %}}
 
 #### Ampliación
 
-Una suite puede **reformarse** y pasar a estándar. ¿Es compatible con una especialización disjunta? ¿Qué decisión de diseño habría que tomar?
+El hotel quiere conservar el **historial de reservas**: una misma habitación se reserva a nombre de muchos clientes a lo largo del año. ¿Qué cardinalidad pasa a tener la reserva y dónde va la fecha de asignación?
 
 {{< solucion id="ud02-042" title="Solución: diagrama EER en notación de Chen (inténtalo antes de abrirla)" />}}
 
 
 ---
 
-### Ejercicio 27 · Apagón: centrales, nodos y suministro
+### Ejercicio 27 · Apagón: control de la energía eléctrica
 
-{{< practica num="27" etiqueta="Ejercicio" tipo="Autónoma" duracion="2 sesiones" nivel="2" ra="RA6: a, d, e, h" sgbd="draw.io o papel" entrega="Diagrama EER + diccionario + restricciones" >}}
+{{< practica num="27" etiqueta="Ejercicio" tipo="Autónoma" duracion="3 sesiones" nivel="2" ra="RA6: a, d, e, h" sgbd="draw.io o papel" entrega="Diagrama EER + identificadores + restricciones" >}}
 
 {{% details title="Objetivo de aprendizaje (léelo al terminar)" %}}
 
 
-Resolver una especialización con tres subclases, una entidad débil, una reflexiva N:M con atributos y una ternaria.
+Integrar en un caso largo una especialización parcial con una subjerarquía, una ternaria que sale de una subclase, una cadena de entidades débiles, una reflexiva N:M con atributos y una cardinalidad mínima concreta (2).
 
 {{% /details %}}
 
 #### Contexto
 
-Tras el *Apagón*, el Ministerio quiere un sistema para controlar la producción, el transporte y el suministro de electricidad.
+Tras el *Apagón*, el Ministerio quiere controlar la energía eléctrica que se produce, se transporta y se consume en el país.
 
 #### Enunciado
 
-> Tras el *Apagón* de la serie, la empresa que gestiona la red eléctrica quiere un modelo de su red para que no se repita. Las centrales llevan un código, un nombre que no se repite, su producción media y cuándo empezaron a funcionar. Cada una es de exactamente uno de estos tipos: hidroeléctrica (río, embalse y volumen útil), térmica (combustible que quema y emisiones) o renovable (cuántos generadores tiene y la superficie que capta).
+> Se pretende llevar a cabo un control sobre la energía eléctrica que se produce y se consume en un determinado país. Se parte de las siguientes hipótesis.
 >
-> De cada central se lleva un historial de revisiones. No hay un número de revisión global: cada central cuenta las suyas desde 1. De cada una importa cuándo se hizo, qué empresa la hizo y cuánto costó.
+> Existen productores básicos de electricidad que se identifican por un nombre (único), de los cuales interesa conocer su producción media, su producción máxima y su fecha de entrada en funcionamiento. Un productor básico puede ser de una de las siguientes categorías; hay otros productores (térmicos, eólicos…) de los que no interesa guardar información específica:
 >
-> La electricidad circula por nodos de la red, con código y nombre, conectados entre ellos por líneas; hay que saber la capacidad en kV y la longitud en km de cada una. Por último, la venta al por mayor: cada contrato se firma entre una central, una comercializadora (CIF y nombre) y una zona de distribución (código y nombre), y recoge los MWh pactados, la tarifa y el día en que se firmó.
+> - **Hidroeléctrica:** de una central hidroeléctrica o presa interesa saber su ubicación, su capacidad máxima y su número de turbinas.
+> - **Solar:** de una central solar interesa saber la superficie total de paneles solares y la media anual de horas de sol. Además, toda central solar es de uno de estos dos tipos: fotovoltaica o termodinámica.
+> - **Nuclear:** de una central nuclear interesa saber el número de reactores que posee, el volumen de plutonio consumido y el volumen de residuos nucleares que produce.
+>
+> Por motivos de seguridad nacional interesa controlar el plutonio que compra una central nuclear. Este control se refiere a la cantidad de plutonio que compra a cada uno de sus posibles suministradores (nombre y país) y que porta un determinado transportista (nombre, apellidos, licencia y matrícula). Hay que tener en cuenta que el mismo suministrador puede vender plutonio a distintas centrales nucleares, que una central no trabaja en exclusiva con ningún suministrador y que el transporte de cada compra puede realizarlo un transportista diferente.
+>
+> Cada día, los productores entregan la energía producida a una o varias estaciones primarias, las cuales pueden recibir diariamente una cantidad distinta de energía de cada uno de estos productores. Las estaciones primarias se identifican por su nombre y tienen un número de transformadores de baja a alta tensión. Además, son cabecera de una o varias redes de distribución.
+>
+> Una red de distribución solo puede tener una única estación primaria como cabecera, y cada red de distribución se identifica por un número secuencial entre las que tienen la misma estación primaria como cabecera.
+>
+> La propiedad de una red de distribución puede ser compartida por varias compañías eléctricas. Cada compañía eléctrica se identifica por un código internacional; además, deseamos conocer su nombre, la dirección de su sede central, el teléfono y el nombre del director.
+>
+> La energía sobrante de una de las redes puede enviarse a otra red. Se registra la fecha y el volumen total de energía intercambiada entre dos redes.
+>
+> Una red está compuesta por una serie de líneas. Cada línea se identifica por un número secuencial dentro de su red y tiene una determinada longitud. Incluso la línea más pequeña abastece al menos a dos subestaciones.
+>
+> Una subestación es abastecida solo por una línea y distribuye a una o varias zonas de servicio. Además, toda zona de servicio es atendida por al menos una subestación, y puede serlo por más de una.
+>
+> Para cada zona de servicio se desea registrar la cantidad de energía suministrada por cada subestación, el consumo medio global y el número de consumidores finales de cada una de las siguientes categorías: particulares, empresas e instituciones.
 
 {{% details title="Tareas (despliégalas tras leer el enunciado)" %}}
 
 
 1. Dibuja el diagrama EER en notación de Chen.
-2. Clasifica la jerarquía de centrales y explica por qué el atributo común `producción_media` va en la superclase.
-3. Modela el suministro como ternaria. ¿Qué atributo permite repetir el acuerdo entre las mismas tres entidades?
-4. Escribe tres restricciones: el nombre único, la capacidad positiva y el parte con fecha posterior a la puesta en marcha.
+2. Clasifica la jerarquía de productores y la de centrales solares. ¿Por qué la primera es parcial?
+3. Identifica las dos entidades débiles y escribe el identificador completo de cada una. ¿Por qué el de la línea tiene tres componentes?
+4. Modela la compra de plutonio como ternaria y razona en qué elemento van la cantidad y la fecha.
+5. ¿En qué relación debe ir la «cantidad de energía suministrada por cada subestación»? Justifícalo.
+6. Escribe dos restricciones que el diagrama no puede expresar (por ejemplo, sobre el intercambio de energía entre redes).
 
 {{% /details %}}
 
 {{% details title="Comprobación (úsala al terminar tu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] La jerarquía es **total y disjunta** con tres subclases.
-- [ ] *Línea* es una reflexiva N:M con dos atributos.
-- [ ] `PARTE` es débil de `CENTRAL`.
-- [ ] *Suministro* es una ternaria.
+- [ ] La jerarquía de `PRODUCTOR` es **parcial y disjunta** con tres subclases, y `SOLAR` se especializa a su vez en fotovoltaica y termodinámica.
+- [ ] La compra de plutonio es una **ternaria N:M:P** entre `NUCLEAR`, `SUMINISTRADOR` y `TRANSPORTISTA`.
+- [ ] La entrega diaria de energía es **N:M** entre `PRODUCTOR` y `ESTACIÓN_PRIMARIA`.
+- [ ] `RED` es débil de `ESTACIÓN_PRIMARIA` y `LÍNEA` es débil de `RED` (**cadena de débiles**).
+- [ ] El envío de energía es una **reflexiva N:M** sobre `RED` con fecha y volumen.
+- [ ] Entre `LÍNEA` y `SUBESTACIÓN` hay una 1:N con **(2,N)** junto a `SUBESTACIÓN`.
+- [ ] La relación entre `SUBESTACIÓN` y `ZONA_SERVICIO` es **N:M** y lleva la energía suministrada.
 {{% /comprobacion %}}
 
 {{% /details %}}
@@ -2596,14 +2637,17 @@ Tras el *Apagón*, el Ministerio quiere un sistema para controlar la producción
 
 
 > [!WARNING]
-> - Crear una entidad `LÍNEA` aparte sin necesidad: es una relación entre nodos con atributos.
-> - Meter río y embalse en `CENTRAL`: solo tienen sentido en las hidroeléctricas.
+> - Relacionar la compra de plutonio con `PRODUCTOR`: solo compran plutonio las centrales nucleares.
+> - Sustituir la ternaria por tres binarias: se pierde qué transportista llevó cada compra a cada central.
+> - Identificar una red solo por su número secuencial: la red 1 existe en cada estación primaria.
+> - Poner la energía suministrada como atributo de `ZONA_SERVICIO`: depende de la pareja subestación-zona.
+> - Crear entidades para particulares, empresas e instituciones: solo interesa cuántos consumidores hay de cada tipo.
 
 {{% /details %}}
 
 #### Ampliación
 
-Las centrales renovables se dividen a su vez en **solares** y **eólicas** con atributos propios. Añade una segunda jerarquía bajo `RENOVABLE` y razona cómo se clasificaría.
+El Ministerio decide guardar también los datos de las **centrales térmicas**: número de hornos, volumen de carbón consumido y volumen de emisión de gases. Añádelas al modelo. ¿Cambia la clasificación de la jerarquía de productores si a partir de ahora todo productor debe ser de una de las cuatro categorías?
 
 {{< solucion id="ud02-043" title="Solución: diagrama EER en notación de Chen (inténtalo antes de abrirla)" />}}
 

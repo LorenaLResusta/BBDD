@@ -2424,46 +2424,51 @@ Un detingut pot pertànyer a **diverses bandes** al llarg del temps. Quin atribu
 
 ---
 
-### Exercici 25 · Club hípic de La Promesa: cavalls, boxes i lliçons
+### Exercici 25 · Escola d'equitació de La Promesa: alumnes, monitors i cavalls
 
-{{< practica num="25" etiqueta="Exercici" tipo="Autónoma" duracion="2 sessions" nivel="2" ra="RA6: a, d, e, h" sgbd="draw.io o paper" entrega="Diagrama EER + diccionari + restriccions" >}}
+{{< practica num="25" etiqueta="Exercici" tipo="Autónoma" duracion="1 sessió" nivel="2" ra="RA6: a, d, e, h" sgbd="draw.io o paper" entrega="Diagrama EER + cardinalitats + supòsits" >}}
 
 {{% details title="Objectiu d'aprenentatge (llig-lo en acabar)" %}}
 
 
-Modelar dues especialitzacions, una genealogia reflexiva, una cadena d'entitat feble i una ternària de lliçons.
+Modelar una especialització total i disjunta, decidir si una relació ix de la superclasse o d'una subclasse i distingir dues relacions distintes entre les mateixes entitats (muntar un cavall i ser-ne l'amo).
 
 {{% /details %}}
 
 #### Context
 
-El palau de *La Promesa* gestiona la seua quadra, els seus socis, els seus instructors i les classes d'equitació.
+El palau de *La Promesa* obri una escola d'equitació a les seues quadres i vol organitzar alumnes, monitors i cavalls sense dependre del quadern del majordom.
 
 #### Enunciat
 
-> El palau de *La Promesa* ha obert un club hípic i vol deixar el quadern dels marquesos per a portar les seues dades en una base de dades. De cada cavall coneixem el microxip, el nom, la raça i quan va nàixer. Uns són del club, i d'ells apuntem quan es van comprar i el que costa mantindre'ls al mes; uns altres són d'un soci que paga per tindre'ls al club, i llavors importa quant paga de pupil·latge i qui és l'amo. També volem saber de qui descendeixen: el pare i la mare d'un poltre, quan va nàixer ací, han de poder consultar-se, i un mateix cavall pot ser pare de molts poltres.
+> El palau de *La Promesa* ha obert una escola d'equitació a les seues quadres i vol deixar d'apuntar-ho tot en el quadern del majordom. De cada alumne es guarda el DNI, el nom, un telèfon de contacte i la data en què es va inscriure. Els monitors s'identifiquen per un codi intern i d'ells interessa el nom i l'especialitat (doma, salt o passeig).
 >
-> Les instal·lacions estan organitzades en pavellons amb codi i nom. En cada pavelló hi ha boxes que es numeren des de l'1 dins del seu, així que hi ha un box 1 en cada pavelló. Cada cavall viu en un únic box i mai no el compartirà amb un altre.
+> Cada alumne rep classes d'un o diversos monitors, i un monitor pot tindre al seu càrrec molts alumnes. Un monitor acabat de contractar pot no tindre encara cap.
 >
-> Els socis aporten el seu DNI i el seu nom. Qui dona classe són instructors, que tenen número de col·legiat, DNI, nom i titulació; uns ja són titulars i altres estan en pràctiques, i aquests últims sempre treballen sota la tutela d'un titular. Finalment, les classes: en cadascuna participen un soci, un instructor i un cavall, i s'anota el dia, l'hora, la pista i el nivell, que només pot ser iniciació, doma o salt.
+> De cada cavall es coneix el número de microxip, el nom, la raça i la data de naixement. Tots els cavalls de la quadra són d'un d'aquests dos tipus, i mai dels dos alhora: cavalls de l'acadèmia, propietat del palau, dels quals es guarda la data de compra i el cost mensual de manteniment; i cavalls propis, que pertanyen a un alumne i pels quals aquest paga una quota mensual de pupil·latge.
+>
+> Per a les classes, a cada alumne se li assigna un únic cavall, que pot ser de l'acadèmia o propi. Un mateix cavall pot estar assignat a diversos alumnes, i hi pot haver cavalls que no munte ningú, per exemple mentre es recuperen d'una lesió.
+>
+> Finalment, cada cavall propi pertany a un únic alumne, que es fa responsable de la seua cura, i cap alumne no pot tindre més d'un cavall propi a la quadra. Molts alumnes, com els del servei, no tenen cavall.
 
 {{% details title="Tasques (desplega-les després de llegir l'enunciat)" %}}
 
 
 1. Dibuixa el diagrama EER en notació de Chen.
-2. Classifica les dues jerarquies i justifica per què la relació amb el soci propietari ix d'una subclasse i no de `CABALLO`.
-3. Modela la lliçó com a ternària i calcula les seues cardinalitats.
-4. Escriu el diccionari de dades de `CABALLO` i tres restriccions (dos progenitors com a màxim, instructor en pràctiques supervisat, box lliure).
+2. Classifica la jerarquia de `CABALLO` (total o parcial, disjunta o solapada) i justifica-ho amb una frase de l'enunciat.
+3. Explica per què la relació de propietat ix de la subclasse de cavalls propis i no de `CABALLO`, i per què l'assignació per a muntar sí que ix de la superclasse.
+4. Escriu les cardinalitats de les tres relacions i dos supòsits semàntics.
 
 {{% /details %}}
 
 {{% details title="Comprovació (usa-la en acabar el teu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] Hi ha dues jerarquies **totals i disjuntes**.
-- [ ] La genealogia és una reflexiva amb màxim 2 progenitors per poltre.
-- [ ] `BOX` és feble de `PABELLÓN`.
-- [ ] *Supervisa* ix de la subclasse *en pràctiques* cap a *titular*.
+- [ ] La jerarquia de `CABALLO` és **total i disjunta**, amb dues subclasses.
+- [ ] L'assignació per a muntar uneix `ALUMNO` amb `CABALLO` (superclasse) i és **1:N**.
+- [ ] La propietat uneix `ALUMNO` amb la subclasse de cavalls propis i és **1:1**.
+- [ ] La relació entre `ALUMNO` i `MONITOR` és **N:M**.
+- [ ] `fecha_compra` i `coste_mantenimiento` estan en la subclasse de l'acadèmia, i `cuota_pupilaje`, en la de cavalls propis.
 {{% /comprobacion %}}
 
 {{% /details %}}
@@ -2472,60 +2477,71 @@ El palau de *La Promesa* gestiona la seua quadra, els seus socis, els seus instr
 
 
 > [!WARNING]
-> - Relacionar `SOCIO` amb tots els cavalls: només amb els que són de soci.
-> - Dibuixar la genealogia com a 1:N: un poltre té dos progenitors.
+> - Unir la propietat amb `CABALLO`: un cavall de l'acadèmia no té amo entre els alumnes.
+> - Confondre muntar i ser amo: són dues relacions distintes entre les mateixes entitats; un alumne pot muntar un cavall que no és seu.
+> - Posar mínim 1 al costat d'`ALUMNO` en l'assignació: hi ha cavalls que no munta ningú.
 
 {{% /details %}}
 
 #### Ampliació
 
-Un cavall canvia de box amb el temps i es vol conservar l'**historial d'ubicacions**. Quina relació passa a ser N:M i amb quins atributs?
+L'escola vol registrar cada **classe** concreta: quin dia i a quina hora coincideixen un alumne, un monitor i un cavall. Quin tipus de relació necessites? Continuen fent falta les dues relacions binàries de muntar i ensenyar?
 
 {{< solucion id="ud02-041" title="Solució: diagrama EER en notació de Chen (intenta-ho abans d'obrir-la)" />}}
 
 
 ---
 
-### Exercici 26 · Balneari de Los Serrano: allotjats, habitacions i tractaments
+### Exercici 26 · Hotel balneari de Los Serrano: clients, habitacions, activitats i targetes
 
-{{< practica num="26" etiqueta="Exercici" tipo="Autónoma" duracion="2 sessions" nivel="2" ra="RA6: a, d, e, h" sgbd="draw.io o paper" entrega="Diagrama EER + diccionari + restriccions" >}}
+{{< practica num="26" etiqueta="Exercici" tipo="Autónoma" duracion="2 sessions" nivel="2" ra="RA6: a, d, e, h" sgbd="draw.io o paper" entrega="Diagrama EER + identificadors + supòsits" >}}
 
 {{% details title="Objectiu d'aprenentatge (llig-lo en acabar)" %}}
 
 
-Combinar dues especialitzacions, una especialització parcial amb reflexiva, una entitat feble i una ternària amb atributs.
+Combinar una entitat feble especialitzada, tres jerarquies, relacions N:M amb atributs i una ternària amb cardinalitats màximes 1.
 
 {{% /details %}}
 
 #### Context
 
-Un hotel-balneari termal, on se'n van de vacances *Los Serrano*, automatitza la gestió d'hostes, instal·lacions i tractaments.
+*Los Serrano* se'n van de vacances a un hotel balneari que vol informatitzar les seues plantes, habitacions, activitats i targetes d'accés.
 
 #### Enunciat
 
-> Els Serrano se'n van de vacances a un hotel amb balneari, que vol controlar qui s'allotja i quins tractaments rep, perquè l'última volta algú es va colar a l'spa sense reserva. De cada client es guarda DNI, nom, cognoms i data de naixement. Els que dormen a l'hotel deixen una targeta de crèdit i la data en què pensen anar-se'n; els que només vénen a passar el dia deixen un telèfon per si hi ha una urgència. Ningú no és les dues coses a la vegada.
+> Los Serrano se'n van de vacances a un hotel amb balneari que vol informatitzar-se, perquè l'última vegada Santi i Guille es van colar a l'spa sense pagar. De cada client es guarda el DNI, el nom, els cognoms i la data de naixement.
 >
-> L'hotel té plantes, cadascuna amb el seu número, un nom i la quantitat d'habitacions que alberga. Les habitacions es numeren dins de la seua planta, de manera que l'habitació 1 de la tercera i l'habitació 1 de la huitena són habitacions distintes, i de cadascuna coneixem quantes persones hi caben. N'hi ha de luxe, amb els seus jacuzzis i els seus metres quadrats, i les normals, on interessa si admeten un llit extra i quin tipus de bany tenen. Cada vegada que un client s'allotja s'anota l'habitació i la data.
+> L'hotel està organitzat en plantes. Cada planta té un nom que la identifica (Coral, Neptuno, Brisa…), el número de planta i quantes habitacions conté. Les habitacions es numeren dins de la seua planta, de manera que l'habitació 1 de la planta Coral i l'habitació 1 de la planta Neptuno són habitacions distintes; una habitació no existeix sense la seua planta i cada planta en té almenys una. De cada habitació interessa quantes persones hi caben.
 >
-> El personal té codi, nom i lloc. Alguns són terapeutes, i entre ells hi ha qui coordina altres: un terapeuta de categoria sènior s'encarrega de diversos júnior. Els tractaments (codi i nom) es reben sempre d'un terapeuta, per part d'un client, i del servei en queda constància de la data, l'hora, el que dura i qualsevol observació mèdica.
+> Tota habitació és d'un d'aquests dos tipus, i només d'un: les suites, de les quals es guarda el nombre de jacuzzis, els metres quadrats i les activitats que inclouen sense cost; i les estàndard, de les quals interessa si admeten llit supletori i el tipus de bany.
+>
+> Un client pot reservar una o diverses habitacions (per exemple, una per als pares i una altra per als xics), i cada habitació queda reservada a nom d'un únic client. A l'habitació s'anota la data en què es va assignar.
+>
+> En ocupar una habitació, el client pot rebre una targeta d'accés, com a molt una per client i habitació. Cada targeta té un número que la identifica, el número de plaça de garatge associada i el traster que permet usar, i s'entrega a un únic client per a una única habitació. Les targetes són prèmium o normals, mai d'ambdós tipus.
+>
+> El client pot cridar a recepció tantes vegades com vulga. De cada telefonada es registra la necessitat que es planteja i el temps que tarda el personal a respondre; cada telefonada la fa un únic client.
+>
+> El balneari ofereix activitats (circuit termal, massatges, ioga…) amb un codi, una descripció i un preu. Un client fa una o diverses activitats, i cada vegada que en fa una s'anota la data i l'hora; cada activitat la fa almenys un client. Les activitats les atenen un o diversos empleats, i un empleat atén una o diverses activitats. De cada empleat es guarda el codi, el nom, els cognoms i el lloc de treball. Tot empleat és intern (de plantilla), extern (d'una empresa subcontractada) o especial (fisioterapeutes i metges de suport), i només un dels tres.
 
 {{% details title="Tasques (desplega-les després de llegir l'enunciat)" %}}
 
 
 1. Dibuixa el diagrama EER en notació de Chen.
-2. Classifica les tres jerarquies (client, habitació, empleat) i justifica cada classificació amb una frase de l'enunciat.
-3. Raona per què el nombre d'habitacions de la planta és un atribut derivat i per què l'habitació és feble.
-4. Escriu el diccionari de dades de `CLIENTE` i tres restriccions (només els allotjats s'assignen a habitació, capacitat, data d'eixida).
+2. Identifica l'entitat feble, la seua relació identificadora i el seu identificador complet.
+3. Classifica les tres jerarquies (targeta, habitació i empleat) i justifica cada classificació amb una frase de l'enunciat.
+4. Modela l'entrega de targetes com a ternària i raona'n les cardinalitats.
+5. Quina entitat no té identificador en l'enunciat? Proposa'n un.
 
 {{% /details %}}
 
 {{% details title="Comprovació (usa-la en acabar el teu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] La jerarquia d'empleats és **parcial** i les altres dues són **totals i disjuntes**.
-- [ ] *Assignació* ix de la subclasse `ALOJADO`.
-- [ ] `HABITACIÓN` és feble de `PLANTA`.
-- [ ] *Presta* és una ternària amb quatre atributs.
+- [ ] `HABITACIÓN` és **feble** de `PLANTA` i s'identifica per (`nombre_planta`, `num_habitacion`).
+- [ ] Les tres jerarquies són **totals i disjuntes**.
+- [ ] Les relacions de `CLIENTE` amb `HABITACIÓN` (reserva) i amb `LLAMADA` són **1:N**.
+- [ ] La relació entre `CLIENTE` i `ACTIVIDAD` és **N:M** amb l'atribut `fecha_hora`; la d'`ACTIVIDAD` amb `EMPLEADO`, també N:M.
+- [ ] La targeta s'entrega mitjançant una **ternària** `CLIENTE`–`HABITACIÓN`–`TARJETA`.
 {{% /comprobacion %}}
 
 {{% /details %}}
@@ -2534,60 +2550,85 @@ Un hotel-balneari termal, on se'n van de vacances *Los Serrano*, automatitza la 
 
 
 > [!WARNING]
-> - Relacionar l'habitació amb `CLIENTE` en lloc de amb `ALOJADO`: un ambulant no té habitació.
-> - Fer que tots els empleats siguen terapeutes: la jerarquia és parcial.
+> - Prendre el número de planta com a identificador: l'enunciat diu que la planta s'identifica pel seu nom.
+> - Posar els jacuzzis o el llit supletori en `HABITACIÓN`: només tenen sentit en una de les subclasses.
+> - Descompondre la ternària en binàries: es perd quina targeta correspon a quin client i a quina habitació.
+> - Penjar `fecha_hora` de `CLIENTE` o d'`ACTIVIDAD`: depén de la parella client-activitat.
 
 {{% /details %}}
 
 #### Ampliació
 
-Una suite pot **reformar-se** i passar a estàndard. És compatible amb una especialització disjunta? Quina decisió de disseny caldria prendre?
+L'hotel vol conservar l'**historial de reserves**: una mateixa habitació es reserva a nom de molts clients al llarg de l'any. Quina cardinalitat passa a tindre la reserva i on va la data d'assignació?
 
 {{< solucion id="ud02-042" title="Solució: diagrama EER en notació de Chen (intenta-ho abans d'obrir-la)" />}}
 
 
 ---
 
-### Exercici 27 · Apagón: centrals, nodes i subministrament
+### Exercici 27 · Apagón: control de l'energia elèctrica
 
-{{< practica num="27" etiqueta="Exercici" tipo="Autónoma" duracion="2 sessions" nivel="2" ra="RA6: a, d, e, h" sgbd="draw.io o paper" entrega="Diagrama EER + diccionari + restriccions" >}}
+{{< practica num="27" etiqueta="Exercici" tipo="Autónoma" duracion="3 sessions" nivel="2" ra="RA6: a, d, e, h" sgbd="draw.io o paper" entrega="Diagrama EER + identificadors + restriccions" >}}
 
 {{% details title="Objectiu d'aprenentatge (llig-lo en acabar)" %}}
 
 
-Resoldre una especialització amb tres subclasses, una entitat feble, una reflexiva N:M amb atributs i una ternària.
+Integrar en un cas llarg una especialització parcial amb una subjerarquia, una ternària que ix d'una subclasse, una cadena d'entitats febles, una reflexiva N:M amb atributs i una cardinalitat mínima concreta (2).
 
 {{% /details %}}
 
 #### Context
 
-Després de l'*Apagón*, el Ministeri vol un sistema per a controlar la producció, el transport i el subministrament d'electricitat.
+Després de l'*Apagón*, el Ministeri vol controlar l'energia elèctrica que es produeix, es transporta i es consumeix al país.
 
 #### Enunciat
 
-> Després de l'*Apagón* de la sèrie, l'empresa que gestiona la xarxa elèctrica vol un model de la seua xarxa perquè no es repetisca. Les centrals porten un codi, un nom que no es repeteix, la seua producció mitjana i quan van començar a funcionar. Cadascuna és exactament d'un d'aquests tipus: hidroelèctrica (riu, embassament i volum útil), tèrmica (combustible que crema i emissions) o renovable (quants generadors té i la superfície que capta).
+> Es pretén portar a terme un control sobre l'energia elèctrica que es produeix i es consumeix en un determinat país. Es parteix de les hipòtesis següents.
 >
-> De cada central es du un historial de revisions. No hi ha un número de revisió global: cada central compta les seues des d'1. De cadascuna importa quan es va fer, quina empresa la va fer i quant va costar.
+> Hi ha productors bàsics d'electricitat que s'identifiquen per un nom (únic), dels quals interessa conéixer la producció mitjana, la producció màxima i la data d'entrada en funcionament. Un productor bàsic pot ser d'una de les categories següents; hi ha altres productors (tèrmics, eòlics…) dels quals no interessa guardar informació específica:
 >
-> L'electricitat circula per nodes de la xarxa, amb codi i nom, connectats entre ells per línies; cal saber la capacitat en kV i la longitud en km de cadascuna. Finalment, la venda a l'engròs: cada contracte se signa entre una central, una comercialitzadora (CIF i nom) i una zona de distribució (codi i nom), i arreplega els MWh pactats, la tarifa i el dia en què es va signar.
+> - **Hidroelèctrica:** d'una central hidroelèctrica o presa interessa saber la ubicació, la capacitat màxima i el nombre de turbines.
+> - **Solar:** d'una central solar interessa saber la superfície total de panells solars i la mitjana anual d'hores de sol. A més, tota central solar és d'un d'aquests dos tipus: fotovoltaica o termodinàmica.
+> - **Nuclear:** d'una central nuclear interessa saber el nombre de reactors que té, el volum de plutoni consumit i el volum de residus nuclears que produeix.
+>
+> Per motius de seguretat nacional interessa controlar el plutoni que compra una central nuclear. Aquest control es refereix a la quantitat de plutoni que compra a cadascun dels seus possibles subministradors (nom i país) i que porta un determinat transportista (nom, cognoms, llicència i matrícula). Cal tindre en compte que el mateix subministrador pot vendre plutoni a distintes centrals nuclears, que una central no treballa en exclusiva amb cap subministrador i que el transport de cada compra el pot fer un transportista diferent.
+>
+> Cada dia, els productors entreguen l'energia produïda a una o diverses estacions primàries, les quals poden rebre diàriament una quantitat distinta d'energia de cadascun d'aquests productors. Les estacions primàries s'identifiquen pel seu nom i tenen un nombre de transformadors de baixa a alta tensió. A més, són capçalera d'una o diverses xarxes de distribució.
+>
+> Una xarxa de distribució només pot tindre una única estació primària com a capçalera, i cada xarxa de distribució s'identifica per un número seqüencial entre les que tenen la mateixa estació primària com a capçalera.
+>
+> La propietat d'una xarxa de distribució pot ser compartida per diverses companyies elèctriques. Cada companyia elèctrica s'identifica per un codi internacional; a més, volem conéixer-ne el nom, l'adreça de la seu central, el telèfon i el nom del director.
+>
+> L'energia sobrant d'una de les xarxes es pot enviar a una altra xarxa. Es registra la data i el volum total d'energia intercanviada entre dues xarxes.
+>
+> Una xarxa està composta per una sèrie de línies. Cada línia s'identifica per un número seqüencial dins de la seua xarxa i té una determinada longitud. Fins i tot la línia més menuda abasteix almenys dues subestacions.
+>
+> Una subestació és abastida només per una línia i distribueix a una o diverses zones de servei. A més, tota zona de servei és atesa per almenys una subestació, i ho pot ser per més d'una.
+>
+> Per a cada zona de servei es vol registrar la quantitat d'energia subministrada per cada subestació, el consum mitjà global i el nombre de consumidors finals de cadascuna de les categories següents: particulars, empreses i institucions.
 
 {{% details title="Tasques (desplega-les després de llegir l'enunciat)" %}}
 
 
 1. Dibuixa el diagrama EER en notació de Chen.
-2. Classifica la jerarquia de centrals i explica per què l'atribut comú `producción_media` va en la superclasse.
-3. Modela el subministrament com a ternària. Quin atribut permet repetir l'acord entre les mateixes tres entitats?
-4. Escriu tres restriccions: el nom únic, la capacitat positiva i el part amb data posterior a la posada en marxa.
+2. Classifica la jerarquia de productors i la de centrals solars. Per què la primera és parcial?
+3. Identifica les dues entitats febles i escriu l'identificador complet de cadascuna. Per què el de la línia té tres components?
+4. Modela la compra de plutoni com a ternària i raona en quin element van la quantitat i la data.
+5. En quina relació ha d'anar la «quantitat d'energia subministrada per cada subestació»? Justifica-ho.
+6. Escriu dues restriccions que el diagrama no pot expressar (per exemple, sobre l'intercanvi d'energia entre xarxes).
 
 {{% /details %}}
 
 {{% details title="Comprovació (usa-la en acabar el teu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] La jerarquia és **total i disjunta** amb tres subclasses.
-- [ ] *Línia* és una reflexiva N:M amb dos atributs.
-- [ ] `PARTE` és feble de `CENTRAL`.
-- [ ] *Subministrament* és una ternària.
+- [ ] La jerarquia de `PRODUCTOR` és **parcial i disjunta** amb tres subclasses, i `SOLAR` s'especialitza al seu torn en fotovoltaica i termodinàmica.
+- [ ] La compra de plutoni és una **ternària N:M:P** entre `NUCLEAR`, `SUMINISTRADOR` i `TRANSPORTISTA`.
+- [ ] L'entrega diària d'energia és **N:M** entre `PRODUCTOR` i `ESTACIÓN_PRIMARIA`.
+- [ ] `RED` és feble d'`ESTACIÓN_PRIMARIA` i `LÍNEA` és feble de `RED` (**cadena de febles**).
+- [ ] L'enviament d'energia és una **reflexiva N:M** sobre `RED` amb data i volum.
+- [ ] Entre `LÍNEA` i `SUBESTACIÓN` hi ha una 1:N amb **(2,N)** al costat de `SUBESTACIÓN`.
+- [ ] La relació entre `SUBESTACIÓN` i `ZONA_SERVICIO` és **N:M** i porta l'energia subministrada.
 {{% /comprobacion %}}
 
 {{% /details %}}
@@ -2596,14 +2637,17 @@ Després de l'*Apagón*, el Ministeri vol un sistema per a controlar la producci
 
 
 > [!WARNING]
-> - Crear una entitat `LÍNEA` a part sense necessitat: és una relació entre nodes amb atributs.
-> - Posar riu i embassament en `CENTRAL`: només tenen sentit en les hidroelèctriques.
+> - Relacionar la compra de plutoni amb `PRODUCTOR`: només compren plutoni les centrals nuclears.
+> - Substituir la ternària per tres binàries: es perd quin transportista va portar cada compra a cada central.
+> - Identificar una xarxa només pel seu número seqüencial: la xarxa 1 existeix en cada estació primària.
+> - Posar l'energia subministrada com a atribut de `ZONA_SERVICIO`: depén de la parella subestació-zona.
+> - Crear entitats per a particulars, empreses i institucions: només interessa quants consumidors hi ha de cada tipus.
 
 {{% /details %}}
 
 #### Ampliació
 
-Les centrals renovables es divideixen al seu torn en **solars** i **eòliques** amb atributs propis. Afegeix una segona jerarquia davall `RENOVABLE` i raona com es classificaria.
+El Ministeri decideix guardar també les dades de les **centrals tèrmiques**: nombre de forns, volum de carbó consumit i volum d'emissió de gasos. Afig-les al model. Canvia la classificació de la jerarquia de productors si a partir d'ara tot productor ha de ser d'una de les quatre categories?
 
 {{< solucion id="ud02-043" title="Solució: diagrama EER en notació de Chen (intenta-ho abans d'obrir-la)" />}}
 
