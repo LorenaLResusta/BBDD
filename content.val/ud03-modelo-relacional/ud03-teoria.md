@@ -318,7 +318,7 @@ Una quarta fila amb el DNI `48123456P` seria rebutjada per la **UK**, encara que
 
 Les aules es numeren **dins de cada edifici**: l'edifici A té una aula 1 i l'edifici B també. El número d'aula, per si sol, no identifica: és un **discriminador** (subratllat discontinu).
 
-{{< figura src="ud03/teo-42a-edificio-aula.svg" alt="EDIFICIO (cod_edificio, nombre) es relaciona mitjançant el rombe doble tiene amb l'entitat feble AULA (num_aula discriminador, capacidad); EDIFICIO (1,1), AULA (1,N)" caption="Entitat feble per identificació: rectangle doble i rombe doble" >}}
+{{< figura src="ud03/teo-42a-edificio-aula.svg" alt="EDIFICIO (cod_edificio, nombre) es relaciona mitjançant la relació identificadora tiene (etiqueta ID) amb l'entitat feble AULA (num_aula discriminador, capacidad); EDIFICIO (1,1), AULA (1,N)" caption="Entitat feble per identificació: rectangle doble i etiqueta ID" >}}
 
 {{< tabs >}}
 {{% tab "Esquema relacional" %}}
@@ -551,7 +551,7 @@ Sara encara no té departament: la FK és nul·la i és vàlid.
 
 Si l'enunciat diu que **tot empleat pertany obligatòriament a un departament**, el mínim al costat de DEPARTAMENTO passa a ser 1.
 
-{{< figura src="ud03/teo-44b-emp-dep-obligatoria.svg" alt="EMPLEADO trabaja DEPARTAMENTO; al costat de DEPARTAMENTO (1,1) amb línia doble, al costat d'EMPLEADO (1,N)" caption="Relació 1:N amb participació obligatòria de l'empleat" >}}
+{{< figura src="ud03/teo-44b-emp-dep-obligatoria.svg" alt="EMPLEADO trabaja DEPARTAMENTO; al costat de DEPARTAMENTO (1,1), al costat d'EMPLEADO (1,N)" caption="Relació 1:N amb participació obligatòria de l'empleat" >}}
 
 {{< tabs >}}
 {{% tab "Esquema relacional" %}}
@@ -785,7 +785,7 @@ R (rA, rB)
 
 Tot passaport pertany a una persona; no tota persona té passaport.
 
-{{< figura src="ud03/teo-46b-persona-pasaporte.svg" alt="PERSONA (dni, nombre) posee PASAPORTE (num_pasaporte, caducidad); al costat de PERSONA (1,1) amb línia doble, al costat de PASAPORTE (0,1)" caption="Relació 1:1 amb participació obligatòria del passaport" >}}
+{{< figura src="ud03/teo-46b-persona-pasaporte.svg" alt="PERSONA (dni, nombre) posee PASAPORTE (num_pasaporte, caducidad); al costat de PERSONA (1,1), al costat de PASAPORTE (0,1)" caption="Relació 1:1 amb participació obligatòria del passaport" >}}
 
 {{< tabs >}}
 {{% tab "Esquema relacional" %}}
@@ -830,7 +830,7 @@ Un segon passaport per a `48123456P` seria rebutjat per la **UK**. Si la FK s'ha
 
 Tot país té exactament una capital i tota capital ho és d'exactament un país.
 
-{{< figura src="ud03/teo-46c-pais-capital.svg" alt="PAIS (cod_pais, nombre) tiene CAPITAL (cod_ciudad, habitantes); (1,1) al costat de les dues entitats, amb línia doble" caption="Relació 1:1 amb participació obligatòria en els dos costats" >}}
+{{< figura src="ud03/teo-46c-pais-capital.svg" alt="PAIS (cod_pais, nombre) tiene CAPITAL (cod_ciudad, habitantes); (1,1) al costat de les dues entitats" caption="Relació 1:1 amb participació obligatòria en els dos costats" >}}
 
 {{< tabs >}}
 {{% tab "Esquema relacional" %}}
@@ -1148,7 +1148,7 @@ Hi ha 3 estratègies relacionals per a transformar jerarquies EER:
 
 En el centre hi ha professors i personal administratiu. Hi ha empleats que no són ni l'una cosa ni l'altra (conserges: **parcial**) i algun professor que també fa tasques administratives (**solapada**, marca `o`).
 
-{{< figura src="ud03/teo-49-generalizacion.svg" alt="Superclasse EMPLEADO (dni, nombre, sueldo) amb especialització solapada (cercle amb o, línia senzilla: parcial) en PROFESOR (especialidad) i ADMINISTRATIVO (puesto)" caption="Especialització parcial i solapada (P,S)" >}}
+{{< figura src="ud03/teo-49-generalizacion.svg" alt="Superclasse EMPLEADO (dni, nombre, sueldo) amb especialització solapada (triangle sense arc i rètol (P,S): parcial i solapada) en PROFESOR (especialidad) i ADMINISTRATIVO (puesto)" caption="Especialització parcial i solapada (P,S)" >}}
 
 {{< tabs >}}
 {{% tab "Opció B (recomanada)" %}}

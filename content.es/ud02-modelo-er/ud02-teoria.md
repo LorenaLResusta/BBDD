@@ -119,7 +119,7 @@ Una **entidad** es cualquier objeto, persona, lugar, concepto abstracto o evento
   Posee existencia propia e independiente en el sistema. Sus instancias se identifican unívocamente mediante sus propios atributos identificadores (clave primaria) sin requerir la presencia de otras entidades (ej. `CLIENTE`, `PRODUCTO`, `LIBRO`).
 
 - **Entidad Débil:**
-  No puede existir de forma autónoma en la base de datos. Su presencia depende de la existencia previa de una entidad fuerte principal (denominada *Entidad Propietaria* o *Padre*). Si una instancia de la entidad fuerte es eliminada, todas las instancias de la entidad débil vinculadas a ella carecen de sentido y deben ser eliminadas en cascada. Se representa gráficamente mediante un **doble recuadro**.
+  No puede existir de forma autónoma en la base de datos. Su presencia depende de la existencia previa de una entidad fuerte principal (denominada *Entidad Propietaria* o *Padre*). Si una instancia de la entidad fuerte es eliminada, todas las instancias de la entidad débil vinculadas a ella carecen de sentido y deben ser eliminadas en cascada. Se representa gráficamente mediante un **doble recuadro**. Junto a la relación que la une con su entidad fuerte se escribe **E** si depende solo en existencia o **ID** si depende también en identificación.
 
 > [!NOTE]
 > **Ejemplo de Entidad Débil:**
@@ -174,7 +174,7 @@ Si de cada valor necesitas guardar **información propia** (de un teléfono, su 
 
 ### 2.3 Relaciones: Grado, Semántica y Nombres de Rol
 
-Una **relación** es una asociación o interrelación semántica que conecta dos o más tipos de entidades dentro del modelo. Se representa gráficamente mediante un **rombo** etiquetado con un verbo descriptivo en mayúsculas (ej. `COMPRA`, `TRABAJA`, `PERTENECE`).
+Una **relación** es una asociación o interrelación semántica que conecta dos o más tipos de entidades dentro del modelo. Se representa gráficamente mediante un **rombo** etiquetado con un verbo descriptivo en mayúsculas (ej. `COMPRA`, `TRABAJA`, `PERTENECE`). En estos apuntes el rombo se divide en dos mitades: la que mira a cada entidad se pinta de **negro** si su cardinalidad máxima es N y de **blanco** si es 1. Así, un rombo blanco es una relación 1:1, uno negro una N:M y uno mitad y mitad una 1:N.
 
 #### El Grado de la Relación
 
@@ -220,6 +220,14 @@ ENTIDAD_A ──────(min_a, max_a)────── < RELACIÓN > ─�
 
 > [!WARNING]
 > **El error más común del tema: leer la cardinalidad al revés.** Un mismo par $(mín, máx)$ puede ir junto a una entidad o junto a la opuesta según el libro o la herramienta (ver apartado 7.1). Antes de interpretar un diagrama, **traduce siempre a una frase**: «cada ... se relaciona con ... instancias de ...».
+
+#### Cómo se dibuja la cardinalidad en estos apuntes
+
+{{< diagrama src="chen-cliente-pedido.svg" caption="CLIENTE realiza PEDIDO: (1,1) junto a CLIENTE y (0,N) junto a PEDIDO" >}}
+
+> [!NOTE]
+> **Dos pistas que se leen a la vez.** El par (mín, máx) escrito junto a una entidad indica con cuántas instancias de **esa** entidad se relaciona una instancia de la otra. Además, la mitad del rombo que mira a esa entidad va en **negro** si ese máximo es N y en **blanco** si es 1. En el ejemplo, la mitad que mira a `PEDIDO` es negra (un cliente hace muchos pedidos) y la que mira a `CLIENTE` es blanca (cada pedido es de un cliente). Si un máximo es un número fijo mayor que 1, como (2,2), esa mitad también va en negro.
+
 
 #### Laboratorio: lee y construye cardinalidades
 
@@ -281,6 +289,10 @@ El Modelo Entidad-Relación Extendido (EER) incorpora conceptos orientados a obj
 
 {{< diagrama src="generalization-hierarchy.svg" caption="Jerarquías EER: Generalización y Especialización" >}}
 
+> [!NOTE]
+> **Cómo se dibuja.** La superclase se une a la base de un **triángulo**; del vértice opuesto salen las líneas hacia las subclases. Si la jerarquía es **disjunta**, un **arco** cruza esas líneas; si es solapada, no hay arco. Junto al triángulo se escribe el rótulo con la cobertura y el solapamiento: (T,D), (T,S), (P,D) o (P,S).
+
+
 - **Supertipo (Entidad Genérica):** Es la entidad de nivel superior que contiene los atributos comunes (incluyendo la clave primaria) y las relaciones generales que comparten todas las variantes.
 - **Subtipo (Entidad Especializada):** Es una entidad de nivel inferior que representa una subclase o variante específica del supertipo.
 - **El Principio de Herencia:** Todo subtipo hereda automáticamente **todos los atributos** (identificadores y descriptores) y **todas las relaciones** del supertipo. Los subtipos solo deben definir sus atributos y relaciones exclusivos.
@@ -332,7 +344,10 @@ Fija las reglas (cobertura y solapamiento) y marca a qué subtipos pertenece cad
 
 ### 4.3 Agregación: Modelado de Asociaciones como Entidades
 
-{{< diagrama src="aggregation-ternary.svg" caption="Agregación y Relación Ternaria" >}}
+{{< diagrama src="agregacion-matrimonio.svg" caption="Agregación MATRIMONIO relacionada con JUZGADO" >}}
+
+> [!NOTE]
+> **Cómo se dibuja.** La agregación es un **recuadro** que encierra la relación y sus entidades. La relación nueva se une al borde del recuadro, como si fuera una entidad.
 
 La **agregación** es una abstracción que permite considerar una relación entre dos entidades junto con dichas entidades como si fuera una **entidad de orden superior (entidad agregada)**, haciendo posible que esta estructura completa se relacione a su vez con otra tercera entidad.
 
@@ -351,6 +366,12 @@ Cuando se intenta modelar una situación donde una relación solo tiene sentido 
 ---
 
 ### 4.4 Relaciones Ternarias y Análisis Formal de Cardinalidad
+
+{{< diagrama src="ternaria-imparte.svg" caption="Relación ternaria 1:N:N: PROFESOR imparte ASIGNATURA a GRUPO" >}}
+
+> [!NOTE]
+> **Cómo se dibuja.** La relación ternaria es un **triángulo dividido en cuatro**: cada esquina se une a una entidad y se pinta de **negro** si su máximo es N y de **blanco** si es 1. El triángulo central siempre es blanco. En el ejemplo, la pareja (asignatura, grupo) tiene un solo profesor, así que la esquina de `PROFESOR` es blanca.
+
 
 Una **relación ternaria** asocia tres entidades de forma indivisible. Para determinar sus cardinalidades con rigor, se aplica el método de **fijar un par de entidades y analizar el rango del extremo libre**:
 
@@ -427,6 +448,10 @@ Un autor escribe (0,N) libros y un libro lo escriben (1,N) autores → **N:M**. 
 **Enunciado de Requisitos:**
 Se requiere diseñar el esquema conceptual para la gestión de una librería. De cada `LIBRO` se conoce su ISBN (clave primaria), título, número de páginas y precio. Cada libro es editado por una única `EDITORIAL` (código, nombre, dirección y teléfono). Una editorial puede editar muchos libros. Un libro puede ser escrito por varios `AUTOR` (código, nombre, nacionalidad) y un autor puede escribir varios libros.
 
+{{< diagrama src="er-ej-libreria.svg" caption="Librería: diagrama E/R en la notación de los apuntes" >}}
+
+El mismo modelo en notación de pata de gallo:
+
 ```mermaid
 erDiagram
     EDITORIAL ||--o{ LIBRO : EDITA
@@ -457,6 +482,10 @@ erDiagram
 
 **Enunciado de Requisitos:**
 Diseñar la base de datos de una empresa. Se almacena información de `EMPLEADO` (número de empleado, DNI, nombre, dirección y fecha de alta). Los empleados están adscritos a un `DEPARTAMENTO` (código de departamento, nombre). Un empleado pertenece a un único departamento y en un departamento trabajan varios empleados. Un empleado puede ser jefe de un departamento. De los empleados se registran sus `HIJO` (entidad débil con número de hijo y nombre) para el control de beneficios sociales.
+
+{{< diagrama src="er-ej-empresa.svg" caption="Empresa: diagrama E/R en la notación de los apuntes" >}}
+
+El mismo modelo en notación de pata de gallo:
 
 ```mermaid
 erDiagram
@@ -510,7 +539,7 @@ El modelo E/R es **uno**, pero hay varias formas de dibujarlo. Es importante rec
 
 | Notación | Cómo representa las relaciones | Cardinalidad | Dónde la encontrarás |
 |---|---|---|---|
-| **Chen** (original, 1976) | Rombo entre las entidades. Atributos en óvalos | Pares (mín, máx) o 1/N junto a cada entidad | Libros de texto, exámenes, estos apuntes |
+| **Chen** (original, 1976) | Rombo entre las entidades, dividido en dos mitades (negra si el máximo es N, blanca si es 1); la ternaria es un triángulo. Atributos en óvalos | Pares (mín, máx) junto a cada entidad y color de cada mitad del rombo | Libros de texto, exámenes, estos apuntes |
 | **Pata de gallo** (*crow's foot*, Martin/IE) | Línea entre entidades. Atributos dentro del rectángulo | Símbolos en los extremos: `\|` uno, `o` cero, `<` muchos | draw.io, MySQL Workbench, Mermaid, Lucidchart |
 | **Barker** | Línea con trazo continuo (obligatorio) o discontinuo (opcional) y pata de gallo | Trazo y pata de gallo | Oracle SQL Developer Data Modeler |
 | **UML (diagrama de clases)** | Asociaciones entre clases | Multiplicidad `0..1`, `1`, `0..*`, `1..*` | Ingeniería del software, herramientas CASE |
@@ -543,7 +572,7 @@ erDiagram
 ```
 
 > [!WARNING]
-> En notación de Chen, la pareja (mín, máx) se coloca en algunos libros **junto a la propia entidad** y en otros **junto a la entidad opuesta**. Antes de interpretar un diagrama, comprueba qué convenio usa. En estos apuntes, la cardinalidad (mín, máx) junto a una entidad indica **con cuántas instancias de esa entidad** se relaciona una instancia de la otra.
+> En notación de Chen, la pareja (mín, máx) se coloca en algunos libros **junto a la propia entidad** y en otros **junto a la entidad opuesta**. Antes de interpretar un diagrama, comprueba qué convenio usa. En estos apuntes, la cardinalidad (mín, máx) junto a una entidad indica **con cuántas instancias de esa entidad** se relaciona una instancia de la otra. La mitad del rombo que mira a esa entidad va en negro si ese máximo es N y en blanco si es 1.
 
 ### 7.2 Herramientas
 

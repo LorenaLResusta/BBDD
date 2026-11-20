@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-223 -157 1331 300" width="1331" height="300" role="img" aria-labelledby="t d" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<title id="t">Empresa, departamentos e hijos</title><desc id="d">EMPLEADO pertenece a DEPARTAMENTO (1:N), dirige DEPARTAMENTO (1:1) y tiene HIJO (débil)</desc>
+<rect x="-223" y="-157" width="1331" height="300" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<g stroke="#1f2937" stroke-width="1.4" fill="none"><line x1="-3.7" y1="21.0" x2="-8.2" y2="46.6"/><line x1="-76.0" y1="0.0" x2="-102.0" y2="0.0"/><line x1="537.2" y1="20.1" x2="525.6" y2="16.0"/><line x1="483.7" y1="21.0" x2="494.5" y2="82.1"/><line x1="467.9" y1="21.0" x2="454.9" y2="43.5"/><line x1="476.1" y1="-21.0" x2="467.2" y2="-68.1"/><line x1="505.0" y1="-21.0" x2="524.9" y2="-37.7"/><line x1="962.0" y1="0.0" x2="988.0" y2="0.0"/><line x1="920.0" y1="21.0" x2="920.0" y2="47.0"/><line x1="206.0" y1="-90.0" x2="48.1" y2="-21.0"/><line x1="274.0" y1="-90.0" x2="431.9" y2="-21.0"/><line x1="274.0" y1="90.0" x2="431.9" y2="21.0"/><line x1="206.0" y1="90.0" x2="48.1" y2="21.0"/><line x1="666.0" y1="0.0" x2="537.2" y2="0.0"/><line x1="734.0" y1="0.0" x2="878.0" y2="0.0"/></g>
+
+<rect x="-76.0" y="-21.0" width="152.0" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+
+<rect x="422.8" y="-21.0" width="114.4" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+
+<rect x="878.0" y="-21.0" width="84.0" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<rect x="882.0" y="-17.0" width="76.0" height="34.0" fill="none" stroke="#111111" stroke-width="1.4"/>
+
+
+<polygon points="206.0,-90.0 240.0,-69.0 240.0,-111.0" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="274.0,-90.0 240.0,-69.0 240.0,-111.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="206.0,-90.0 240.0,-69.0 274.0,-90.0 240.0,-111.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+
+
+<polygon points="274.0,90.0 240.0,69.0 240.0,111.0" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="206.0,90.0 240.0,69.0 240.0,111.0" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="274.0,90.0 240.0,69.0 206.0,90.0 240.0,111.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+
+
+<polygon points="666.0,0.0 700.0,21.0 700.0,-21.0" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="734.0,0.0 700.0,21.0 700.0,-21.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="666.0,0.0 700.0,21.0 734.0,0.0 700.0,-21.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+
+<ellipse cx="-10.7" cy="60.6" rx="36.1" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="-150.5" cy="0.0" rx="48.5" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="554.4" cy="26.2" rx="42.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="496.9" cy="96.0" rx="34.2" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="447.0" cy="57.2" rx="38.2" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="464.6" cy="-82.0" rx="27.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="540.4" cy="-50.7" rx="40.8" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="1036.0" cy="0.0" rx="48.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="920.0" cy="61.0" rx="38.3" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<g pointer-events="none">
+<rect x="55.5" y="-41.2" width="36.5" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="73.7" y="-27.7" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,1)</text>
+<rect x="387.4" y="-41.2" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="406.3" y="-27.7" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,N)</text>
+<rect x="388.0" y="23.2" width="36.5" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="406.3" y="36.7" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,1)</text>
+<rect x="55.5" y="23.2" width="36.5" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="73.7" y="36.7" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,1)</text>
+<rect x="547.0" y="-9.0" width="36.5" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="565.2" y="4.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,1)</text>
+<rect x="831.1" y="-9.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="850.0" y="4.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<text x="752.0" y="17.0" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">ID</text>
+<text x="0.0" y="5.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">DEPARTAMENTO</text>
+<text x="480.0" y="5.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">EMPLEADO</text>
+<text x="920.0" y="5.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">HIJO</text>
+<text x="240.0" y="-119.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">pertenece</text>
+<text x="240.0" y="60.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">dirige</text>
+<text x="700.0" y="-29.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">tiene</text>
+<text x="-10.7" y="64.6" font-size="12" text-anchor="middle" fill="#111111">cod_dep</text>
+<line x1="-35.8" y1="68.6" x2="14.4" y2="68.6" stroke="#111111" stroke-width="1.3"/>
+<text x="-150.5" y="4.0" font-size="12" text-anchor="middle" fill="#111111">nombre_dep</text>
+<text x="554.4" y="30.2" font-size="12" text-anchor="middle" fill="#111111">fecha_alta</text>
+<text x="496.9" y="100.0" font-size="12" text-anchor="middle" fill="#111111">nombre</text>
+<text x="447.0" y="61.2" font-size="12" text-anchor="middle" fill="#111111">dirección</text>
+<text x="464.6" y="-78.0" font-size="12" text-anchor="middle" fill="#111111">dni</text>
+<line x1="455.3" y1="-74.0" x2="473.9" y2="-74.0" stroke="#111111" stroke-width="1.8" stroke-dasharray="1.5 2.5"/>
+<text x="540.4" y="-46.7" font-size="12" text-anchor="middle" fill="#111111">num_emp</text>
+<line x1="510.6" y1="-42.7" x2="570.2" y2="-42.7" stroke="#111111" stroke-width="1.3"/>
+<text x="1036.0" y="4.0" font-size="12" text-anchor="middle" fill="#111111">nombre_hijo</text>
+<text x="920.0" y="65.0" font-size="12" text-anchor="middle" fill="#111111">num_hijo</text>
+<line x1="892.7" y1="69.0" x2="947.3" y2="69.0" stroke="#111111" stroke-width="1.3" stroke-dasharray="4 3"/>
+</g>
+</svg>

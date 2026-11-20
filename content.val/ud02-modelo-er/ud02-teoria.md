@@ -119,7 +119,7 @@ Una **entitat** és qualsevol objecte, persona, lloc, concepte abstracte o esdev
   Posseïx existència pròpia i independent en el sistema. Les seues instàncies s'identifiquen unívocament mitjançant els seus propis atributs identificadors (clau primària) sense requerir la presència d'altres entitats (p. ex. `CLIENTE`, `PRODUCTO`, `LIBRO`).
 
 - **Entitat Feble:**
-  No pot existir de manera autònoma en la base de dades. La seua presència depén de l'existència prèvia d'una entitat forta principal (denominada *Entitat Propietària* o *Pare*). Si una instància de l'entitat forta és eliminada, totes les instàncies de l'entitat feble vinculades a ella manquen de sentit i han de ser eliminades en cascada. Es representa gràficament mitjançant un **doble requadre**.
+  No pot existir de manera autònoma en la base de dades. La seua presència depén de l'existència prèvia d'una entitat forta principal (denominada *Entitat Propietària* o *Pare*). Si una instància de l'entitat forta és eliminada, totes les instàncies de l'entitat feble vinculades a ella manquen de sentit i han de ser eliminades en cascada. Es representa gràficament mitjançant un **doble requadre**. Junt a la relació que la uneix amb la seua entitat forta s'escriu **E** si depén només en existència o **ID** si depén també en identificació.
 
 > [!NOTE]
 > **Exemple d'Entitat Feble:**
@@ -174,7 +174,7 @@ Si de cada valor necessites guardar **informació pròpia** (d'un telèfon, el s
 
 ### 2.3 Relacions: Grau, Semàntica i Noms de Rol
 
-Una **relació** és una associació o interrelació semàntica que connecta dos o més tipus d'entitats dins del model. Es representa gràficament mitjançant un **rombe** etiquetat amb un verb descriptiu en majúscules (p. ex. `COMPRA`, `TRABAJA`, `PERTENECE`).
+Una **relació** és una associació o interrelació semàntica que connecta dos o més tipus d'entitats dins del model. Es representa gràficament mitjançant un **rombe** etiquetat amb un verb descriptiu en majúscules (p. ex. `COMPRA`, `TRABAJA`, `PERTENECE`). En estos apunts el rombe es dividix en dues meitats: la que mira a cada entitat es pinta de **negre** si la seua cardinalitat màxima és N i de **blanc** si és 1. Així, un rombe blanc és una relació 1:1, un de negre una N:M i un meitat i meitat una 1:N.
 
 #### El Grau de la Relació
 
@@ -220,6 +220,14 @@ ENTIDAD_A ──────(min_a, max_a)────── < RELACIÓN > ─�
 
 > [!WARNING]
 > **L'error més comú del tema: llegir la cardinalitat a l'inrevés.** Un mateix parell $(mín, màx)$ pot anar junt a una entitat o junt a l'oposada segons el llibre o l'eina (vore l'apartat 7.1). Abans d'interpretar un diagrama, **tradueix sempre a una frase**: «cada ... es relaciona amb ... instàncies de ...».
+
+#### Com es dibuixa la cardinalitat en estos apunts
+
+{{< diagrama src="chen-cliente-pedido.svg" caption="CLIENTE realiza PEDIDO: (1,1) junt a CLIENTE i (0,N) junt a PEDIDO" >}}
+
+> [!NOTE]
+> **Dues pistes que es lligen alhora.** El parell (mín, màx) escrit junt a una entitat indica amb quantes instàncies d'**eixa** entitat es relaciona una instància de l'altra. A més, la meitat del rombe que mira a eixa entitat va en **negre** si eixe màxim és N i en **blanc** si és 1. En l'exemple, la meitat que mira a `PEDIDO` és negra (un client fa moltes comandes) i la que mira a `CLIENTE` és blanca (cada comanda és d'un client). Si un màxim és un nombre fix major que 1, com (2,2), eixa meitat també va en negre.
+
 
 #### Laboratori: llig i construïx cardinalitats
 
@@ -281,6 +289,10 @@ El Model Entitat-Relació Estés (EER) incorpora conceptes orientats a objectes 
 
 {{< diagrama src="generalization-hierarchy.svg" caption="Jerarquies EER: Generalització i Especialització" >}}
 
+> [!NOTE]
+> **Com es dibuixa.** La superclasse s'uneix a la base d'un **triangle**; del vèrtex oposat ixen les línies cap a les subclasses. Si la jerarquia és **disjunta**, un **arc** creua eixes línies; si és solapada, no hi ha arc. Junt al triangle s'escriu el rètol amb la cobertura i el solapament: (T,D), (T,S), (P,D) o (P,S).
+
+
 - **Supertipus (Entitat Genèrica):** És l'entitat de nivell superior que conté els atributs comuns (inclosa la clau primària) i les relacions generals que compartixen totes les variants.
 - **Subtipus (Entitat Especialitzada):** És una entitat de nivell inferior que representa una subclasse o variant específica del supertipus.
 - **El Principi d'Herència:** Tot subtipus hereta automàticament **tots els atributs** (identificadors i descriptors) i **totes les relacions** del supertipus. Els subtipus només han de definir els seus atributs i relacions exclusius.
@@ -332,7 +344,10 @@ Fixa les regles (cobertura i solapament) i marca a quins subtipus pertany cada e
 
 ### 4.3 Agregació: Modelatge d'Associacions com a Entitats
 
-{{< diagrama src="aggregation-ternary.svg" caption="Agregació i Relació Ternària" >}}
+{{< diagrama src="agregacion-matrimonio.svg" caption="Agregació MATRIMONIO relacionada amb JUZGADO" >}}
+
+> [!NOTE]
+> **Com es dibuixa.** L'agregació és un **requadre** que tanca la relació i les seues entitats. La relació nova s'uneix a la vora del requadre, com si fora una entitat.
 
 La **agregació** és una abstracció que permet considerar una relació entre dues entitats juntament amb les dites entitats com si fora una **entitat d'ordre superior (entitat agregada)**, fent possible que esta estructura completa es relacione al seu torn amb una altra tercera entitat.
 
@@ -351,6 +366,12 @@ Quan s'intenta modelar una situació on una relació només té sentit per a cer
 ---
 
 ### 4.4 Relacions Ternàries i Anàlisi Formal de Cardinalitat
+
+{{< diagrama src="ternaria-imparte.svg" caption="Relació ternària 1:N:N: PROFESOR imparte ASIGNATURA a GRUPO" >}}
+
+> [!NOTE]
+> **Com es dibuixa.** La relació ternària és un **triangle dividit en quatre**: cada cantó s'uneix a una entitat i es pinta de **negre** si el seu màxim és N i de **blanc** si és 1. El triangle central sempre és blanc. En l'exemple, la parella (assignatura, grup) té un sol professor, així que el cantó de `PROFESOR` és blanc.
+
 
 Una **relació ternària** associa tres entitats de manera indivisible. Per a determinar-ne les cardinalitats amb rigor, s'aplica el mètode de **fixar un parell d'entitats i analitzar el rang de l'extrem lliure**:
 
@@ -427,6 +448,10 @@ Cada entitat té identificador? Hi ha atributs que en realitat són entitats? Fa
 **Enunciat de Requisits:**
 Es requerix dissenyar l'esquema conceptual per a la gestió d'una llibreria. De cada `LIBRO` es coneix el seu ISBN (clau primària), títol, nombre de pàgines i preu. Cada llibre és editat per una única `EDITORIAL` (codi, nom, adreça i telèfon). Una editorial pot editar molts llibres. Un llibre pot ser escrit per diversos `AUTOR` (codi, nom, nacionalitat) i un autor pot escriure diversos llibres.
 
+{{< diagrama src="er-ej-libreria.svg" caption="Llibreria: diagrama E/R en la notació dels apunts" >}}
+
+El mateix model en notació de pota de gall:
+
 ```mermaid
 erDiagram
     EDITORIAL ||--o{ LIBRO : EDITA
@@ -457,6 +482,10 @@ erDiagram
 
 **Enunciat de Requisits:**
 Dissenyar la base de dades d'una empresa. S'emmagatzema informació d'`EMPLEADO` (número d'empleat, DNI, nom, adreça i data d'alta). Els empleats estan adscrits a un `DEPARTAMENTO` (codi de departament, nom). Un empleat pertany a un únic departament i en un departament treballen diversos empleats. Un empleat pot ser cap d'un departament. Dels empleats es registren els seus `HIJO` (entitat feble amb número de fill i nom) per al control de beneficis socials.
+
+{{< diagrama src="er-ej-empresa.svg" caption="Empresa: diagrama E/R en la notació dels apunts" >}}
+
+El mateix model en notació de pota de gall:
 
 ```mermaid
 erDiagram
@@ -510,7 +539,7 @@ El model E/R és **un**, però hi ha diverses formes de dibuixar-lo. És importa
 
 | Notació | Com representa les relacions | Cardinalitat | On la trobaràs |
 |---|---|---|---|
-| **Chen** (original, 1976) | Rombe entre les entitats. Atributs en ovals | Parells (mín, màx) o 1/N junt a cada entitat | Llibres de text, exàmens, estos apunts |
+| **Chen** (original, 1976) | Rombe entre les entitats, dividit en dues meitats (negra si el màxim és N, blanca si és 1); la ternària és un triangle. Atributs en ovals | Parells (mín, màx) junt a cada entitat i color de cada meitat del rombe | Llibres de text, exàmens, estos apunts |
 | **Pota de gall** (*crow's foot*, Martin/IE) | Línia entre entitats. Atributs dins del rectangle | Símbols en els extrems: `\|` un, `o` zero, `<` molts | draw.io, MySQL Workbench, Mermaid, Lucidchart |
 | **Barker** | Línia amb traç continu (obligatori) o discontinu (opcional) i pota de gall | Traç i pota de gall | Oracle SQL Developer Data Modeler |
 | **UML (diagrama de classes)** | Associacions entre classes | Multiplicitat `0..1`, `1`, `0..*`, `1..*` | Enginyeria del programari, eines CASE |
@@ -543,7 +572,7 @@ erDiagram
 ```
 
 > [!WARNING]
-> En notació de Chen, la parella (mín, màx) es col·loca en alguns llibres **junt a la pròpia entitat** i en altres **junt a l'entitat oposada**. Abans d'interpretar un diagrama, comprova quin conveni usa. En estos apunts, la cardinalitat (mín, màx) junt a una entitat indica **amb quantes instàncies d'eixa entitat** es relaciona una instància de l'altra.
+> En notació de Chen, la parella (mín, màx) es col·loca en alguns llibres **junt a la pròpia entitat** i en altres **junt a l'entitat oposada**. Abans d'interpretar un diagrama, comprova quin conveni usa. En estos apunts, la cardinalitat (mín, màx) junt a una entitat indica **amb quantes instàncies d'eixa entitat** es relaciona una instància de l'altra. La meitat del rombe que mira a eixa entitat va en negre si eixe màxim és N i en blanc si és 1.
 
 ### 7.2 Eines
 

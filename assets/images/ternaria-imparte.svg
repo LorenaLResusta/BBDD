@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-140 -99 727 474" width="727" height="474" role="img" aria-labelledby="t d" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<title id="t">Relación ternaria imparte</title><desc id="d">PROFESOR imparte ASIGNATURA a GRUPO</desc>
+<rect x="-140" y="-99" width="727" height="474" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<style>.hot{cursor:pointer}.hot:hover,.hot:focus,.hot.on{filter:drop-shadow(0 0 4px rgba(37,99,235,.95));outline:none}</style>
+<g stroke="#1f2937" stroke-width="1.4" fill="none"><line x1="276.4" y1="0.0" x2="302.4" y2="0.0"/><line x1="220.0" y1="-21.0" x2="220.0" y2="-47.0"/><line x1="12.1" y1="301.0" x2="25.1" y2="323.5"/><line x1="-36.4" y1="301.0" x2="-58.9" y2="314.0"/><line x1="476.4" y1="301.0" x2="498.9" y2="314.0"/><line x1="427.9" y1="301.0" x2="414.9" y2="323.5"/><line x1="220.0" y1="114.0" x2="220.0" y2="21.0"/><line x1="188.8" y1="168.0" x2="35.4" y2="259.0"/><line x1="251.2" y1="168.0" x2="404.6" y2="259.0"/></g>
+
+<rect x="163.6" y="-21.0" width="112.8" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+
+<rect x="-64.2" y="259.0" width="128.4" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+
+<rect x="397.1" y="259.0" width="85.8" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+<g class="hot" tabindex="0" data-tip="Ternaria 1:N:N. La esquina de PROFESOR va en blanco: una pareja (asignatura, grupo) tiene un solo profesor. Las de ASIGNATURA y GRUPO van en negro.">
+<polygon points="220.0,114.0 204.4,141.0 235.6,141.0" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="188.8,168.0 220.0,168.0 204.4,141.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="251.2,168.0 235.6,141.0 220.0,168.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="204.4,141.0 220.0,168.0 235.6,141.0" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="220.0,114.0 188.8,168.0 251.2,168.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<ellipse cx="336.5" cy="0.0" rx="34.2" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="220.0" cy="-61.0" rx="27.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="33.0" cy="337.1" rx="34.2" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="-79.2" cy="325.7" rx="37.1" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="519.9" cy="326.1" rx="42.4" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="407.1" cy="336.9" rx="27.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<g pointer-events="none">
+<rect x="201.8" y="40.0" width="36.5" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="220.0" y="53.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,1)</text>
+<rect x="40.6" y="235.7" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="59.5" y="249.2" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,N)</text>
+<rect x="361.6" y="235.7" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="380.5" y="249.2" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,N)</text>
+<text x="220.0" y="5.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">PROFESOR</text>
+<text x="0.0" y="285.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">ASIGNATURA</text>
+<text x="440.0" y="285.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">GRUPO</text>
+<text x="293.8" y="154.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">imparte</text>
+<text x="336.5" y="4.0" font-size="12" text-anchor="middle" fill="#111111">nombre</text>
+<text x="220.0" y="-57.0" font-size="12" text-anchor="middle" fill="#111111">dni</text>
+<line x1="210.7" y1="-53.0" x2="229.3" y2="-53.0" stroke="#111111" stroke-width="1.3"/>
+<text x="33.0" y="341.1" font-size="12" text-anchor="middle" fill="#111111">nombre</text>
+<text x="-79.2" y="329.7" font-size="12" text-anchor="middle" fill="#111111">cod_asig</text>
+<line x1="-105.2" y1="333.7" x2="-53.1" y2="333.7" stroke="#111111" stroke-width="1.3"/>
+<text x="519.9" y="330.1" font-size="12" text-anchor="middle" fill="#111111">cod_grupo</text>
+<line x1="488.6" y1="334.1" x2="551.3" y2="334.1" stroke="#111111" stroke-width="1.3"/>
+<text x="407.1" y="340.9" font-size="12" text-anchor="middle" fill="#111111">turno</text>
+</g>
+</svg>

@@ -844,10 +844,10 @@ Lee la [entrevista con la jefatura de estudios](/guia/proyecto-edugest#1-enuncia
 | Intermedio: EER ●●○ | 24-30 | Varias especializaciones en un mismo modelo, cadenas de entidades débiles, ternarias con atributos y casos de integración completos. | Diccionario de datos, restricciones y tablas previstas |
 | Consolidación ●●● | 31-35 | Casos largos que mezclan cadenas de débiles, ternarias, agregación, reflexivas y especializaciones. | Diagrama, diccionario de datos, restricciones y tablas previstas |
 
-{{< figura src="ud02/chen-eer-leyenda.svg" alt="Leyenda de la notación de Chen extendida: entidad, entidad débil, relación, relación identificadora (rombo doble), participación parcial y total, ternaria, atributos, especialización con círculo d u o, y agregación" caption="Leyenda de la notación de Chen extendida (EER) usada en las soluciones" >}}
+{{< figura src="ud02/chen-eer-leyenda.svg" alt="Leyenda de la notación E/R de los apuntes: rombo dividido en dos mitades (negra si el máximo es N, blanca si es 1), pares (mín, máx) junto a cada entidad, ternaria como triángulo dividido, entidad dependiente con doble rectángulo y etiqueta E o ID, tipos de atributos, especialización con triángulo y arco, y agregación con recuadro" caption="Leyenda de la notación E/R usada en las soluciones" >}}
 
 > [!IMPORTANT]
-> **Notación de Chen extendida.** Las entidades son rectángulos y las relaciones, rombos; la entidad débil lleva rectángulo doble y su relación identificadora, rombo doble. Una **línea doble** une una entidad con una relación cuando la participación es total (mínimo 1) y una línea sencilla cuando es parcial (mínimo 0). Junto al rombo se rotula la cardinalidad máxima (1, N, M, P) y junto a la entidad el par (mín, máx). Las especializaciones se dibujan con un círculo con **d** (disjunta) u **o** (solapada); cada subclase se une con el símbolo de subconjunto ⊂ y la línea hasta la superclase es doble si la especialización es total.
+> **Notación de Chen de los apuntes.** Las entidades son rectángulos y las relaciones, rombos divididos en dos mitades: la mitad que mira a una entidad va en **negro** si su cardinalidad máxima es N y en **blanco** si es 1 (rombo blanco, 1:1; negro, N:M; mitad y mitad, 1:N). Junto a cada entidad se escribe el par (mín, máx). La relación ternaria es un **triángulo dividido en cuatro**, con cada esquina pintada igual. La entidad que depende de otra lleva **rectángulo doble** y, junto a la relación, la etiqueta **E** (dependencia en existencia) o **ID** (en identificación). Las especializaciones se dibujan con un **triángulo**: un **arco** sobre las líneas de las subclases indica que es disjunta, y el rótulo (T/P, D/S) da la cobertura y el solapamiento. La agregación es un **recuadro** alrededor de la relación agregada.
 
 > [!IMPORTANT]
 > **Convenio de cardinalidades.** El par (mín, máx) escrito **junto a una entidad** indica con cuántas instancias de **esa** entidad se relaciona una instancia de la otra. Es el mismo convenio de la [teoría](/ud02-modelo-er/ud02-teoria#71-equivalencia-entre-la-notación-de-chen-y-la-pata-de-gallo). En una relación ternaria, el par junto a una entidad cuenta cuántas instancias de ella corresponden a cada pareja de las otras dos.
@@ -856,7 +856,7 @@ Lee la [entrevista con la jefatura de estudios](/guia/proyecto-edugest#1-enuncia
 > **Cómo trabajar un ejercicio.** Aplica el método de arriba, dibuja en papel o en draw.io, rellena la lista de comprobación y solo entonces despliega la solución. Si tu diagrama difiere, no significa que esté mal: compara los **supuestos**. Dos diseños distintos son válidos si responden igual a las reglas del enunciado.
 
 > [!NOTE]
-> Los atributos se escriben en `snake_case` para que sirvan de nombres de columna en la [UD03](/ud03-modelo-relacional/ud03-teoria). El subrayado continuo marca el identificador, el discontinuo el discriminador de una entidad débil (o el atributo que permite repetir la misma combinación de entidades en una relación, como la fecha de una multa) y el de puntos una clave alternativa. Los óvalos dobles son multivaluados, los discontinuos derivados y los que cuelgan de otro óvalo, compuestos. Algunos ejercicios añaden una **E** junto a la entidad que depende en existencia (conserva su propio identificador).
+> Los atributos se escriben en `snake_case` para que sirvan de nombres de columna en la [UD03](/ud03-modelo-relacional/ud03-teoria). El subrayado continuo marca el identificador, el discontinuo el discriminador de una entidad débil (o el atributo que permite repetir la misma combinación de entidades en una relación, como la fecha de una multa) y el de puntos una clave alternativa. Los óvalos dobles son multivaluados, los discontinuos derivados y los que cuelgan de otro óvalo, compuestos. La entidad que depende solo en existencia lleva una **E** y conserva su propio identificador; la débil por identificación lleva **ID**.
 
 
 ---
@@ -982,7 +982,7 @@ Una plataforma de cine bajo demanda quiere recomendar películas y avisar al cli
 
 #### Ampliación
 
-Una película puede pertenecer a **varios géneros** (comedia romántica, terror psicológico…). ¿Qué cambia en la relación *pertenece a*? ¿Y en la forma del rombo?
+Una película puede pertenecer a **varios géneros** (comedia romántica, terror psicológico…). ¿Qué cambia en la relación *pertenece a*? ¿Y en el color del rombo?
 
 {{< solucion id="ud02-018" title="Solución: diagrama EER en notación de Chen (inténtalo antes de abrirla)" />}}
 
@@ -1140,7 +1140,7 @@ Los fans de *Cuéntame cómo pasó* quieren guardar quién es progenitor de qui�
 1. Dibuja el diagrama EER con una **relación reflexiva** y los **roles** (progenitor, hijo).
 2. Escribe las cardinalidades (mín, máx) de cada rol. ¿Cuántos progenitores puede tener una persona como máximo?
 3. Razona si el mínimo que pide el enunciado («obligatoriamente») se puede mantener en una base de datos real y propón uno viable.
-4. Indica el máximo de cada lado de la relación en el vértice del rombo y explica qué significa que ambos sean mayores que 1.
+4. Pinta cada mitad del rombo según el máximo de su lado (negra si es N, blanca si es 1) y explica qué significa que ambos sean mayores que 1.
 
 {{% /details %}}
 
@@ -1161,7 +1161,7 @@ Los fans de *Cuéntame cómo pasó* quieren guardar quién es progenitor de qui�
 > [!WARNING]
 > - Crear dos entidades `PADRE` e `HIJO`. Ambos son `PERSONA` y una persona puede ser a la vez padre e hijo.
 > - Poner (1,1) en el rol de progenitor: solo permitiría registrar a uno de los dos progenitores y, además, obligaría a que todas las personas tuvieran uno registrado.
-> - Escribir un 1 en un extremo del rombo: los dos máximos (2 y N) son mayores que 1, así que no hay lado «1» (es una relación N:M).
+> - Dejar en blanco una mitad del rombo: los dos máximos (2 y N) son mayores que 1, así que no hay lado «1» (es una relación N:M).
 
 {{% /details %}}
 
@@ -1286,7 +1286,7 @@ El hospital que atiende a los guardias de *Los hombres de Paco* quiere controlar
 {{% details title="Comprobación (úsala al terminar tu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] `INGRESO` es una entidad débil (doble rectángulo) y depende de `PACIENTE` en identificación (doble rectángulo y relación identificadora con rombo doble).
+- [ ] `INGRESO` es una entidad débil (doble rectángulo) y depende de `PACIENTE` en identificación (doble rectángulo y etiqueta ID en la relación identificadora).
 - [ ] El número de ingreso es un discriminador (subrayado discontinuo).
 - [ ] `dirección` es un atributo compuesto.
 - [ ] *Atiende* es 1:N entre `MÉDICO` e `INGRESO`.
@@ -1351,7 +1351,7 @@ La clínica veterinaria de *Aquí no hay quien viva* quiere avisar a los vecinos
 - [ ] `edad` y `próxima_fecha` son derivados (óvalo discontinuo).
 - [ ] *Se vacuna* es N:M entre `ANIMAL` y `VACUNA` y la fecha permite repetir la misma vacuna.
 - [ ] `NOTIFICACIÓN` se relaciona con `ANIMAL` y con `VACUNA`, no con `CLIENTE`.
-- [ ] `VISITA` es débil de `ANIMAL` (doble rectángulo y rombo doble identificador).
+- [ ] `VISITA` es débil de `ANIMAL` (doble rectángulo y etiqueta ID en la relación identificadora).
 {{% /comprobacion %}}
 
 {{% /details %}}
@@ -1533,7 +1533,7 @@ Una central de reservas de turismo rural, inspirada en la serie *El pueblo*, qui
 {{% details title="Comprobación (úsala al terminar tu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] `CIUDAD` es débil de `PROVINCIA` y `HABITACIÓN` es débil de `CASA_RURAL` (doble rectángulo y rombo doble identificador).
+- [ ] `CIUDAD` es débil de `PROVINCIA` y `HABITACIÓN` es débil de `CASA_RURAL` (doble rectángulo y etiqueta ID en la relación identificadora).
 - [ ] *Está en* (casa–ciudad) es 1:N y **no** es identificadora: el nombre de la casa ya es único.
 - [ ] *Se aloja* es N:M y `fecha_entrada` forma parte de la identificación.
 - [ ] `desayuno` es un atributo de `CASA_RURAL`.
@@ -1849,7 +1849,7 @@ La empresa de autobuses de *Skam España* gestiona su red, su flota y los turnos
 {{% details title="Comprobación (úsala al terminar tu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] *Conduce* es un único rombo conectado a tres entidades.
+- [ ] *Conduce* es un único triángulo conectado a tres entidades.
 - [ ] `PARADA` es débil de `LÍNEA`; su discriminador es el número de orden.
 - [ ] *Transbordo* tiene el atributo `tiempo_a_pie`.
 - [ ] Has explicado qué información se pierde con tres binarias.
@@ -2235,7 +2235,7 @@ George R. R. Martin quiere documentar los castillos de las grandes casas de Poni
 {{% details title="Comprobación (úsala al terminar tu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] `CASTILLO` es débil de `CASA` (doble rectángulo y rombo doble identificador).
+- [ ] `CASTILLO` es débil de `CASA` (doble rectángulo y etiqueta ID en la relación identificadora).
 - [ ] *Es maestro de* es una reflexiva 1:N sobre `ARQUITECTO`.
 - [ ] *Mecenazgo* es N:M y queda dentro de un recuadro de **agregación**.
 - [ ] La relación *resulta de* une `CASTILLO` con la agregación, no con `ARQUITECTO` ni con `MECENAS` por separado.
@@ -2311,7 +2311,7 @@ Se va a celebrar un campeonato de *quidditch* entre selecciones de distintos pa�
 
 1. Dibuja el diagrama EER en notación de Chen.
 2. Clasifica la generalización de `PARTICIPANTE` (total/parcial, disjunta/solapada) y justifícalo con frases del enunciado.
-3. ¿Qué cardinalidad tiene `EQUIPO` en la relación *juega*? ¿Qué máximo se escribe en ese vértice del rombo?
+3. ¿Qué cardinalidad tiene `EQUIPO` en la relación *juega*? ¿De qué color va la mitad del rombo que mira a `EQUIPO`?
 4. Escribe las restricciones que el diagrama no puede expresar.
 
 {{% /details %}}
@@ -2319,9 +2319,9 @@ Se va a celebrar un campeonato de *quidditch* entre selecciones de distintos pa�
 {{% details title="Comprobación (úsala al terminar tu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] `PARTICIPANTE` se generaliza en `JUGADOR` y `ÁRBITRO` con **círculo «d» con línea doble: total y disjunta**.
+- [ ] `PARTICIPANTE` se generaliza en `JUGADOR` y `ÁRBITRO` con **triángulo con arco y rótulo (T,D): total y disjunta**.
 - [ ] *Juega* tiene (2,2) junto a `EQUIPO`.
-- [ ] `ESTADIO` es débil de `CASTILLO` y `MOVIMIENTO` es débil de `JUEGO` (doble rectángulo y rombo doble identificador).
+- [ ] `ESTADIO` es débil de `CASTILLO` y `MOVIMIENTO` es débil de `JUEGO` (doble rectángulo y etiqueta ID en la relación identificadora).
 - [ ] `campeonato` (de los participantes) y `medios` (de los estadios) son multivaluados.
 - [ ] *Se aloja* es N:M y la fecha de entrada forma parte de la identificación.
 {{% /comprobacion %}}
@@ -2340,7 +2340,7 @@ Se va a celebrar un campeonato de *quidditch* entre selecciones de distintos pa�
 {{% /details %}}
 
 {{% details title="Pista: dos equipos por juego" %}}
-Cuando el número de participantes es fijo se escribe el número en la cardinalidad: (2,2) junto a `EQUIPO`. El vértice del rombo que mira a `EQUIPO` lleva el máximo 2, porque participan exactamente dos equipos.
+Cuando el número de participantes es fijo se escribe el número en la cardinalidad: (2,2) junto a `EQUIPO`. La mitad del rombo que mira a `EQUIPO` va en negro, porque el máximo (2) es mayor que 1.
 {{% /details %}}
 
 #### Ampliación
@@ -2573,7 +2573,7 @@ El hotel quiere conservar el **historial de reservas**: una misma habitación se
 {{% details title="Objetivo de aprendizaje (léelo al terminar)" %}}
 
 
-Integrar en un caso largo una especialización parcial con una subjerarquía, una ternaria que sale de una subclase, una cadena de entidades débiles, una reflexiva N:M con atributos y una cardinalidad mínima concreta (2).
+Integrar en un caso largo una especialización total con cuatro subclases, una ternaria que sale de una subclase, una cadena de entidades débiles, una reflexiva N:M con atributos y una cardinalidad mínima concreta (2).
 
 {{% /details %}}
 
@@ -2585,11 +2585,12 @@ Tras el *Apagón*, el Ministerio quiere controlar la energía eléctrica que se 
 
 > Se pretende llevar a cabo un control sobre la energía eléctrica que se produce y se consume en un determinado país. Se parte de las siguientes hipótesis.
 >
-> Existen productores básicos de electricidad que se identifican por un nombre (único), de los cuales interesa conocer su producción media, su producción máxima y su fecha de entrada en funcionamiento. Un productor básico puede ser de una de las siguientes categorías; hay otros productores (térmicos, eólicos…) de los que no interesa guardar información específica:
+> Existen productores básicos de electricidad que se identifican por un nombre (único), de los cuales interesa conocer su producción media, su producción máxima y su fecha de entrada en funcionamiento. Estos productores básicos lo son de una de las siguientes categorías:
 >
 > - **Hidroeléctrica:** de una central hidroeléctrica o presa interesa saber su ubicación, su capacidad máxima y su número de turbinas.
-> - **Solar:** de una central solar interesa saber la superficie total de paneles solares y la media anual de horas de sol. Además, toda central solar es de uno de estos dos tipos: fotovoltaica o termodinámica.
+> - **Solar:** de una central solar interesa saber la superficie total de paneles solares, la media anual de horas de sol y su tipo (fotovoltaica o termodinámica).
 > - **Nuclear:** de una central nuclear interesa saber el número de reactores que posee, el volumen de plutonio consumido y el volumen de residuos nucleares que produce.
+> - **Térmica:** de una central térmica interesa saber el número de hornos que posee, el volumen de carbón consumido y el volumen de su emisión de gases.
 >
 > Por motivos de seguridad nacional interesa controlar el plutonio que compra una central nuclear. Este control se refiere a la cantidad de plutonio que compra a cada uno de sus posibles suministradores (nombre y país) y que porta un determinado transportista (nombre, apellidos, licencia y matrícula). Hay que tener en cuenta que el mismo suministrador puede vender plutonio a distintas centrales nucleares, que una central no trabaja en exclusiva con ningún suministrador y que el transporte de cada compra puede realizarlo un transportista diferente.
 >
@@ -2601,7 +2602,7 @@ Tras el *Apagón*, el Ministerio quiere controlar la energía eléctrica que se 
 >
 > La energía sobrante de una de las redes puede enviarse a otra red. Se registra la fecha y el volumen total de energía intercambiada entre dos redes.
 >
-> Una red está compuesta por una serie de líneas. Cada línea se identifica por un número secuencial dentro de su red y tiene una determinada longitud. Incluso la línea más pequeña abastece al menos a dos subestaciones.
+> Una red está compuesta por una serie de líneas. Cada línea se identifica por un número secuencial dentro de su red y tiene una determinada longitud. La menor de las líneas posibles abastece al menos a dos subestaciones (es decir, una línea abastece como mínimo a dos subestaciones).
 >
 > Una subestación es abastecida solo por una línea y distribuye a una o varias zonas de servicio. Además, toda zona de servicio es atendida por al menos una subestación, y puede serlo por más de una.
 >
@@ -2611,7 +2612,7 @@ Tras el *Apagón*, el Ministerio quiere controlar la energía eléctrica que se 
 
 
 1. Dibuja el diagrama EER en notación de Chen.
-2. Clasifica la jerarquía de productores y la de centrales solares. ¿Por qué la primera es parcial?
+2. Clasifica la jerarquía de productores (total o parcial, disjunta o solapada) y justifícalo con frases del enunciado. ¿Modelarías el tipo de central solar como atributo o como subjerarquía? ¿Por qué?
 3. Identifica las dos entidades débiles y escribe el identificador completo de cada una. ¿Por qué el de la línea tiene tres componentes?
 4. Modela la compra de plutonio como ternaria y razona en qué elemento van la cantidad y la fecha.
 5. ¿En qué relación debe ir la «cantidad de energía suministrada por cada subestación»? Justifícalo.
@@ -2622,7 +2623,8 @@ Tras el *Apagón*, el Ministerio quiere controlar la energía eléctrica que se 
 {{% details title="Comprobación (úsala al terminar tu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] La jerarquía de `PRODUCTOR` es **parcial y disjunta** con tres subclases, y `SOLAR` se especializa a su vez en fotovoltaica y termodinámica.
+- [ ] La jerarquía de `PRODUCTOR` es **total y disjunta** con cuatro subclases: `HIDROELÉCTRICA`, `SOLAR`, `NUCLEAR` y `TÉRMICA`.
+- [ ] El tipo de `SOLAR` es un atributo con dominio {fotovoltaica, termodinámica}.
 - [ ] La compra de plutonio es una **ternaria N:M:P** entre `NUCLEAR`, `SUMINISTRADOR` y `TRANSPORTISTA`.
 - [ ] La entrega diaria de energía es **N:M** entre `PRODUCTOR` y `ESTACIÓN_PRIMARIA`.
 - [ ] `RED` es débil de `ESTACIÓN_PRIMARIA` y `LÍNEA` es débil de `RED` (**cadena de débiles**).
@@ -2638,6 +2640,7 @@ Tras el *Apagón*, el Ministerio quiere controlar la energía eléctrica que se 
 
 > [!WARNING]
 > - Relacionar la compra de plutonio con `PRODUCTOR`: solo compran plutonio las centrales nucleares.
+> - Colgar de `PRODUCTOR` atributos propios de una categoría (turbinas, reactores, hornos, carbón…): van en su subclase.
 > - Sustituir la ternaria por tres binarias: se pierde qué transportista llevó cada compra a cada central.
 > - Identificar una red solo por su número secuencial: la red 1 existe en cada estación primaria.
 > - Poner la energía suministrada como atributo de `ZONA_SERVICIO`: depende de la pareja subestación-zona.
@@ -2647,7 +2650,7 @@ Tras el *Apagón*, el Ministerio quiere controlar la energía eléctrica que se 
 
 #### Ampliación
 
-El Ministerio decide guardar también los datos de las **centrales térmicas**: número de hornos, volumen de carbón consumido y volumen de emisión de gases. Añádelas al modelo. ¿Cambia la clasificación de la jerarquía de productores si a partir de ahora todo productor debe ser de una de las cuatro categorías?
+El Ministerio da de alta **parques eólicos** de los que, por ahora, solo interesan los datos comunes de cualquier productor. ¿Cómo cambia la clasificación de la jerarquía de productores? ¿Y si más adelante interesa guardar su número de aerogeneradores?
 
 {{< solucion id="ud02-043" title="Solución: diagrama EER en notación de Chen (inténtalo antes de abrirla)" />}}
 
@@ -2755,9 +2758,9 @@ Año 2050: tras una invasión zombi, los supervivientes se organizan en grupos y
 {{% details title="Comprobación (úsala al terminar tu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] `TRABAJADOR` se especializa en `MANTENIDO` y `VOLUNTARIO` con **círculo «d» con línea doble: total y disjunta**.
+- [ ] `TRABAJADOR` se especializa en `MANTENIDO` y `VOLUNTARIO` con **triángulo con arco y rótulo (T,D): total y disjunta**.
 - [ ] `aportación_anual` es derivado (óvalo discontinuo).
-- [ ] `TAREA` es débil de `GRUPO` (doble rectángulo y rombo doble identificador).
+- [ ] `TAREA` es débil de `GRUPO` (doble rectángulo y etiqueta ID en la relación identificadora).
 - [ ] *Se compone de* es una reflexiva 1:N sobre `TAREA`.
 {{% /comprobacion %}}
 

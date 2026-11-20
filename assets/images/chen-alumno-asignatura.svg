@@ -1,36 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 390" width="1000" height="390" role="img" aria-labelledby="t d" font-family='system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
-<title id="t">ALUMNO se matricula en ASIGNATURA (N:M)</title><desc id="d">ALUMNO se matricula en ASIGNATURA (N:M)</desc>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e293b"/></linearGradient></defs>
-<style>.hot{cursor:pointer;transition:filter .15s}.hot:hover,.hot:focus,.hot.on{filter:brightness(1.35) drop-shadow(0 0 6px rgba(255,255,255,.35));outline:none}</style>
-<rect width="1000" height="390" rx="12" fill="url(#bg)"/>
-<rect x="65.0" y="162.0" width="170.0" height="56.0" rx="2" fill="#0369a1" stroke="#38bdf8" stroke-width="2"/>
-<text x="150.0" y="195.6" font-size="16" fill="#fff" text-anchor="middle" font-weight="700">ALUMNO</text>
-<rect x="765.0" y="162.0" width="170.0" height="56.0" rx="2" fill="#0369a1" stroke="#38bdf8" stroke-width="2"/>
-<text x="850.0" y="195.6" font-size="16" fill="#fff" text-anchor="middle" font-weight="700">ASIGNATURA</text>
-<line x1="235.0" y1="190.0" x2="415.0" y2="190.0" stroke="#94a3b8" stroke-width="2"/>
-<line x1="585.0" y1="190.0" x2="765.0" y2="190.0" stroke="#94a3b8" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="36 -224 456 310" width="456" height="310" role="img" aria-labelledby="t d" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<title id="t">ALUMNO se matricula en ASIGNATURA (N:M)</title><desc id="d">Relación N:M con atributos fecha y nota</desc>
+<rect x="36" y="-224" width="456" height="310" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<style>.hot{cursor:pointer}.hot:hover,.hot:focus,.hot.on{filter:drop-shadow(0 0 4px rgba(37,99,235,.95));outline:none}</style>
+<g stroke="#1f2937" stroke-width="1.4" fill="none"><line x1="297.8" y1="-121.2" x2="308.8" y2="-97.6"/><line x1="333.1" y1="-163.2" x2="356.6" y2="-174.2"/><line x1="367.4" y1="11.2" x2="391.0" y2="22.2"/><line x1="312.6" y1="11.2" x2="301.6" y2="34.8"/><line x1="153.2" y1="-74.2" x2="130.1" y2="-51.1"/><line x1="145.1" y1="-87.2" x2="115.1" y2="-87.2"/><line x1="166.1" y1="-121.2" x2="239.4" y2="-133.8"/><line x1="166.1" y1="-53.2" x2="258.2" y2="-27.6"/></g>
+
+<rect x="239.4" y="-163.2" width="97.3" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+
+<rect x="258.2" y="-30.8" width="128.4" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
 <g class="hot" tabindex="0" data-tip="N:M con atributos propios: la nota depende de la pareja alumno-asignatura. Pasará a una tabla intermedia.">
-<polygon points="500,149.0 585.0,190 500,231.0 415.0,190" fill="#047857" stroke="#34d399" stroke-width="2"/>
-<text x="500.0" y="194.9" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">MATRICULA</text>
+<polygon points="166.1,-121.2 145.1,-87.2 187.1,-87.2" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="166.1,-53.2 145.1,-87.2 187.1,-87.2" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="166.1,-121.2 145.1,-87.2 166.1,-53.2 187.1,-87.2" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
 </g>
-<text x="271.0" y="178.0" font-size="15" fill="#fbbf24" text-anchor="middle" font-weight="700">N</text>
-<text x="729.0" y="178.0" font-size="15" fill="#fbbf24" text-anchor="middle" font-weight="700">M</text>
-<line x1="150.0" y1="162.0" x2="150.0" y2="97.0" stroke="#94a3b8" stroke-width="1.6"/>
-<ellipse cx="150.0" cy="80.0" rx="45.0" ry="17" fill="#6d28d9" stroke="#a78bfa" stroke-width="1.8"/>
-<text x="150.0" y="84.4" font-size="12.5" fill="#fff" text-anchor="middle" text-decoration="underline">id_alumno</text>
-<line x1="150.0" y1="218.0" x2="150.0" y2="283.0" stroke="#94a3b8" stroke-width="1.6"/>
-<ellipse cx="150.0" cy="300.0" rx="37.4" ry="17" fill="#6d28d9" stroke="#a78bfa" stroke-width="1.8"/>
-<text x="150.0" y="304.4" font-size="12.5" fill="#fff" text-anchor="middle">nombre</text>
-<line x1="850.0" y1="162.0" x2="850.0" y2="97.0" stroke="#94a3b8" stroke-width="1.6"/>
-<ellipse cx="850.0" cy="80.0" rx="54.3" ry="17" fill="#6d28d9" stroke="#a78bfa" stroke-width="1.8"/>
-<text x="850.0" y="84.4" font-size="12.5" fill="#fff" text-anchor="middle" text-decoration="underline">id_asignatura</text>
-<line x1="850.0" y1="218.0" x2="850.0" y2="283.0" stroke="#94a3b8" stroke-width="1.6"/>
-<ellipse cx="850.0" cy="300.0" rx="30.0" ry="17" fill="#6d28d9" stroke="#a78bfa" stroke-width="1.8"/>
-<text x="850.0" y="304.4" font-size="12.5" fill="#fff" text-anchor="middle">titulo</text>
-<line x1="487.7" y1="231.0" x2="464.9" y2="284.0" stroke="#94a3b8" stroke-width="1.6"/>
-<ellipse cx="464.9" cy="301.0" rx="31.1" ry="17" fill="#6d28d9" stroke="#a78bfa" stroke-width="1.8"/>
-<text x="464.9" y="305.4" font-size="12.5" fill="#fff" text-anchor="middle">fecha</text>
-<line x1="513.3" y1="231.0" x2="538.1" y2="284.0" stroke="#94a3b8" stroke-width="1.6"/>
-<ellipse cx="538.1" cy="301.0" rx="28.1" ry="17" fill="#6d28d9" stroke="#a78bfa" stroke-width="1.8"/>
-<text x="538.1" y="305.4" font-size="12.5" fill="#fff" text-anchor="middle">nota</text>
+<ellipse cx="315.2" cy="-83.9" rx="34.2" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="381.0" cy="-185.6" rx="41.9" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="416.9" cy="34.3" rx="51.5" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="295.2" cy="48.4" rx="27.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="117.6" cy="-38.7" rx="27.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="87.5" cy="-87.2" rx="27.6" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<g pointer-events="none">
+<rect x="192.9" y="-138.1" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="211.8" y="-124.6" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<rect x="212.3" y="-44.1" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="231.2" y="-30.6" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,N)</text>
+<text x="288.0" y="-137.2" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">ALUMNO</text>
+<text x="322.4" y="-4.8" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">ASIGNATURA</text>
+<text x="230.9" y="-82.7" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">matricula</text>
+<text x="315.2" y="-79.9" font-size="12" text-anchor="middle" fill="#111111">nombre</text>
+<text x="381.0" y="-181.6" font-size="12" text-anchor="middle" fill="#111111">id_alumno</text>
+<line x1="350.1" y1="-177.6" x2="412.0" y2="-177.6" stroke="#111111" stroke-width="1.3"/>
+<text x="416.9" y="38.3" font-size="12" text-anchor="middle" fill="#111111">id_asignatura</text>
+<line x1="376.4" y1="42.3" x2="457.4" y2="42.3" stroke="#111111" stroke-width="1.3"/>
+<text x="295.2" y="52.4" font-size="12" text-anchor="middle" fill="#111111">titulo</text>
+<text x="117.6" y="-34.7" font-size="12" text-anchor="middle" fill="#111111">nota</text>
+<text x="87.5" y="-83.2" font-size="12" text-anchor="middle" fill="#111111">fecha</text>
+</g>
 </svg>

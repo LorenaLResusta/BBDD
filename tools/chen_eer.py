@@ -48,9 +48,9 @@ ENT_F, ENT_S = "#ffffff", "#111111"
 REL_F, REL_S = "#111111", "#111111"
 ATT_F, ATT_S = "#ffffff", "#111111"
 ISA_F, ISA_S = "#111111", "#111111"
-CARD = "#1e3a8a"
+CARD = "#111111"
 ROLE = "#475569"
-AGG_S = "#15803d"
+AGG_S = "#111111"
 TXT = "#111111"
 
 
@@ -122,6 +122,7 @@ class Model:
     aggs: list = field(default_factory=list)
     pos: dict = field(default_factory=dict)
     scale: float = 100
+    tips: dict = field(default_factory=dict)   # explicaciones al pasar el ratón: nombre de entidad, relación, "ISA:superclase" o agregación
 
 
 # ---------------------------------------------------------------- medidas
@@ -355,6 +356,9 @@ def place_attrs(nodes, edges):
                 # las aristas pesan más: no queremos atributos sobre ellas
                 clear_edge = min((ang_dist(c, t) for t in taken), default=math.pi)
                 score = min(clear, clear_edge * 1.6)
+                de = sorted(ang_dist(c, t) for t in taken)
+                if len(de) > 1:
+                    score += 0.01 * de[1]   # desempate: lejos también de la segunda arista más cercana
                 if score > bs:
                     best, bs = c, score
             chosen.append(best)
@@ -700,8 +704,28 @@ def orient(nodes, edges):
                 cands = [(geo["reflex"][0], geo["reflex"][1], HH)]
             else:
                 cands = [(vx, vy, HH), (-vx, -vy, HH)]
+        elif len(ends) == 3:
+            # ternaria: triángulo dividido en cuatro; cada esquina se rellena de negro si su máximo es N
+            import itertools
+            R_ = 36
+            V = [(c[0], c[1] - R_), (c[0] - R_ * 0.866, c[1] + R_ * 0.5), (c[0] + R_ * 0.866, c[1] + R_ * 0.5)]
+            av = [math.atan2(v[1] - c[1], v[0] - c[0]) for v in V]
+            ae = [math.atan2(E_.y - n.y, E_.x - n.x) for (_, E_, _) in ends]
+            perm = min(itertools.permutations(range(3)), key=lambda pr: sum(ang_dist(av[pr[j]], ae[j]) for j in range(3)))
+            mid = lambda a, b: ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+            geo["outline"] = V
+            geo["tern"] = True
+            for j, (idx, E_, inf) in enumerate(ends):
+                k = perm[j]
+                corner = [V[k], mid(V[k], V[(k + 1) % 3]), mid(V[k], V[(k + 2) % 3])]
+                geo["polys"].append((corner, _many(inf["card"])))
+                geo["ports"][idx] = V[k]
+                geo["dirs"][idx] = _unit(E_.x - n.x, E_.y - n.y)
+                geo["tips"][idx] = _max(inf["card"])
+            geo["polys"].append(([mid(V[0], V[1]), mid(V[1], V[2]), mid(V[2], V[0])], False))
+            cands = [(1, 0, R_), (-1, 0, R_), (0, -1, R_), (0, 1, R_)]
         else:
-            # ternaria o n-aria: rombo de Chen más grande, con un puerto por entidad
+            # n-aria (más de tres entidades): rombo de Chen más grande, con un puerto por entidad
             hw, hh = 46, 32
             geo["outline"] = [(c[0] - hw, c[1]), (c[0], c[1] - hh), (c[0] + hw, c[1]), (c[0], c[1] + hh)]
             for j, (idx, E_, inf) in enumerate(ends):
@@ -777,6 +801,11 @@ def _pts(ps):
     return " ".join(f"{x:.1f},{y:.1f}" for x, y in ps)
 
 
+def _hot(m, key):
+    t = m.tips.get(key)
+    return (f'<g class="hot" tabindex="0" data-tip="{esc(t)}">', "</g>") if t else ("", "")
+
+
 def render(m: Model, best):
     _, nodes, edges, attr_nodes, seed, spread = best
     lines, shapes, texts, under = [], [], [], []
@@ -793,15 +822,30 @@ def render(m: Model, best):
             y0 = min(v.y - v.h / 2 for v in items) - 14; y1 = max(v.y + v.h / 2 for v in items) + 14
             n.box = (x0, y0, x1, y1)
             n.x, n.y, n.w, n.h = (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0
-            under.append(f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{x1 - x0:.1f}" height="{y1 - y0:.1f}" fill="none" stroke="{AGG_S}" stroke-width="2"/>'
-                         f'<rect x="{x0 + 5:.1f}" y="{y0 + 5:.1f}" width="{x1 - x0 - 10:.1f}" height="{y1 - y0 - 10:.1f}" fill="none" stroke="{AGG_S}" stroke-width="1.2"/>')
-            texts.append(label(x0 + tw(n.label, True) / 2 + 14, y0 - 1, n.label, color=AGG_S, size=11, bold=True))
+            h0, h1 = _hot(m, n.label)
+            under.append(h0 + f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{x1 - x0:.1f}" height="{y1 - y0:.1f}" fill="none" stroke="{AGG_S}" stroke-width="1.8"/>' + h1)
+            texts.append(label(x0 + tw(n.label, True) / 2 + 14, y0 - 1, n.label, color=AGG_S, size=11, bold=True, italic=True))
     # aristas de atributos
     for an in attr_nodes:
         p = boundary_point(an.parent, (an.x, an.y))
         q = boundary_point(an, (an.parent.x, an.parent.y))
         lines.append(f'<line x1="{p[0]:.1f}" y1="{p[1]:.1f}" x2="{q[0]:.1f}" y2="{q[1]:.1f}"/>')
 
+    isa_geo = {}
+    for a, b, info in edges:
+        if info.get("isa") == "sup":
+            I_, S_ = nodes[b], nodes[a]
+            u = _unit(S_.x - I_.x, S_.y - I_.y)
+            px_, py_ = -u[1], u[0]
+            base = (I_.x + u[0] * 10, I_.y + u[1] * 10)
+            apex = (I_.x - u[0] * 15, I_.y - u[1] * 15)
+            isa_geo[b] = dict(u=u, base=base, apex=apex, subs=[],
+                              tri=[(base[0] + px_ * 15, base[1] + py_ * 15), (base[0] - px_ * 15, base[1] - py_ * 15), apex])
+    for a, b, info in edges:
+        if info.get("isa") == "sub":
+            isa_geo[a]["subs"].append(nodes[b])
+    tags = []
+    edeps = {r.exist for r in m.rels if isinstance(r.exist, str)}
     nmp = {}
     for a, b, info in edges:
         if "card" in info and nodes[b].geo["tips"][info["idx"]] == "N":
@@ -826,12 +870,7 @@ def render(m: Model, best):
                 L = 90
             else:
                 q = boundary_point(na, port)
-                if info["card"].replace(" ", "").startswith("(1"):
-                    for off in (-2.3, 2.3):
-                        pp, qq = parallel(port, q, off)
-                        lines.append(f'<line x1="{pp[0]:.1f}" y1="{pp[1]:.1f}" x2="{qq[0]:.1f}" y2="{qq[1]:.1f}"/>')
-                else:
-                    lines.append(f'<line x1="{port[0]:.1f}" y1="{port[1]:.1f}" x2="{q[0]:.1f}" y2="{q[1]:.1f}"/>')
+                lines.append(f'<line x1="{port[0]:.1f}" y1="{port[1]:.1f}" x2="{q[0]:.1f}" y2="{q[1]:.1f}"/>')
                 L = math.hypot(port[0] - q[0], port[1] - q[1]) or 1
                 def pt_at(t, port=port, q=q):
                     return (q[0] + (port[0] - q[0]) * t, q[1] + (port[1] - q[1]) * t)
@@ -840,22 +879,24 @@ def render(m: Model, best):
             if "(" in info["card"]:
                 texts.append(label(x, y, info["card"]))
             # máximo junto a la punta
-            tip = g["tips"][idx]
-            if tip == "N":
-                tip = "NMP"[min(nmp[b].index(idx), 2)]
-            px, py = -d[1], d[0]
-            tx, ty = port[0] + d[0] * 9 + px * 10, port[1] + d[1] * 9 + py * 10
-            texts.append(f'<text x="{tx:.1f}" y="{ty + 4:.1f}" font-size="11" fill="{INK}" text-anchor="middle">{esc(tip)}</text>')
             # dependencia en existencia (extensión didáctica del módulo): etiqueta E junto a la entidad dependiente
+            tag = None
             if r.exist:
                 target = r.exist if isinstance(r.exist, str) else None
-                is_dep = (na.obj.name == target) if target else (na.kind == "ent" and na.obj.weak)
-                if is_dep:
-                    x2, y2 = pt_at(min(0.3, 10 / L))
+                if (na.obj.name == target) if target else (na.kind == "ent" and na.obj.weak):
+                    tag = "E"
+            elif r.ident and na.kind == "ent" and na.obj.weak:
+                tag = "ID"
+            if tag:
+                if True:
+                    x2, y2 = pt_at(1 - min(0.35, 18 / L))
                     ox, oy = _unit(-(q[1] - port[1]), q[0] - port[0])
-                    if oy > 0:
+                    lb = rn.geo["lab"]
+                    if (x2 + ox - lb.x) ** 2 + (y2 + oy - lb.y) ** 2 < (x2 - ox - lb.x) ** 2 + (y2 - oy - lb.y) ** 2:
                         ox, oy = -ox, -oy
-                    texts.append(f'<text x="{x2 + ox * 24:.1f}" y="{y2 + oy * 24 + 4:.1f}" font-size="11" font-weight="700" fill="{INK}" text-anchor="middle">E</text>')
+                    tg = Node("lab", tag, 20, 16); tg.x, tg.y = x2 + ox * 13, y2 + oy * 13
+                    tags.append(tg)
+                    texts.append(f'<text x="{tg.x:.1f}" y="{tg.y + 4:.1f}" font-size="12" font-weight="700" fill="{INK}" text-anchor="middle">{tag}</text>')
             if info.get("role"):
                 xa, ya = pt_at(min(0.42, 28 / L) - 0.03)
                 xb, yb = pt_at(min(0.42, 28 / L) + 0.03)
@@ -866,43 +907,56 @@ def render(m: Model, best):
                 rw = tw(info["role"]) / 2 + 6
                 texts.append(label(cx_ + ox * (14 + abs(ox) * rw), cy_ + oy * 16, info["role"], color=ROLE, italic=True, bold=False, size=11, bg=False))
         elif info.get("isa") == "sub":
-            # subclase → círculo, con el símbolo de subconjunto ⊂ abierto hacia la superclase
-            p = boundary_point(nb, (na.x, na.y))
-            lines.append(f'<line x1="{p[0]:.1f}" y1="{p[1]:.1f}" x2="{na.x:.1f}" y2="{na.y:.1f}"/>')
-            ux, uy = _unit(na.x - p[0], na.y - p[1])
-            L = math.hypot(na.x - p[0], na.y - p[1])
-            mx, my = p[0] + ux * min(L * 0.5, L - 22), p[1] + uy * min(L * 0.5, L - 22)
-            px, py = -uy, ux
-            s0 = (mx + px * 6, my + py * 6); e0 = (mx - px * 6, my - py * 6)
-            shapes.append(f'<path d="M{s0[0]:.1f} {s0[1]:.1f} A6 6 0 0 1 {e0[0]:.1f} {e0[1]:.1f}" fill="{BG}" stroke="{INK}" stroke-width="1.5"/>')
+            # vértice inferior del triángulo → subclase
+            gI = isa_geo[a]
+            p = boundary_point(nb, gI["apex"])
+            lines.append(f'<line x1="{gI["apex"][0]:.1f}" y1="{gI["apex"][1]:.1f}" x2="{p[0]:.1f}" y2="{p[1]:.1f}"/>')
         elif info.get("isa") == "sup":
-            # círculo → superclase: línea doble si la especialización es total
-            q = boundary_point(na, (nb.x, nb.y))
-            if info.get("total"):
-                for off in (-2.3, 2.3):
-                    pp, qq = parallel((nb.x, nb.y), q, off)
-                    lines.append(f'<line x1="{pp[0]:.1f}" y1="{pp[1]:.1f}" x2="{qq[0]:.1f}" y2="{qq[1]:.1f}"/>')
-            else:
-                lines.append(f'<line x1="{nb.x:.1f}" y1="{nb.y:.1f}" x2="{q[0]:.1f}" y2="{q[1]:.1f}"/>')
-            shapes.append(f'<circle cx="{nb.x:.1f}" cy="{nb.y:.1f}" r="11.5" fill="{BG}" stroke="{INK}" stroke-width="1.6"/>')
-            shapes.append(f'<text x="{nb.x:.1f}" y="{nb.y + 4.5:.1f}" font-size="13" font-weight="700" text-anchor="middle" fill="{INK}">{nb.obj.kind}</text>')
+            # superclase → base del triángulo; arco si es disjunta; rótulo (T/P, D/S)
+            gI = isa_geo[b]
+            q = boundary_point(na, gI["base"])
+            lines.append(f'<line x1="{gI["base"][0]:.1f}" y1="{gI["base"][1]:.1f}" x2="{q[0]:.1f}" y2="{q[1]:.1f}"/>')
+            h0, h1 = _hot(m, "ISA:" + nb.obj.sup)
+            shapes.append(h0 + f'<polygon points="{_pts(gI["tri"])}" fill="{BG}" stroke="{INK}" stroke-width="1.6" stroke-linejoin="round"/>' + h1)
+            ax, ay = gI["apex"]
+            down = math.atan2(-gI["u"][1], -gI["u"][0])
+            rels_ = []
+            for sbn in gI["subs"]:
+                pp = boundary_point(sbn, gI["apex"])
+                a_ = math.atan2(pp[1] - ay, pp[0] - ax) - down
+                rels_.append(math.atan2(math.sin(a_), math.cos(a_)))
+            if nb.obj.kind == "d" and rels_:
+                lo, hi = min(rels_) - 0.25, max(rels_) + 0.25
+                pts = [(ax + 26 * math.cos(down + lo + (hi - lo) * t / 16), ay + 26 * math.sin(down + lo + (hi - lo) * t / 16)) for t in range(17)]
+                shapes.append(f'<polyline points="{_pts(pts)}" fill="none" stroke="{INK}" stroke-width="1.5"/>')
+            px_, py_ = -gI["u"][1], gI["u"][0]
+            if px_ < 0 or (abs(px_) < 1e-6 and py_ < 0):
+                px_, py_ = -px_, -py_
+            texts.append(label(nb.x + px_ * (34 + tw(nb.obj.label) / 2) , nb.y + py_ * 30, "(" + nb.obj.label + ")", color=INK, size=11, bold=True))
 
     # formas
     for key, n in nodes.items():
         if n.kind == "ent":
             e = n.obj
             x0, y0, x1, y1 = box(n)
+            h0, h1 = _hot(m, e.name)
+            shapes.append(h0)
             shapes.append(f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{n.w:.1f}" height="{n.h:.1f}" fill="{ENT_F}" stroke="{ENT_S}" stroke-width="1.8"/>')
-            if e.weak:
+            if e.weak or e.name in edeps:
                 shapes.append(f'<rect x="{x0 + 4:.1f}" y="{y0 + 4:.1f}" width="{n.w - 8:.1f}" height="{n.h - 8:.1f}" fill="none" stroke="{ENT_S}" stroke-width="1.4"/>')
+            shapes.append(h1)
             texts.append(f'<text x="{n.x:.1f}" y="{n.y + 5:.1f}" font-size="13" font-weight="700" text-anchor="middle" fill="{TXT}">{esc(n.label)}</text>')
         elif n.kind == "rel":
             g = n.geo
-            shapes.append(f'<polygon points="{_pts(g["outline"])}" fill="{BG}" stroke="{REL_S}" stroke-width="1.8" stroke-linejoin="round"/>')
-            if n.obj.ident:
-                c0 = (n.x, n.y)
-                inner = [(c0[0] + (v[0] - c0[0]) * 0.8, c0[1] + (v[1] - c0[1]) * 0.8) for v in g["outline"]]
-                shapes.append(f'<polygon points="{_pts(inner)}" fill="none" stroke="{REL_S}" stroke-width="1.3" stroke-linejoin="round"/>')
+            h0, h1 = _hot(m, n.obj.rid or n.obj.name)
+            shapes.append(h0)
+            # cada parte del rombo (o del triángulo) se rellena de negro si el máximo de esa entidad es N
+            for poly, black in g.get("polys", []):
+                shapes.append(f'<polygon points="{_pts(poly)}" fill="{INK if black else BG}" stroke="{REL_S}" stroke-width="1.1" stroke-linejoin="round"/>')
+            if not g.get("polys"):
+                shapes.append(f'<polygon points="{_pts(g["outline"])}" fill="{BG}" stroke="{REL_S}" stroke-width="1.8" stroke-linejoin="round"/>')
+            shapes.append(f'<polygon points="{_pts(g["outline"])}" fill="none" stroke="{REL_S}" stroke-width="1.8" stroke-linejoin="round"/>')
+            shapes.append(h1)
             lb = g["lab"]
             texts.append(f'<text x="{lb.x:.1f}" y="{lb.y + 4.5:.1f}" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="{TXT}">{esc(n.label)}</text>')
     for an in attr_nodes:
@@ -918,7 +972,7 @@ def render(m: Model, best):
             sw = "1.3" if not a.ak else "1.8"
             texts.append(f'<line x1="{an.x - w / 2:.1f}" y1="{an.y + 8:.1f}" x2="{an.x + w / 2:.1f}" y2="{an.y + 8:.1f}" stroke="{TXT}" stroke-width="{sw}"{da}/>')
 
-    allv2 = [v for v in nodes.values() if v.kind not in ("agg",)] + attr_nodes + rel_labels(nodes)
+    allv2 = [v for v in nodes.values() if v.kind not in ("agg",)] + attr_nodes + rel_labels(nodes) + tags
     for n in nodes.values():
         if n.kind == "agg":
             b = Node("x", "", n.w, n.h + 20); b.x, b.y = n.x, n.y - 6
@@ -931,9 +985,11 @@ def render(m: Model, best):
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{minx:.0f} {miny:.0f} {W:.0f} {H:.0f}" width="{W:.0f}" height="{H:.0f}" role="img" aria-labelledby="t d" font-family="DejaVu Sans, Verdana, Arial, sans-serif">',
            f'<title id="t">{esc(m.title)}</title><desc id="d">{esc(m.desc)}</desc>',
            f'<rect x="{minx:.0f}" y="{miny:.0f}" width="{W:.0f}" height="{H:.0f}" rx="10" fill="{BG}" stroke="{FRAME}"/>']
+    if m.tips:
+        svg.append('<style>.hot{cursor:pointer}.hot:hover,.hot:focus,.hot.on{filter:drop-shadow(0 0 4px rgba(37,99,235,.95));outline:none}</style>')
     svg += under
     svg += [f'<g stroke="{LINE}" stroke-width="1.4" fill="none">' + "".join(lines) + "</g>"]
-    svg += shapes + texts + ["</svg>"]
+    svg += shapes + ['<g pointer-events="none">'] + texts + ["</g>", "</svg>"]
     return "\n".join(svg), (W, H)
 
 

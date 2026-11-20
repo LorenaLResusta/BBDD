@@ -318,7 +318,7 @@ Una cuarta fila con el DNI `48123456P` sería rechazada por la **UK**, aunque su
 
 Las aulas se numeran **dentro de cada edificio**: el edificio A tiene un aula 1 y el edificio B también. El número de aula, por sí solo, no identifica: es un **discriminador** (subrayado discontinuo).
 
-{{< figura src="ud03/teo-42a-edificio-aula.svg" alt="EDIFICIO (cod_edificio, nombre) se relaciona mediante el rombo doble tiene con la entidad débil AULA (num_aula discriminador, capacidad); EDIFICIO (1,1), AULA (1,N)" caption="Entidad débil por identificación: rectángulo doble y rombo doble" >}}
+{{< figura src="ud03/teo-42a-edificio-aula.svg" alt="EDIFICIO (cod_edificio, nombre) se relaciona mediante la relación identificadora tiene (etiqueta ID) con la entidad débil AULA (num_aula discriminador, capacidad); EDIFICIO (1,1), AULA (1,N)" caption="Entidad débil por identificación: rectángulo doble y etiqueta ID" >}}
 
 {{< tabs >}}
 {{% tab "Esquema relacional" %}}
@@ -551,7 +551,7 @@ Sara aún no tiene departamento: la FK es nula y es válido.
 
 Si el enunciado dice que **todo empleado pertenece obligatoriamente a un departamento**, el mínimo junto a DEPARTAMENTO pasa a ser 1.
 
-{{< figura src="ud03/teo-44b-emp-dep-obligatoria.svg" alt="EMPLEADO trabaja DEPARTAMENTO; junto a DEPARTAMENTO (1,1) con línea doble, junto a EMPLEADO (1,N)" caption="Relación 1:N con participación obligatoria del empleado" >}}
+{{< figura src="ud03/teo-44b-emp-dep-obligatoria.svg" alt="EMPLEADO trabaja DEPARTAMENTO; junto a DEPARTAMENTO (1,1), junto a EMPLEADO (1,N)" caption="Relación 1:N con participación obligatoria del empleado" >}}
 
 {{< tabs >}}
 {{% tab "Esquema relacional" %}}
@@ -785,7 +785,7 @@ R (rA, rB)
 
 Todo pasaporte pertenece a una persona; no toda persona tiene pasaporte.
 
-{{< figura src="ud03/teo-46b-persona-pasaporte.svg" alt="PERSONA (dni, nombre) posee PASAPORTE (num_pasaporte, caducidad); junto a PERSONA (1,1) con línea doble, junto a PASAPORTE (0,1)" caption="Relación 1:1 con participación obligatoria del pasaporte" >}}
+{{< figura src="ud03/teo-46b-persona-pasaporte.svg" alt="PERSONA (dni, nombre) posee PASAPORTE (num_pasaporte, caducidad); junto a PERSONA (1,1), junto a PASAPORTE (0,1)" caption="Relación 1:1 con participación obligatoria del pasaporte" >}}
 
 {{< tabs >}}
 {{% tab "Esquema relacional" %}}
@@ -830,7 +830,7 @@ Un segundo pasaporte para `48123456P` sería rechazado por la **UK**. Si la FK s
 
 Todo país tiene exactamente una capital y toda capital lo es de exactamente un país.
 
-{{< figura src="ud03/teo-46c-pais-capital.svg" alt="PAIS (cod_pais, nombre) tiene CAPITAL (cod_ciudad, habitantes); (1,1) junto a las dos entidades, con línea doble" caption="Relación 1:1 con participación obligatoria en los dos lados" >}}
+{{< figura src="ud03/teo-46c-pais-capital.svg" alt="PAIS (cod_pais, nombre) tiene CAPITAL (cod_ciudad, habitantes); (1,1) junto a las dos entidades" caption="Relación 1:1 con participación obligatoria en los dos lados" >}}
 
 {{< tabs >}}
 {{% tab "Esquema relacional" %}}
@@ -1148,7 +1148,7 @@ Existen 3 estrategias relacionales para transformar jerarquías EER:
 
 En el centro hay profesores y personal administrativo. Hay empleados que no son ni lo uno ni lo otro (conserjes: **parcial**) y algún profesor que también hace tareas administrativas (**solapada**, marca `o`).
 
-{{< figura src="ud03/teo-49-generalizacion.svg" alt="Superclase EMPLEADO (dni, nombre, sueldo) con especialización solapada (círculo con o, línea sencilla: parcial) en PROFESOR (especialidad) y ADMINISTRATIVO (puesto)" caption="Especialización parcial y solapada (P,S)" >}}
+{{< figura src="ud03/teo-49-generalizacion.svg" alt="Superclase EMPLEADO (dni, nombre, sueldo) con especialización solapada (triángulo sin arco y rótulo (P,S): parcial y solapada) en PROFESOR (especialidad) y ADMINISTRATIVO (puesto)" caption="Especialización parcial y solapada (P,S)" >}}
 
 {{< tabs >}}
 {{% tab "Opción B (recomendada)" %}}

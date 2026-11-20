@@ -1,4 +1,4 @@
-{{- /* Widget UD02: leer una cardinalidad en pata de gallo y en pares (mín, máx). */ -}}
+{{- /* Widget UD02: leer una cardinalidad en notación de Chen (rombo dividido), en pata de gallo y en pares (mín, máx). */ -}}
 {{- $id := printf "erl-%d" .Ordinal -}}
 <div class="bd-w" id="{{ $id }}" style="--c: var(--color-accent-note)">
   <div class="bd-w-head"><span class="bd-w-tag">Interactivo</span> Laboratorio de cardinalidades <span class="bd-w-sub">Elige un caso o fija tú los valores</span></div>
@@ -68,6 +68,26 @@
     svg.appendChild(s('text', { x: 360, y: 100, 'text-anchor': 'middle', 'font-size': 11 }, '(' + ab[0] + ',' + ab[1] + ') de ' + b));
     return svg;
   }
+  // Notación de Chen de los apuntes: rombo dividido; mitad negra hacia la entidad cuyo máximo es N
+  function chen(a, b, v, ab, ba) {
+    var svg = s('svg', { viewBox: '0 0 520 100', width: '100%', role: 'img', 'aria-label': 'Diagrama en notación de Chen' });
+    var st = { stroke: 'currentColor', 'stroke-width': 2, fill: 'none' };
+    svg.appendChild(s('rect', Object.assign({ x: 8, y: 30, width: 130, height: 44 }, st)));
+    svg.appendChild(s('rect', Object.assign({ x: 382, y: 30, width: 130, height: 44 }, st)));
+    svg.appendChild(s('text', { x: 73, y: 57, 'text-anchor': 'middle', 'font-weight': 700, 'font-size': 13, fill: 'currentColor' }, a));
+    svg.appendChild(s('text', { x: 447, y: 57, 'text-anchor': 'middle', 'font-weight': 700, 'font-size': 13, fill: 'currentColor' }, b));
+    svg.appendChild(s('line', { x1: 138, y1: 52, x2: 226, y2: 52, stroke: 'currentColor', 'stroke-width': 2 }));
+    svg.appendChild(s('line', { x1: 294, y1: 52, x2: 382, y2: 52, stroke: 'currentColor', 'stroke-width': 2 }));
+    var fillA = ba[1] === 'N' ? 'currentColor' : 'var(--body-background)';
+    var fillB = ab[1] === 'N' ? 'currentColor' : 'var(--body-background)';
+    svg.appendChild(s('polygon', { points: '226,52 260,30 260,74', fill: fillA, stroke: 'currentColor', 'stroke-width': 1.2 }));
+    svg.appendChild(s('polygon', { points: '294,52 260,30 260,74', fill: fillB, stroke: 'currentColor', 'stroke-width': 1.2 }));
+    svg.appendChild(s('polygon', Object.assign({ points: '226,52 260,30 294,52 260,74', 'stroke-linejoin': 'round' }, st)));
+    svg.appendChild(s('text', { x: 260, y: 22, 'text-anchor': 'middle', 'font-size': 12, 'font-style': 'italic', fill: 'currentColor' }, v));
+    svg.appendChild(s('text', { x: 182, y: 45, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: 'currentColor' }, '(' + ba[0] + ',' + ba[1] + ')'));
+    svg.appendChild(s('text', { x: 338, y: 45, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: 'currentColor' }, '(' + ab[0] + ',' + ab[1] + ')'));
+    return svg;
+  }
   function phrase(n, mn, mx, other) {
     var m = mx === 'N' ? 'muchas' : 'una';
     var lo = mn === 0 ? 'ninguna' : 'al menos una';
@@ -79,6 +99,9 @@
     var a = q('a').value.trim().toUpperCase() || 'A', b = q('b').value.trim().toUpperCase() || 'B', v = q('v').value.trim().toUpperCase() || 'RELACIONA';
     var ab = [+q('abmin').value, q('abmax').value], ba = [+q('bamin').value, q('bamax').value];
     var out = q('out'); while (out.firstChild) out.removeChild(out.firstChild);
+    var t1 = document.createElement('p'); t1.innerHTML = '<strong>Notación de Chen</strong> (la de estos apuntes): la mitad del rombo que mira a una entidad va en negro si su máximo es N.'; out.appendChild(t1);
+    out.appendChild(chen(a, b, v, ab, ba));
+    var t2 = document.createElement('p'); t2.innerHTML = '<strong>Pata de gallo</strong> (la misma relación):'; out.appendChild(t2);
     out.appendChild(draw(a, b, v, ab, ba));
     var tipo;
     if (ab[1] === '1' && ba[1] === '1') tipo = '1:1';

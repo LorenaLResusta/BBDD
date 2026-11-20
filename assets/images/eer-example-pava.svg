@@ -1,57 +1,127 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img" aria-labelledby="t d" font-family='system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' xmlns:c2pa="http://c2pa.org/manifest"><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3ZGQ2ZjQwYS1iZmVkLTQ4OTMtODQwZS1iZmI4ZDY1NzU3MWYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaDIclTD74l9emJevTDLz8C4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiODk3OGQ2Yi03ZmNlLTQ3MTMtYTE5MC00NjRhMDU1YjZlYWJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoIrWKnNyZym4m+yskBFuWsAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggp/XD7xCKn059dapCY5on6uJPva376peNIh4ZmIr6a+WkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKRJuUILs4A+/U0SiDJOf0EAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDZIWRsoBHyap3l4+3PjjNFzCCAM5B2sjt13jmlpWUkxZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQEQZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjdkZDZmNDBhLWJmZWQtNDg5My04NDBlLWJmYjhkNjU3NTcxZi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmRiOGJkNzQ5LTRjYTYtNGUwOS04MjIzLWY4MTcwMzdjM2U0ZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCn9cPvEIqfTn11qkJjmifq4k+9rfvql40iHhmYivpr5aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggx+DBGfq4/Kbu29CvcF7dJlo/VmUiO0PUjluXxpqtL8OiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggaD7/DhRuTngGX81hNEHXHdR2Lz0sXO0aJ+rnHEHzmIt0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMSGUktWd7vTx0P5DkhGWyzIp6LJKd+UcwceZIGKocvq1dPXHh1HAY2fIy6HdI9ak2xEur5vfCI8UXqkCkJ9yqs=</c2pa:manifest></metadata>
-<title id="t">Diagrama EER de la empresa de repostería PAVA S.A.</title><desc id="d">CLIENTE realiza PEDIDO, que incluye FORMATO_PRODUCTO; PRODUCTO se compone de INGREDIENTE y compite con COMPETIDOR.</desc>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e293b"/></linearGradient></defs>
-<style>.hot{cursor:pointer;transition:filter .15s}.hot:hover,.hot:focus,.hot.on{filter:brightness(1.35) drop-shadow(0 0 6px rgba(255,255,255,.35));outline:none}</style>
-<rect width="920" height="560" rx="12" fill="url(#bg)"/>
-<text x="460.0" y="40.0" font-size="21" fill="#f1f5f9" text-anchor="middle" font-weight="700">Caso: repostería «PAVA S.A.»</text>
-<g class="hot" tabindex="0" data-tip="Quien compra. Atributos: nif, nombre, dirección.">
-<rect x="30.0" y="90.0" width="170.0" height="50.0" rx="3" fill="#0369a1" stroke="#38bdf8" stroke-width="2"/>
-<text x="115.0" y="119.5" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">CLIENTE</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-174 51 1667 542" width="1667" height="542" role="img" aria-labelledby="t d" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<title id="t">Diagrama E/R de la repostería PAVA S.A.</title><desc id="d">CLIENTE realiza PEDIDO, que incluye FORMATO_PRODUCTO; PRODUCTO se vende en formatos, se compone de INGREDIENTE y es similar a COMPETIDOR</desc>
+<rect x="-174" y="51" width="1667" height="542" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<style>.hot{cursor:pointer}.hot:hover,.hot:focus,.hot.on{filter:drop-shadow(0 0 4px rgba(37,99,235,.95));outline:none}</style>
+<g stroke="#1f2937" stroke-width="1.4" fill="none"><line x1="0.0" y1="171.0" x2="0.0" y2="197.0"/><line x1="-47.1" y1="150.0" x2="-73.1" y2="150.0"/><line x1="-0.0" y1="129.0" x2="-0.0" y2="103.0"/><line x1="400.0" y1="171.0" x2="400.0" y2="197.0"/><line x1="400.0" y1="129.0" x2="400.0" y2="103.0"/><line x1="793.6" y1="129.0" x2="778.3" y2="122.0"/><line x1="840.0" y1="129.0" x2="840.0" y2="103.0"/><line x1="873.1" y1="511.0" x2="913.3" y2="536.5"/><line x1="840.0" y1="511.0" x2="840.0" y2="537.0"/><line x1="380.0" y1="511.0" x2="380.0" y2="537.0"/><line x1="313.8" y1="490.0" x2="287.8" y2="490.0"/><line x1="1325.8" y1="490.0" x2="1351.8" y2="490.0"/><line x1="1260.0" y1="511.0" x2="1260.0" y2="537.0"/><line x1="1322.4" y1="150.0" x2="1348.4" y2="150.0"/><line x1="1260.0" y1="171.0" x2="1260.0" y2="197.0"/><line x1="610.0" y1="171.0" x2="610.0" y2="201.0"/><line x1="610.0" y1="511.0" x2="610.0" y2="541.0"/><line x1="166.0" y1="150.0" x2="47.1" y2="150.0"/><line x1="234.0" y1="150.0" x2="355.1" y2="150.0"/><line x1="576.0" y1="150.0" x2="444.9" y2="150.0"/><line x1="644.0" y1="150.0" x2="743.1" y2="150.0"/><line x1="840.0" y1="354.0" x2="840.0" y2="469.0"/><line x1="840.0" y1="286.0" x2="840.0" y2="171.0"/><line x1="644.0" y1="490.0" x2="782.3" y2="490.0"/><line x1="576.0" y1="490.0" x2="446.2" y2="490.0"/><line x1="1026.0" y1="490.0" x2="897.7" y2="490.0"/><line x1="1094.0" y1="490.0" x2="1194.2" y2="490.0"/><line x1="1094.0" y1="150.0" x2="1197.6" y2="150.0"/><line x1="1026.0" y1="150.0" x2="936.9" y2="150.0"/></g>
+<g class="hot" tabindex="0" data-tip="Quien compra. Atributos: nif, nombre y dirección.">
+<rect x="-47.1" y="129.0" width="94.2" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
 </g>
-<g class="hot" tabindex="0" data-tip="Compra realizada por un cliente en una fecha.">
-<rect x="270.0" y="90.0" width="170.0" height="50.0" rx="3" fill="#0369a1" stroke="#38bdf8" stroke-width="2"/>
-<text x="355.0" y="119.5" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">PEDIDO</text>
+
+<rect x="355.1" y="129.0" width="89.9" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+<g class="hot" tabindex="0" data-tip="Entidad débil (doble rectángulo, ID): el peso solo identifica el formato dentro de su producto.">
+<rect x="743.1" y="129.0" width="193.8" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<rect x="747.1" y="133.0" width="185.8" height="34.0" fill="none" stroke="#111111" stroke-width="1.4"/>
 </g>
-<g class="hot" tabindex="0" data-tip="Presentación comercial de un producto: peso en gramos y precio.">
-<rect x="510.0" y="90.0" width="170.0" height="50.0" rx="3" fill="#047857" stroke="#34d399" stroke-width="2"/>
-<text x="595.0" y="119.5" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">FORMATO_PRODUCTO</text>
+
+<rect x="782.3" y="469.0" width="115.4" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+
+<rect x="313.8" y="469.0" width="132.4" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+
+<rect x="1194.2" y="469.0" width="131.5" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+<g class="hot" tabindex="0" data-tip="Descuento aplicable a formatos de producto.">
+<rect x="1197.6" y="129.0" width="124.9" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
 </g>
-<g class="hot" tabindex="0" data-tip="Descuento aplicable a un formato.">
-<rect x="740.0" y="90.0" width="170.0" height="50.0" rx="3" fill="#6d28d9" stroke="#a78bfa" stroke-width="2"/>
-<text x="825.0" y="119.5" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">PROMOCIÓN</text>
+<g class="hot" tabindex="0" data-tip="1:N: un cliente realiza muchos pedidos; cada pedido es de un cliente. Mitad negra hacia PEDIDO.">
+<polygon points="166.0,150.0 200.0,171.0 200.0,129.0" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="234.0,150.0 200.0,171.0 200.0,129.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="166.0,150.0 200.0,171.0 234.0,150.0 200.0,129.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
 </g>
-<g class="hot" tabindex="0" data-tip="Tarta, bizcocho, galleta…">
-<rect x="510.0" y="230.0" width="170.0" height="50.0" rx="3" fill="#047857" stroke="#34d399" stroke-width="2"/>
-<text x="595.0" y="259.6" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">PRODUCTO</text>
+<g class="hot" tabindex="0" data-tip="N:M (rombo negro): un pedido incluye varios formatos y un formato aparece en muchos pedidos; unidades es atributo de la relación.">
+<polygon points="576.0,150.0 610.0,171.0 610.0,129.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="644.0,150.0 610.0,171.0 610.0,129.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="576.0,150.0 610.0,171.0 644.0,150.0 610.0,129.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
 </g>
-<g class="hot" tabindex="0" data-tip="Materia prima. Un producto tiene varios ingredientes.">
-<rect x="270.0" y="230.0" width="170.0" height="50.0" rx="3" fill="#047857" stroke="#34d399" stroke-width="2"/>
-<text x="355.0" y="259.6" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">INGREDIENTE</text>
+
+<polygon points="840.0,354.0 861.0,320.0 819.0,320.0" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="840.0,286.0 861.0,320.0 819.0,320.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="840.0,354.0 861.0,320.0 840.0,286.0 819.0,320.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+
+<g class="hot" tabindex="0" data-tip="N:M con el atributo porcentaje de cada ingrediente en la receta.">
+<polygon points="644.0,490.0 610.0,469.0 610.0,511.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="576.0,490.0 610.0,469.0 610.0,511.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="644.0,490.0 610.0,469.0 576.0,490.0 610.0,511.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
 </g>
-<g class="hot" tabindex="0" data-tip="Producto equivalente de una marca rival.">
-<rect x="510.0" y="360.0" width="170.0" height="50.0" rx="3" fill="#b91c1c" stroke="#f87171" stroke-width="2"/>
-<text x="595.0" y="389.6" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">COMPETIDOR</text>
+<g class="hot" tabindex="0" data-tip="N:M: un producto se compara con productos de marcas rivales.">
+<polygon points="1026.0,490.0 1060.0,511.0 1060.0,469.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="1094.0,490.0 1060.0,511.0 1060.0,469.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="1026.0,490.0 1060.0,511.0 1094.0,490.0 1060.0,469.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
 </g>
-<line x1="200.0" y1="115.0" x2="270.0" y2="115.0" stroke="#94a3b8" stroke-width="2"/>
-<polygon points="235.0,95.0 266.0,115 235.0,135.0 204.0,115" fill="#065f46" stroke="#34d399" stroke-width="2"/>
-<line x1="440.0" y1="115.0" x2="510.0" y2="115.0" stroke="#94a3b8" stroke-width="2"/>
-<polygon points="475.0,95.0 506.0,115 475.0,135.0 444.0,115" fill="#065f46" stroke="#34d399" stroke-width="2"/>
-<text x="235.0" y="88.0" font-size="11.5" fill="#f1f5f9" text-anchor="middle" font-weight="700">REALIZA</text>
-<text x="475.0" y="88.0" font-size="11.5" fill="#f1f5f9" text-anchor="middle" font-weight="700">INCLUYE</text>
-<line x1="680.0" y1="115.0" x2="740.0" y2="115.0" stroke="#a78bfa" stroke-width="2"/>
-<line x1="595.0" y1="140.0" x2="595.0" y2="230.0" stroke="#94a3b8" stroke-width="2"/>
-<line x1="440.0" y1="255.0" x2="510.0" y2="255.0" stroke="#94a3b8" stroke-width="2"/>
-<polygon points="475,235.0 506.0,255 475,275.0 444.0,255" fill="#065f46" stroke="#34d399" stroke-width="2"/>
-<text x="475.0" y="292.0" font-size="11.5" fill="#f1f5f9" text-anchor="middle" font-weight="700">COMPUESTO</text>
-<line x1="595.0" y1="280.0" x2="595.0" y2="360.0" stroke="#f87171" stroke-width="2"/>
-<polygon points="595,300.0 626.0,320 595,340.0 564.0,320" fill="#7f1d1d" stroke="#f87171" stroke-width="2"/>
-<text x="660.0" y="324.0" font-size="11.5" fill="#f1f5f9" text-anchor="start" font-weight="700">SIMILAR A</text>
-<rect x="30.0" y="440.0" width="860.0" height="104.0" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-<text x="50.0" y="466.0" font-size="14" fill="#38bdf8" text-anchor="start" font-weight="700">Aspectos clave del modelo</text>
-<text x="50.0" y="488.0" font-size="13" fill="#fbbf24" text-anchor="start" font-weight="700">•</text>
-<text x="66.0" y="488.0" font-size="12.5" fill="#f1f5f9" text-anchor="start">Composición: relación M:N entre PRODUCTO e INGREDIENTE, con el porcentaje de participación.</text>
-<text x="50.0" y="507.0" font-size="13" fill="#fbbf24" text-anchor="start" font-weight="700">•</text>
-<text x="66.0" y="507.0" font-size="12.5" fill="#f1f5f9" text-anchor="start">Formatos: PRODUCTO se vende en varios FORMATO_PRODUCTO (peso en gramos y precio propio).</text>
-<text x="50.0" y="526.0" font-size="13" fill="#fbbf24" text-anchor="start" font-weight="700">•</text>
-<text x="66.0" y="526.0" font-size="12.5" fill="#f1f5f9" text-anchor="start">Competencia: PRODUCTO se relaciona con los COMPETIDOR de marcas rivales.</text>
+
+<polygon points="1094.0,150.0 1060.0,129.0 1060.0,171.0" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="1026.0,150.0 1060.0,129.0 1060.0,171.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="1094.0,150.0 1060.0,129.0 1026.0,150.0 1060.0,171.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+
+<ellipse cx="0.0" cy="211.0" rx="27.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="-111.3" cy="150.0" rx="38.2" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="-0.0" cy="89.0" rx="34.2" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="400.0" cy="211.0" rx="27.6" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="400.0" cy="89.0" rx="47.9" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="751.8" cy="110.1" rx="50.9" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="840.0" cy="89.0" rx="29.5" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="933.6" cy="549.4" rx="51.5" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="840.0" cy="551.0" rx="34.2" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="380.0" cy="551.0" rx="34.2" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="228.7" cy="490.0" rx="59.1" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="1410.8" cy="490.0" rx="59.1" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="1260.0" cy="551.0" rx="29.8" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="1392.6" cy="150.0" rx="44.1" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="1260.0" cy="211.0" rx="42.3" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="610.0" cy="215.0" rx="38.4" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="610.0" cy="555.0" rx="43.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<g pointer-events="none">
+<rect x="56.9" y="141.0" width="36.5" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="75.1" y="154.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,1)</text>
+<rect x="308.1" y="141.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="327.1" y="154.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<rect x="454.0" y="141.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="472.9" y="154.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<rect x="696.2" y="141.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="715.1" y="154.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,N)</text>
+<rect x="821.8" y="432.0" width="36.5" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="840.0" y="445.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,1)</text>
+<rect x="821.1" y="190.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="840.0" y="203.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,N)</text>
+<text x="827.0" y="272.0" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">ID</text>
+<rect x="735.4" y="481.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="754.3" y="494.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,N)</text>
+<rect x="455.3" y="481.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="474.2" y="494.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,N)</text>
+<rect x="906.8" y="481.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="925.7" y="494.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<rect x="1147.3" y="481.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="1166.2" y="494.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<rect x="1151.3" y="141.0" width="36.5" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="1169.6" y="154.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,1)</text>
+<rect x="946.0" y="141.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="964.9" y="154.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<text x="0.0" y="155.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">CLIENTE</text>
+<text x="400.0" y="155.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">PEDIDO</text>
+<text x="840.0" y="155.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">FORMATO_PRODUCTO</text>
+<text x="840.0" y="495.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">PRODUCTO</text>
+<text x="380.0" y="495.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">INGREDIENTE</text>
+<text x="1260.0" y="495.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">COMPETIDOR</text>
+<text x="1260.0" y="155.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">PROMOCIÓN</text>
+<text x="200.0" y="120.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">realiza</text>
+<text x="610.0" y="120.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">incluye</text>
+<text x="916.1" y="324.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">se_vende_en</text>
+<text x="610.0" y="460.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">compuesto_por</text>
+<text x="1060.0" y="460.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">similar_a</text>
+<text x="1060.0" y="120.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">aplica</text>
+<text x="0.0" y="215.0" font-size="12" text-anchor="middle" fill="#111111">nif</text>
+<line x1="-7.6" y1="219.0" x2="7.6" y2="219.0" stroke="#111111" stroke-width="1.3"/>
+<text x="-111.3" y="154.0" font-size="12" text-anchor="middle" fill="#111111">dirección</text>
+<text x="-0.0" y="93.0" font-size="12" text-anchor="middle" fill="#111111">nombre</text>
+<text x="400.0" y="215.0" font-size="12" text-anchor="middle" fill="#111111">fecha</text>
+<text x="400.0" y="93.0" font-size="12" text-anchor="middle" fill="#111111">num_pedido</text>
+<line x1="363.1" y1="97.0" x2="436.9" y2="97.0" stroke="#111111" stroke-width="1.3"/>
+<text x="751.8" y="114.1" font-size="12" text-anchor="middle" fill="#111111">peso_gramos</text>
+<line x1="711.9" y1="118.1" x2="791.7" y2="118.1" stroke="#111111" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="840.0" y="93.0" font-size="12" text-anchor="middle" fill="#111111">precio</text>
+<text x="933.6" y="553.4" font-size="12" text-anchor="middle" fill="#111111">cod_producto</text>
+<line x1="893.0" y1="557.4" x2="974.1" y2="557.4" stroke="#111111" stroke-width="1.3"/>
+<text x="840.0" y="555.0" font-size="12" text-anchor="middle" fill="#111111">nombre</text>
+<text x="380.0" y="555.0" font-size="12" text-anchor="middle" fill="#111111">nombre</text>
+<text x="228.7" y="494.0" font-size="12" text-anchor="middle" fill="#111111">cod_ingrediente</text>
+<line x1="180.6" y1="498.0" x2="276.8" y2="498.0" stroke="#111111" stroke-width="1.3"/>
+<text x="1410.8" y="494.0" font-size="12" text-anchor="middle" fill="#111111">cod_competidor</text>
+<line x1="1362.8" y1="498.0" x2="1458.9" y2="498.0" stroke="#111111" stroke-width="1.3"/>
+<text x="1260.0" y="555.0" font-size="12" text-anchor="middle" fill="#111111">marca</text>
+<text x="1392.6" y="154.0" font-size="12" text-anchor="middle" fill="#111111">cod_promo</text>
+<line x1="1359.4" y1="158.0" x2="1425.7" y2="158.0" stroke="#111111" stroke-width="1.3"/>
+<text x="1260.0" y="215.0" font-size="12" text-anchor="middle" fill="#111111">descuento</text>
+<text x="610.0" y="219.0" font-size="12" text-anchor="middle" fill="#111111">unidades</text>
+<text x="610.0" y="559.0" font-size="12" text-anchor="middle" fill="#111111">porcentaje</text>
+</g>
 </svg>

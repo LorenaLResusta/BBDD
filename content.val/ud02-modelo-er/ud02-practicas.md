@@ -844,10 +844,10 @@ Llig l'[entrevista amb la direcció d'estudis](/guia/proyecto-edugest#1-enunciat
 | Intermedi: EER ●●○ | 24-30 | Diverses especialitzacions en un mateix model, cadenes d'entitats febles, ternàries amb atributs i casos d'integració complets. | Diccionari de dades, restriccions i taules previstes |
 | Consolidació ●●● | 31-35 | Casos llargs que barregen cadenes de febles, ternàries, agregació, reflexives i especialitzacions. | Diagrama, diccionari de dades, restriccions i taules previstes |
 
-{{< figura src="ud02/chen-eer-leyenda.svg" alt="Llegenda de la notació de Chen estesa: entitat, entitat feble, relació, relació identificadora (rombe doble), participació parcial i total, ternària, atributs, especialització amb cercle d o o, i agregació" caption="Llegenda de la notació de Chen estesa (EER) usada en les solucions" >}}
+{{< figura src="ud02/chen-eer-leyenda.svg" alt="Llegenda de la notació E/R dels apunts: rombe dividit en dues meitats (negra si el màxim és N, blanca si és 1), parells (mín, màx) junt a cada entitat, ternària com a triangle dividit, entitat dependent amb doble rectangle i etiqueta E o ID, tipus d'atributs, especialització amb triangle i arc, i agregació amb requadre" caption="Llegenda de la notació E/R usada en les solucions" >}}
 
 > [!IMPORTANT]
-> **Notació de Chen estesa.** Les entitats són rectangles i les relacions, rombes; l'entitat feble porta rectangle doble i la seua relació identificadora, rombe doble. Una **línia doble** uneix una entitat amb una relació quan la participació és total (mínim 1) i una línia senzilla quan és parcial (mínim 0). Junt al rombe es rotula la cardinalitat màxima (1, N, M, P) i junt a l'entitat el parell (mín, màx). Les especialitzacions es dibuixen amb un cercle amb **d** (disjunta) o **o** (solapada); cada subclasse s'uneix amb el símbol de subconjunt ⊂ i la línia fins a la superclasse és doble si l'especialització és total.
+> **Notació de Chen dels apunts.** Les entitats són rectangles i les relacions, rombes dividits en dues meitats: la meitat que mira a una entitat va en **negre** si la seua cardinalitat màxima és N i en **blanc** si és 1 (rombe blanc, 1:1; negre, N:M; meitat i meitat, 1:N). Junt a cada entitat s'escriu el parell (mín, màx). La relació ternària és un **triangle dividit en quatre**, amb cada cantó pintat igual. L'entitat que depén d'una altra porta **rectangle doble** i, junt a la relació, l'etiqueta **E** (dependència en existència) o **ID** (en identificació). Les especialitzacions es dibuixen amb un **triangle**: un **arc** sobre les línies de les subclasses indica que és disjunta, i el rètol (T/P, D/S) dona la cobertura i el solapament. L'agregació és un **requadre** al voltant de la relació agregada.
 
 > [!IMPORTANT]
 > **Conveni de cardinalitats.** El parell (mín, màx) escrit **junt a una entitat** indica amb quantes instàncies d'**eixa** entitat es relaciona una instància de l'altra. És el mateix conveni de la [teoria](/ud02-modelo-er/ud02-teoria#71-equivalència-entre-la-notació-de-chen-i-la-pota-de-gall). En una relació ternària, el parell junt a una entitat compta quantes instàncies d'ella corresponen a cada parella de les altres dos.
@@ -856,7 +856,7 @@ Llig l'[entrevista amb la direcció d'estudis](/guia/proyecto-edugest#1-enunciat
 > **Com treballar un exercici.** Aplica el mètode d'ací dalt, dibuixa en paper o en draw.io, omple la llista de comprovació i només llavors desplega la solució. Si el teu diagrama difereix, no vol dir que estiga malament: compara els **supòsits**. Dos dissenys distints són vàlids si responen igual a les regles de l'enunciat.
 
 > [!NOTE]
-> Els atributs s'escriuen en `snake_case` perquè servisquen de noms de columna en la [UD03](/ud03-modelo-relacional/ud03-teoria). El subratllat continu marca l'identificador, el discontinu el discriminador d'una entitat feble (o l'atribut que permet repetir la mateixa combinació d'entitats en una relació, com la data d'una multa) i el de punts una clau alternativa. Els ovals dobles són multivaluats, els discontinus derivats i els que penjen d'un altre oval, compostos. Alguns exercicis afigen una **E** junt a l'entitat que depén en existència (conserva el seu propi identificador).
+> Els atributs s'escriuen en `snake_case` perquè servisquen de noms de columna en la [UD03](/ud03-modelo-relacional/ud03-teoria). El subratllat continu marca l'identificador, el discontinu el discriminador d'una entitat feble (o l'atribut que permet repetir la mateixa combinació d'entitats en una relació, com la data d'una multa) i el de punts una clau alternativa. Els ovals dobles són multivaluats, els discontinus derivats i els que penjen d'un altre oval, compostos. L'entitat que depén només en existència porta una **E** i conserva el seu propi identificador; la feble per identificació porta **ID**.
 
 
 ---
@@ -1140,7 +1140,7 @@ Els fans de *Cuéntame cómo pasó* volen guardar qui és progenitor de qui en l
 1. Dibuixa el diagrama EER amb una **relació reflexiva** i els **rols** (progenitor, fill).
 2. Escriu les cardinalitats (mín, màx) de cada rol. Quants progenitors pot tindre una persona com a màxim?
 3. Raona si el mínim que demana l'enunciat («obligatòriament») es pot mantindre en una base de dades real i proposa'n un de viable.
-4. Indica el màxim de cada costat de la relació en el vèrtex del rombe i explica què significa que ambdós siguen majors que 1.
+4. Pinta cada meitat del rombe segons el màxim del seu costat (negra si és N, blanca si és 1) i explica què significa que ambdós siguen majors que 1.
 
 {{% /details %}}
 
@@ -1161,7 +1161,7 @@ Els fans de *Cuéntame cómo pasó* volen guardar qui és progenitor de qui en l
 > [!WARNING]
 > - Crear dues entitats `PADRE` i `HIJO`. Ambdós són `PERSONA` i una persona pot ser alhora pare i fill.
 > - Posar (1,1) en el rol de progenitor: només permetria registrar un dels dos progenitors i, a més, obligaria que totes les persones en tingueren un de registrat.
-> - Escriure un 1 en un extrem del rombe: els dos màxims (2 i N) són majors que 1, així que no hi ha costat «1» (és una relació N:M).
+> - Deixar en blanc una meitat del rombe: els dos màxims (2 i N) són majors que 1, així que no hi ha costat «1» (és una relació N:M).
 
 {{% /details %}}
 
@@ -1286,7 +1286,7 @@ L'hospital que atén els guàrdies de *Los hombres de Paco* vol controlar els in
 {{% details title="Comprovació (usa-la en acabar el teu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] `INGRESO` és una entitat feble (doble rectangle) i depén de `PACIENTE` en identificació (doble rectangle i relació identificadora amb rombe doble).
+- [ ] `INGRESO` és una entitat feble (doble rectangle) i depén de `PACIENTE` en identificació (doble rectangle i etiqueta ID en la relació identificadora).
 - [ ] El número d'ingrés és un discriminador (subratllat discontinu).
 - [ ] `dirección` és un atribut compost.
 - [ ] *Atén* és 1:N entre `MÉDICO` i `INGRESO`.
@@ -1351,7 +1351,7 @@ La clínica veterinària d'*Aquí no hay quien viva* vol avisar els veïns de le
 - [ ] `edad` i `próxima_fecha` són derivats (oval discontinu).
 - [ ] *Es vacuna* és N:M entre `ANIMAL` i `VACUNA` i la data permet repetir la mateixa vacuna.
 - [ ] `NOTIFICACIÓN` es relaciona amb `ANIMAL` i amb `VACUNA`, no amb `CLIENTE`.
-- [ ] `VISITA` és feble d'`ANIMAL` (doble rectangle i rombe doble identificador).
+- [ ] `VISITA` és feble d'`ANIMAL` (doble rectangle i etiqueta ID en la relació identificadora).
 {{% /comprobacion %}}
 
 {{% /details %}}
@@ -1533,7 +1533,7 @@ Una central de reserves de turisme rural, inspirada en la sèrie *El pueblo*, vo
 {{% details title="Comprovació (usa-la en acabar el teu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] `CIUDAD` és feble de `PROVINCIA` i `HABITACIÓN` és feble de `CASA_RURAL` (doble rectangle i rombe doble identificador).
+- [ ] `CIUDAD` és feble de `PROVINCIA` i `HABITACIÓN` és feble de `CASA_RURAL` (doble rectangle i etiqueta ID en la relació identificadora).
 - [ ] *Està en* (casa–ciutat) és 1:N i **no** és identificadora: el nom de la casa ja és únic.
 - [ ] *S'allotja* és N:M i `fecha_entrada` forma part de la identificació.
 - [ ] `desayuno` és un atribut de `CASA_RURAL`.
@@ -1849,7 +1849,7 @@ L'empresa d'autobusos de *Skam España* gestiona la seua xarxa, la seua flota i 
 {{% details title="Comprovació (usa-la en acabar el teu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] *Condueix* és un únic rombe connectat a tres entitats.
+- [ ] *Condueix* és un únic triangle connectat a tres entitats.
 - [ ] `PARADA` és feble de `LÍNEA`; el seu discriminador és el número d'ordre.
 - [ ] *Transbordament* té l'atribut `tiempo_a_pie`.
 - [ ] Has explicat quina informació es perd amb tres binàries.
@@ -2235,7 +2235,7 @@ George R. R. Martin vol documentar els castells de les grans cases de Poniente.
 {{% details title="Comprovació (usa-la en acabar el teu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] `CASTILLO` és feble de `CASA` (doble rectangle i rombe doble identificador).
+- [ ] `CASTILLO` és feble de `CASA` (doble rectangle i etiqueta ID en la relació identificadora).
 - [ ] *És mestre de* és una reflexiva 1:N sobre `ARQUITECTO`.
 - [ ] *Mecenatge* és N:M i queda dins d'un requadre d'**agregació**.
 - [ ] La relació *resulta de* uneix `CASTILLO` amb l'agregació, no amb `ARQUITECTO` ni amb `MECENAS` per separat.
@@ -2311,7 +2311,7 @@ Se celebrarà un campionat de *quidditch* entre seleccions de distints països.
 
 1. Dibuixa el diagrama EER en notació de Chen.
 2. Classifica la generalització de `PARTICIPANTE` (total/parcial, disjunta/solapada) i justifica-ho amb frases de l'enunciat.
-3. Quina cardinalitat té `EQUIPO` en la relació *juga*? Quin màxim s'escriu en eixe vèrtex del rombe?
+3. Quina cardinalitat té `EQUIPO` en la relació *juga*? De quin color va la meitat del rombe que mira a `EQUIPO`?
 4. Escriu les restriccions que el diagrama no pot expressar.
 
 {{% /details %}}
@@ -2319,9 +2319,9 @@ Se celebrarà un campionat de *quidditch* entre seleccions de distints països.
 {{% details title="Comprovació (usa-la en acabar el teu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] `PARTICIPANTE` es generalitza en `JUGADOR` i `ÁRBITRO` amb **cercle «d» amb línia doble: total i disjunta**.
+- [ ] `PARTICIPANTE` es generalitza en `JUGADOR` i `ÁRBITRO` amb **triangle amb arc i rètol (T,D): total i disjunta**.
 - [ ] *Juga* té (2,2) junt a `EQUIPO`.
-- [ ] `ESTADIO` és feble de `CASTILLO` i `MOVIMIENTO` és feble de `JUEGO` (doble rectangle i rombe doble identificador).
+- [ ] `ESTADIO` és feble de `CASTILLO` i `MOVIMIENTO` és feble de `JUEGO` (doble rectangle i etiqueta ID en la relació identificadora).
 - [ ] `campeonato` (dels participants) i `medios` (dels estadis) són multivaluats.
 - [ ] *S'allotja* és N:M i la data d'entrada forma part de la identificació.
 {{% /comprobacion %}}
@@ -2340,7 +2340,7 @@ Se celebrarà un campionat de *quidditch* entre seleccions de distints països.
 {{% /details %}}
 
 {{% details title="Pista: dos equips per joc" %}}
-Quan el nombre de participants és fix s'escriu el nombre en la cardinalitat: (2,2) junt a `EQUIPO`. El vèrtex del rombe que mira a `EQUIPO` porta el màxim 2, perquè participen exactament dos equips.
+Quan el nombre de participants és fix s'escriu el nombre en la cardinalitat: (2,2) junt a `EQUIPO`. La meitat del rombe que mira a `EQUIPO` va en negre, perquè el màxim (2) és major que 1.
 {{% /details %}}
 
 #### Ampliació
@@ -2573,7 +2573,7 @@ L'hotel vol conservar l'**historial de reserves**: una mateixa habitació es res
 {{% details title="Objectiu d'aprenentatge (llig-lo en acabar)" %}}
 
 
-Integrar en un cas llarg una especialització parcial amb una subjerarquia, una ternària que ix d'una subclasse, una cadena d'entitats febles, una reflexiva N:M amb atributs i una cardinalitat mínima concreta (2).
+Integrar en un cas llarg una especialització total amb quatre subclasses, una ternària que ix d'una subclasse, una cadena d'entitats febles, una reflexiva N:M amb atributs i una cardinalitat mínima concreta (2).
 
 {{% /details %}}
 
@@ -2585,11 +2585,12 @@ Després de l'*Apagón*, el Ministeri vol controlar l'energia elèctrica que es 
 
 > Es pretén portar a terme un control sobre l'energia elèctrica que es produeix i es consumeix en un determinat país. Es parteix de les hipòtesis següents.
 >
-> Hi ha productors bàsics d'electricitat que s'identifiquen per un nom (únic), dels quals interessa conéixer la producció mitjana, la producció màxima i la data d'entrada en funcionament. Un productor bàsic pot ser d'una de les categories següents; hi ha altres productors (tèrmics, eòlics…) dels quals no interessa guardar informació específica:
+> Hi ha productors bàsics d'electricitat que s'identifiquen per un nom (únic), dels quals interessa conéixer la producció mitjana, la producció màxima i la data d'entrada en funcionament. Aquests productors bàsics ho són d'una de les categories següents:
 >
 > - **Hidroelèctrica:** d'una central hidroelèctrica o presa interessa saber la ubicació, la capacitat màxima i el nombre de turbines.
-> - **Solar:** d'una central solar interessa saber la superfície total de panells solars i la mitjana anual d'hores de sol. A més, tota central solar és d'un d'aquests dos tipus: fotovoltaica o termodinàmica.
+> - **Solar:** d'una central solar interessa saber la superfície total de panells solars, la mitjana anual d'hores de sol i el tipus (fotovoltaica o termodinàmica).
 > - **Nuclear:** d'una central nuclear interessa saber el nombre de reactors que té, el volum de plutoni consumit i el volum de residus nuclears que produeix.
+> - **Tèrmica:** d'una central tèrmica interessa saber el nombre de forns que té, el volum de carbó consumit i el volum de la seua emissió de gasos.
 >
 > Per motius de seguretat nacional interessa controlar el plutoni que compra una central nuclear. Aquest control es refereix a la quantitat de plutoni que compra a cadascun dels seus possibles subministradors (nom i país) i que porta un determinat transportista (nom, cognoms, llicència i matrícula). Cal tindre en compte que el mateix subministrador pot vendre plutoni a distintes centrals nuclears, que una central no treballa en exclusiva amb cap subministrador i que el transport de cada compra el pot fer un transportista diferent.
 >
@@ -2601,7 +2602,7 @@ Després de l'*Apagón*, el Ministeri vol controlar l'energia elèctrica que es 
 >
 > L'energia sobrant d'una de les xarxes es pot enviar a una altra xarxa. Es registra la data i el volum total d'energia intercanviada entre dues xarxes.
 >
-> Una xarxa està composta per una sèrie de línies. Cada línia s'identifica per un número seqüencial dins de la seua xarxa i té una determinada longitud. Fins i tot la línia més menuda abasteix almenys dues subestacions.
+> Una xarxa està composta per una sèrie de línies. Cada línia s'identifica per un número seqüencial dins de la seua xarxa i té una determinada longitud. La menor de les línies possibles abasteix almenys dues subestacions (és a dir, una línia abasteix com a mínim dues subestacions).
 >
 > Una subestació és abastida només per una línia i distribueix a una o diverses zones de servei. A més, tota zona de servei és atesa per almenys una subestació, i ho pot ser per més d'una.
 >
@@ -2611,7 +2612,7 @@ Després de l'*Apagón*, el Ministeri vol controlar l'energia elèctrica que es 
 
 
 1. Dibuixa el diagrama EER en notació de Chen.
-2. Classifica la jerarquia de productors i la de centrals solars. Per què la primera és parcial?
+2. Classifica la jerarquia de productors (total o parcial, disjunta o solapada) i justifica-ho amb frases de l'enunciat. Modelaries el tipus de central solar com a atribut o com a subjerarquia? Per què?
 3. Identifica les dues entitats febles i escriu l'identificador complet de cadascuna. Per què el de la línia té tres components?
 4. Modela la compra de plutoni com a ternària i raona en quin element van la quantitat i la data.
 5. En quina relació ha d'anar la «quantitat d'energia subministrada per cada subestació»? Justifica-ho.
@@ -2622,7 +2623,8 @@ Després de l'*Apagón*, el Ministeri vol controlar l'energia elèctrica que es 
 {{% details title="Comprovació (usa-la en acabar el teu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] La jerarquia de `PRODUCTOR` és **parcial i disjunta** amb tres subclasses, i `SOLAR` s'especialitza al seu torn en fotovoltaica i termodinàmica.
+- [ ] La jerarquia de `PRODUCTOR` és **total i disjunta** amb quatre subclasses: `HIDROELÉCTRICA`, `SOLAR`, `NUCLEAR` i `TÉRMICA`.
+- [ ] El tipus de `SOLAR` és un atribut amb domini {fotovoltaica, termodinàmica}.
 - [ ] La compra de plutoni és una **ternària N:M:P** entre `NUCLEAR`, `SUMINISTRADOR` i `TRANSPORTISTA`.
 - [ ] L'entrega diària d'energia és **N:M** entre `PRODUCTOR` i `ESTACIÓN_PRIMARIA`.
 - [ ] `RED` és feble d'`ESTACIÓN_PRIMARIA` i `LÍNEA` és feble de `RED` (**cadena de febles**).
@@ -2638,6 +2640,7 @@ Després de l'*Apagón*, el Ministeri vol controlar l'energia elèctrica que es 
 
 > [!WARNING]
 > - Relacionar la compra de plutoni amb `PRODUCTOR`: només compren plutoni les centrals nuclears.
+> - Penjar de `PRODUCTOR` atributs propis d'una categoria (turbines, reactors, forns, carbó…): van en la seua subclasse.
 > - Substituir la ternària per tres binàries: es perd quin transportista va portar cada compra a cada central.
 > - Identificar una xarxa només pel seu número seqüencial: la xarxa 1 existeix en cada estació primària.
 > - Posar l'energia subministrada com a atribut de `ZONA_SERVICIO`: depén de la parella subestació-zona.
@@ -2647,7 +2650,7 @@ Després de l'*Apagón*, el Ministeri vol controlar l'energia elèctrica que es 
 
 #### Ampliació
 
-El Ministeri decideix guardar també les dades de les **centrals tèrmiques**: nombre de forns, volum de carbó consumit i volum d'emissió de gasos. Afig-les al model. Canvia la classificació de la jerarquia de productors si a partir d'ara tot productor ha de ser d'una de les quatre categories?
+El Ministeri dona d'alta **parcs eòlics** dels quals, de moment, només interessen les dades comunes de qualsevol productor. Com canvia la classificació de la jerarquia de productors? I si més endavant interessa guardar-ne el nombre d'aerogeneradors?
 
 {{< solucion id="ud02-043" title="Solució: diagrama EER en notació de Chen (intenta-ho abans d'obrir-la)" />}}
 
@@ -2755,9 +2758,9 @@ Any 2050: després d'una invasió zombi, els supervivents s'organitzen en grups 
 {{% details title="Comprovació (usa-la en acabar el teu diagrama)" %}}
 
 {{% comprobacion %}}
-- [ ] `TRABAJADOR` s'especialitza en `MANTENIDO` i `VOLUNTARIO` amb **cercle «d» amb línia doble: total i disjunta**.
+- [ ] `TRABAJADOR` s'especialitza en `MANTENIDO` i `VOLUNTARIO` amb **triangle amb arc i rètol (T,D): total i disjunta**.
 - [ ] `aportación_anual` és derivat (òval discontinu).
-- [ ] `TAREA` és feble de `GRUPO` (doble rectangle i rombe doble identificador).
+- [ ] `TAREA` és feble de `GRUPO` (doble rectangle i etiqueta ID en la relació identificadora).
 - [ ] *Es compon de* és una reflexiva 1:N sobre `TAREA`.
 {{% /comprobacion %}}
 
