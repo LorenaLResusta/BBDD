@@ -4,7 +4,7 @@
   Tipos de cerradura: choice, multi, match, order, number. El progreso se guarda en localStorage (si está disponible).
 */ -}}
 {{- $lang := .Page.Language.Lang -}}
-{{- $d := index hugo.Data.escape_ud02_ud03 $lang -}}
+{{- $d := index hugo.Data.escape_ud02_ud03 $lang | default hugo.Data.escape_ud02_ud03.es -}}
 {{- $id := printf "esc-%d" .Ordinal -}}
 <div class="esc" id="{{ $id }}" data-base="{{ "" | relLangURL }}" data-lang="{{ $lang }}"></div>
 <script type="application/json" id="{{ $id }}-data">{{ $d | jsonify | safeJS }}</script>

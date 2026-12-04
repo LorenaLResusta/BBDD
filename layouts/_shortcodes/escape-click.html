@@ -8,8 +8,9 @@
 */ -}}
 {{- $name := .Get "data" -}}
 {{- $lang := .Page.Language.Lang -}}
-{{- $d := index (index hugo.Data $name) $lang -}}
-{{- $ui := index hugo.Data.escape_ui $lang -}}
+{{- $all := index hugo.Data $name -}}
+{{- $d := index $all $lang | default (index $all "es") -}}
+{{- $ui := index hugo.Data.escape_ui $lang | default hugo.Data.escape_ui.es -}}
 {{- $id := printf "ec-%s-%d" $name .Ordinal -}}
 <div class="ec" id="{{ $id }}" data-base="{{ "" | relLangURL }}" data-key="bd-ec-{{ $name }}-{{ $lang }}"></div>
 <script type="application/json" id="{{ $id }}-data">{{ dict "d" $d "ui" $ui | jsonify | safeJS }}</script>

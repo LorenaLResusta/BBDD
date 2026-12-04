@@ -23,6 +23,23 @@ defaultContentLanguage = "es"
     locale = "ca-valencia"
     copyright = "Apunts del mòdul 0484 Bases de dades · Curs 2026/27"
 
+  [languages.en]
+    label = "English"
+    weight = 3
+    contentDir = "content.en"
+    title = "Databases · DAM / DAW"
+    locale = "en-gb"
+    copyright = "Notes for vocational module 0484 Databases · Academic year 2026/27"
+
+  [languages.ar]
+    label = "العربية"
+    weight = 4
+    contentDir = "content.ar"
+    title = "قواعد البيانات · DAM / DAW"
+    locale = "ar"
+    direction = "rtl"
+    copyright = "ملاحظات الوحدة المهنية 0484 قواعد البيانات · العام الدراسي 2026/27"
+
 [markup]
   [markup.goldmark.renderer]
     # Necesario para los bloques HTML de los shortcodes interactivos
@@ -78,6 +95,34 @@ defaultContentLanguage = "es"
     weight = 30
   [[languages.val.menus.after]]
     name = "Documentació de MongoDB"
+    url = "https://www.mongodb.com/docs/manual/"
+    weight = 40
+
+[languages.en.menus]
+  [[languages.en.menus.after]]
+    name = "RD 405/2023 (BOE, Spanish)"
+    url = "https://www.boe.es/buscar/act.php?id=BOE-A-2023-13221"
+    weight = 20
+  [[languages.en.menus.after]]
+    name = "Oracle 26ai documentation"
+    url = "https://docs.oracle.com/en/database/oracle/oracle-database/26/"
+    weight = 30
+  [[languages.en.menus.after]]
+    name = "MongoDB documentation"
+    url = "https://www.mongodb.com/docs/manual/"
+    weight = 40
+
+[languages.ar.menus]
+  [[languages.ar.menus.after]]
+    name = "المرسوم الملكي 405/2023 (BOE، بالإسبانية)"
+    url = "https://www.boe.es/buscar/act.php?id=BOE-A-2023-13221"
+    weight = 20
+  [[languages.ar.menus.after]]
+    name = "توثيق Oracle 26ai"
+    url = "https://docs.oracle.com/en/database/oracle/oracle-database/26/"
+    weight = 30
+  [[languages.ar.menus.after]]
+    name = "توثيق MongoDB"
     url = "https://www.mongodb.com/docs/manual/"
     weight = 40
 

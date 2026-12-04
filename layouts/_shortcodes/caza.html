@@ -5,8 +5,9 @@
 */ -}}
 {{- $name := .Get "data" -}}
 {{- $lang := .Page.Language.Lang -}}
-{{- $d := index (index hugo.Data $name) $lang -}}
-{{- $ui := index (index hugo.Data.juegos_ui $lang) "caza" -}}
+{{- $all := index hugo.Data $name -}}
+{{- $d := index $all $lang | default (index $all "es") -}}
+{{- $ui := index (index hugo.Data.juegos_ui $lang | default hugo.Data.juegos_ui.es) "caza" -}}
 {{- $id := printf "cz-%s-%d" $name .Ordinal -}}
 <div class="cz" id="{{ $id }}" data-base="{{ "" | relLangURL }}"></div>
 <script type="application/json" id="{{ $id }}-data">{{ dict "d" $d "ui" $ui | jsonify | safeJS }}</script>
