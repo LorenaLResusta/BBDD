@@ -1,0 +1,81 @@
+# Learning outcomes and assessment criteria (unofficial English translation)
+# Vocational module 0484. Databases (DAM and DAW)
+# Source: Royal Decree 405/2023 of 29 May (BOE-A-2023-13221). The official text is the Spanish one.
+RA1:
+  titulo: "Recognises the elements of databases, analysing their functions and assessing the usefulness of database management systems."
+  ce:
+    a: "The logical storage systems and their features have been analysed."
+    b: "The different types of database have been identified according to the data model used."
+    c: "The different types of database have been identified according to where the information is located."
+    d: "The usefulness of a database management system has been assessed."
+    e: "The function of each element of a database management system has been recognised."
+    f: "Database management systems have been classified."
+    g: "The usefulness of distributed databases has been recognised."
+    h: "Information fragmentation policies have been analysed."
+    i: "Current data protection legislation has been identified."
+    j: "The concepts of Big Data and business intelligence have been recognised."
+RA2:
+  titulo: "Creates databases, defining their structure and the features of their elements according to the relational model."
+  ce:
+    a: "The information storage format has been analysed."
+    b: "Tables and the relationships between them have been created."
+    c: "Suitable data types have been selected."
+    d: "Key fields have been defined in the tables."
+    e: "The constraints in the logical design have been implemented."
+    f: "Views have been created."
+    g: "Users have been created and granted privileges."
+    h: "Wizards, graphical tools and the data definition and control languages have been used."
+RA3:
+  titulo: "Queries the information stored in a database using wizards, graphical tools and the data manipulation language."
+  ce:
+    a: "The tools and statements for running queries have been identified."
+    b: "Simple queries on one table have been carried out."
+    c: "Queries on the content of several tables have been carried out using inner joins."
+    d: "Queries on the content of several tables have been carried out using outer joins."
+    e: "Summary queries have been carried out."
+    f: "Queries with subqueries have been carried out."
+    g: "Queries involving multiple selections have been carried out."
+    h: "Query optimisation criteria have been applied."
+RA4:
+  titulo: "Modifies the information stored in the database using wizards, graphical tools and the data manipulation language."
+  ce:
+    a: "The tools and statements for modifying database content have been identified."
+    b: "Data has been inserted, deleted and updated in tables."
+    c: "The information resulting from a query has been stored in a table."
+    d: "Statement scripts have been designed to carry out complex tasks."
+    e: "How transactions work has been recognised."
+    f: "The changes made by a transaction have been partially or fully undone."
+    g: "The effects of the different record locking policies have been identified."
+    h: "Measures have been taken to maintain the integrity and consistency of the information."
+RA5:
+  titulo: "Develops stored procedures, assessing and using the statements of the language built into the database management system."
+  ce:
+    a: "The various ways of automating tasks have been identified."
+    b: "The methods for running scripts have been recognised."
+    c: "The tools available for editing scripts have been identified."
+    d: "Scripts have been defined and used to automate tasks."
+    e: "The functions provided by the management system have been used."
+    f: "User procedures and functions have been defined."
+    g: "Flow control structures have been used."
+    h: "Events and triggers have been defined."
+    i: "Cursors have been used."
+    j: "Exceptions have been used."
+RA6:
+  titulo: "Designs normalised relational models by interpreting entity/relationship diagrams."
+  ce:
+    a: "Graphical tools have been used to represent the logical design."
+    b: "The tables of the logical design have been identified."
+    c: "The fields that form part of the tables of the logical design have been identified."
+    d: "The relationships between the tables of the logical design have been analysed."
+    e: "The key fields have been identified."
+    f: "Integrity rules have been applied."
+    g: "Normalisation rules have been applied."
+    h: "The constraints that cannot be expressed in the logical design have been analysed and documented."
+RA7:
+  titulo: "Manages the information stored in non-relational databases, assessing and using the features the management system provides."
+  ce:
+    a: "Non-relational databases have been characterised."
+    b: "The main types of non-relational database have been assessed."
+    c: "The elements used in these databases have been identified."
+    d: "Different ways of managing information have been identified according to the type of non-relational database."
+    e: "The tools of the management system have been used to manage the stored information."

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-192 -97 1035 714" width="1035" height="714" role="img" aria-labelledby="t d" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<title id="t">EduGest: programmes, modules, groups and students</title><desc id="d">PROGRAMME consists of MODULE and organises STUDENT_GROUP; STUDENT is in a group and enrols in MODULE (M:N with attributes)</desc>
+<rect x="-192" y="-97" width="1035" height="714" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<style>.hot{cursor:pointer}.hot:hover,.hot:focus,.hot.on{filter:drop-shadow(0 0 4px rgba(37,99,235,.95));outline:none}</style>
+<g stroke="#1f2937" stroke-width="1.4" fill="none"><line x1="661.0" y1="541.0" x2="679.4" y2="559.4"/><line x1="632.4" y1="541.0" x2="623.5" y2="565.4"/><line x1="619.0" y1="499.0" x2="600.6" y2="480.6"/><line x1="697.7" y1="499.0" x2="722.1" y2="490.1"/><line x1="10.1" y1="541.0" x2="20.8" y2="563.2"/><line x1="-21.0" y1="541.0" x2="-39.4" y2="559.4"/><line x1="-48.2" y1="502.4" x2="-72.7" y2="493.5"/><line x1="21.0" y1="499.0" x2="39.4" y2="480.6"/><line x1="697.7" y1="21.0" x2="722.1" y2="29.9"/><line x1="629.9" y1="-21.0" x2="619.2" y2="-43.2"/><line x1="661.0" y1="-21.0" x2="679.4" y2="-39.4"/><line x1="21.0" y1="21.0" x2="39.4" y2="39.4"/><line x1="-51.1" y1="18.6" x2="-75.5" y2="27.5"/><line x1="-25.7" y1="-21.0" x2="-41.8" y2="-34.2"/><line x1="7.6" y1="-21.0" x2="16.5" y2="-45.4"/><line x1="13.0" y1="273.0" x2="36.1" y2="296.1"/><line x1="-13.0" y1="273.0" x2="-36.1" y2="296.1"/><line x1="-21.0" y1="260.0" x2="-51.0" y2="260.0"/><line x1="-13.0" y1="247.0" x2="-36.1" y2="223.9"/><line x1="354.0" y1="520.0" x2="575.0" y2="520.0"/><line x1="286.0" y1="520.0" x2="48.2" y2="520.0"/><line x1="640.0" y1="294.0" x2="640.0" y2="499.0"/><line x1="640.0" y1="226.0" x2="640.0" y2="21.0"/><line x1="354.0" y1="0.0" x2="559.7" y2="0.0"/><line x1="286.0" y1="0.0" x2="51.1" y2="0.0"/><line x1="0.0" y1="226.0" x2="0.0" y2="21.0"/><line x1="0.0" y1="294.0" x2="0.0" y2="499.0"/></g>
+
+<rect x="575.0" y="499.0" width="130.1" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+<g class="hot" tabindex="0" data-tip="Surrogate identifier module_id: code 0484 is repeated in DAM and DAW. (code, programme) must be unique.">
+<rect x="-48.2" y="499.0" width="96.5" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+</g>
+
+<rect x="559.7" y="-21.0" width="160.5" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+
+<rect x="-51.1" y="-21.0" width="102.2" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+<g class="hot" tabindex="0" data-tip="1:N: a programme has many modules (SMR none yet: 0); each module belongs to exactly one programme (1,1).">
+<polygon points="354.0,520.0 320.0,499.0 320.0,541.0" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="286.0,520.0 320.0,499.0 320.0,541.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="354.0,520.0 320.0,499.0 286.0,520.0 320.0,541.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g class="hot" tabindex="0" data-tip="1:N: each group belongs to one programme; a programme may have no groups yet.">
+<polygon points="640.0,294.0 661.0,260.0 619.0,260.0" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="640.0,226.0 661.0,260.0 619.0,260.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="640.0,294.0 661.0,260.0 640.0,226.0 619.0,260.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g class="hot" tabindex="0" data-tip="1:N: a group has many students; a student is in at most one group (0,1), because newcomers do not have one yet.">
+<polygon points="354.0,0.0 320.0,-21.0 320.0,21.0" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="286.0,0.0 320.0,-21.0 320.0,21.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="354.0,0.0 320.0,-21.0 286.0,0.0 320.0,21.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g class="hot" tabindex="0" data-tip="M:N (black rhombus) with attributes: the mark depends on the student-module pair and on the academic year, which is part of what identifies each enrolment.">
+<polygon points="0.0,226.0 -21.0,260.0 21.0,260.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="0.0,294.0 -21.0,260.0 21.0,260.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="0.0,226.0 -21.0,260.0 0.0,294.0 21.0,260.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<ellipse cx="691.9" cy="571.9" rx="28.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="618.5" cy="579.2" rx="27.9" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="586.9" cy="466.9" rx="63.4" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="755.0" cy="478.1" rx="63.6" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="27.3" cy="576.7" rx="27.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="-52.7" cy="572.7" rx="42.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="-102.6" cy="482.7" rx="47.5" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="51.9" cy="468.1" rx="28.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="752.0" cy="40.8" rx="47.5" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="612.7" cy="-56.7" rx="27.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="692.8" cy="-52.8" rx="45.9" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="52.3" cy="52.3" rx="32.6" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="-108.0" cy="39.3" rx="60.4" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="-57.6" cy="-47.1" rx="41.6" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="21.5" cy="-59.2" rx="28.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="49.1" cy="309.1" rx="35.1" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="-48.5" cy="308.5" rx="27.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="-107.4" cy="260.0" rx="56.4" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="-49.4" cy="210.6" rx="42.4" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<g pointer-events="none">
+<rect x="528.7" y="511.0" width="36.5" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="547.0" y="524.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,1)</text>
+<rect x="57.3" y="511.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="76.2" y="524.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<rect x="621.8" y="462.0" width="36.5" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="640.0" y="475.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,1)</text>
+<rect x="621.1" y="40.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="640.0" y="53.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<rect x="513.5" y="-9.0" width="36.5" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="531.7" y="4.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,1)</text>
+<rect x="60.2" y="-9.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="79.1" y="4.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<rect x="-18.9" y="40.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="0.0" y="53.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<rect x="-18.9" y="462.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="0.0" y="475.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<text x="640.0" y="525.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">PROGRAMME</text>
+<text x="0.0" y="525.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">MODULE</text>
+<text x="640.0" y="5.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">STUDENT_GROUP</text>
+<text x="0.0" y="5.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">STUDENT</text>
+<text x="320.0" y="490.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">consists_of</text>
+<text x="705.7" y="264.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">organises</text>
+<text x="320.0" y="-29.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">is_in</text>
+<text x="52.8" y="264.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">enrols</text>
+<text x="691.9" y="575.9" font-size="12" text-anchor="middle" fill="#111111">name</text>
+<text x="618.5" y="583.2" font-size="12" text-anchor="middle" fill="#111111">hours</text>
+<text x="586.9" y="470.9" font-size="12" text-anchor="middle" fill="#111111">programme_level</text>
+<text x="755.0" y="482.1" font-size="12" text-anchor="middle" fill="#111111">programme_code</text>
+<line x1="702.4" y1="486.1" x2="807.7" y2="486.1" stroke="#111111" stroke-width="1.3"/>
+<text x="27.3" y="580.7" font-size="12" text-anchor="middle" fill="#111111">code</text>
+<text x="-52.7" y="576.7" font-size="12" text-anchor="middle" fill="#111111">module_id</text>
+<line x1="-83.6" y1="580.7" x2="-21.7" y2="580.7" stroke="#111111" stroke-width="1.3"/>
+<text x="-102.6" y="486.7" font-size="12" text-anchor="middle" fill="#111111">course_year</text>
+<text x="51.9" y="472.1" font-size="12" text-anchor="middle" fill="#111111">name</text>
+<text x="752.0" y="44.8" font-size="12" text-anchor="middle" fill="#111111">course_year</text>
+<text x="612.7" y="-52.7" font-size="12" text-anchor="middle" fill="#111111">shift</text>
+<text x="692.8" y="-48.8" font-size="12" text-anchor="middle" fill="#111111">group_code</text>
+<line x1="657.9" y1="-44.8" x2="727.7" y2="-44.8" stroke="#111111" stroke-width="1.3"/>
+<text x="52.3" y="56.3" font-size="12" text-anchor="middle" fill="#111111">id_card</text>
+<line x1="30.6" y1="60.3" x2="73.9" y2="60.3" stroke="#111111" stroke-width="1.8" stroke-dasharray="1.5 2.5"/>
+<text x="-108.0" y="43.3" font-size="12" text-anchor="middle" fill="#111111">student_number</text>
+<line x1="-157.4" y1="47.3" x2="-58.6" y2="47.3" stroke="#111111" stroke-width="1.3"/>
+<text x="-57.6" y="-43.1" font-size="12" text-anchor="middle" fill="#111111">birth_date</text>
+<text x="21.5" y="-55.2" font-size="12" text-anchor="middle" fill="#111111">name</text>
+<text x="49.1" y="313.1" font-size="12" text-anchor="middle" fill="#111111">attempt</text>
+<text x="-48.5" y="312.5" font-size="12" text-anchor="middle" fill="#111111">date</text>
+<text x="-107.4" y="264.0" font-size="12" text-anchor="middle" fill="#111111">academic_year</text>
+<text x="-49.4" y="214.6" font-size="12" text-anchor="middle" fill="#111111">final_mark</text>
+</g>
+</svg>
