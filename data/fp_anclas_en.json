@@ -1,0 +1,35 @@
+{
+ "ud01-introduccion/ud01-practicas/": {
+  "práctica-15--auditoría-de-protección-de-datos": "practical-15--data-protection-audit"
+ },
+ "ud01-introduccion/ud01-teoria/": {
+  "12-legislación-sobre-protección-de-datos": "12-data-protection-legislation"
+ },
+ "ud02-modelo-er/ud02-teoria/": {
+  "8-caso-guiado-el-modelo-er-de-edugest": "8-guided-case-the-edugest-er-model"
+ },
+ "ud04-normalizacion/ud04-teoria/": {
+  "1-por-qué-normalizar-las-anomalías": "1-why-normalise-anomalies",
+  "5-desnormalización-controlada": "5-controlled-denormalisation"
+ },
+ "ud05-ddl-dcl/ud05-teoria/": {
+  "10-control-de-datos-usuarios-privilegios-y-roles": "10-data-control-users-privileges-and-roles",
+  "5-restricciones-de-integridad": "5-integrity-constraints",
+  "8-índices": "8-indexes"
+ },
+ "ud06-consultas/ud06-teoria-avanzada/": {
+  "9-funciones-analíticas": "9-analytic-functions"
+ },
+ "ud07-dml-transacciones/ud07-teoria/": {
+  "6-transacciones-y-propiedades-acid": "6-transactions-and-acid-properties"
+ },
+ "ud08-plsql/ud08-teoria/": {
+  "10-procedimientos-almacenados": "10-stored-procedures",
+  "12-eventos-tareas-programadas": "12-eventos-tareas-programadas"
+ },
+ "ud09-nosql/ud09-teoria/": {
+  "1-qué-son-las-bases-de-datos-nosql": "1-what-nosql-databases-are",
+  "101-autenticación-el-problema-real": "101-authentication-the-real-problem",
+  "11-sql-frente-a-nosql-cómo-elegir": "11-sql-versus-nosql-how-to-choose"
+ }
+}
