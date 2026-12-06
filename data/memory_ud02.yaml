@@ -451,3 +451,229 @@ val:
         multi: false
         dashed: true
     explain: 'Es calcula a partir d''un altre atribut: el·lipse discontínua.'
+en:
+  title: Memory · Situations and design decisions
+  tag_a: Situation
+  tag_b: Model
+  intro: 'Match each **situation** from a specification with the **modelling decision** that goes with it. The diagrams on the «Model» cards use generic names (X, E, F, D, R…): you have to recognise the pattern, not the name.'
+  pairs:
+  - a:
+      text: Every vehicle in the fleet is a van or a lorry, and none is both.
+    b:
+      text: Hierarchy **(T, D)**
+      fig:
+        t: isa
+        top: X
+        subs:
+        - X1
+        - X2
+        label: (T, D)
+    explain: 'No vehicle is left out (total) and none is in two subtypes (disjoint): **(T, D)**.'
+  - a:
+      text: Some staff neither drive nor repair, and some mechanics also drive.
+    b:
+      text: Hierarchy **(P, S)**
+      fig:
+        t: isa
+        top: X
+        subs:
+        - X1
+        - X2
+        label: (P, S)
+    explain: 'There are instances outside the subtypes (partial) and someone is in two (overlapping): **(P, S)**.'
+  - a:
+      text: Every member is a student, a teacher or both at the same time.
+    b:
+      text: Hierarchy **(T, S)**
+      fig:
+        t: isa
+        top: X
+        subs:
+        - X1
+        - X2
+        label: (T, S)
+    explain: 'Everyone is in some subtype (total) and you can be in both (overlapping): **(T, S)**.'
+  - a:
+      text: Some accommodation is neither a hotel nor a campsite, and none can be both.
+    b:
+      text: Hierarchy **(P, D)**
+      fig:
+        t: isa
+        top: X
+        subs:
+        - X1
+        - X2
+        label: (P, D)
+    explain: 'There may be instances with no subtype (partial) and never in two (disjoint): **(P, D)**.'
+  - a:
+      text: A teacher teaches subjects or supervises work placements, but never does both.
+    b:
+      text: '**Exclusivity** constraint'
+      fig:
+        t: arc
+        e: E
+        r1: R1
+        r2: R2
+        label: Exclusivity
+    explain: 'The same instance takes part in one relationship **or** the other, never in both: **exclusivity**.'
+  - a:
+      text: A teacher can teach and assess subjects, but cannot assess a subject they teach themselves.
+    b:
+      text: '**Exclusion** constraint'
+      fig:
+        t: arc
+        e: E
+        r1: R1
+        r2: R2
+        label: Exclusion
+    explain: 'The ban is on the **same pair** (teacher, subject): **exclusion**.'
+  - a:
+      text: Only someone who has taken part in a project can coordinate projects.
+    b:
+      text: '**Inclusiveness** constraint'
+      fig:
+        t: arc
+        e: E
+        r1: R1
+        r2: R2
+        label: Inclusiveness
+    explain: 'To take part in one relationship, the instance must take part in the other (with any partner): **inclusiveness**.'
+  - a:
+      text: Only someone who takes part in a project can coordinate that same project.
+    b:
+      text: '**Inclusion** constraint'
+      fig:
+        t: arc
+        e: E
+        r1: R1
+        r2: R2
+        label: Inclusion
+    explain: 'The pair (person, project) in COORDINATES must also be in TAKES_PART: **inclusion**.'
+  - a:
+      text: Rooms are numbered from 1 within each hotel.
+    b:
+      text: Weak entity **by identification**
+      fig:
+        t: weak
+        a: F
+        r: R
+        b: D
+        id: true
+        ca: (1,1)
+        cb: (0,n)
+        note: ID
+    explain: 'The number only identifies **within** the hotel: the key of the weak entity includes that of the strong one. Double rectangle and double diamond.'
+  - a:
+      text: Each invoice has a unique number, but it cannot exist without its customer.
+    b:
+      text: Weak entity **by existence**
+      fig:
+        t: weak
+        a: F
+        r: R
+        b: D
+        id: false
+        ca: (1,1)
+        cb: (0,n)
+        note: E
+    explain: 'It has its own identifier, but depends on the customer to exist: weak **by existence**.'
+  - a:
+      text: In each exam, a student sits in a single classroom; a classroom holds many students, and a student uses the same classroom in many exams.
+    b:
+      text: Ternary **1:N:N**, with CLASSROOM on the 1 side
+      fig:
+        t: tern
+        a: STUDENT
+        b: EXAM
+        c: CLASSROOM
+        r: R
+        ca: N
+        cb: N
+        cc: '1'
+    explain: Given (student, exam) there is **one** classroom; the other two questions give **many**.
+  - a:
+      text: Each student sits each exam in a single classroom, and in a given classroom each student only sits one exam.
+    b:
+      text: Ternary **1:1:N**, with STUDENT on the N side
+      fig:
+        t: tern
+        a: STUDENT
+        b: EXAM
+        c: CLASSROOM
+        r: R
+        ca: N
+        cb: '1'
+        cc: '1'
+    explain: Given (student, exam) there is one classroom; given (student, classroom), one exam; given (exam, classroom), many students.
+  - a:
+      text: A student can resit an exam in different classrooms, and many exams for many students take place in a classroom.
+    b:
+      text: Ternary **N:N:N**
+      fig:
+        t: tern
+        a: STUDENT
+        b: EXAM
+        c: CLASSROOM
+        r: R
+        ca: N
+        cb: N
+        cc: N
+    explain: 'No fixed pair limits the third entity: **N:N:N**.'
+  - a:
+      text: Each employee has one boss at most, who is also an employee.
+    b:
+      text: Reflexive **1:N** with roles
+      fig:
+        t: refl
+        a: EMPLOYEE
+        r: R
+        ca: (0,1)
+        cb: (0,n)
+        roles: boss / subordinate
+    explain: 'A single entity related to itself; each one has one boss at most: **1:N**.'
+  - a:
+      text: An employee can mentor several colleagues and have several mentors.
+    b:
+      text: Reflexive **N:M** with roles
+      fig:
+        t: refl
+        a: EMPLOYEE
+        r: R
+        ca: (0,n)
+        cb: (0,n)
+        roles: mentor / mentee
+    explain: 'Both questions give «many»: reflexive **N:M**.'
+  - a:
+      text: A person can have several phone numbers.
+    b:
+      text: '**Multivalued** attribute'
+      fig:
+        t: mv
+        e: E
+        attr: x
+    explain: 'Several values for the same instance: double ellipse.'
+  - a:
+      text: The address is stored split into street, number and postcode.
+    b:
+      text: '**Composite** attribute'
+      fig:
+        t: mv
+        e: E
+        attr: x
+        multi: false
+        parts:
+        - x1
+        - x2
+        - x3
+    explain: An attribute made up of parts that each have their own meaning.
+  - a:
+      text: The age is calculated from the date of birth.
+    b:
+      text: '**Derived** attribute'
+      fig:
+        t: mv
+        e: E
+        attr: x
+        multi: false
+        dashed: true
+    explain: 'It is calculated from another attribute: dashed ellipse.'

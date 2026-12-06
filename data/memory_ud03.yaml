@@ -557,3 +557,282 @@ val:
         - EMPLEAT({id_emp}, …, tipo, carne, especialidad)
         - '[tipus: NULL, C o M · la resta admet nuls]'
     explain: '(P, D): una **única taula** amb columna discriminant i atributs dels subtipus que admeten nuls.'
+en:
+  title: Memory · From the diagram to the tables
+  tag_a: E/R diagram
+  tag_b: Schema
+  intro: 'Match each **diagram fragment** with the **relational schema** you get when you map it. Many cards use the same entities and only the cardinalities change: read them carefully. In the schemas, the PK is underlined and FKs have an arrow towards the table they point to.'
+  pairs:
+  - a:
+      fig:
+        t: rel
+        a: EMPLOYEE
+        r: WORKS_IN
+        b: DEPARTMENT
+        ca: (0,n)
+        cb: (1,1)
+    b:
+      fig:
+        t: tables
+        rows:
+        - EMPLOYEE({emp_id}, …, dept_id →DEPARTMENT)
+        - '[NN: dept_id]'
+    explain: '1:N with minimum 1 on the N side: the FK goes in EMPLOYEE and is **mandatory (NN)**.'
+  - a:
+      fig:
+        t: rel
+        a: EMPLOYEE
+        r: WORKS_IN
+        b: DEPARTMENT
+        ca: (0,n)
+        cb: (0,1)
+    b:
+      fig:
+        t: tables
+        rows:
+        - EMPLOYEE({emp_id}, …, dept_id →DEPARTMENT)
+        - '[dept_id allows nulls]'
+    explain: '1:N with minimum 0: the FK goes in EMPLOYEE and **allows nulls**.'
+  - a:
+      fig:
+        t: rel
+        a: EMPLOYEE
+        r: WORKS_IN
+        b: DEPARTMENT
+        ca: (1,n)
+        cb: (1,1)
+    b:
+      fig:
+        t: tables
+        rows:
+        - EMPLOYEE({emp_id}, …, dept_id →DEPARTMENT)
+        - '[NN: dept_id · «every department has some employee» cannot be expressed]'
+    explain: 'Like the previous one, but the (1,n) next to EMPLOYEE says that every department has some employee: that **is lost** in the mapping.'
+  - a:
+      fig:
+        t: rel
+        a: EMPLOYEE
+        r: WORKS_IN
+        b: DEPARTMENT
+        ca: (0,n)
+        cb: (0,n)
+    b:
+      fig:
+        t: tables
+        rows:
+        - WORKS_IN({emp_id} →EMPLOYEE, {dept_id} →DEPARTMENT)
+    explain: 'N:M: **new table** with a PK made up of both keys.'
+  - a:
+      fig:
+        t: rel
+        a: EMPLOYEE
+        r: MANAGES
+        b: DEPARTMENT
+        ca: (1,1)
+        cb: (0,1)
+    b:
+      fig:
+        t: tables
+        rows:
+        - DEPARTMENT({dept_id}, …, manager_id →EMPLOYEE)
+        - '[UQ + NN: manager_id]'
+    explain: '1:1 (1,1)–(0,1): the FK goes in DEPARTMENT (the side that always has a manager) with **UQ and NN**.'
+  - a:
+      fig:
+        t: rel
+        a: EMPLOYEE
+        r: MANAGES
+        b: DEPARTMENT
+        ca: (0,1)
+        cb: (0,1)
+    b:
+      fig:
+        t: tables
+        rows:
+        - DEPARTMENT({dept_id}, …, manager_id →EMPLOYEE)
+        - '[UQ: manager_id · allows nulls]'
+    explain: '1:1 (0,1)–(0,1): FK on one of the two sides with **UQ**, and it allows nulls.'
+  - a:
+      fig:
+        t: refl
+        a: EMPLOYEE
+        r: SUPERVISES
+        ca: (0,1)
+        cb: (0,n)
+        roles: boss / subordinate
+    b:
+      fig:
+        t: tables
+        rows:
+        - EMPLOYEE({emp_id}, …, boss_id →EMPLOYEE)
+    explain: 'Reflexive 1:N: an **FK pointing to the same table**.'
+  - a:
+      fig:
+        t: refl
+        a: EMPLOYEE
+        r: MENTORS
+        ca: (0,n)
+        cb: (0,n)
+        roles: mentor / mentee
+    b:
+      fig:
+        t: tables
+        rows:
+        - MENTORS({mentor_id} →EMPLOYEE, {mentee_id} →EMPLOYEE)
+    explain: 'Reflexive N:M: **new table** with two FKs to the same table, one per role.'
+  - a:
+      fig:
+        t: tern
+        a: STUDENT
+        b: EXAM
+        c: CLASSROOM
+        r: R
+        ca: N
+        cb: N
+        cc: '1'
+    b:
+      fig:
+        t: tables
+        rows:
+        - R({student_id} →STUDENT, {exam_id} →EXAM, room_id →CLASSROOM)
+    explain: 'Ternary 1:N:N: the PK is made of the keys of the two **N** sides; the key of the 1 side is just another attribute.'
+  - a:
+      fig:
+        t: tern
+        a: STUDENT
+        b: EXAM
+        c: CLASSROOM
+        r: R
+        ca: N
+        cb: N
+        cc: N
+    b:
+      fig:
+        t: tables
+        rows:
+        - R({student_id} →STUDENT, {exam_id} →EXAM, {room_id} →CLASSROOM)
+    explain: 'Ternary N:N:N: the PK is made of the **three** keys.'
+  - a:
+      fig:
+        t: tern
+        a: STUDENT
+        b: EXAM
+        c: CLASSROOM
+        r: R
+        ca: N
+        cb: '1'
+        cc: '1'
+    b:
+      fig:
+        t: tables
+        rows:
+        - R({student_id} →STUDENT, {exam_id} →EXAM, room_id →CLASSROOM)
+        - '[UQ: (student_id, room_id)]'
+    explain: 'Ternary 1:1:N: PK (student, exam) and **UQ** (student, classroom), because each pair that includes the N side determines the third.'
+  - a:
+      fig:
+        t: weak
+        a: BUILDING
+        r: R
+        b: CLASSROOM
+        id: true
+        ca: (1,1)
+        cb: (0,n)
+        note: ID
+    b:
+      fig:
+        t: tables
+        rows:
+        - CLASSROOM({building_code} →BUILDING, {room_number}, …)
+    explain: 'Weak by identification: the PK of CLASSROOM **includes** the key of BUILDING.'
+  - a:
+      fig:
+        t: weak
+        a: CUSTOMER
+        r: R
+        b: INVOICE
+        id: false
+        ca: (1,1)
+        cb: (0,n)
+        note: E
+    b:
+      fig:
+        t: tables
+        rows:
+        - INVOICE({invoice_number}, …, id_card →CUSTOMER)
+        - '[NN: id_card · ON DELETE CASCADE]'
+    explain: 'Weak by existence: its own PK and a **mandatory** FK, usually with cascade delete.'
+  - a:
+      fig:
+        t: mv
+        e: PERSON
+        attr: phones
+    b:
+      fig:
+        t: tables
+        rows:
+        - PHONES({id_card} →PERSON, {phone})
+    explain: 'Multivalued: **new table** with the entity''s key and the value.'
+  - a:
+      fig:
+        t: mv
+        e: PERSON
+        attr: address
+        multi: false
+        parts:
+        - street
+        - street_no
+        - postcode
+    b:
+      fig:
+        t: tables
+        rows:
+        - PERSON({id_card}, street, street_no, postcode, …)
+    explain: 'Composite: it is replaced by its **components**.'
+  - a:
+      fig:
+        t: isa
+        top: VEHICLE
+        subs:
+        - CAR
+        - MOTORBIKE
+        label: (T, D)
+    b:
+      fig:
+        t: tables
+        rows:
+        - CAR({reg_number}, …)
+        - MOTORBIKE({reg_number}, …)
+        - '[no table for the supertype]'
+    explain: '(T, D): **one table per subtype** is enough, because there are no instances without a subtype or in two subtypes.'
+  - a:
+      fig:
+        t: isa
+        top: PERSON
+        subs:
+        - TEACHER
+        - STUDENT
+        label: (P, S)
+    b:
+      fig:
+        t: tables
+        rows:
+        - PERSON({id_card}, …)
+        - TEACHER({id_card} →PERSON, …)
+        - STUDENT({id_card} →PERSON, …)
+    explain: '(P, S): **supertype and subtypes** with the same PK, which in the subtypes is also an FK.'
+  - a:
+      fig:
+        t: isa
+        top: EMPLOYEE
+        subs:
+        - DRIVER
+        - MECHANIC
+        label: (P, D)
+    b:
+      fig:
+        t: tables
+        rows:
+        - EMPLOYEE({emp_id}, …, emp_type, licence, specialism)
+        - '[emp_type: NULL, D or M · the rest allow nulls]'
+    explain: '(P, D): a **single table** with a discriminator column and subtype attributes that allow nulls.'

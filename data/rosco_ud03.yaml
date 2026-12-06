@@ -291,3 +291,154 @@ val:
     - VNN
     ref: 3.2 Restriccions semàntiques
     ref_url: /ud03-modelo-relacional/ud03-teoria/#32-restriccions-semàntiques-o-dusuari-pk-uk-obligatorietat-regles-de-fila
+en:
+  title: UD03 word wheel · Relational model
+  intro: Keys, integrity and mapping in one round.
+  time: 140
+  letters:
+  - l: A
+    mode: empieza
+    clue: '___ key: candidate key that has not been chosen as the primary key. It is marked with UQ.'
+    answers:
+    - alternative
+    - alternate
+    ref: 2.2 Alternative keys
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#22-alternative-keys
+  - l: B
+    mode: empieza
+    clue: '___ relationship: one between two entities; if it is N:M, it becomes a new table whose PK combines both keys.'
+    answers:
+    - binary
+    ref: 4.5 Mapping N:M relationships
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - l: C
+    mode: empieza
+    clue: Policy by which, when the parent row is deleted, its child rows are also deleted automatically.
+    answers:
+    - cascade
+    ref: 3.3 Deletion policies
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#33-referential-integrity-and-deletionupdate-policies
+  - l: D
+    mode: empieza
+    clue: Set of valid values that an attribute can take.
+    answers:
+    - domain
+    ref: 1.2 Domains
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#12-attributes-domains-degree-and-cardinality
+  - l: E
+    mode: empieza
+    clue: 'Strong ___: when mapped, it becomes a table with its attributes, and its identifier becomes the PK.'
+    answers:
+    - entity
+    ref: 4.1 Mapping strong entities
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#41-mapping-strong-entities
+  - l: F
+    mode: empieza
+    clue: '___ key: attribute or set of attributes that references the primary key of another table.'
+    answers:
+    - foreign
+    ref: 2.3 Foreign key
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#23-foreign-key-fk
+  - l: G
+    mode: empieza
+    clue: When mapping a ___ hierarchy you can create a table for the supertype and one per subtype, only the subtype tables, or a single table.
+    answers:
+    - generalisation
+    - generalization
+    ref: 4.9 Mapping hierarchies
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - l: H
+    mode: contiene
+    clue: '___ row: the one that contains the foreign key pointing to another row.'
+    answers:
+    - child
+    ref: 3.3 Referential integrity
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#33-referential-integrity-and-deletionupdate-policies
+  - l: I
+    mode: empieza
+    clue: 'Referential ___: every foreign key must match an existing key or be null.'
+    answers:
+    - integrity
+    ref: 3.3 Referential integrity
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#33-referential-integrity-and-deletionupdate-policies
+  - l: J
+    mode: empieza
+    clue: '___ table: new table created to map an N:M relationship, whose PK combines the foreign keys to both entities.'
+    answers:
+    - junction
+    - join
+    ref: 4.5 Mapping N:M relationships
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - l: L
+    mode: contiene
+    clue: Number of tuples (rows) in a relation at a given moment.
+    answers:
+    - cardinality
+    ref: 1.2 Degree and cardinality
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#12-attributes-domains-degree-and-cardinality
+  - l: M
+    mode: empieza
+    clue: Type of attribute that generates a new table when it is mapped.
+    answers:
+    - multivalued
+    - multi-valued
+    ref: 4.3 Multivalued attributes
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#43-mapping-composite-and-multivalued-attributes
+  - l: N
+    mode: empieza
+    clue: 'Set ___: policy that empties the foreign key of the child rows when the parent row is deleted.'
+    answers:
+    - 'null'
+    - nulls
+    ref: 3.3 Deletion policies
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#33-referential-integrity-and-deletionupdate-policies
+  - l: O
+    mode: contiene
+    clue: Surname of the IBM researcher who proposed the relational model in 1970.
+    answers:
+    - Codd
+    ref: 1. Fundamental concepts
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#1-fundamental-concepts-of-the-relational-model
+  - l: P
+    mode: empieza
+    clue: '___ key: candidate key chosen to identify the tuples of a relation.'
+    answers:
+    - primary
+    ref: 2.1 Primary key
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#21-candidate-key-and-primary-key-pk
+  - l: R
+    mode: empieza
+    clue: Formal name given to a table in the relational model.
+    answers:
+    - relation
+    ref: 1.1 Relation
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#11-definition-of-a-relation-table
+  - l: S
+    mode: empieza
+    clue: Set of attributes that identifies the tuples, even if it is not minimal.
+    answers:
+    - superkey
+    - super key
+    ref: 2.1 Keys
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#21-candidate-key-and-primary-key-pk
+  - l: T
+    mode: empieza
+    clue: Each of the rows of a relation.
+    answers:
+    - tuple
+    ref: 1.3 Tuples
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#13-tuples-rows-and-the-semantics-of-null-values-null
+  - l: U
+    mode: empieza
+    clue: Inherent constraint by which a relation cannot contain two identical tuples.
+    answers:
+    - uniqueness
+    ref: 3.1 Inherent constraints
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#31-constraints-inherent-to-the-model
+  - l: V
+    mode: empieza
+    clue: NULL is not a ___ but a marker of its absence (unknown or not applicable); that is why it cannot be compared with =.
+    answers:
+    - value
+    ref: 1.3 Null values
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#13-tuples-rows-and-the-semantics-of-null-values-null

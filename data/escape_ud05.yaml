@@ -737,3 +737,371 @@ val:
     text:
       - "Es fa de dia sobre el recinte i la base de dades del Brisa Fest ja està creada, amb les seues restriccions i els permisos ben repartits."
       - "En la UD06 començaràs a traure'n informació amb `SELECT`."
+en:
+  title: "Backstage: let the festival begin"
+  sub: "Escape room · UD05 DDL and DCL in Oracle"
+  target_min: 40
+  intro:
+    - "**Brisa Fest** opens tomorrow and you are the person building its Oracle database: artists, stages, concerts and tickets. At two in the morning the fire-suppression system goes off, the venue doors lock and the test database is left half-built."
+    - "To get out you will have to cross the **production storeroom**, the **main stage** and the **box office**. Each door opens with what you know about `CREATE TABLE`, constraints, `ALTER`, users and privileges."
+  rooms:
+    - id: almacen
+      scene: ud05-almacen
+      name: "Production storeroom"
+      story: "Boxes, cables and a **four-digit** keypad on the staff door. Next to the keypad, four stickers mark the order: 🧳 📦 💻 📋."
+      hotspots:
+        - id: flightcase
+          kind: puzzle
+          type: match
+          icon: "🧳"
+          name: "Flight case of data types"
+          story: "Inside the flight case are the cards for the columns still to be created. Each card says what will be stored in it."
+          prompt: "Which Oracle data type is the best fit for each column?"
+          items:
+            - "`capacity`: whole number of people, up to 50,000"
+            - "`postcode`: '03690' (the leading zero must be kept)"
+            - "`photo`: picture of the artist"
+            - "`price`: amount in euros with cents, up to 9,999.99"
+            - "`biography`: text that may run to several pages"
+            - "`concert_date`: day and time of the concert"
+          choices: ["VARCHAR2(5)", "NUMBER(6,2)", "DATE", "CLOB", "BLOB", "NUMBER(6)"]
+          answer: [5, 0, 4, 1, 3, 2]
+          hints:
+            - "A postcode is not used for calculations, and as a number it would lose the leading 0."
+            - "In Oracle, `DATE` also stores the time. For money: `NUMBER(p,s)` with two decimal places."
+            - "`CLOB` is long text and `BLOB` is binary data (images, PDFs…)."
+          explain: "A postcode is **text** (`VARCHAR2(5)`): you never do arithmetic with it and it keeps the 0. Money goes in `NUMBER(6,2)`, whole numbers in `NUMBER(6)`, day and time in `DATE`, long text in `CLOB` and the image in `BLOB`."
+          ref: "3.1 Main Oracle data types"
+          ref_url: "/ud05-ddl-dcl/ud05-teoria/"
+          reward: { icon: "🧳", text: "🧳 = **6** (the six columns)" }
+        - id: palet
+          kind: puzzle
+          type: number
+          icon: "📦"
+          name: "Pallet of boxes"
+          story: "The boxes on the pallet show the data type of the `price` column and a list of values the box-office team tried to insert."
+          img: ud05-number
+          list:
+            - "`45.5`"
+            - "`999.99`"
+            - "`1000`"
+            - "`12.345`"
+            - "`123456`"
+            - "`-999.99`"
+          prompt: "How many of those six inserts into `price NUMBER(5,2)` raise an **error**?"
+          answer: 2
+          hints:
+            - "`NUMBER(5,2)`: 5 digits in total, 2 of them decimals. How many digits are left for the integer part?"
+            - "If there are too many decimals, Oracle **rounds**; if there are too many integer digits, it raises ORA-01438."
+          explain: "There is room for at most **3 integer digits** (up to 999.99). `12.345` is rounded to 12.35 and stored; `1000` and `123456` need more than 3 integer digits and raise **ORA-01438**. That makes **2** errors."
+          ref: "3.2 Precision and scale of NUMBER"
+          ref_url: "/ud05-ddl-dcl/ud05-teoria/"
+          reward: { icon: "📦", text: "📦 = **2**" }
+        - id: portatil
+          kind: puzzle
+          type: order
+          icon: "💻"
+          name: "Laptop on a flight case"
+          story: "The creation script has been shuffled. This is the table diagram: the arrows go from each foreign key to the table it references."
+          img: ud05-festival
+          prompt: "In what order must the `CREATE TABLE` statements run so that none of them fails?"
+          items:
+            - "`CREATE TABLE festival (...)`"
+            - "`CREATE TABLE stage (...)`"
+            - "`CREATE TABLE concert (...)`"
+            - "`CREATE TABLE ticket (...)`"
+          hints:
+            - "A foreign key can only be declared if the table it points to **already exists**."
+            - "Start with the table that has no foreign key."
+          explain: "Parent tables first: FESTIVAL, then STAGE (points to FESTIVAL), CONCERT (points to STAGE) and finally TICKET. To drop them, follow the **reverse** order (or use `DROP TABLE ... CASCADE CONSTRAINTS`)."
+          ref: "5.3 Foreign keys"
+          ref_url: "/ud05-ddl-dcl/ud05-teoria/"
+          reward: { icon: "💻", text: "💻 = **4** (the four tables, in order)" }
+        - id: pizarra
+          kind: puzzle
+          type: number
+          icon: "📋"
+          name: "Whiteboard with the script"
+          story: "On the whiteboard is the statement that created the ARTIST table… and that Oracle rejected."
+          pre: |
+            CREATE TABLE artist (
+              artist_id    NUMBER(6)      PRIMARY KEY,
+              name         VARCHAR2       NOT NULL,
+              country      VARCHAR2(40)   DEFAULT 'España',
+              fee          NUMBER(8,2)    CHECK (fee > 0)
+              genre        VARCHAR2(20),
+              CONSTRAINT uq_artist_name UNIQUE (name),
+            );
+          prompt: "How many **syntax errors** does the statement contain?"
+          answer: 3
+          hints:
+            - "Check the data types: is any of them missing something compulsory?"
+            - "Column and constraint definitions are separated by commas… not one too many, not one too few."
+          explain: "There are **3**: `VARCHAR2` needs a length (`VARCHAR2(80)`), the comma at the end of the `fee` line is missing, and there is an extra comma before the closing parenthesis. `DEFAULT 'España'` and the inline `CHECK` are correct."
+          ref: "4.2 Example, element by element"
+          ref_url: "/ud05-ddl-dcl/ud05-teoria/"
+          reward: { icon: "📋", text: "📋 = **3**" }
+        - id: carretilla
+          kind: decoy
+          icon: "🚜"
+          name: "Forklift"
+          text: "No ignition key, and a sign: «Licensed staff only». Your licence is for Oracle, not for forklifts."
+        - id: puerta
+          kind: door
+          icon: "🚪"
+          name: "Staff door"
+          story: "A four-digit keypad. The stickers mark the order."
+          lock: { type: digits, code: "6243", order: "🧳 📦 💻 📋" }
+          hints:
+            - "Each challenge in this room gave you a number: it is in your backpack."
+          explain: "6 · 2 · 4 · 3. The staff door opens."
+    - id: escenario
+      scene: ud05-escenario
+      name: "Main stage"
+      story: "The stage is dark apart from the test lights. The *backstage* door has a **five-letter padlock** and, on a strip of gaffer tape, the order: 🎤 🥁 🔊 📜 🎛️."
+      hotspots:
+        - id: microfono
+          kind: puzzle
+          type: match
+          icon: "🎤"
+          name: "Microphone"
+          story: "Stuck to the mic stand are five rules that the organisers want **the database** to enforce."
+          prompt: "Which constraint declares each rule?"
+          items:
+            - "No two artists can have the same stage name."
+            - "Each ticket is identified by its code."
+            - "Every concert must have a date."
+            - "The price of a ticket must be greater than 0."
+            - "The stage of a concert must exist in STAGE."
+          choices: ["PRIMARY KEY", "UNIQUE", "NOT NULL", "CHECK", "FOREIGN KEY"]
+          answer: [1, 0, 2, 3, 4]
+          hints:
+            - "Identify → primary key. Must not repeat, without being the key → `UNIQUE`."
+            - "A condition each row meets on its own → `CHECK`. The value must exist in another table → foreign key."
+          explain: "Stage name → **UNIQUE** (alternate key), code → **PRIMARY KEY**, compulsory date → **NOT NULL**, price > 0 → **CHECK** and existing stage → **FOREIGN KEY**."
+          ref: "5.1 Summary of constraints"
+          ref_url: "/ud05-ddl-dcl/ud05-teoria/"
+          reward: { icon: "🎤", text: "🎤 = **C**" }
+        - id: bateria
+          kind: puzzle
+          type: choice
+          icon: "🥁"
+          name: "Drum kit"
+          story: "Stuck on the bass drum is the definition of a STAGE column:"
+          pre: |
+            capacity NUMBER(6)
+                     CONSTRAINT ck_stage_capacity CHECK (capacity BETWEEN 100 AND 50000)
+          prompt: "A stage is inserted with `capacity` set to `NULL`. What happens?"
+          options:
+            - "The `CHECK` rejects it, because `NULL` is not between 100 and 50,000"
+            - "It is accepted: the condition is unknown and `CHECK` only rejects what is false"
+            - "It is accepted, but Oracle stores 100, the `CHECK` minimum"
+            - "It raises an error because a `NUMBER` column does not allow `NULL`"
+          answer: 1
+          hints:
+            - "What does `NULL BETWEEN 100 AND 50000` return: true, false or unknown?"
+            - "A `CHECK` requires the condition **not to be false**."
+          explain: "With `NULL` the condition is **unknown** and the `CHECK` lets it through. If the capacity is compulsory, you must add `NOT NULL`."
+          ref: "5.4 CHECK constraints"
+          ref_url: "/ud05-ddl-dcl/ud05-teoria/"
+          reward: { icon: "🥁", text: "🥁 = **H**" }
+        - id: altavoces
+          kind: puzzle
+          type: choice
+          icon: "🔊"
+          name: "Speaker stacks"
+          story: "Behind a speaker is a half-written foreign key. The organisers want that, if a concert is cancelled and deleted, **its tickets disappear with it**."
+          img: ud05-fk
+          pre: |
+            CONSTRAINT fk_ticket_concert FOREIGN KEY (concert_id)
+                REFERENCES concert (concert_id)
+                ______________
+          prompt: "What completes the statement in Oracle?"
+          options: ["`ON DELETE CASCADE`", "`ON UPDATE CASCADE`", "`ON DELETE SET DEFAULT`", "`CASCADE CONSTRAINTS`"]
+          answer: 0
+          hints:
+            - "We want to delete the child rows when the parent row is deleted."
+            - "Oracle has neither `ON UPDATE` nor `SET DEFAULT`, and `CASCADE CONSTRAINTS` belongs to a different statement."
+          explain: "`ON DELETE CASCADE` deletes the tickets when their concert is deleted. Oracle only offers `ON DELETE CASCADE`, `ON DELETE SET NULL` or, if you write nothing, rejecting the deletion. `CASCADE CONSTRAINTS` is an option of `DROP TABLE`."
+          ref: "5.3 Foreign keys"
+          ref_url: "/ud05-ddl-dcl/ud05-teoria/"
+          reward: { icon: "🔊", text: "🔊 = **E**" }
+        - id: setlist
+          kind: puzzle
+          type: match
+          icon: "📜"
+          name: "Setlist on the floor"
+          story: "Instead of songs, the setlist lists last-minute changes to the tables."
+          prompt: "Which form of `ALTER TABLE` does each change need?"
+          items:
+            - "Rename the column `year_no` to `edition`"
+            - "Add the column `email` to ARTIST"
+            - "Remove the constraint `ck_stage_capacity`"
+            - "Widen `name` from `VARCHAR2(60)` to `VARCHAR2(100)`"
+          choices: ["ALTER TABLE … ADD (…)", "ALTER TABLE … MODIFY (…)", "ALTER TABLE … DROP CONSTRAINT …", "ALTER TABLE … RENAME COLUMN … TO …"]
+          answer: [3, 0, 2, 1]
+          hints:
+            - "`ADD` creates something new and `MODIFY` changes the type or size of an existing column."
+            - "Constraints are removed by their **name**: that is why you should always give them one."
+          explain: "Rename → `RENAME COLUMN … TO`, add → `ADD`, remove a constraint → `DROP CONSTRAINT` (with its name) and widen a column → `MODIFY`."
+          ref: "6.1 ALTER TABLE"
+          ref_url: "/ud05-ddl-dcl/ud05-teoria/"
+          reward: { icon: "📜", text: "📜 = **C**" }
+        - id: mesa
+          kind: puzzle
+          type: choice
+          icon: "🎛️"
+          name: "Mixing desk"
+          story: "On the mixing desk screen, a note from the technician: «We need to **empty** the `ticket_test` table (two million test rows). The table is still in use, so its **structure must be kept**. We don't need to be able to undo it and it has to be **fast**»."
+          prompt: "Which statement would you use?"
+          options: ["`DELETE FROM ticket_test;`", "`TRUNCATE TABLE ticket_test;`", "`DROP TABLE ticket_test;`", "`DROP TABLE ticket_test PURGE;`"]
+          answer: 1
+          hints:
+            - "`DROP` removes the structure as well."
+            - "`DELETE` is DML: it can be undone, but it is slow with millions of rows."
+          explain: "`TRUNCATE TABLE` empties the table in one go and keeps its structure, but it **cannot be undone** (it is DDL). `DELETE` is slower and does allow `ROLLBACK`; `DROP` removes the table."
+          ref: "6.2 DROP TABLE, recycle bin and TRUNCATE"
+          ref_url: "/ud05-ddl-dcl/ud05-teoria/"
+          reward: { icon: "🎛️", text: "🎛️ = **K**" }
+        - id: focos
+          kind: decoy
+          icon: "💡"
+          name: "Lighting truss"
+          text: "The lights flash pink, blue, yellow and green. Lovely for a music video, but they hide nothing."
+        - id: puerta
+          kind: door
+          icon: "🚪"
+          name: "Backstage door"
+          story: "A five-letter padlock. The gaffer tape marks the order."
+          lock: { type: letters, code: "CHECK", order: "🎤 🥁 🔊 📜 🎛️" }
+          hints:
+            - "Each challenge in this room gave you a letter."
+            - "It is an SQL keyword you have already used in this room."
+          explain: "**C·H·E·C·K**: the constraint that checks every row."
+    - id: taquilla
+      scene: ud05-taquilla
+      name: "Box office"
+      story: "The way out to the venue is through the box office. The turnstile asks for a **four-digit code** (🔢 🖥️) and also for you to have passed the security check: passes, revocations and indexes."
+      hotspots:
+        - id: acreditaciones
+          kind: puzzle
+          type: match
+          icon: "🎟️"
+          name: "Pass board"
+          story: "Each pass has a festival staff need stuck to it."
+          prompt: "What solves each need?"
+          items:
+            - "Give the same bundle of permissions to the 40 box-office staff with a single command"
+            - "Let the press see the name, date and stage of concerts, but not the artists' fees"
+            - "Let staff **connect** to the database"
+            - "Let the ticket seller **insert** rows into `festival.ticket`"
+          choices: ["System privilege", "Object privilege", "Role", "View"]
+          answer: [2, 3, 0, 1]
+          hints:
+            - "A system privilege allows an action in the database; an object privilege, an action on a specific object."
+            - "To hide columns, you grant access to a stored query instead of the table."
+          explain: "Named set of privileges → **role**; hide columns → **view**; `CREATE SESSION` → **system privilege**; `INSERT ON festival.ticket` → **object privilege**."
+          ref: "10.3 System and object privileges"
+          ref_url: "/ud05-ddl-dcl/ud05-teoria/"
+          reward: { icon: "🎟️", text: "Staff pass" }
+        - id: terminal
+          kind: puzzle
+          type: multi
+          icon: "🖥️"
+          name: "Box-office terminal"
+          story: "Lucía starts at the box office tomorrow: she needs to be able to **connect** and **sell tickets** (insert into `festival.ticket`). Nothing else."
+          prompt: "Following the principle of least privilege, which statements do you need?"
+          options:
+            - "`CREATE USER lucia IDENTIFIED BY \"Brisa#2026\";`"
+            - "`GRANT CREATE SESSION TO lucia;`"
+            - "`GRANT INSERT ON festival.ticket TO lucia;`"
+            - "`GRANT DBA TO lucia;`"
+            - "`GRANT SELECT ANY TABLE TO lucia;`"
+            - "`GRANT CREATE TABLE TO lucia;`"
+          answer: [0, 1, 2]
+          hints:
+            - "Without `CREATE SESSION` she cannot even connect."
+            - "`ANY` privileges and the `DBA` role give far more than she needs."
+          explain: "**3** statements are enough: create the user, allow her to connect and let her insert only into `festival.ticket`. `DBA`, `SELECT ANY TABLE` or `CREATE TABLE` break **least privilege**."
+          ref: "10.1 The principle of least privilege"
+          ref_url: "/ud05-ddl-dcl/ud05-teoria/"
+          reward: { icon: "🖥️", text: "🖥️ = **3** statements" }
+        - id: secuencia
+          kind: puzzle
+          type: number
+          icon: "🔢"
+          name: "Ticket counter"
+          story: "The counter numbers the tickets with a sequence:"
+          pre: |
+            CREATE SEQUENCE seq_ticket START WITH 100 INCREMENT BY 5;
+
+            -- the first ticket is sold
+            INSERT INTO ticket (ticket_code, ...) VALUES (seq_ticket.NEXTVAL, ...);
+            -- and then three more, the same way
+          prompt: "What code does the **fourth** ticket sold get?"
+          answer: 115
+          hints:
+            - "The first `NEXTVAL` returns the `START WITH` value."
+            - "Each following `NEXTVAL` adds `INCREMENT BY`."
+          explain: "100, 105, 110 and **115**. Since Oracle 12c you can also use a `GENERATED AS IDENTITY` column, which creates the sequence for you."
+          ref: "7. Sequences and identity columns"
+          ref_url: "/ud05-ddl-dcl/ud05-teoria/"
+          reward: { icon: "🔢", text: "🔢 = **115**" }
+        - id: revocacion
+          kind: puzzle
+          type: choice
+          icon: "📝"
+          name: "Revocation note"
+          story: "A note stapled to the ticket window explains what happened yesterday with Ana's and Bea's permissions:"
+          img: ud05-grant
+          prompt: "The FESTIVAL user revokes Ana's `SELECT` privilege on `concert`. What happens to Bea?"
+          options:
+            - "She keeps it: Ana gave it to her, not FESTIVAL"
+            - "She loses it too: with `WITH GRANT OPTION`, the revocation cascades"
+            - "She keeps it only if she was connected at that moment"
+            - "The revocation fails while Bea holds the privilege"
+          answer: 1
+          hints:
+            - "`WITH GRANT OPTION` is for **object** privileges; `WITH ADMIN OPTION`, for system privileges and roles."
+            - "Only in one of the two cases does the revocation drag the others along."
+          explain: "With **object** privileges granted `WITH GRANT OPTION`, the revocation **cascades**: Bea loses it. With `WITH ADMIN OPTION` (system privileges and roles) this does not happen."
+          ref: "10.3 System and object privileges"
+          ref_url: "/ud05-ddl-dcl/ud05-teoria/"
+          reward: { icon: "📝", text: "Revocation check passed" }
+        - id: fichero
+          kind: puzzle
+          type: multi
+          icon: "📇"
+          name: "INDEX card file"
+          story: "The box office looks up tickets by `email` thousands of times a day and it is slow. Before creating indexes, the technician wants to know which ones Oracle creates **on its own**."
+          prompt: "For which constraints does Oracle automatically create an index?"
+          options: ["PRIMARY KEY", "UNIQUE", "FOREIGN KEY", "CHECK", "NOT NULL"]
+          answer: [0, 1]
+          hints:
+            - "To check that a value is not repeated, Oracle needs to find it quickly."
+            - "Foreign keys are **not** indexed automatically, even though it is a good idea to do so."
+          explain: "Oracle creates an index for every **PRIMARY KEY** and every **UNIQUE**. Foreign keys are not indexed automatically: create it yourself (`CREATE INDEX ix_ticket_concert ON ticket (concert_id);`), just as for `email` if it is searched often."
+          ref: "8. Indexes"
+          ref_url: "/ud05-ddl-dcl/ud05-teoria/"
+          reward: { icon: "📇", text: "Staff wristband (indexes checked)" }
+        - id: pulseras
+          kind: decoy
+          icon: "🎗️"
+          name: "Box of wristbands"
+          text: "Coloured fabric wristbands. None of them has a chip: they are souvenirs."
+        - id: puerta
+          kind: door
+          icon: "🚧"
+          name: "Exit turnstile"
+          needs: [acreditaciones, revocacion, fichero]
+          locked: "The turnstile does not recognise your pass: first you have to get through the whole security check."
+          story: "The turnstile lights up. It asks for the **last ticket code** and the **number of statements** Lucía needed."
+          lock: { type: digits, code: "1153", order: "🔢 🖥️" }
+          hints:
+            - "The first three digits come from the counter; the last one, from the terminal."
+          explain: "115 · 3. The turnstile turns and you step out into the venue. Let the festival begin!"
+  ending:
+    title: "You're out of the backstage!"
+    text:
+      - "Dawn breaks over the venue and the Brisa Fest database is ready, with its constraints in place and its permissions properly shared out."
+      - "In UD06 you will start getting information out of it with `SELECT`."

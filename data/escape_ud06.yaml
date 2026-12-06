@@ -774,3 +774,389 @@ val:
     text:
       - "La direcció de Kairos+ et dona les gràcies: l'estrena continua avant i l'expedient ja està en mans del departament legal."
       - "Has usat `WHERE`, `LIKE`, `NULL`, agregats, `GROUP BY`, `HAVING`, composicions i subconsultes. Amb això ja pots contestar quasi qualsevol pregunta a una base de dades."
+en:
+  title: "Spoiler: who leaked the finale?"
+  sub: "Escape room · UD06 Queries"
+  target_min: 45
+  intro:
+    - "The last episode of *Ático 7*, the hit series on the **Kairos+** platform, has appeared online two days before its premiere. You have been hired to go through the data and, while you are working late at headquarters, the building locks down in security mode."
+    - "The doors only open with well-written queries. You will have to get out of the **screening room**, the **data room** and the **director's office**… and find out **who leaked the finale**."
+  rooms:
+    - id: visionado
+      scene: ud06-visionado
+      name: "Screening room"
+      story: "The big screen shows the EMPLOYEE table. The exit keypad asks for **three digits** (🎥 🎞️ 💺) and a **key card** from a member of staff."
+      hotspots:
+        - id: pantalla
+          kind: note
+          icon: "📺"
+          name: "Big screen"
+          text: "The Kairos+ EMPLOYEE table. You need it for the challenges in this room (and the next ones)."
+          table:
+            caption: "EMPLOYEE"
+            head: ["emp_id", "name", "dept", "city", "salary", "commission"]
+            rows:
+              - ["1", "Alba", "Marketing", "Valencia", "2100", "`NULL`"]
+              - ["2", "Bruno", "Montaje", "Madrid", "1850", "150"]
+              - ["3", "Carla", "Montaje", "Valencia", "2400", "`NULL`"]
+              - ["4", "Dani", "Sistemas", "Alicante", "2600", "300"]
+              - ["5", "Elena", "Marketing", "Madrid", "1900", "100"]
+              - ["6", "Fran", "Sistemas", "Valencia", "2250", "`NULL`"]
+              - ["7", "Gala", "Montaje", "Alicante", "1700", "100"]
+              - ["8", "Hugo", "Doblaje", "Madrid", "2000", "`NULL`"]
+        - id: proyector
+          kind: puzzle
+          type: number
+          icon: "🎥"
+          name: "Projector"
+          story: "The projector has this query loaded. Use the data on the screen."
+          pre: |
+            SELECT name
+            FROM   employee
+            WHERE  dept = 'Montaje' OR dept = 'Sistemas' AND salary > 2300;
+          prompt: "How many rows does it return?"
+          answer: 4
+          hints:
+            - "`AND` has higher precedence than `OR`: it is evaluated first."
+            - "The condition is equivalent to `dept = 'Montaje' OR (dept = 'Sistemas' AND salary > 2300)`."
+          explain: "Because `AND` is evaluated before `OR`, you get **everyone** in Montaje (Bruno, Carla and Gala) plus those in Sistemas earning more than 2300 (Dani): **4** rows. If you meant something else, use brackets: `(dept = 'Montaje' OR dept = 'Sistemas') AND salary > 2300` returns 2."
+          ref: "4.3 Logical operators and precedence"
+          ref_url: "/ud06-consultas/ud06-teoria/"
+          reward: { icon: "🎥", text: "🎥 = **4**" }
+        - id: rollo
+          kind: puzzle
+          type: number
+          icon: "🎞️"
+          name: "Film reel"
+          story: "On the reel's label there is a handwritten pattern."
+          pre: |
+            SELECT name FROM employee WHERE name LIKE '_a%';
+          prompt: "How many rows does it return?"
+          answer: 3
+          hints:
+            - "`_` is exactly **one** character of any kind and `%` is any sequence (even an empty one)."
+            - "The condition requires the **second** letter to be a lower-case `a`."
+          explain: "Carla, Dani and Gala match the pattern: **3** rows. Alba does not, because her second letter is an `l` (and in Oracle `LIKE` is case-sensitive)."
+          ref: "4.2 Patterns with LIKE"
+          ref_url: "/ud06-consultas/ud06-teoria/"
+          reward: { icon: "🎞️", text: "🎞️ = **3**" }
+        - id: butaca
+          kind: puzzle
+          type: number
+          icon: "💺"
+          name: "Reserved seat"
+          story: "On the seat in row 1 there is a sign saying `NULL` and, underneath, a query:"
+          pre: |
+            SELECT name FROM employee WHERE commission <> 100;
+          prompt: "How many rows does it return?"
+          answer: 2
+          hints:
+            - "What does `NULL <> 100` return: true, false or unknown?"
+            - "`WHERE` only lets through rows where the condition is **true**."
+          explain: "Only Bruno (150) and Dani (300) come out: **2** rows. When `commission` is `NULL` the comparison is **unknown** and the row does not pass the filter. To include them: `WHERE commission <> 100 OR commission IS NULL` (or `NVL(commission, 0) <> 100`)."
+          ref: "5.1 Three-valued logic"
+          ref_url: "/ud06-consultas/ud06-teoria/"
+          reward: { icon: "💺", text: "💺 = **2**" }
+        - id: cartel
+          kind: puzzle
+          type: choice
+          icon: "🏆"
+          name: "TOP 1 poster"
+          story: "The poster announces «the number 1 on the staff». Whoever comes out will lend you their key card."
+          pre: |
+            SELECT name
+            FROM   employee
+            ORDER  BY city, salary DESC
+            FETCH  FIRST 1 ROWS ONLY;
+          prompt: "Which name does it return?"
+          options: ["Alba", "Dani", "Gala", "Hugo"]
+          answer: 1
+          hints:
+            - "Rows are sorted first by `city` (ascending, because nothing else is stated) and, for the same city, by `salary` from highest to lowest."
+            - "Alphabetically, Alicante comes before Madrid and Valencia."
+          explain: "The first city is **Alicante** (Dani and Gala) and, within it, the highest salary is **Dani**'s (2600). `FETCH FIRST 1 ROWS ONLY` keeps that row."
+          ref: "6. Limiting the number of rows"
+          ref_url: "/ud06-consultas/ud06-teoria/"
+          reward: { icon: "🪪", text: "Dani's key card" }
+        - id: palomitas
+          kind: decoy
+          icon: "🍿"
+          name: "Popcorn bucket"
+          text: "Popcorn from the last test screening. It is cold and a bit soggy, but there is no clue inside."
+        - id: puerta
+          kind: door
+          icon: "🚪"
+          name: "Room exit"
+          needs: [cartel]
+          locked: "The door reader asks for a staff member's key card."
+          story: "You swipe Dani's card and the keypad lights up: three digits, in the order of the stickers."
+          lock: { type: digits, code: "432", order: "🎥 🎞️ 💺" }
+          hints:
+            - "Each query in this room returned a number of rows. It is in your backpack."
+          explain: "4 · 3 · 2. The screening room door opens."
+    - id: datos
+      scene: ud06-datos
+      name: "Data room"
+      story: "This is where the logs of the internal screenings of the finale are kept. The keypad asks for **four digits** (🧮 📊 ⏱️) and the door panel stays locked until someone fixes the query on the whiteboard."
+      hotspots:
+        - id: monitor
+          kind: note
+          icon: "🖥️"
+          name: "Log monitor"
+          text: "The VIEWING table: who watched the last two episodes in the internal screenings and for how many minutes. Fran's viewing of episode 10 was cut off and the minutes were not recorded."
+          table:
+            caption: "VIEWING"
+            head: ["emp_id", "episode", "minutes"]
+            rows:
+              - ["1", "9", "50"]
+              - ["1", "10", "52"]
+              - ["2", "9", "48"]
+              - ["2", "10", "52"]
+              - ["3", "9", "50"]
+              - ["4", "10", "52"]
+              - ["5", "9", "30"]
+              - ["6", "9", "50"]
+              - ["6", "10", "`NULL`"]
+              - ["7", "10", "52"]
+        - id: calculadora
+          kind: puzzle
+          type: number
+          icon: "🧮"
+          name: "Calculator"
+          story: "The calculator has a half-typed query on it:"
+          pre: |
+            SELECT COUNT(*), COUNT(minutes)
+            FROM   viewing;
+          prompt: "What values does it return?"
+          fields: ["`COUNT(*)`", "`COUNT(minutes)`"]
+          answer: [10, 9]
+          hints:
+            - "`COUNT(*)` counts rows; `COUNT(column)` counts the **non-null** values of that column."
+          explain: "There are **10** rows, but only **9** have `minutes`: Fran's row for episode 10 is `NULL`. All aggregate functions except `COUNT(*)` ignore nulls."
+          ref: "1. Aggregate functions"
+          ref_url: "/ud06-consultas/ud06-teoria-avanzada/"
+          reward: { icon: "🧮", text: "🧮 = **9** (`COUNT(minutes)`)" }
+        - id: tablero
+          kind: puzzle
+          type: choice
+          icon: "📊"
+          name: "Board with the chart"
+          story: "Someone left this chart on the board, but not the query that produced it."
+          img: ud06-grafico
+          prompt: "Which query produces exactly that data?"
+          options:
+            - "`SELECT emp_id, SUM(minutes) FROM viewing GROUP BY emp_id;`"
+            - "`SELECT emp_id, SUM(minutes) FROM viewing GROUP BY emp_id HAVING SUM(minutes) > 50;`"
+            - "`SELECT emp_id, SUM(minutes) FROM viewing WHERE minutes > 50 GROUP BY emp_id;`"
+            - "`SELECT emp_id, SUM(minutes) FROM viewing GROUP BY emp_id HAVING COUNT(*) > 1;`"
+          answer: 1
+          hints:
+            - "Work out the total minutes for each employee using the data on the monitor."
+            - "`WHERE` filters **rows** before grouping; `HAVING` filters **groups** afterwards."
+          explain: "The totals per employee are 102, 100, 50, 52, 30, 50 and 52. `HAVING SUM(minutes) > 50` keeps the **4** groups in the chart. With `WHERE minutes > 50` rows would be discarded before adding up and every bar would be 52; with `HAVING COUNT(*) > 1` you would get 1, 2 and 6."
+          ref: "2.3 WHERE versus HAVING"
+          ref_url: "/ud06-consultas/ud06-teoria-avanzada/"
+          reward: { icon: "📊", text: "📊 = **4** (bars)" }
+        - id: reloj
+          kind: puzzle
+          type: number
+          icon: "⏱️"
+          name: "AVG clock"
+          story: "Under the clock, two averages for episode 10 that do not match:"
+          pre: |
+            SELECT AVG(minutes),
+                   ROUND(AVG(NVL(minutes, 0)))
+            FROM   viewing
+            WHERE  episode = 10;
+          prompt: "Which two values does it return?"
+          fields: ["`AVG(minutes)`", "`ROUND(AVG(NVL(minutes, 0)))`"]
+          answer: [52, 42]
+          hints:
+            - "Episode 10 has 5 rows and one of them is `NULL`."
+            - "`AVG` divides by the number of **non-null** values; with `NVL(minutes, 0)` the null counts as 0."
+          explain: "`AVG(minutes)` = 208 / 4 = **52** (it ignores the null). With `NVL` the null becomes 0: 208 / 5 = 41.6, which rounds to **42**. Which one to choose depends on what the null means."
+          ref: "1.6 Common mistakes with aggregates"
+          ref_url: "/ud06-consultas/ud06-teoria-avanzada/"
+          reward: { icon: "⏱️", text: "⏱️ = **42**" }
+        - id: pizarra
+          kind: puzzle
+          type: choice
+          icon: "🧑‍🏫"
+          name: "Whiteboard with a mistake"
+          story: "On the whiteboard there is a query underlined in red with a «?!». The door panel will not unlock until it is diagnosed."
+          pre: |
+            SELECT emp_id, episode, SUM(minutes)
+            FROM   viewing
+            GROUP  BY emp_id;
+          prompt: "What is wrong with it?"
+          options:
+            - "Nothing: it returns the total minutes for each employee"
+            - "It raises an error: `episode` appears in the `SELECT` without being in the `GROUP BY` or inside an aggregate (ORA-00979)"
+            - "It raises an error because `SUM` cannot be used with `GROUP BY`"
+            - "It works, but only shows the first episode for each employee"
+          answer: 1
+          hints:
+            - "After grouping, each group is **one** row. Which episode would Oracle put in the group for employee 1, who watched 9 and 10?"
+          explain: "Everything in the `SELECT` must be in the `GROUP BY` or inside an aggregate. Oracle responds with **ORA-00979: not a GROUP BY expression**. Fix it with `GROUP BY emp_id, episode` or by removing `episode`."
+          ref: "2.2 What can appear in the SELECT"
+          ref_url: "/ud06-consultas/ud06-teoria-avanzada/"
+          reward: { icon: "🔓", text: "Door panel unlocked" }
+        - id: planta
+          kind: decoy
+          icon: "🪴"
+          name: "Plant"
+          text: "A plastic plant. The only thing in the room with no data."
+        - id: puerta
+          kind: door
+          icon: "🚪"
+          name: "Data room door"
+          needs: [pizarra]
+          locked: "The door panel is locked: first you have to diagnose the query on the whiteboard."
+          story: "Four digits, in the order 🧮 📊 ⏱️ (the clock provides two)."
+          lock: { type: digits, code: "9442", order: "🧮 📊 ⏱️" }
+          hints:
+            - "🧮 gives one digit, 📊 another and ⏱️ the last two."
+          explain: "9 · 4 · 42. The door opens and at the end of the corridor you see the director's office."
+    - id: direccion
+      scene: ud06-direccion
+      name: "Director's office"
+      story: "The finale was uploaded to the internet at **23:58** from the server room. The office door has a **letter padlock**: it only opens with the **name** of whoever leaked it. Before accusing anyone, gather all the evidence."
+      hotspots:
+        - id: expediente
+          kind: note
+          icon: "🗂️"
+          name: "Case file"
+          text: "The security file for Thursday night. It includes the downloads of the final episode's file and the key-card entries into the rooms. Download 4 was made with a generic account, with no employee linked to it."
+          img: ud06-noche
+          table:
+            - caption: "DOWNLOAD"
+              head: ["download_id", "emp_id", "episode", "download_time"]
+              rows: [["1", "2", "10", "22:05"], ["2", "4", "10", "22:40"], ["3", "7", "10", "23:10"], ["4", "`NULL`", "10", "23:55"], ["5", "4", "9", "21:00"]]
+            - caption: "ACCESS_LOG"
+              head: ["emp_id", "room", "entry_time"]
+              rows: [["4", "Servidores", "22:30"], ["7", "Servidores", "23:00"], ["8", "Servidores", "23:50"], ["3", "Cafeteria", "23:45"]]
+            - caption: "EMPLOYEE (summary)"
+              head: ["emp_id", "name"]
+              rows: [["1", "Alba"], ["2", "Bruno"], ["3", "Carla"], ["4", "Dani"], ["5", "Elena"], ["6", "Fran"], ["7", "Gala"], ["8", "Hugo"]]
+        - id: portatil
+          kind: puzzle
+          type: number
+          icon: "💻"
+          name: "Laptop"
+          story: "First piece of evidence: who downloaded the final episode with their own account."
+          pre: |
+            SELECT e.name, d.download_time
+            FROM   employee e
+                   JOIN download d ON d.emp_id = e.emp_id
+            WHERE  d.episode = 10;
+          prompt: "How many rows does it return?"
+          answer: 3
+          hints:
+            - "An inner `JOIN` only returns the pairs that meet the `ON` condition."
+            - "The download with `emp_id` set to `NULL` has no match in EMPLOYEE."
+          explain: "Bruno, Dani and Gala come out: **3** rows. The anonymous download (`emp_id` `NULL`) disappears from the result because `NULL = anything` is never true."
+          ref: "3. Inner joins"
+          ref_url: "/ud06-consultas/ud06-teoria-avanzada/"
+          reward: { icon: "💻", text: "Evidence 1: 3 downloads with a name" }
+        - id: archivador
+          kind: puzzle
+          type: number
+          icon: "🗄️"
+          name: "LEFT filing cabinet"
+          story: "Second piece of evidence: who did **not** download anything."
+          img: ud06-left-join
+          pre: |
+            SELECT e.name, COUNT(d.download_id)
+            FROM   employee e
+                   LEFT JOIN download d ON d.emp_id = e.emp_id
+            GROUP  BY e.name
+            HAVING COUNT(d.download_id) = 0;
+          prompt: "How many rows does it return?"
+          answer: 5
+          hints:
+            - "`LEFT JOIN` keeps every employee; those without downloads get `NULL` in the columns of `d`."
+            - "`COUNT(d.download_id)` does not count nulls, so it is 0 for anyone with no downloads."
+          explain: "Bruno, Dani and Gala have downloads; the other **5** (Alba, Carla, Elena, Fran and Hugo) do not. With `COUNT(*)` instead of `COUNT(d.download_id)` everyone would have at least 1 and nobody would come out."
+          ref: "4.3 COUNT in an outer join"
+          ref_url: "/ud06-consultas/ud06-teoria-avanzada/"
+          reward: { icon: "🗄️", text: "Evidence 2: 5 with no downloads" }
+        - id: cajafuerte
+          kind: puzzle
+          type: number
+          icon: "🔒"
+          name: "NOT IN safe"
+          story: "Third piece of evidence: an intern tried to do the same as the filing cabinet with a subquery… and the safe went blank."
+          pre: |
+            SELECT name
+            FROM   employee
+            WHERE  emp_id NOT IN (SELECT emp_id FROM download);
+          prompt: "How many rows does it return?"
+          answer: 0
+          hints:
+            - "Is there any `NULL` in the list the subquery returns?"
+            - "`x NOT IN (2, 4, 7, NULL)` is equivalent to `x <> 2 AND x <> 4 AND x <> 7 AND x <> NULL`."
+          explain: "The subquery returns a `NULL` (the anonymous download). `emp_id <> NULL` is unknown, so the condition is never true: **0** rows. This is the `NOT IN` trap with nulls; use `NOT EXISTS` or add `WHERE emp_id IS NOT NULL` to the subquery."
+          ref: "6.4 The NOT IN trap with nulls"
+          ref_url: "/ud06-consultas/ud06-teoria-avanzada/"
+          reward: { icon: "🔒", text: "Evidence 3: watch out for `NOT IN`" }
+        - id: lampara
+          kind: puzzle
+          type: number
+          icon: "💡"
+          name: "AVG lamp"
+          story: "Fourth piece of evidence: who earns more than the average (the leaker might have been paid for the video… or not)."
+          pre: |
+            SELECT name
+            FROM   employee
+            WHERE  salary > (SELECT AVG(salary) FROM employee);
+          prompt: "How many rows does it return?"
+          answer: 3
+          hints:
+            - "First work out the subquery: the average of the 8 salaries on the screen."
+            - "The average is exactly 2100, and the condition is «greater than»."
+          explain: "The average is 16,800 / 8 = 2100. Carla, Dani and Fran are above it: **3** rows (Alba earns exactly 2100 and is not included). It is a **single-row** subquery: it returns a single value."
+          ref: "6.2 Single-row subqueries"
+          ref_url: "/ud06-consultas/ud06-teoria-avanzada/"
+          reward: { icon: "💡", text: "Evidence 4: 3 above the average" }
+        - id: corcho
+          kind: puzzle
+          type: number
+          icon: "📌"
+          name: "Corkboard with the timeline"
+          story: "On the corkboard, the last query: who entered the server room after 23:30, just before the anonymous download at 23:55."
+          pre: |
+            SELECT a.emp_id
+            FROM   access_log a
+            WHERE  a.room = 'Servidores'
+            AND    a.entry_time > '23:30';
+          prompt: "Which `emp_id` does it return?"
+          answer: 8
+          hints:
+            - "Look in the ACCESS_LOG table in the case file."
+            - "There is only one entry into Servidores after 23:30."
+          explain: "It returns **8**. To see the name directly you would join with EMPLOYEE: `JOIN employee e ON e.emp_id = a.emp_id`."
+          ref: "3.3 JOIN … ON syntax"
+          ref_url: "/ud06-consultas/ud06-teoria-avanzada/"
+          reward: { icon: "📌", text: "Suspect: `emp_id = 8`" }
+        - id: ventana
+          kind: decoy
+          icon: "🌃"
+          name: "Window"
+          text: "The city is asleep. In the building opposite, someone else is also watching a series at this hour."
+        - id: puerta
+          kind: door
+          icon: "🚪"
+          name: "Office door"
+          needs: [portatil, archivador, cajafuerte, lampara]
+          locked: "Before accusing anyone you need all four pieces of evidence: laptop, filing cabinet, safe and lamp."
+          story: "With the evidence in hand, the letter padlock waits for the **name** of the person who was in the server room when the anonymous account was used."
+          lock: { type: letters, code: "HUGO" }
+          hints:
+            - "The corkboard gives you an `emp_id`; the case file, the name."
+            - "It is the only person in Doblaje (dubbing)."
+          explain: "**HUGO**, from Doblaje (dubbing), entered the server room at 23:50, downloaded the finale with the generic account at 23:55 and uploaded it at 23:58. Case closed."
+  ending:
+    title: "Case closed and you're out!"
+    text:
+      - "The Kairos+ management thanks you: the premiere goes ahead and the file is now in the hands of the legal department."
+      - "You have used `WHERE`, `LIKE`, `NULL`, aggregates, `GROUP BY`, `HAVING`, joins and subqueries. With those you can already answer almost any question you put to a database."

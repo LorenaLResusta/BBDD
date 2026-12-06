@@ -887,3 +887,447 @@ val:
     text:
       - "Mentre l'estació Kepler s'allunya per la finestreta, l'informe d'incidències es guarda tot sol: algú va programar un disparador per a això."
       - "Blocs, cursors, excepcions, funcions, procediments i disparadors: ja saps posar la lògica on estan les dades."
+en:
+  title: "Blackout on Kepler station"
+  sub: "Escape room · UD08 Programming in PL/SQL"
+  target_min: 45
+  intro:
+    - "You are the on-call member of the software team on the **Kepler orbital station**. A solar storm has rebooted the systems and every hatch has locked. Luckily (or not), each hatch is controlled by a PL/SQL block in the station's Oracle database."
+    - "To reach the rescue ship you will have to get out of the **bridge**, cross the **laboratory** and open the **airlock**. Read the code carefully: the server is unforgiving."
+  rooms:
+    - id: puente
+      scene: ud08-puente
+      name: "Bridge"
+      story: "The bridge hatch asks for **three digits** (🖥️ 🧭 📘), but it will not respond until the heating is working again."
+      hotspots:
+        - id: consola
+          kind: puzzle
+          type: number
+          icon: "🖥️"
+          name: "Main console"
+          story: "The block that calculates the first digit is flashing on the console:"
+          pre: |
+            DECLARE
+              v_total NUMBER := 0;
+            BEGIN
+              FOR i IN 1 .. 5 LOOP
+                IF MOD(i, 2) = 0 THEN
+                  v_total := v_total + i;
+                END IF;
+              END LOOP;
+              DBMS_OUTPUT.PUT_LINE(v_total);
+            END;
+            /
+          prompt: "What does `DBMS_OUTPUT` display?"
+          answer: 6
+          hints:
+            - "`i` takes the values 1, 2, 3, 4 and 5."
+            - "`MOD(i, 2) = 0` is only true for even numbers."
+          explain: "Only the even numbers are added: 2 + 4 = **6**. In a numeric `FOR` loop the variable `i` is declared automatically and cannot be changed inside the loop."
+          ref: "5.3 Loops"
+          ref_url: "/ud08-plsql/ud08-teoria/"
+          reward: { icon: "🖥️", text: "🖥️ = **6**" }
+        - id: navegacion
+          kind: puzzle
+          type: number
+          icon: "🧭"
+          name: "Navigation panel"
+          story: "The radar runs a `WHILE` loop to work out how many jumps are left:"
+          img: ud08-while
+          img_text: []
+          pre: |
+            DECLARE
+              v_n     NUMBER := 1;
+              v_steps NUMBER := 0;
+            BEGIN
+              WHILE v_n < 50 LOOP
+                v_n     := v_n * 3;
+                v_steps := v_steps + 1;
+              END LOOP;
+              DBMS_OUTPUT.PUT_LINE(v_steps);
+            END;
+            /
+          prompt: "What does `DBMS_OUTPUT` display?"
+          answer: 4
+          hints:
+            - "Write down in a table the values of `v_n` and `v_steps` at the end of each iteration."
+            - "The condition is checked **before** each iteration."
+          explain: "`v_n` goes through 3, 9, 27 and 81. After the fourth iteration it is 81 and the condition `81 < 50` is false: **4** steps."
+          ref: "5.3 Loops"
+          ref_url: "/ud08-plsql/ud08-teoria/"
+          reward: { icon: "🧭", text: "🧭 = **4**" }
+        - id: manual
+          kind: puzzle
+          type: match
+          icon: "📘"
+          name: "Onboard manual"
+          story: "On the shelf, the station's PL/SQL manual has had the page on block structure torn out."
+          prompt: "What is each part for?"
+          items:
+            - "`EXCEPTION`"
+            - "`DECLARE`"
+            - "`/` (in SQL*Plus or SQLcl)"
+            - "`BEGIN`"
+            - "`END;`"
+          choices: ["Declare variables, constants and cursors (optional)", "Start the executable statements (compulsory)", "Handle any errors that occur (optional)", "Close the block", "Send the block to the server to run it"]
+          answer: [2, 0, 4, 1, 3]
+          hints:
+            - "The optional sections are the declaration section and the exception section."
+            - "The slash is not PL/SQL: it is a command for the client tool."
+          explain: "A block has **4** parts: `DECLARE` (optional), `BEGIN` (compulsory), `EXCEPTION` (optional) and `END;`. The slash `/` tells SQL*Plus or SQLcl to send the block to the server."
+          ref: "3.1 The four sections"
+          ref_url: "/ud08-plsql/ud08-teoria/"
+          reward: { icon: "📘", text: "📘 = **4** (parts of a block)" }
+        - id: termostato
+          kind: puzzle
+          type: choice
+          icon: "🌡️"
+          name: "Thermostat"
+          story: "The temperature sensor lost its reading after the reboot. The thermostat runs this:"
+          pre: |
+            DECLARE
+              v_temp NUMBER;      -- not initialised
+            BEGIN
+              IF v_temp > 30 THEN
+                DBMS_OUTPUT.PUT_LINE('HIGH');
+              ELSIF v_temp <= 30 THEN
+                DBMS_OUTPUT.PUT_LINE('NORMAL');
+              ELSE
+                DBMS_OUTPUT.PUT_LINE('SENSOR');
+              END IF;
+            END;
+            /
+          prompt: "What does it display?"
+          options: ["`HIGH`", "`NORMAL`", "`SENSOR`", "An error, because `v_temp` has no value"]
+          answer: 2
+          hints:
+            - "An uninitialised `NUMBER` variable is `NULL`."
+            - "With `NULL`, both `> 30` and `<= 30` are unknown: neither is true."
+          explain: "`v_temp` is `NULL`, so both conditions are **unknown** and the `ELSE` branch runs: **SENSOR**. It is the same three-valued logic as in `WHERE`."
+          ref: "5.1 IF, ELSIF and ELSE"
+          ref_url: "/ud08-plsql/ud08-teoria/"
+          reward: { icon: "🌡️", text: "Heating restored" }
+        - id: ventanal
+          kind: decoy
+          icon: "🪐"
+          name: "Observation window"
+          text: "A ringed planet fills half the window. Beautiful, but it has nothing to say about PL/SQL."
+        - id: comida
+          kind: decoy
+          icon: "🥘"
+          name: "Freeze-dried ration"
+          text: "«Space paella». The best-before date is 40 years from now. The clue is not here."
+        - id: puerta
+          kind: door
+          icon: "🚪"
+          name: "Bridge hatch"
+          needs: [termostato]
+          locked: "The hatch is frozen and does not respond: restore the heating first."
+          story: "The keypad thaws out. Three digits, in the order 🖥️ 🧭 📘."
+          lock: { type: digits, code: "644", order: "🖥️ 🧭 📘" }
+          hints:
+            - "Console, navigation panel and manual: all three numbers are in your backpack."
+          explain: "6 · 4 · 4. The hatch opens with a hiss."
+    - id: laboratorio
+      scene: ud08-laboratorio
+      name: "Laboratory"
+      story: "In the laboratory, the screen shows the CREW_MEMBER table. Hatch LAB-2 asks for **four digits** (🧬 📟 🧪) and for the cursor system to be calibrated."
+      hotspots:
+        - id: pantalla
+          kind: note
+          icon: "📺"
+          name: "Crew screen"
+          text: "The CREW_MEMBER table with this morning's data. The challenges in this room work on it (and each one starts from this data, without the changes made by the others)."
+          table:
+            caption: "CREW_MEMBER"
+            head: ["crew_id", "name", "module", "crew_rank"]
+            rows:
+              - ["1", "Ada", "Lab", "3"]
+              - ["2", "Bo", "Puente", "2"]
+              - ["3", "Cyn", "Lab", "1"]
+              - ["4", "Dev", "Motores", "2"]
+              - ["5", "Eli", "Lab", "2"]
+              - ["6", "Fer", "Puente", "3"]
+        - id: centrifugadora
+          kind: puzzle
+          type: number
+          icon: "🧬"
+          name: "Centrifuge"
+          story: "The centrifuge goes through the table with a cursor `FOR` loop:"
+          pre: |
+            DECLARE
+              v_c NUMBER := 0;
+            BEGIN
+              FOR r IN (SELECT crew_rank FROM crew_member WHERE module <> 'Motores') LOOP
+                v_c := v_c + r.crew_rank;
+              END LOOP;
+              DBMS_OUTPUT.PUT_LINE(v_c);
+            END;
+            /
+          prompt: "What does `DBMS_OUTPUT` display?"
+          answer: 11
+          hints:
+            - "The cursor goes through every row that is not in Motores (engines)."
+            - "Only Dev's row is left out."
+          explain: "The ranks of Ada, Bo, Cyn, Eli and Fer are added: 3 + 2 + 1 + 2 + 3 = **11**. The cursor `FOR` loop opens, fetches and closes the cursor on its own, and declares `r` automatically."
+          ref: "7.3 Cursor FOR loop"
+          ref_url: "/ud08-plsql/ud08-teoria/"
+          reward: { icon: "🧬", text: "🧬 = **11**" }
+        - id: terminal
+          kind: puzzle
+          type: number
+          icon: "📟"
+          name: "Terminal"
+          story: "The terminal promotes the crew members who have been on board for a short time:"
+          pre: |
+            BEGIN
+              UPDATE crew_member
+                 SET crew_rank = crew_rank + 1
+               WHERE crew_rank < 3;
+              DBMS_OUTPUT.PUT_LINE(SQL%ROWCOUNT);
+            END;
+            /
+          prompt: "What does `DBMS_OUTPUT` display?"
+          answer: 4
+          hints:
+            - "`SQL%ROWCOUNT` is an attribute of the implicit cursor: how many rows the last DML statement affected."
+            - "Count the rows with rank 1 or 2."
+          explain: "Bo, Cyn, Dev and Eli have a rank below 3: **4** rows. Check `SQL%ROWCOUNT` straight after the statement, because the next one overwrites it."
+          ref: "7.1 The implicit cursor"
+          ref_url: "/ud08-plsql/ud08-teoria/"
+          reward: { icon: "📟", text: "📟 = **4**" }
+        - id: microscopio
+          kind: puzzle
+          type: choice
+          icon: "🧪"
+          name: "Microscope"
+          story: "The microscope wants the name of «the laboratory crew member»:"
+          pre: |
+            DECLARE
+              v_name crew_member.name%TYPE;
+            BEGIN
+              SELECT name INTO v_name
+              FROM   crew_member
+              WHERE  module = 'Lab';
+              DBMS_OUTPUT.PUT_LINE(v_name);
+            END;
+            /
+          prompt: "What happens when it runs?"
+          options:
+            - "It displays `Ada`, the first row it finds"
+            - "`NO_DATA_FOUND` is raised"
+            - "`TOO_MANY_ROWS` is raised, because the query returns 3 rows"
+            - "`VALUE_ERROR` is raised, because `%TYPE` is not compatible"
+          answer: 2
+          hints:
+            - "`SELECT … INTO` needs the query to return **exactly one** row."
+            - "How many crew members are in the Lab module?"
+          explain: "The query returns **3** rows (Ada, Cyn and Eli) and `SELECT … INTO` only accepts one: **TOO_MANY_ROWS** is raised (ORA-01422). If it returned none, `NO_DATA_FOUND` would be raised. For several rows, use a cursor."
+          ref: "9.2 Predefined exceptions"
+          ref_url: "/ud08-plsql/ud08-teoria/"
+          reward: { icon: "🧪", text: "🧪 = **3** (rows from the `SELECT … INTO`)" }
+        - id: probetas
+          kind: puzzle
+          type: order
+          icon: "⚗️"
+          name: "Test-tube rack"
+          story: "Five test tubes, five steps of an explicit cursor. Someone has mixed them up and the cursor system will not start."
+          prompt: "Put the steps for going through an explicit cursor in order."
+          items:
+            - "Declare it: `CURSOR c_lab IS SELECT … ;`"
+            - "Open it: `OPEN c_lab;`"
+            - "Read a row: `FETCH c_lab INTO v_row;`"
+            - "Exit if there are no rows left: `EXIT WHEN c_lab%NOTFOUND;`"
+            - "Close it: `CLOSE c_lab;`"
+          hints:
+            - "The declaration goes in the `DECLARE` section; the rest, in `BEGIN`."
+            - "The `%NOTFOUND` check goes right after each `FETCH`."
+          explain: "Declare → `OPEN` → `FETCH` → `EXIT WHEN %NOTFOUND` (inside a `LOOP`) → `CLOSE`. The cursor `FOR` loop does all of this on its own, which is why it is the usual approach."
+          ref: "7.2 Explicit cursors"
+          ref_url: "/ud08-plsql/ud08-teoria/"
+          reward: { icon: "⚗️", text: "Cursor system calibrated" }
+        - id: frasco
+          kind: decoy
+          icon: "🫙"
+          name: "Jar of algae"
+          text: "An algae culture for producing oxygen. It smells like a pond. It hides no code."
+        - id: puerta
+          kind: door
+          icon: "🚪"
+          name: "Hatch LAB-2"
+          needs: [probetas]
+          locked: "The hatch will not start: the cursor system is not calibrated."
+          story: "Four digits: the centrifuge provides two, and the terminal and the microscope one each (🧬 📟 🧪)."
+          lock: { type: digits, code: "1143", order: "🧬 📟 🧪" }
+          hints:
+            - "11 · ? · ?"
+          explain: "11 · 4 · 3. Hatch LAB-2 slides to one side."
+    - id: esclusa
+      scene: ud08-esclusa
+      name: "Airlock"
+      story: "On the other side of the hatch the rescue ship is waiting. The hatch asks for **three digits** (🛰️ 🚨) and for you to have checked the procedures, the triggers and the scheduling board."
+      hotspots:
+        - id: funcion
+          kind: puzzle
+          type: number
+          icon: "🛰️"
+          name: "Oxygen panel"
+          story: "The panel calculates the oxygen reserves with a function:"
+          pre: |
+            CREATE OR REPLACE FUNCTION fn_oxygen (
+              p_crew  IN NUMBER,
+              p_hours IN NUMBER
+            ) RETURN NUMBER IS
+            BEGIN
+              IF p_hours > 10 THEN
+                RETURN p_crew * 2;
+              END IF;
+              RETURN p_crew + p_hours;
+            END fn_oxygen;
+            /
+
+            SELECT fn_oxygen(3, 12) + fn_oxygen(2, 5) AS reserve
+            FROM   dual;
+          prompt: "What value does the query return?"
+          answer: 13
+          hints:
+            - "Work out each call separately."
+            - "`RETURN` ends the function at that very moment."
+          explain: "`fn_oxygen(3, 12)`: 12 > 10, so it returns 3 · 2 = 6. `fn_oxygen(2, 5)`: it does not enter the `IF` and returns 2 + 5 = 7. Total: **13**. A function can be used in a `SELECT` because it **returns a value**."
+          ref: "8.4 Using a function"
+          ref_url: "/ud08-plsql/ud08-teoria/"
+          reward: { icon: "🛰️", text: "🛰️ = **13**" }
+        - id: herramientas
+          kind: puzzle
+          type: number
+          icon: "🧰"
+          name: "Toolbox"
+          story: "Inside the box there is an adjustment procedure with parameters of all three kinds:"
+          img: ud08-parametros
+          img_text: [["bloque que llama", "calling block"], ["IN: entra · OUT: sale · IN OUT: entra y vuelve modificado", "IN: goes in · OUT: comes out · IN OUT: goes in and comes back modified"]]
+          pre: |
+            CREATE OR REPLACE PROCEDURE pr_adjust (
+              p_a IN     NUMBER,
+              p_b IN OUT NUMBER,
+              p_c OUT    NUMBER
+            ) IS
+            BEGIN
+              p_b := p_b + p_a;
+              p_c := p_b * 2;
+            END pr_adjust;
+            /
+
+            DECLARE
+              x NUMBER := 2;
+              y NUMBER := 5;
+              z NUMBER;
+            BEGIN
+              pr_adjust(x, y, z);
+              DBMS_OUTPUT.PUT_LINE(y || '-' || z);
+            END;
+            /
+          prompt: "What values do `y` and `z` have after the call?"
+          fields: ["`y`", "`z`"]
+          answer: [7, 14]
+          hints:
+            - "`p_b` is `IN OUT`: it receives the value of `y` and the change goes back to `y`."
+            - "`p_c` is calculated with the **new** value of `p_b`."
+          explain: "`p_b` starts at 5 and becomes 5 + 2 = **7**, which goes back to `y`. `p_c` = 7 · 2 = **14**, which comes out through `z`. It displays `7-14`. An `IN` parameter cannot be modified inside the procedure."
+          ref: "10.2 IN, OUT and IN OUT parameters"
+          ref_url: "/ud08-plsql/ud08-teoria/"
+          reward: { icon: "🧰", text: "Procedure checked: `7-14`" }
+        - id: alarma
+          kind: puzzle
+          type: number
+          icon: "🚨"
+          name: "Alarm"
+          story: "The alarm is set off by these two triggers on the SENSOR table:"
+          img: ud08-disparo
+          img_text: [["(n filas)", "(n rows)"], ["BEFORE sentencia", "BEFORE statement"], ["AFTER sentencia", "AFTER statement"], [">cambio<", ">change<"], ["Disparadores de sentencia: una vez por orden · de fila (FOR EACH ROW): una vez por fila", "Statement triggers: once per command · row triggers (FOR EACH ROW): once per row"]]
+          pre: |
+            CREATE OR REPLACE TRIGGER trg_sensor_alert
+              BEFORE UPDATE ON sensor
+            BEGIN
+              pkg_alarm.notify;
+            END;
+            /
+            CREATE OR REPLACE TRIGGER trg_sensor_log
+              AFTER UPDATE ON sensor
+              FOR EACH ROW
+            BEGIN
+              INSERT INTO sensor_log VALUES (:OLD.sensor_id, :OLD.reading, :NEW.reading, SYSDATE);
+            END;
+            /
+
+            UPDATE sensor SET reading = 0 WHERE zone = 'Esclusa';   -- affects 4 rows
+          prompt: "How many trigger executions are there in total with that `UPDATE`?"
+          answer: 5
+          hints:
+            - "The first one has no `FOR EACH ROW`: it is a statement trigger."
+            - "The second one is a row trigger: it runs once for each modified row."
+          explain: "`trg_sensor_alert` is a **statement** trigger: 1 time. `trg_sensor_log` is a **row** trigger: 4 times, one per row. Total: **5**."
+          ref: "11.1 What a trigger is"
+          ref_url: "/ud08-plsql/ud08-teoria/"
+          reward: { icon: "🚨", text: "🚨 = **5**" }
+        - id: antena
+          kind: puzzle
+          type: choice
+          icon: "📡"
+          name: ":NEW / :OLD antenna"
+          story: "The antenna receives the crew's names in a mix of upper and lower case. We want a trigger that always stores them **in upper case** on insert."
+          prompt: "Which combination works?"
+          options:
+            - "`BEFORE INSERT … FOR EACH ROW` with `:NEW.name := UPPER(:NEW.name);`"
+            - "`AFTER INSERT … FOR EACH ROW` with `:NEW.name := UPPER(:NEW.name);`"
+            - "`BEFORE INSERT` (without `FOR EACH ROW`) with `:NEW.name := UPPER(:NEW.name);`"
+            - "`BEFORE INSERT … FOR EACH ROW` with `:OLD.name := UPPER(:NEW.name);`"
+          answer: 0
+          hints:
+            - "`:NEW` and `:OLD` only exist in **row** triggers."
+            - "To change the value that is going to be stored, you must do it **before** it is stored."
+          explain: "Only in a **BEFORE … FOR EACH ROW** trigger can you modify `:NEW`. In an `AFTER` trigger the row has already been stored (ORA-04084), a statement trigger has no `:NEW` (ORA-04082) and in an `INSERT` `:OLD` has no values."
+          ref: "11.4 Normalising data on save"
+          ref_url: "/ud08-plsql/ud08-teoria/"
+          reward: { icon: "📡", text: "Upper-case trigger validated" }
+        - id: tablero
+          kind: puzzle
+          type: match
+          icon: "📋"
+          name: "Scheduling board"
+          story: "On the board, four pending tasks for the station's software."
+          prompt: "Which tool is right for each one?"
+          items:
+            - "Run the clean-up of old logs every night at 3:00"
+            - "Calculate the remaining hours of oxygen inside a `SELECT`"
+            - "Automatically record who changes a crew member's level"
+            - "Register a new crew member (several tables at once) from the application"
+          choices: ["Function", "Procedure", "Trigger", "Scheduled job (DBMS_SCHEDULER)"]
+          answer: [3, 0, 2, 1]
+          hints:
+            - "Anything used inside a `SELECT` must **return a value**."
+            - "A trigger reacts to a change in a table; a scheduled job, to the clock."
+          explain: "Every night → **scheduled job**; inside a `SELECT` → **function**; reacting to changes → **trigger**; a business operation called from the application → **procedure**."
+          ref: "12.1 Trigger, procedure or scheduled job"
+          ref_url: "/ud08-plsql/ud08-teoria/"
+          reward: { icon: "📋", text: "Board in order" }
+        - id: traje
+          kind: decoy
+          icon: "🧑‍🚀"
+          name: "Spacesuit"
+          text: "It is your size, but the helmet is cracked. Better to leave through the hatch, with the rescue ship docked."
+        - id: puerta
+          kind: door
+          icon: "🛸"
+          name: "Hatch"
+          needs: [herramientas, antena, tablero]
+          locked: "The hatch will not unlock until you have checked the toolbox procedure, the antenna and the board."
+          story: "Three digits: the two from the oxygen panel and the one from the alarm (🛰️ 🚨)."
+          lock: { type: digits, code: "135", order: "🛰️ 🚨" }
+          hints:
+            - "13 · ?"
+          explain: "13 · 5. The hatch opens and the rescue ship is waiting for you. `COMMIT`!"
+  ending:
+    title: "Safe aboard the rescue ship!"
+    text:
+      - "As Kepler station drifts away through the porthole, the incident report saves itself: someone programmed a trigger for that."
+      - "Blocks, cursors, exceptions, functions, procedures and triggers: you now know how to put the logic where the data lives."

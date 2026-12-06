@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d" font-family='system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+<title id="t">The history of databases</title><desc id="d">Timeline from Hollerith cards to SQL and NoSQL.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e293b"/></linearGradient></defs>
+<style>.hot{cursor:pointer;transition:filter .15s}.hot:hover,.hot:focus,.hot.on{filter:brightness(1.35) drop-shadow(0 0 6px rgba(255,255,255,.35));outline:none}</style>
+<rect width="960" height="430" rx="12" fill="url(#bg)"/>
+<text x="480.0" y="40.0" font-size="21" fill="#f1f5f9" text-anchor="middle" font-weight="700">The history of databases</text>
+<line x1="50.0" y1="220.0" x2="910.0" y2="220.0" stroke="#475569" stroke-width="4"/>
+<g class="hot" tabindex="0" data-tip="Herman Hollerith patented the tabulating machine in 1884; it was used in the 1890 census and his company eventually became IBM.">
+<line x1="70.0" y1="220.0" x2="70.0" y2="192.0" stroke="#38bdf8" stroke-width="2"/>
+<rect x="10.0" y="80.0" width="124.0" height="112.0" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+<text x="72.0" y="106.0" font-size="16" fill="#38bdf8" text-anchor="middle" font-weight="700">1890</text>
+<text x="72.0" y="130.0" font-size="13" fill="#f1f5f9" text-anchor="middle" font-weight="700">Hollerith cards</text>
+<text x="72.0" y="148.0" font-size="12" fill="#94a3b8" text-anchor="middle">US census</text>
+</g>
+<circle cx="70.0" cy="220" r="9" fill="#38bdf8" stroke="#0f172a" stroke-width="3"/>
+<g class="hot" tabindex="0" data-tip="Sequential files: to read record 1000 you had to go through the previous 999.">
+<line x1="206.7" y1="220.0" x2="206.7" y2="262.0" stroke="#34d399" stroke-width="2"/>
+<rect x="144.7" y="262.0" width="124.0" height="112.0" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+<text x="206.7" y="288.0" font-size="16" fill="#34d399" text-anchor="middle" font-weight="700">1950s</text>
+<text x="206.7" y="312.0" font-size="13" fill="#f1f5f9" text-anchor="middle" font-weight="700">Magnetic tapes</text>
+<text x="206.7" y="330.0" font-size="12" fill="#94a3b8" text-anchor="middle">Sequential access</text>
+</g>
+<circle cx="206.7" cy="220" r="9" fill="#34d399" stroke="#0f172a" stroke-width="3"/>
+<g class="hot" tabindex="0" data-tip="IBM's IMS was born in the Apollo programme to manage bills of materials. CODASYL defined the network model.">
+<line x1="343.3" y1="220.0" x2="343.3" y2="192.0" stroke="#fbbf24" stroke-width="2"/>
+<rect x="281.3" y="80.0" width="124.0" height="112.0" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+<text x="343.3" y="106.0" font-size="16" fill="#fbbf24" text-anchor="middle" font-weight="700">1960s</text>
+<text x="343.3" y="130.0" font-size="13" fill="#f1f5f9" text-anchor="middle" font-weight="700">Hierarchical and</text>
+<text x="343.3" y="146.0" font-size="13" fill="#f1f5f9" text-anchor="middle" font-weight="700">network models</text>
+<text x="343.3" y="164.0" font-size="12" fill="#94a3b8" text-anchor="middle">IMS · CODASYL</text>
+</g>
+<circle cx="343.3" cy="220" r="9" fill="#fbbf24" stroke="#0f172a" stroke-width="3"/>
+<g class="hot" tabindex="0" data-tip="Codd published “A Relational Model of Data for Large Shared Data Banks”: data in tables and a declarative language.">
+<line x1="480.0" y1="220.0" x2="480.0" y2="262.0" stroke="#f87171" stroke-width="2"/>
+<rect x="418.0" y="262.0" width="124.0" height="112.0" rx="10" fill="#1e293b" stroke="#f87171" stroke-width="2"/>
+<text x="480.0" y="288.0" font-size="16" fill="#f87171" text-anchor="middle" font-weight="700">1970</text>
+<text x="480.0" y="312.0" font-size="13" fill="#f1f5f9" text-anchor="middle" font-weight="700">Relational</text>
+<text x="480.0" y="328.0" font-size="13" fill="#f1f5f9" text-anchor="middle" font-weight="700">model</text>
+<text x="480.0" y="346.0" font-size="12" fill="#94a3b8" text-anchor="middle">E. F. Codd (IBM)</text>
+</g>
+<circle cx="480.0" cy="220" r="9" fill="#f87171" stroke="#0f172a" stroke-width="3"/>
+<g class="hot" tabindex="0" data-tip="Chen proposed the Entity-Relationship model for conceptual design.">
+<line x1="616.7" y1="220.0" x2="616.7" y2="192.0" stroke="#a78bfa" stroke-width="2"/>
+<rect x="554.7" y="80.0" width="124.0" height="112.0" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+<text x="616.7" y="106.0" font-size="16" fill="#a78bfa" text-anchor="middle" font-weight="700">1976</text>
+<text x="616.7" y="130.0" font-size="13" fill="#f1f5f9" text-anchor="middle" font-weight="700">E/R model</text>
+<text x="616.7" y="148.0" font-size="12" fill="#94a3b8" text-anchor="middle">Peter Chen</text>
+</g>
+<circle cx="616.7" cy="220" r="9" fill="#a78bfa" stroke="#0f172a" stroke-width="3"/>
+<g class="hot" tabindex="0" data-tip="Oracle V2 (1979) was the first commercial SQL; ANSI standardised SQL in 1986.">
+<line x1="753.3" y1="220.0" x2="753.3" y2="262.0" stroke="#f472b6" stroke-width="2"/>
+<rect x="691.3" y="262.0" width="124.0" height="112.0" rx="10" fill="#1e293b" stroke="#f472b6" stroke-width="2"/>
+<text x="753.3" y="288.0" font-size="16" fill="#f472b6" text-anchor="middle" font-weight="700">1979–86</text>
+<text x="753.3" y="312.0" font-size="13" fill="#f1f5f9" text-anchor="middle" font-weight="700">Commercial SQL</text>
+<text x="753.3" y="328.0" font-size="13" fill="#f1f5f9" text-anchor="middle" font-weight="700">and ANSI</text>
+<text x="753.3" y="346.0" font-size="12" fill="#94a3b8" text-anchor="middle">Oracle · SQL-86</text>
+</g>
+<circle cx="753.3" cy="220" r="9" fill="#f472b6" stroke="#0f172a" stroke-width="3"/>
+<g class="hot" tabindex="0" data-tip="The term NoSQL became popular in 2009 because of the need to scale horizontally.">
+<line x1="890.0" y1="220.0" x2="890.0" y2="192.0" stroke="#38bdf8" stroke-width="2"/>
+<rect x="826.0" y="80.0" width="124.0" height="112.0" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+<text x="888.0" y="106.0" font-size="16" fill="#38bdf8" text-anchor="middle" font-weight="700">2009+</text>
+<text x="888.0" y="130.0" font-size="13" fill="#f1f5f9" text-anchor="middle" font-weight="700">NoSQL and the</text>
+<text x="888.0" y="146.0" font-size="13" fill="#f1f5f9" text-anchor="middle" font-weight="700">cloud</text>
+<text x="888.0" y="164.0" font-size="12" fill="#94a3b8" text-anchor="middle">MongoDB · Cloud</text>
+</g>
+<circle cx="890.0" cy="220" r="9" fill="#38bdf8" stroke="#0f172a" stroke-width="3"/>
+<text x="480.0" y="410.0" font-size="12" fill="#94a3b8" text-anchor="middle" font-style="italic">Tap or hover over each milestone to see the context.</text>
+</svg>

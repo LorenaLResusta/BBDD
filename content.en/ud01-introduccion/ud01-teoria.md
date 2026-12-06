@@ -48,7 +48,7 @@ By the end of this unit you will be able to:
 > [!NOTE]
 > This unit is **conceptual**: we do not install anything yet or write SQL systematically. The SQL snippets that appear are illustrative and use a generic syntax. From UD05 onwards we will work with Oracle.
 
-{{< diagrama src="sgbd-overview.svg" caption="Overview of a DBMS" >}}
+{{< diagrama src="en/sgbd-overview.svg" caption="Overview of a DBMS" >}}
 
 ---
 
@@ -96,7 +96,7 @@ Choosing an unsuitable data type during database design can have serious consequ
 
 Over the last century, information storage has been transformed: it has gone from purely mechanical and analogue devices to highly optimised relational platforms and distributed cloud architectures.
 
-{{< diagrama src="timeline-evolution.svg" caption="Timeline: the history of databases" >}}
+{{< diagrama src="en/timeline-evolution.svg" caption="Timeline: the history of databases" >}}
 
 ### 2.1 Mechanical forerunners and magnetic tape (1884-1950)
 
@@ -179,7 +179,7 @@ A **file** is a homogeneous set of structured information, created by an applica
 
 The physical organisation method determines how records are laid out in the file and which algorithms are used to retrieve information.
 
-{{< diagrama src="file-access-methods.svg" caption="File organisation and access methods" >}}
+{{< diagrama src="en/file-access-methods.svg" caption="File organisation and access methods" >}}
 
 #### 1. Sequential files
 
@@ -237,7 +237,7 @@ Move the slider and compare how many disk blocks a search reads with and without
 
 When each application manages its own files without a central DBMS, architectural problems appear that are hard to solve:
 
-{{< diagrama src="file-vs-sgbd.svg" caption="File systems compared with a DBMS" >}}
+{{< diagrama src="en/file-vs-sgbd.svg" caption="File systems compared with a DBMS" >}}
 
 1. **Data redundancy and inconsistency:**
    The same data is duplicated in several files run by different departments (for example, a customer's phone number is stored both in the sales file and in the billing file). If the customer changes number and only the sales file is updated, the overall data becomes **inconsistent**.
@@ -331,7 +331,7 @@ A **database management system (DBMS)** is a complex set of specialised software
 
 In 1975 the **ANSI/X3/SPARC** committee (Study Group on Data Base Management Systems) proposed a reference architecture with three levels of abstraction, in order to separate applications from physical storage:
 
-{{< diagrama src="ansi-sparc-architecture.svg" caption="Three-level ANSI/SPARC architecture" >}}
+{{< diagrama src="en/ansi-sparc-architecture.svg" caption="Three-level ANSI/SPARC architecture" >}}
 
 1. **External level (external schema / user views):**
    The level closest to end users and developers. It defines several **external views**, adapted to each profile. Each view shows only the part of the database the user is interested in and hides the rest for simplicity and security.
@@ -448,7 +448,7 @@ Integrity rules are semantic constraints defined in the schema to guarantee that
 3. **Domain integrity rule:**
    All the values in a column must belong to the set allowed by the data type and meet the constraints that have been set (for example, `NOT NULL`, `CHECK (price > 0)` or `UNIQUE`).
 
-{{< diagrama src="relational-model-keys.svg" caption="The relational model: tables, primary keys and foreign keys" >}}
+{{< diagrama src="en/relational-model-keys.svg" caption="The relational model: tables, primary keys and foreign keys" >}}
 
 ```sql
 -- Complete SQL DDL example with integrity rules
@@ -493,7 +493,7 @@ When dozens or hundreds of users read and write the same database at once, the D
 
 A **transaction** is a logical unit of work made of a set of SQL statements that must run as an atomic, indivisible block.
 
-{{< diagrama src="acid-transactions.svg" caption="ACID properties of transactions" >}}
+{{< diagrama src="en/acid-transactions.svg" caption="ACID properties of transactions" >}}
 
 To guarantee reliability, every transactional DBMS must strictly comply with the four **ACID properties**:
 
@@ -625,7 +625,7 @@ UD09 studies NoSQL models in detail and when it makes sense to use them.
 
 ### 8.2 Deployment topologies and architectures
 
-{{< diagrama src="db-architectures.svg" caption="Database deployment architectures" >}}
+{{< diagrama src="en/db-architectures.svg" caption="Database deployment architectures" >}}
 
 1. **Centralised architecture:**
    The DBMS, the physical database and the applications live on a single server. It is common in legacy or test environments. The main drawback is that there is a single point of failure.

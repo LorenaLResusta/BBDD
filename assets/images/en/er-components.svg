@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" width="880" height="470" role="img" aria-labelledby="t d" font-family="DejaVu Sans, Verdana, Arial, sans-serif"><title id="t">Components of the entity-relationship model</title><desc id="d">Strong and weak entity, relationship with the rhombus divided according to the maximum cardinalities, and types of attributes.</desc><style>.hot{cursor:pointer}.hot:hover,.hot:focus,.hot.on{filter:drop-shadow(0 0 4px rgba(37,99,235,.95));outline:none}</style><rect x="0.5" y="0.5" width="879" height="469" rx="10" fill="#ffffff" stroke="#cbd5e1"/><text x="440.0" y="34.0" font-size="18" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">Components of the E/R model</text>
+<text x="30.0" y="72.0" font-size="12.5" fill="#1e3a8a" text-anchor="start" font-weight="700" pointer-events="none">1. Entities</text>
+<g class="hot" tabindex="0" data-tip="Strong entity: it exists on its own and has its own key. It is drawn as a rectangle.">
+<rect x="45.0" y="95.0" width="130.0" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="110.0" y="116.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">STUDENT</text>
+</g>
+<g class="hot" tabindex="0" data-tip="Weak or dependent entity: its existence depends on another one (a COPY depends on its BOOK). Double rectangle and E or ID next to the relationship.">
+<rect x="235.0" y="95.0" width="130.0" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<rect x="239.0" y="99.0" width="122.0" height="26" fill="none" stroke="#111111" stroke-width="1.3"/>
+<text x="300.0" y="116.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">COPY</text>
+</g>
+<text x="110.0" y="148.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">Strong entity (rectangle)</text>
+<text x="300.0" y="148.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">Weak entity (double rectangle)</text>
+<text x="450.0" y="72.0" font-size="12.5" fill="#1e3a8a" text-anchor="start" font-weight="700" pointer-events="none">2. Relationships and cardinalities</text>
+<g class="hot" tabindex="0" data-tip="1:N relationship. The half of the rhombus facing ORDERS is black (a customer places many orders) and the half facing CUSTOMER is white (each order belongs to one customer).">
+<rect x="448.5" y="95.0" width="103.0" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="500.0" y="116.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">CUSTOMER</text>
+<rect x="758.3" y="95.0" width="83.5" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="800.0" y="116.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">ORDERS</text>
+<line x1="551.5" y1="112.0" x2="620.0" y2="112.0" stroke="#111111" stroke-width="1.4"/>
+<line x1="680.0" y1="112.0" x2="758.3" y2="112.0" stroke="#111111" stroke-width="1.4"/>
+<polygon points="620.0,112.0 650.0,93.0 650.0,131.0" fill="#fff" stroke="#111111" stroke-width="1.1"/>
+<polygon points="680.0,112.0 650.0,93.0 650.0,131.0" fill="#111111" stroke="#111111" stroke-width="1.1"/>
+<polygon points="620.0,112.0 650.0,93.0 680.0,112.0 650.0,131.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<rect x="557.7" y="104.0" width="35.5" height="15" fill="#fff"/>
+<text x="575.5" y="116.0" font-size="11" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">(1,1)</text>
+<rect x="715.7" y="104.0" width="37.1" height="15" fill="#fff"/>
+<text x="734.3" y="116.0" font-size="11" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">(0,N)</text>
+<text x="650.0" y="88.0" font-size="11.5" fill="#111111" text-anchor="middle" font-weight="700" font-style="italic" pointer-events="none">places</text>
+<text x="650.0" y="148.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">Black half = maximum N next to that entity · white half = maximum 1</text>
+<text x="30.0" y="196.0" font-size="12.5" fill="#1e3a8a" text-anchor="start" font-weight="700" pointer-events="none">3. Types of attributes</text>
+<g class="hot" tabindex="0" data-tip="Identifier: solid underline. It distinguishes each instance (it will become the primary key).">
+<ellipse cx="90.0" cy="250.0" rx="31.6" ry="13" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="90.0" y="254.0" font-size="12" fill="#111111" text-anchor="middle" pointer-events="none">id_card</text>
+<line x1="68.4" y1="258.0" x2="111.6" y2="258.0" stroke="#111111" stroke-width="1.3"/>
+</g>
+<text x="90.0" y="286.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">Identifier (PK)</text>
+<ellipse cx="230.0" cy="250.0" rx="27.0" ry="13" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="230.0" y="254.0" font-size="12" fill="#111111" text-anchor="middle" pointer-events="none">name</text>
+<text x="230.0" y="286.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">Simple</text>
+<g class="hot" tabindex="0" data-tip="Composite: it breaks down into simpler attributes.">
+<ellipse cx="400.0" cy="236.0" rx="33.6" ry="13" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="400.0" y="240.0" font-size="12" fill="#111111" text-anchor="middle" pointer-events="none">address</text>
+</g>
+<line x1="382.0" y1="248.0" x2="356.0" y2="272.0" stroke="#111111" stroke-width="1.4"/>
+<line x1="418.0" y1="248.0" x2="444.0" y2="272.0" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="348.0" cy="284.0" rx="27.6" ry="13" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="348.0" y="288.0" font-size="12" fill="#111111" text-anchor="middle" pointer-events="none">street</text>
+<ellipse cx="452.0" cy="284.0" rx="25.0" ry="13" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="452.0" y="288.0" font-size="12" fill="#111111" text-anchor="middle" pointer-events="none">city</text>
+<text x="400.0" y="322.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">Composite</text>
+<g class="hot" tabindex="0" data-tip="Multivalued (double oval): it allows several values, such as several phone numbers.">
+<ellipse cx="580.0" cy="250.0" rx="28.8" ry="13" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="580.0" cy="250.0" rx="24.8" ry="9" fill="none" stroke="#111111" stroke-width="1.2"/>
+<text x="580.0" y="254.0" font-size="12" fill="#111111" text-anchor="middle" pointer-events="none">phone</text>
+</g>
+<text x="580.0" y="286.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">Multivalued</text>
+<g class="hot" tabindex="0" data-tip="Derived (dashed oval): it is calculated from other data, such as age from the date of birth.">
+<ellipse cx="760.0" cy="250.0" rx="25.0" ry="13" fill="#fff" stroke="#111111" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="760.0" y="254.0" font-size="12" fill="#111111" text-anchor="middle" pointer-events="none">age</text>
+</g>
+<text x="760.0" y="286.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">Derived</text>
+<text x="30.0" y="362.0" font-size="12.5" fill="#1e3a8a" text-anchor="start" font-weight="700" pointer-events="none">4. Dependencies and extensions</text>
+<text x="40.0" y="392.0" font-size="12" fill="#111111" text-anchor="start" pointer-events="none">E / ID next to the dependent entity · ternary: triangle divided into four</text>
+<text x="40.0" y="414.0" font-size="12" fill="#111111" text-anchor="start" pointer-events="none">specialisation: triangle (with an arc if disjoint) · aggregation: box around the relationship</text>
+<text x="440.0" y="448.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">See the full legend in the UD02 practicals</text></svg>

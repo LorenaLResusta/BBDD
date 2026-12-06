@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640" role="img" aria-labelledby="t d" font-family="DejaVu Sans, Verdana, Arial, sans-serif"><title id="t">Legend of the E/R notation used in these notes</title><desc id="d">Rhombus split into two halves (black = maximum N, white = maximum 1), (min,max) pairs next to each entity, ternary as a divided triangle, existence (E) and identification (ID) dependency with a double rectangle, types of attributes, specialisation with a triangle and aggregation with a surrounding box.</desc><style>.hot{cursor:pointer}.hot:hover,.hot:focus,.hot.on{filter:drop-shadow(0 0 4px rgba(37,99,235,.95));outline:none}</style><rect x="0.5" y="0.5" width="899" height="639" rx="10" fill="#ffffff" stroke="#cbd5e1"/><text x="24.0" y="30.0" font-size="12.5" fill="#1e3a8a" text-anchor="start" font-weight="700" pointer-events="none">BINARY RELATIONSHIPS: colour of each rhombus half</text>
+<rect x="28.0" y="55.0" width="64.0" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="60.0" y="76.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">A</text>
+<rect x="298.0" y="55.0" width="64.0" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="330.0" y="76.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">B</text>
+<line x1="92.0" y1="72.0" x2="165.0" y2="72.0" stroke="#111111" stroke-width="1.4"/>
+<line x1="225.0" y1="72.0" x2="298.0" y2="72.0" stroke="#111111" stroke-width="1.4"/>
+<polygon points="165.0,72.0 195.0,53.0 195.0,91.0" fill="#fff" stroke="#111111" stroke-width="1.1"/>
+<polygon points="225.0,72.0 195.0,53.0 195.0,91.0" fill="#fff" stroke="#111111" stroke-width="1.1"/>
+<polygon points="165.0,72.0 195.0,53.0 225.0,72.0 195.0,91.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="98.2" y="64.0" width="35.5" height="15" fill="#fff"/>
+<text x="116.0" y="76.0" font-size="11" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">(0,1)</text>
+<rect x="256.2" y="64.0" width="35.5" height="15" fill="#fff"/>
+<text x="274.0" y="76.0" font-size="11" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">(0,1)</text>
+<text x="195.0" y="48.0" font-size="11.5" fill="#111111" text-anchor="middle" font-weight="700" font-style="italic" pointer-events="none">1:1</text>
+<text x="195.0" y="104.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">White rhombus: maximum 1 on both sides</text>
+<rect x="28.0" y="133.0" width="64.0" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="60.0" y="154.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">A</text>
+<rect x="298.0" y="133.0" width="64.0" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="330.0" y="154.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">B</text>
+<line x1="92.0" y1="150.0" x2="165.0" y2="150.0" stroke="#111111" stroke-width="1.4"/>
+<line x1="225.0" y1="150.0" x2="298.0" y2="150.0" stroke="#111111" stroke-width="1.4"/>
+<polygon points="165.0,150.0 195.0,131.0 195.0,169.0" fill="#fff" stroke="#111111" stroke-width="1.1"/>
+<polygon points="225.0,150.0 195.0,131.0 195.0,169.0" fill="#111111" stroke="#111111" stroke-width="1.1"/>
+<polygon points="165.0,150.0 195.0,131.0 225.0,150.0 195.0,169.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="98.2" y="142.0" width="35.5" height="15" fill="#fff"/>
+<text x="116.0" y="154.0" font-size="11" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">(1,1)</text>
+<rect x="255.5" y="142.0" width="37.1" height="15" fill="#fff"/>
+<text x="274.0" y="154.0" font-size="11" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">(0,N)</text>
+<text x="195.0" y="126.0" font-size="11.5" fill="#111111" text-anchor="middle" font-weight="700" font-style="italic" pointer-events="none">1:N</text>
+<text x="195.0" y="182.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">The half facing B is black: one A is related to many Bs</text>
+<rect x="28.0" y="211.0" width="64.0" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="60.0" y="232.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">A</text>
+<rect x="298.0" y="211.0" width="64.0" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="330.0" y="232.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">B</text>
+<line x1="92.0" y1="228.0" x2="165.0" y2="228.0" stroke="#111111" stroke-width="1.4"/>
+<line x1="225.0" y1="228.0" x2="298.0" y2="228.0" stroke="#111111" stroke-width="1.4"/>
+<polygon points="165.0,228.0 195.0,209.0 195.0,247.0" fill="#111111" stroke="#111111" stroke-width="1.1"/>
+<polygon points="225.0,228.0 195.0,209.0 195.0,247.0" fill="#111111" stroke="#111111" stroke-width="1.1"/>
+<polygon points="165.0,228.0 195.0,209.0 225.0,228.0 195.0,247.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="97.5" y="220.0" width="37.1" height="15" fill="#fff"/>
+<text x="116.0" y="232.0" font-size="11" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">(1,N)</text>
+<rect x="255.5" y="220.0" width="37.1" height="15" fill="#fff"/>
+<text x="274.0" y="232.0" font-size="11" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">(1,N)</text>
+<text x="195.0" y="204.0" font-size="11.5" fill="#111111" text-anchor="middle" font-weight="700" font-style="italic" pointer-events="none">N:M</text>
+<text x="195.0" y="260.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">Black rhombus: maximum N on both sides</text>
+<text x="195.0" y="276.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">(min,max) next to an entity: how many instances of THAT entity</text>
+<text x="24.0" y="308.0" font-size="12.5" fill="#1e3a8a" text-anchor="start" font-weight="700" pointer-events="none">TERNARY (1:N:N)</text>
+<polygon points="195.0,342.0 182.0,364.5 208.0,364.5" fill="#fff" stroke="#111111" stroke-width="1.1"/>
+<polygon points="169.0,387.0 195.0,387.0 182.0,364.5" fill="#111111" stroke="#111111" stroke-width="1.1"/>
+<polygon points="221.0,387.0 208.0,364.5 195.0,387.0" fill="#111111" stroke="#111111" stroke-width="1.1"/>
+<polygon points="182.0,364.5 195.0,387.0 208.0,364.5" fill="#fff" stroke="#111111" stroke-width="1.1"/>
+<polygon points="195.0,342.0 169.0,387.0 221.0,387.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="163.0" y="305.0" width="64.0" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="195.0" y="326.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">A</text>
+<line x1="195.0" y1="339.0" x2="195.0" y2="342.0" stroke="#111111" stroke-width="1.4"/>
+<rect x="48.0" y="408.0" width="64.0" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="80.0" y="429.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">B</text>
+<line x1="100.0" y1="408.0" x2="169.0" y2="387.0" stroke="#111111" stroke-width="1.4"/>
+<rect x="278.0" y="408.0" width="64.0" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="310.0" y="429.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">C</text>
+<line x1="290.0" y1="408.0" x2="221.0" y2="387.0" stroke="#111111" stroke-width="1.4"/>
+<rect x="177.2" y="341.0" width="35.5" height="15" fill="#fff"/>
+<text x="195.0" y="353.0" font-size="11" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">(1,1)</text>
+<rect x="99.5" y="392.0" width="37.1" height="15" fill="#fff"/>
+<text x="118.0" y="404.0" font-size="11" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">(0,N)</text>
+<rect x="253.5" y="392.0" width="37.1" height="15" fill="#fff"/>
+<text x="272.0" y="404.0" font-size="11" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">(0,N)</text>
+<text x="195.0" y="458.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">Divided triangle: each corner is black if its maximum is N</text>
+<text x="24.0" y="486.0" font-size="12.5" fill="#1e3a8a" text-anchor="start" font-weight="700" pointer-events="none">EXISTENCE (E) AND IDENTIFICATION (ID) DEPENDENCY</text>
+<rect x="27.9" y="499.0" width="84.2" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="70.0" y="520.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">STRONG</text>
+<rect x="275.2" y="499.0" width="109.6" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<rect x="279.2" y="503.0" width="101.6" height="26" fill="none" stroke="#111111" stroke-width="1.3"/>
+<text x="330.0" y="520.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">DEPENDENT</text>
+<line x1="112.1" y1="516.0" x2="170.0" y2="516.0" stroke="#111111" stroke-width="1.4"/>
+<line x1="230.0" y1="516.0" x2="275.2" y2="516.0" stroke="#111111" stroke-width="1.4"/>
+<polygon points="170.0,516.0 200.0,497.0 200.0,535.0" fill="#fff" stroke="#111111" stroke-width="1.1"/>
+<polygon points="230.0,516.0 200.0,497.0 200.0,535.0" fill="#111111" stroke="#111111" stroke-width="1.1"/>
+<polygon points="170.0,516.0 200.0,497.0 230.0,516.0 200.0,535.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="118.3" y="508.0" width="35.5" height="15" fill="#fff"/>
+<text x="136.1" y="520.0" font-size="11" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">(1,1)</text>
+<rect x="232.6" y="508.0" width="37.1" height="15" fill="#fff"/>
+<text x="251.2" y="520.0" font-size="11" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">(0,N)</text>
+<text x="200.0" y="492.0" font-size="11.5" fill="#111111" text-anchor="middle" font-weight="700" font-style="italic" pointer-events="none"></text>
+<text x="240.0" y="503.0" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">E</text>
+<text x="195.0" y="548.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">It cannot exist without its strong entity; it has its own key</text>
+<rect x="27.9" y="573.0" width="84.2" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="70.0" y="594.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">STRONG</text>
+<rect x="296.0" y="573.0" width="68.0" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<rect x="300.0" y="577.0" width="60.0" height="26" fill="none" stroke="#111111" stroke-width="1.3"/>
+<text x="330.0" y="594.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">WEAK</text>
+<line x1="112.1" y1="590.0" x2="170.0" y2="590.0" stroke="#111111" stroke-width="1.4"/>
+<line x1="230.0" y1="590.0" x2="296.0" y2="590.0" stroke="#111111" stroke-width="1.4"/>
+<polygon points="170.0,590.0 200.0,571.0 200.0,609.0" fill="#fff" stroke="#111111" stroke-width="1.1"/>
+<polygon points="230.0,590.0 200.0,571.0 200.0,609.0" fill="#111111" stroke="#111111" stroke-width="1.1"/>
+<polygon points="170.0,590.0 200.0,571.0 230.0,590.0 200.0,609.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="118.3" y="582.0" width="35.5" height="15" fill="#fff"/>
+<text x="136.1" y="594.0" font-size="11" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">(1,1)</text>
+<rect x="253.4" y="582.0" width="37.1" height="15" fill="#fff"/>
+<text x="272.0" y="594.0" font-size="11" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">(1,N)</text>
+<text x="200.0" y="566.0" font-size="11.5" fill="#111111" text-anchor="middle" font-weight="700" font-style="italic" pointer-events="none"></text>
+<text x="240.0" y="577.0" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">ID</text>
+<text x="195.0" y="622.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">Weak entity: its key includes that of the strong one (discriminator)</text>
+<text x="470.0" y="30.0" font-size="12.5" fill="#1e3a8a" text-anchor="start" font-weight="700" pointer-events="none">ATTRIBUTES</text>
+<ellipse cx="530.0" cy="64.0" rx="36.2" ry="13" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="530.0" y="68.0" font-size="12" fill="#111111" text-anchor="middle" pointer-events="none">attribute</text>
+<text x="530.0" y="92.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">Simple</text>
+<ellipse cx="660.0" cy="64.0" rx="25.0" ry="13" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="660.0" y="68.0" font-size="12" fill="#111111" text-anchor="middle" pointer-events="none">key</text>
+<line x1="649.5" y1="72.0" x2="670.5" y2="72.0" stroke="#111111" stroke-width="1.3"/>
+<text x="660.0" y="92.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">Identifier</text>
+<ellipse cx="800.0" cy="64.0" rx="28.1" ry="13" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="800.0" y="68.0" font-size="12" fill="#111111" text-anchor="middle" pointer-events="none">tax_id</text>
+<line x1="781.9" y1="72.0" x2="818.1" y2="72.0" stroke="#111111" stroke-width="1.8" stroke-dasharray="1.5 2.5"/>
+<text x="800.0" y="92.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">Alternative key</text>
+<ellipse cx="530.0" cy="124.0" rx="31.3" ry="13" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="530.0" y="128.0" font-size="12" fill="#111111" text-anchor="middle" pointer-events="none">line_no</text>
+<line x1="508.7" y1="132.0" x2="551.3" y2="132.0" stroke="#111111" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="530.0" y="152.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">Discriminator</text>
+<ellipse cx="660.0" cy="124.0" rx="28.8" ry="13" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="660.0" cy="124.0" rx="24.8" ry="9" fill="none" stroke="#111111" stroke-width="1.2"/>
+<text x="660.0" y="128.0" font-size="12" fill="#111111" text-anchor="middle" pointer-events="none">phone</text>
+<text x="660.0" y="152.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">Multivalued</text>
+<ellipse cx="800.0" cy="124.0" rx="25.0" ry="13" fill="#fff" stroke="#111111" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="800.0" y="128.0" font-size="12" fill="#111111" text-anchor="middle" pointer-events="none">age</text>
+<text x="800.0" y="152.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">Derived</text>
+<ellipse cx="660.0" cy="174.0" rx="33.6" ry="13" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="660.0" y="178.0" font-size="12" fill="#111111" text-anchor="middle" pointer-events="none">address</text>
+<line x1="642.0" y1="186.0" x2="612.0" y2="206.0" stroke="#111111" stroke-width="1.4"/>
+<line x1="678.0" y1="186.0" x2="708.0" y2="206.0" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="602.0" cy="216.0" rx="27.6" ry="13" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="602.0" y="220.0" font-size="12" fill="#111111" text-anchor="middle" pointer-events="none">street</text>
+<ellipse cx="718.0" cy="216.0" rx="37.4" ry="13" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+<text x="718.0" y="220.0" font-size="12" fill="#111111" text-anchor="middle" pointer-events="none">postcode</text>
+<text x="800.0" y="196.0" font-size="10.5" fill="#475569" text-anchor="start" pointer-events="none">Composite</text>
+<text x="470.0" y="266.0" font-size="12.5" fill="#1e3a8a" text-anchor="start" font-weight="700" pointer-events="none">SPECIALISATION / GENERALISATION</text>
+<rect x="572.4" y="283.0" width="115.1" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="630.0" y="304.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">SUPERCLASS</text>
+<rect x="500.1" y="383.0" width="69.9" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="535.0" y="404.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">SUB_1</text>
+<rect x="690.1" y="383.0" width="69.9" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="725.0" y="404.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">SUB_2</text>
+<line x1="630.0" y1="317.0" x2="630.0" y2="333.0" stroke="#111111" stroke-width="1.4"/>
+<line x1="630.0" y1="356.0" x2="535.0" y2="383.0" stroke="#111111" stroke-width="1.4"/>
+<line x1="630.0" y1="356.0" x2="725.0" y2="383.0" stroke="#111111" stroke-width="1.4"/>
+<polygon points="616.0,333.0 644.0,333.0 630.0,356.0" fill="#fff" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="654.0,356.6 653.4,361.2 652.0,365.6 649.7,369.7 646.7,373.2 643.1,376.1 639.0,378.2 634.6,379.6 630.0,380.0 625.4,379.6 621.0,378.2 616.9,376.1 613.3,373.2 610.3,369.7 608.0,365.6 606.6,361.2 606.0,356.6" fill="none" stroke="#111111" stroke-width="1.5"/>
+<text x="652.0" y="342.0" font-size="11" fill="#111111" text-anchor="start" font-weight="700" pointer-events="none">(T,D)</text>
+<text x="630.0" y="440.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">Arc = disjoint (D); no arc = overlapping (S)</text>
+<text x="630.0" y="456.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">Label: T total / P partial · D disjoint / S overlapping</text>
+<text x="470.0" y="490.0" font-size="12.5" fill="#1e3a8a" text-anchor="start" font-weight="700" pointer-events="none">AGGREGATION</text>
+<rect x="476" y="502" width="252" height="62" fill="none" stroke="#111111" stroke-width="1.8"/>
+<text x="484.0" y="499.0" font-size="10.5" fill="#111111" text-anchor="start" font-weight="700" font-style="italic" pointer-events="none">AGG</text>
+<rect x="478.0" y="516.0" width="64.0" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="510.0" y="537.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">A</text>
+<rect x="662.0" y="516.0" width="64.0" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="694.0" y="537.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">B</text>
+<line x1="542.0" y1="533.0" x2="572.0" y2="533.0" stroke="#111111" stroke-width="1.4"/>
+<line x1="632.0" y1="533.0" x2="662.0" y2="533.0" stroke="#111111" stroke-width="1.4"/>
+<polygon points="572.0,533.0 602.0,514.0 602.0,552.0" fill="#111111" stroke="#111111" stroke-width="1.1"/>
+<polygon points="632.0,533.0 602.0,514.0 602.0,552.0" fill="#111111" stroke="#111111" stroke-width="1.1"/>
+<polygon points="572.0,533.0 602.0,514.0 632.0,533.0 602.0,552.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="728.0" y1="533.0" x2="760.0" y2="533.0" stroke="#111111" stroke-width="1.4"/>
+<polygon points="760.0,533.0 790.0,514.0 790.0,552.0" fill="#111111" stroke="#111111" stroke-width="1.1"/>
+<polygon points="820.0,533.0 790.0,514.0 790.0,552.0" fill="#fff" stroke="#111111" stroke-width="1.1"/>
+<polygon points="760.0,533.0 790.0,514.0 820.0,533.0 790.0,552.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="820.0" y1="533.0" x2="850.0" y2="533.0" stroke="#111111" stroke-width="1.4"/>
+<rect x="850.0" y="516.0" width="40.0" height="34" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+<text x="870.0" y="537.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700" pointer-events="none">C</text>
+<text x="602.0" y="588.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">The A–B relationship, with its entities,</text>
+<text x="602.0" y="603.0" font-size="10.5" fill="#475569" text-anchor="middle" pointer-events="none">is treated as an entity</text></svg>

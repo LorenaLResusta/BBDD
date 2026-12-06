@@ -343,3 +343,180 @@ val:
     - exclusivitat
     ref: 3.1 Exclusivitat i exclusió
     ref_url: /ud02-modelo-er/ud02-teoria/#31-exclusivitat-i-exclusió
+en:
+  title: UD02 word wheel · E/R model
+  intro: All the vocabulary of the Entity/Relationship model in one round.
+  time: 150
+  letters:
+  - l: A
+    mode: empieza
+    clue: Property or characteristic of an entity or a relationship, such as the name or the date of birth.
+    answers:
+    - attribute
+    ref: 2.2 Attributes
+    ref_url: /ud02-modelo-er/ud02-teoria/#22-attributes-classification-structure-and-domain
+  - l: B
+    mode: empieza
+    clue: Relationship in which exactly two entities take part.
+    answers:
+    - binary
+    ref: 2.3 Degree
+    ref_url: /ud02-modelo-er/ud02-teoria/#23-relationships-degree-semantics-and-role-names
+  - l: C
+    mode: empieza
+    clue: (Minimum, maximum) pair that shows how many instances of the other entity one instance can be associated with.
+    answers:
+    - cardinality
+    ref: 2.4 Cardinalities
+    ref_url: /ud02-modelo-er/ud02-teoria/#24-cardinality-constraints-minimum-and-maximum
+  - l: D
+    mode: empieza
+    clue: Number of entities that take part in a relationship.
+    answers:
+    - degree
+    ref: 2.3 Degree
+    ref_url: /ud02-modelo-er/ud02-teoria/#23-relationships-degree-semantics-and-role-names
+  - l: E
+    mode: empieza
+    clue: Real-world object, distinguishable from the others, about which we want to store information.
+    answers:
+    - entity
+    ref: 2.1 Entities
+    ref_url: /ud02-modelo-er/ud02-teoria/#21-entities-strong-weak-and-instances
+  - l: F
+    mode: empieza
+    clue: 'Crow''s ___: notation, equivalent to Chen''s, named after the shape drawn at the «many» end of a relationship.'
+    answers:
+    - foot
+    ref: 7.1 Chen and crow's foot notation
+    ref_url: /ud02-modelo-er/ud02-teoria/
+  - l: G
+    mode: empieza
+    clue: Process of gathering the common attributes of several entities into a supertype (bottom-up).
+    answers:
+    - generalisation
+    - generalization
+    ref: 4.1 Generalisation and specialisation
+    ref_url: /ud02-modelo-er/ud02-teoria/#41-generalisation-and-specialisation-inheritance-mechanism
+  - l: H
+    mode: contiene
+    clue: Surname of the researcher who proposed the Entity/Relationship model in 1976.
+    answers:
+    - Chen
+    ref: 7.1 Chen notation
+    ref_url: /ud02-modelo-er/ud02-teoria/
+  - l: I
+    mode: empieza
+    clue: Attribute or set of attributes that distinguishes each instance of an entity. It is underlined in the diagram.
+    answers:
+    - identifier
+    ref: 2.2 Attributes
+    ref_url: /ud02-modelo-er/ud02-teoria/#22-attributes-classification-structure-and-domain
+  - l: J
+    mode: contiene
+    clue: Hierarchy in which an instance of the supertype can belong to one subtype at most. It is drawn with an arc.
+    answers:
+    - disjoint
+    ref: 4.2 Classification of hierarchies
+    ref_url: /ud02-modelo-er/ud02-teoria/#42-classification-of-hierarchies-totalpartial-disjointoverlapping
+  - l: L
+    mode: empieza
+    clue: '___ design: the one obtained by mapping the conceptual schema to a specific model, such as the relational model.'
+    answers:
+    - logical
+    ref: 1.2 Levels of abstraction
+    ref_url: /ud02-modelo-er/ud02-teoria/#12-the-four-levels-of-abstraction
+  - l: M
+    mode: empieza
+    clue: Attribute that can take several values for the same instance, such as a person's phone numbers.
+    answers:
+    - multivalued
+    - multi-valued
+    ref: 2.2 Attributes
+    ref_url: /ud02-modelo-er/ud02-teoria/#22-attributes-classification-structure-and-domain
+  - l: N
+    mode: contiene
+    clue: Schema that represents reality without depending on any DBMS; the E/R model is of this type.
+    answers:
+    - conceptual
+    ref: 1.2 Levels of abstraction
+    ref_url: /ud02-modelo-er/ud02-teoria/#12-the-four-levels-of-abstraction
+  - l: O
+    mode: empieza
+    clue: Participation of an entity in a relationship when its minimum cardinality is 0.
+    answers:
+    - optional
+    ref: 2.4 Cardinalities
+    ref_url: /ud02-modelo-er/ud02-teoria/#24-cardinality-constraints-minimum-and-maximum
+  - l: P
+    mode: empieza
+    clue: Hierarchy in which there may be instances of the supertype that do not belong to any subtype.
+    answers:
+    - partial
+    ref: 4.2 Classification of hierarchies
+    ref_url: /ud02-modelo-er/ud02-teoria/#42-classification-of-hierarchies-totalpartial-disjointoverlapping
+  - l: Q
+    mode: contiene
+    clue: 'The first thing analysed, before drawing the diagram: the system''s ___.'
+    answers:
+    - requirements
+    ref: 5. Phases of the conceptual schema
+    ref_url: /ud02-modelo-er/ud02-teoria/#5-phases-in-building-the-conceptual-schema
+  - l: R
+    mode: empieza
+    clue: Relationship in which an entity is related to itself; it needs role names.
+    answers:
+    - reflexive
+    - recursive
+    ref: 2.3 Relationships and roles
+    ref_url: /ud02-modelo-er/ud02-teoria/#23-relationships-degree-semantics-and-role-names
+  - l: S
+    mode: empieza
+    clue: Type of entity that has its own identifier and exists by itself (the opposite of weak).
+    answers:
+    - strong
+    ref: 2.1 Strong and weak entities
+    ref_url: /ud02-modelo-er/ud02-teoria/#21-entities-strong-weak-and-instances
+  - l: T
+    mode: empieza
+    clue: Relationship in which three entities take part.
+    answers:
+    - ternary
+    ref: 4.4 Ternary relationships
+    ref_url: /ud02-modelo-er/ud02-teoria/#44-ternary-relationships-and-formal-cardinality-analysis
+  - l: U
+    mode: contiene
+    clue: Entity in a hierarchy that inherits the identifier and attributes of the supertype and adds its own.
+    answers:
+    - subtype
+    - subclass
+    ref: 4.1 Generalisation and specialisation
+    ref_url: /ud02-modelo-er/ud02-teoria/#41-generalisation-and-specialisation-inheritance-mechanism
+  - l: V
+    mode: contiene
+    clue: Attribute whose value is calculated from others, such as age. It is drawn with a dashed line.
+    answers:
+    - derived
+    ref: 2.2 Attributes
+    ref_url: /ud02-modelo-er/ud02-teoria/#22-attributes-classification-structure-and-domain
+  - l: X
+    mode: contiene
+    clue: Constraint by which an instance can take part in one relationship or in another, but never in both.
+    answers:
+    - exclusivity
+    ref: 3.1 Exclusivity and exclusion
+    ref_url: /ud02-modelo-er/ud02-teoria/#31-exclusivity-and-exclusion
+  - l: Y
+    mode: contiene
+    clue: Structure formed by a supertype and its subtypes.
+    answers:
+    - hierarchy
+    ref: 4.1 Generalisation and specialisation
+    ref_url: /ud02-modelo-er/ud02-teoria/#41-generalisation-and-specialisation-inheritance-mechanism
+  - l: Z
+    mode: contiene
+    clue: Minimum cardinality of an entity whose participation in a relationship is optional.
+    answers:
+    - zero
+    ref: 2.4 Cardinalities
+    ref_url: /ud02-modelo-er/ud02-teoria/#24-cardinality-constraints-minimum-and-maximum

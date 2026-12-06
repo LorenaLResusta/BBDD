@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-177 51 1674 542" width="1674" height="542" role="img" aria-labelledby="t d" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<title id="t">E/R diagram of the confectioner PAVA S.A.</title><desc id="d">CUSTOMER places ORDERS, which include PRODUCT_FORMAT; PRODUCT is sold in formats, is made of INGREDIENT and is similar to COMPETITOR</desc>
+<rect x="-177" y="51" width="1674" height="542" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<style>.hot{cursor:pointer}.hot:hover,.hot:focus,.hot.on{filter:drop-shadow(0 0 4px rgba(37,99,235,.95));outline:none}</style>
+<g stroke="#1f2937" stroke-width="1.4" fill="none"><line x1="0.0" y1="171.0" x2="0.0" y2="197.0"/><line x1="-57.6" y1="150.0" x2="-83.6" y2="150.0"/><line x1="-0.0" y1="129.0" x2="-0.0" y2="103.0"/><line x1="400.0" y1="171.0" x2="400.0" y2="197.0"/><line x1="400.0" y1="129.0" x2="400.0" y2="103.0"/><line x1="793.6" y1="129.0" x2="778.5" y2="122.1"/><line x1="840.0" y1="129.0" x2="840.0" y2="103.0"/><line x1="886.4" y1="511.0" x2="901.7" y2="517.9"/><line x1="840.0" y1="511.0" x2="840.0" y2="537.0"/><line x1="380.0" y1="511.0" x2="380.0" y2="537.0"/><line x1="318.2" y1="490.0" x2="292.2" y2="490.0"/><line x1="1324.8" y1="490.0" x2="1350.8" y2="490.0"/><line x1="1260.0" y1="511.0" x2="1260.0" y2="537.0"/><line x1="1322.1" y1="150.0" x2="1348.1" y2="150.0"/><line x1="1260.0" y1="171.0" x2="1260.0" y2="197.0"/><line x1="610.0" y1="171.0" x2="610.0" y2="201.0"/><line x1="610.0" y1="511.0" x2="610.0" y2="541.0"/><line x1="166.0" y1="150.0" x2="57.6" y2="150.0"/><line x1="234.0" y1="150.0" x2="352.9" y2="150.0"/><line x1="576.0" y1="150.0" x2="447.1" y2="150.0"/><line x1="644.0" y1="150.0" x2="754.2" y2="150.0"/><line x1="840.0" y1="354.0" x2="840.0" y2="469.0"/><line x1="840.0" y1="286.0" x2="840.0" y2="171.0"/><line x1="644.0" y1="490.0" x2="787.8" y2="490.0"/><line x1="576.0" y1="490.0" x2="441.8" y2="490.0"/><line x1="1026.0" y1="490.0" x2="892.2" y2="490.0"/><line x1="1094.0" y1="490.0" x2="1195.2" y2="490.0"/><line x1="1094.0" y1="150.0" x2="1197.9" y2="150.0"/><line x1="1026.0" y1="150.0" x2="925.8" y2="150.0"/></g>
+<g class="hot" tabindex="0" data-tip="The buyer. Attributes: tax ID, name and address.">
+<rect x="-57.6" y="129.0" width="115.2" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+</g>
+
+<rect x="352.9" y="129.0" width="94.1" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+<g class="hot" tabindex="0" data-tip="Weak entity (double rectangle, ID): the weight only identifies the format within its product.">
+<rect x="754.2" y="129.0" width="171.7" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<rect x="758.2" y="133.0" width="163.7" height="34.0" fill="none" stroke="#111111" stroke-width="1.4"/>
+</g>
+
+<rect x="787.8" y="469.0" width="104.4" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+
+<rect x="318.2" y="469.0" width="123.5" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+
+<rect x="1195.2" y="469.0" width="129.6" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+<g class="hot" tabindex="0" data-tip="Discount that can be applied to product formats.">
+<rect x="1197.9" y="129.0" width="124.2" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+</g>
+<g class="hot" tabindex="0" data-tip="1:N: a customer places many orders; each order belongs to one customer. Black half towards ORDERS.">
+<polygon points="166.0,150.0 200.0,171.0 200.0,129.0" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="234.0,150.0 200.0,171.0 200.0,129.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="166.0,150.0 200.0,171.0 234.0,150.0 200.0,129.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g class="hot" tabindex="0" data-tip="N:M (black rhombus): an order includes several formats and a format appears in many orders; units is an attribute of the relationship.">
+<polygon points="576.0,150.0 610.0,171.0 610.0,129.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="644.0,150.0 610.0,171.0 610.0,129.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="576.0,150.0 610.0,171.0 644.0,150.0 610.0,129.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+
+<polygon points="840.0,354.0 861.0,320.0 819.0,320.0" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="840.0,286.0 861.0,320.0 819.0,320.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="840.0,354.0 861.0,320.0 840.0,286.0 819.0,320.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+
+<g class="hot" tabindex="0" data-tip="N:M with the attribute percentage of each ingredient in the recipe.">
+<polygon points="644.0,490.0 610.0,469.0 610.0,511.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="576.0,490.0 610.0,469.0 610.0,511.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="644.0,490.0 610.0,469.0 576.0,490.0 610.0,511.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<g class="hot" tabindex="0" data-tip="N:M: a product is compared with products of rival brands.">
+<polygon points="1026.0,490.0 1060.0,511.0 1060.0,469.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="1094.0,490.0 1060.0,511.0 1060.0,469.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="1026.0,490.0 1060.0,511.0 1094.0,490.0 1060.0,469.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+
+<polygon points="1094.0,150.0 1060.0,129.0 1060.0,171.0" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="1026.0,150.0 1060.0,129.0 1060.0,171.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="1094.0,150.0 1060.0,129.0 1026.0,150.0 1060.0,171.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+
+<ellipse cx="0.0" cy="211.0" rx="28.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="-118.2" cy="150.0" rx="34.6" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="-0.0" cy="89.0" rx="29.1" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="400.0" cy="211.0" rx="37.5" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="400.0" cy="89.0" rx="43.6" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="751.8" cy="110.0" rx="53.2" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="840.0" cy="89.0" rx="27.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="928.2" cy="530.0" rx="51.6" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="840.0" cy="551.0" rx="28.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="380.0" cy="551.0" rx="28.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="233.1" cy="490.0" rx="59.1" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="1412.1" cy="490.0" rx="61.3" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="1260.0" cy="551.0" rx="28.6" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="1395.9" cy="150.0" rx="47.8" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="1260.0" cy="211.0" rx="36.5" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="610.0" cy="215.0" rx="27.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="610.0" cy="555.0" rx="45.2" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<g pointer-events="none">
+<rect x="67.4" y="141.0" width="36.5" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="85.6" y="154.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,1)</text>
+<rect x="306.0" y="141.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="324.9" y="154.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<rect x="456.1" y="141.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="475.1" y="154.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<rect x="707.3" y="141.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="726.2" y="154.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,N)</text>
+<rect x="821.8" y="432.0" width="36.5" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="840.0" y="445.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,1)</text>
+<rect x="821.1" y="190.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="840.0" y="203.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,N)</text>
+<text x="827.0" y="272.0" font-size="12" font-weight="700" fill="#111111" text-anchor="middle">ID</text>
+<rect x="740.9" y="481.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="759.8" y="494.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,N)</text>
+<rect x="450.9" y="481.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="469.8" y="494.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,N)</text>
+<rect x="901.3" y="481.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="920.2" y="494.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<rect x="1148.3" y="481.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="1167.2" y="494.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<rect x="1151.7" y="141.0" width="36.5" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="1169.9" y="154.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,1)</text>
+<rect x="934.9" y="141.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="953.8" y="154.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<text x="0.0" y="155.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">CUSTOMER</text>
+<text x="400.0" y="155.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">ORDERS</text>
+<text x="840.0" y="155.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">PRODUCT_FORMAT</text>
+<text x="840.0" y="495.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">PRODUCT</text>
+<text x="380.0" y="495.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">INGREDIENT</text>
+<text x="1260.0" y="495.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">COMPETITOR</text>
+<text x="1260.0" y="155.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">PROMOTION</text>
+<text x="200.0" y="120.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">places</text>
+<text x="610.0" y="120.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">includes</text>
+<text x="895.3" y="324.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">sold_in</text>
+<text x="610.0" y="460.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">made_of</text>
+<text x="1060.0" y="460.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">similar_to</text>
+<text x="1060.0" y="120.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">applies</text>
+<text x="0.0" y="215.0" font-size="12" text-anchor="middle" fill="#111111">name</text>
+<text x="-118.2" y="154.0" font-size="12" text-anchor="middle" fill="#111111">address</text>
+<text x="-0.0" y="93.0" font-size="12" text-anchor="middle" fill="#111111">tax_id</text>
+<line x1="-18.1" y1="97.0" x2="18.1" y2="97.0" stroke="#111111" stroke-width="1.3"/>
+<text x="400.0" y="215.0" font-size="12" text-anchor="middle" fill="#111111">order_no</text>
+<line x1="373.5" y1="219.0" x2="426.5" y2="219.0" stroke="#111111" stroke-width="1.3"/>
+<text x="400.0" y="93.0" font-size="12" text-anchor="middle" fill="#111111">order_date</text>
+<text x="751.8" y="114.0" font-size="12" text-anchor="middle" fill="#111111">weight_grams</text>
+<line x1="709.6" y1="118.0" x2="794.0" y2="118.0" stroke="#111111" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="840.0" y="93.0" font-size="12" text-anchor="middle" fill="#111111">price</text>
+<text x="928.2" y="534.0" font-size="12" text-anchor="middle" fill="#111111">product_code</text>
+<line x1="887.6" y1="538.0" x2="968.7" y2="538.0" stroke="#111111" stroke-width="1.3"/>
+<text x="840.0" y="555.0" font-size="12" text-anchor="middle" fill="#111111">name</text>
+<text x="380.0" y="555.0" font-size="12" text-anchor="middle" fill="#111111">name</text>
+<text x="233.1" y="494.0" font-size="12" text-anchor="middle" fill="#111111">ingredient_code</text>
+<line x1="185.0" y1="498.0" x2="281.2" y2="498.0" stroke="#111111" stroke-width="1.3"/>
+<text x="1412.1" y="494.0" font-size="12" text-anchor="middle" fill="#111111">competitor_code</text>
+<line x1="1361.8" y1="498.0" x2="1462.4" y2="498.0" stroke="#111111" stroke-width="1.3"/>
+<text x="1260.0" y="555.0" font-size="12" text-anchor="middle" fill="#111111">brand</text>
+<text x="1395.9" y="154.0" font-size="12" text-anchor="middle" fill="#111111">promo_code</text>
+<line x1="1359.1" y1="158.0" x2="1432.7" y2="158.0" stroke="#111111" stroke-width="1.3"/>
+<text x="1260.0" y="215.0" font-size="12" text-anchor="middle" fill="#111111">discount</text>
+<text x="610.0" y="219.0" font-size="12" text-anchor="middle" fill="#111111">units</text>
+<text x="610.0" y="559.0" font-size="12" text-anchor="middle" fill="#111111">percentage</text>
+</g>
+</svg>

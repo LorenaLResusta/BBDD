@@ -208,3 +208,127 @@ val:
     label: Relació INSCRIU
     title: INSCRIU
     explain: És una relació binària entre SOCI i CLASSE amb nom de verb. (Però revisa les cardinalitats dels seus extrems…)
+en:
+  title: Error hunt · FitZone gym
+  img: caza-ud02
+  img_text:
+  - - RECOMIENDA
+    - RECOMMENDS
+  - - INSCRIBE
+    - ENROLS
+  - - IMPARTE
+    - TEACHES
+  - - VALORA
+    - RATES
+  - - SOCIO
+    - MEMBER
+  - - CLASE
+    - CLASS
+  - - MONITOR
+    - INSTRUCTOR
+  - - fecha_nac
+    - birth_date
+  - - '>edad<'
+    - '>age<'
+  - - '>telefonos<'
+    - '>phones<'
+  - - '>nombre<'
+    - '>name<'
+  - - especialidad
+    - specialism
+  - - cod_clase
+    - class_code
+  - - '>dni<'
+    - '>id_card<'
+  - - '>hora<'
+    - '>start_time<'
+  intro: 'The FitZone gym intern has drawn this E/R diagram: members enrol in classes, each class is taught by one instructor, members rate the instructor of the classes they attend, and a member can recommend the gym to other members.'
+  errors:
+  - x: 455
+    y: 196
+    w: 60
+    h: 30
+    label: Cardinality next to CLASS
+    title: Impossible cardinality (2,1)
+    explain: The minimum cannot be greater than the maximum. If a member can sign up for several classes, the correct value next to CLASS is (0,n) or (1,n).
+    ref: 2.4 Cardinalities
+    ref_url: /ud02-modelo-er/ud02-teoria/#24-cardinality-constraints-minimum-and-maximum
+  - x: 300
+    y: 262
+    w: 120
+    h: 165
+    label: RATES relationship
+    title: A relationship linked to another relationship
+    explain: Relationships only link **entities**. For the member to rate the instructor of a specific enrolment, ENROLS must become an **aggregation** and be related to INSTRUCTOR.
+    ref: 4.3 Aggregation
+    ref_url: /ud02-modelo-er/ud02-teoria/#43-aggregation-modelling-associations-as-entities
+  - x: 380
+    y: 415
+    w: 450
+    h: 75
+    label: INSTRUCTOR entity
+    title: INSTRUCTOR has no identifier
+    explain: 'Every strong entity needs an underlined identifier, for example `instructor_id`. `name` will not do: two instructors may have the same name.'
+    ref: 2.2 Attributes
+    ref_url: /ud02-modelo-er/ud02-teoria/#22-attributes-classification-structure-and-domain
+  - x: 240
+    y: 105
+    w: 70
+    h: 40
+    label: age attribute
+    title: age should be derived
+    explain: 'Age is calculated from `birth_date`: it is a **derived** attribute and is drawn with a dashed ellipse (or simply not stored).'
+    ref: 2.2 Attributes
+    ref_url: /ud02-modelo-er/ud02-teoria/#22-attributes-classification-structure-and-domain
+  - x: 30
+    y: 256
+    w: 230
+    h: 175
+    label: RECOMMENDS relationship
+    title: Reflexive with no role names
+    explain: In a reflexive relationship you must state the role of each end (*recommends* / *is recommended by*); without roles you cannot tell which way the cardinalities are read.
+    ref: 2.3 Relationships and roles
+    ref_url: /ud02-modelo-er/ud02-teoria/#23-relationships-degree-semantics-and-role-names
+  decoys:
+  - x: 40
+    y: 102
+    w: 60
+    h: 36
+    label: id_card attribute
+    title: id_card underlined
+    explain: It is the primary identifier of MEMBER and it is underlined.
+  - x: 266
+    y: 310
+    w: 105
+    h: 40
+    label: phones attribute
+    title: phones with a double ellipse
+    explain: 'A member can have several phone numbers: it is multivalued and is drawn with a double ellipse.'
+  - x: 212
+    y: 196
+    w: 56
+    h: 30
+    label: Cardinality next to MEMBER
+    title: (0,n) next to MEMBER
+    explain: A class can have from zero to many members enrolled.
+  - x: 515
+    y: 270
+    w: 125
+    h: 145
+    label: TEACHES relationship
+    title: TEACHES (0,n)–(1,1)
+    explain: Each class is taught by a single instructor (1,1) and an instructor can teach from zero to many classes (0,n).
+  - x: 515
+    y: 97
+    w: 92
+    h: 36
+    label: class_code attribute
+    title: class_code underlined
+    explain: It is the identifier of CLASS.
+  - x: 295
+    y: 202
+    w: 130
+    h: 58
+    label: ENROLS relationship
+    title: ENROLS
+    explain: It is a binary relationship between MEMBER and CLASS, named with a verb. (But check the cardinalities at its ends…)

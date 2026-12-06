@@ -1311,3 +1311,637 @@ val:
     text:
     - 'El sistema de seguretat registra la teua eixida a les 03:40 amb un missatge: «Integritat verificada».'
     - 'Claus, integritat referencial i regles de transformació: tot el que has usat esta nit és el que necessitaràs en la UD05 per a crear les taules en Oracle.'
+en:
+  title: Lockdown at Codd Bank
+  sub: Escape room · UD03 Relational model
+  target_min: 50
+  intro:
+  - 'You are part of the IT audit team at **Codd Bank**. Tonight you are testing the new security system when something goes wrong: the lockdown protocol is triggered and you are shut in the basement.'
+  - The system only releases the doors for someone who shows they understand the bank's relational database. You will have to get out of the **archive**, the **server room**, the **vault** and, finally, the **manager's office**.
+  rooms:
+  - id: archivo
+    scene: ud03-archivo
+    name: Archive
+    story: 'An archive full of folders and dust. The keypad on door A asks for **four digits** and its little screen reads: DEGREE · CARDINALITY · CANDIDATE KEYS · INHERENT CONSTRAINTS.'
+    hotspots:
+    - id: listado
+      kind: puzzle
+      type: number
+      icon: 📄
+      name: Printout on the desk
+      story: A printed listing of the ACCOUNT relation, as it was at 00:00.
+      table:
+        head:
+        - iban
+        - holder_id_card
+        - account_type
+        - balance
+        - opening_date
+        rows:
+        - - ES01
+          - 11111111A
+          - current
+          - '500'
+          - '2019-03-01'
+        - - ES02
+          - 11111111A
+          - savings
+          - '1200'
+          - '2021-07-15'
+        - - ES03
+          - 22222222B
+          - current
+          - '80'
+          - '2022-01-10'
+        - - ES04
+          - 33333333C
+          - current
+          - '0'
+          - '2023-05-02'
+        - - ES05
+          - 44444444D
+          - savings
+          - '`NULL`'
+          - '2024-11-30'
+        - - ES06
+          - 22222222B
+          - savings
+          - '3500'
+          - '2025-02-14'
+      prompt: What are the degree and the cardinality of ACCOUNT at this moment?
+      fields:
+      - Degree
+      - Cardinality
+      answer:
+      - 5
+      - 6
+      hints:
+      - One of the two numbers counts columns and the other counts rows.
+      - The **degree** is the number of attributes (columns); the **cardinality** is the number of tuples (rows).
+      explain: 'Degree **5** (five attributes) and cardinality **6** (six tuples). The degree is fixed when the table is designed; the cardinality changes every time a row is inserted or deleted. Careful: in the E/R model, «cardinality» means something else.'
+      ref: 1.2 Degree and cardinality
+      ref_url: /ud03-modelo-relacional/ud03-teoria/#12-atributos-dominios-grado-y-cardinalidad
+      reward:
+        icon: 📄
+        text: Degree = **5** · Cardinality = **6**
+    - id: fichero
+      kind: puzzle
+      type: number
+      icon: 🗂️
+      name: Employee card index
+      story: 'Each little drawer holds employee cards. The first card explains the rules of the EMPLOYEE table:'
+      list:
+      - '`emp_id`: internal number; it is never repeated.'
+      - '`id_card`: no two employees have the same ID card number.'
+      - '`email`: the corporate email address is personal and non-transferable.'
+      - '`name`: two employees may have the same name.'
+      - '`department`: many employees work in each one.'
+      - '`extension`: the whole department shares the same phone extension.'
+      prompt: How many **candidate keys** does EMPLOYEE have?
+      answer: 3
+      hints:
+      - 'A candidate key identifies each row and is **minimal**: if you remove an attribute, it no longer identifies.'
+      - (`id_card`, `name`) identifies… but it is not minimal, so it does not count.
+      - Look for the attributes that, according to the rules, are never repeated.
+      explain: '`emp_id`, `id_card` and `email` are candidate keys: each one identifies on its own. One is chosen as the **PK** (usually `emp_id`) and the other two become **alternate keys (UQ)**. Combinations such as (`id_card`, `name`) are not candidates because they are not minimal.'
+      ref: 2.1 Candidate key and primary key
+      ref_url: /ud03-modelo-relacional/ud03-teoria/#21-clave-candidata-y-clave-primaria-primary-key---pk
+      reward:
+        icon: 🗂️
+        text: Candidate keys = **3**
+    - id: lampara
+      kind: puzzle
+      type: choice
+      icon: 💡
+      name: Desk lamp
+      story: 'The lamp does not switch on. It has a label hanging from it: «I only switch on for someone who knows what the balance of account ES05 in the printout means».'
+      prompt: In the ES05 row, `balance` is `NULL`. What does it mean?
+      options:
+      - That the balance is 0 euros
+      - That the balance is an empty string
+      - 'That there is no value: the balance is unknown or not applicable'
+      - That the row breaks integrity and the DBMS should have rejected it
+      answer: 2
+      hints:
+      - 'Compare ES04 (balance 0) with ES05 (balance `NULL`): do they mean the same?'
+      - '`NULL` is not a value of the domain, but the absence of a value.'
+      explain: '`NULL` represents the **absence of a value** (unknown or not applicable). It is not 0 or an empty string: ES04 has a zero balance and we do not know the balance of ES05. (In Oracle, however, an empty string `''''` is stored as `NULL`.)'
+      ref: 1.3 Null values
+      ref_url: /ud03-modelo-relacional/ud03-teoria/#13-tuplas-filas-y-semántica-de-valores-nulos-null
+      reward:
+        icon: 💡
+        text: 'Lamp on: now you can read the bookcase'
+    - id: estanteria
+      kind: puzzle
+      type: multi
+      icon: 📚
+      name: Bookcase
+      needs:
+      - lampara
+      locked: It is so dark that you cannot read the spines of the folders. You need light.
+      story: 'By the light of the lamp you read the spines: six folders with supposed «rules imposed by the relational model itself». Only some of them are true.'
+      prompt: Which ones are **inherent** constraints of the relational model?
+      options:
+      - There cannot be two identical tuples in a relation.
+      - The order of the rows has meaning and must be respected.
+      - Each cell contains a single atomic value.
+      - The order of the columns does not change the meaning of the relation.
+      - Every table must have at least one foreign key.
+      - No column can contain null values.
+      answer:
+      - 0
+      - 2
+      - 3
+      hints:
+      - 'Inherent constraints come from the mathematical definition of a relation: a **set** of tuples.'
+      - In a set there are no repeated elements and order does not matter.
+      - Nulls are only forbidden in the primary key, and foreign keys are decided by the designer.
+      explain: The inherent ones are **uniqueness of tuples**, **atomicity** and the **lack of order** of rows and columns. Foreign keys and mandatory values are **semantic** constraints, decided by the designer. You have ticked **3** folders.
+      ref: 3.1 Inherent constraints
+      ref_url: /ud03-modelo-relacional/ud03-teoria/#31-restricciones-inherentes-al-modelo
+      reward:
+        icon: 📚
+        text: Inherent constraints = **3**
+    - id: reloj
+      kind: decoy
+      icon: 🕰️
+      name: Wall clock
+      text: It is three in the morning. The clock has no primary key, but it is in a big hurry. Keep looking.
+    - id: puerta
+      kind: door
+      icon: 🚪
+      name: Door A
+      story: 'The keypad asks for four digits, in this order:'
+      list:
+      - 1st the **degree** of ACCOUNT
+      - 2nd the **cardinality** of ACCOUNT
+      - 3rd the number of **candidate keys** of EMPLOYEE
+      - 4th the number of **inherent constraints** from the bookcase
+      lock:
+        type: digits
+        code: '5633'
+      hints:
+      - Everything you need is in your backpack.
+      - Degree and cardinality come from the printout; the keys, from the card index; the constraints, from the bookcase (which needs light).
+      explain: 5 · 6 · 3 · 3. Door A opens with a click.
+  - id: servidores
+    scene: ud03-servidores
+    name: Server room
+    story: 'The servers hum and a screen flashes red: DELETE! Door B **has no power**: first you will have to restore it from the racks. Then its keypad asks for three digits in the order 🖥️ 📈 🗒️.'
+    hotspots:
+    - id: pizarra
+      img: ud03-esquema-banco
+      kind: note
+      icon: 📋
+      name: Schema whiteboard
+      text: The schema of the bank's database and tonight's test data. You will need it for the challenges in this room.
+      table:
+      - caption: MANAGER
+        head:
+        - manager_id
+        - name
+        rows:
+        - - G1
+          - Marta
+        - - G2
+          - Iván
+      - caption: CUSTOMER
+        head:
+        - id_card
+        - name
+        - manager_id
+        rows:
+        - - 111A
+          - Ana
+          - G1
+        - - 222B
+          - Bruno
+          - G2
+        - - 333C
+          - Carla
+          - '`NULL`'
+      - caption: ACCOUNT
+        head:
+        - iban
+        - holder_id_card
+        - balance
+        rows:
+        - - ES01
+          - 111A
+          - '500'
+        - - ES02
+          - 111A
+          - '1200'
+        - - ES03
+          - 222B
+          - '80'
+        - - ES04
+          - 333C
+          - '0'
+      - caption: CARD
+        head:
+        - card_number
+        - iban
+        rows:
+        - - T1
+          - ES01
+        - - T2
+          - ES01
+        - - T3
+          - ES02
+        - - T4
+          - ES03
+        - - T5
+          - ES04
+    - id: consola
+      kind: puzzle
+      type: multi
+      icon: 🖥️
+      name: Console
+      story: There are six pending operations on the console. Each one would be run **separately**, starting from the data on the whiteboard.
+      prompt: Which ones would the DBMS **reject**?
+      options:
+      - Insert the row (ES05, 444D, 300) into ACCOUNT.
+      - Insert the row (444D, Diego, `NULL`) into CUSTOMER.
+      - Insert the row (T6, `NULL`) into CARD.
+      - Insert the row (ES03, 333C, 10) into ACCOUNT.
+      - Delete manager G2.
+      - Change the balance of ES04 to 50.
+      answer:
+      - 0
+      - 2
+      - 3
+      hints:
+      - Check each operation against the PKs, NNs and FKs of the schema.
+      - An FK only accepts values that exist in the referenced table… or `NULL`, if the column is not mandatory.
+      - 'Deleting G2 is not rejected: look at the policy of the FK from CUSTOMER to MANAGER.'
+      explain: '**3** are rejected: ES05 points to a customer who does not exist (referential integrity), T6 leaves a mandatory FK empty (NN) and ES03 repeats a primary key. Inserting Diego without a manager is valid (optional FK), deleting G2 sets Bruno''s manager to `NULL` and changing a balance does not affect any key.'
+      ref: 3.3 Referential integrity
+      ref_url: /ud03-modelo-relacional/ud03-teoria/#33-integridad-referencial-y-políticas-de-borradomodificación
+      reward:
+        icon: 🖥️
+        text: 🖥️ = **3** operations rejected
+    - id: monitor
+      kind: puzzle
+      type: number
+      icon: 📈
+      name: Alarm monitor
+      story: 'The alarm warns: someone has issued the command **delete the customer Ana (111A)**. Before it runs, the system wants to know how much damage it will do.'
+      prompt: With the policies on the whiteboard, how many rows disappear in total from the four tables, counting Ana's?
+      answer: 6
+      hints:
+      - 'Follow the arrows: CUSTOMER → ACCOUNT → CARD. Both FKs are «cascade».'
+      - Ana has 2 accounts. How many cards do those accounts have?
+      - 1 customer + 2 accounts + 3 cards.
+      explain: 'Ana is deleted (**1**); in cascade, her accounts ES01 and ES02 (**2**); and, in cascade again, the cards T1, T2 and T3 (**3**). Total: **6**. MANAGER does not change: deletion propagates from the parent table to the child, never upwards.'
+      ref: 3.3 Deletion policies
+      ref_url: /ud03-modelo-relacional/ud03-teoria/#33-integridad-referencial-y-políticas-de-borradomodificación
+      reward:
+        icon: 📈
+        text: 📈 = **6** rows deleted
+    - id: postit
+      kind: puzzle
+      type: number
+      icon: 🗒️
+      name: Sticky note on the wall
+      story: '«Careful: in the real bank, the PK of ACCOUNT is not `iban`, but (`bank_code`, `branch_code`, `account_number`). The FK of MOVEMENT has to be redone.»'
+      prompt: How many columns must the foreign key from MOVEMENT to ACCOUNT have?
+      answer: 3
+      hints:
+      - An FK must match the primary (or alternate) key it points to.
+      - If the referenced PK is composite, the FK is composite too.
+      explain: 'An FK references the **complete** PK: if the PK of ACCOUNT has 3 columns, the FK of MOVEMENT also has **3** (`bank_code`, `branch_code`, `account_number`) and it is declared as **a single** composite constraint, not as three separate FKs.'
+      ref: 2.4 Composite keys
+      ref_url: /ud03-modelo-relacional/ud03-teoria/#24-claves-primarias-compuestas
+      reward:
+        icon: 🗒️
+        text: 🗒️ = **3** columns
+    - id: rack
+      kind: puzzle
+      type: match
+      icon: 🔌
+      name: Server racks
+      story: 'A rack shows a warning: «Power to door B cut off. To restore it, set the right deletion policy for each foreign key of the new module».'
+      prompt: When the parent row is deleted, which policy is most suitable in each case?
+      items:
+      - The **customers** of a manager who retires (they will be assigned another one later).
+      - 'The **safe deposit boxes** of a branch that closes: they move to the central branch `0001`.'
+      - The **movements** of an account that is cancelled and deleted.
+      - The **accounts** of a customer whom someone tries to delete by mistake.
+      choices:
+      - Cascade
+      - Restrict (reject)
+      - Set null
+      - Set default
+      answer:
+      - 2
+      - 3
+      - 0
+      - 1
+      hints:
+      - 'Ask yourself about the child row: does it make sense for it to keep existing without its parent?'
+      - If it makes no sense → cascade. If it does, but it is left without a parent for a while → set null. If it should never happen → restrict.
+      explain: Movements → **cascade** (they make no sense without their account); customers → **set null** (they are still customers); accounts → **restrict** (deleting a customer with accounts must be prevented); boxes → **set default** (`0001`). Remember that Oracle only offers cascade, set null or reject.
+      ref: 3.3 Deletion policies
+      ref_url: /ud03-modelo-relacional/ud03-teoria/#33-integridad-referencial-y-políticas-de-borradomodificación
+      reward:
+        icon: ⚡
+        text: Power restored to door B
+    - id: extintor
+      kind: decoy
+      icon: 🧯
+      name: Fire extinguisher
+      text: A CO₂ fire extinguisher, the right one for electrical fires. Let's hope you won't need it, either for the servers or for your head.
+    - id: puerta
+      kind: door
+      icon: 🚪
+      name: Door B
+      needs:
+      - rack
+      locked: 'The keypad is off: the door has no power.'
+      story: The keypad comes back to life. Three digits, in the order of the stickers.
+      lock:
+        type: digits
+        code: '363'
+        order: 🖥️ 📈 🗒️
+      hints:
+      - 'The three numbers are in your backpack: console, monitor and sticky note.'
+      explain: 3 · 6 · 3. Door B opens with a hiss.
+  - id: camara
+    scene: ud03-camara
+    name: Vault
+    story: 'The vault. The round door has a **three-digit** combination wheel and two side locks that need the two halves of the **manager''s key**. The screen on the door reads: PK COLUMNS · TABLES · RULES THAT CANNOT BE EXPRESSED.'
+    hotspots:
+    - id: caja12
+      img: ud03-caja12
+      kind: puzzle
+      type: choice
+      icon: 🔐
+      name: Safe deposit box 12
+      story: 'Inside the box is the diagram of the safe deposit box service: CUSTOMER (0,n) — AUTHORISES — (0,n) SAFE_BOX, with the attribute `start_date` on the relationship. A customer can be authorised to open several boxes and a box can have several authorised people.'
+      prompt: What is the primary key of the AUTHORISES table?
+      options:
+      - (`id_card`)
+      - (`box_number`)
+      - (`id_card`, `box_number`)
+      - (`id_card`, `box_number`, `start_date`)
+      answer: 2
+      hints:
+      - An N:M always produces a new table.
+      - Its PK is made up of the keys of the two entities. The relationship's attributes are not included, unless the same pair can be repeated.
+      explain: 'An N:M is transformed into a table with the keys of the two entities as a **composite PK** and each one as an FK: AUTHORISES(`id_card`, `box_number`, `start_date`). The PK has **2** columns.'
+      ref: 4.5 N:M relationships
+      ref_url: /ud03-modelo-relacional/ud03-teoria/#45-transformación-de-relaciones-binarias-nm
+      reward:
+        icon: 🔐
+        text: PK of AUTHORISES = **2** columns
+    - id: caja27
+      img: ud03-caja27
+      kind: puzzle
+      type: choice
+      icon: 🔐
+      name: Safe deposit box 27
+      story: 'Diagram: BRANCH (1,1) — HOLDS — (0,n) SAFE_BOX. Each box is in a single branch; a branch can have many boxes, or none.'
+      prompt: How is HOLDS transformed?
+      options:
+      - With an FK `box_number` in BRANCH
+      - With an FK `branch_code` in SAFE_BOX, without NN
+      - With an FK `branch_code` in SAFE_BOX, with NN
+      - With a new table HOLDS (`branch_code`, `box_number`)
+      answer: 2
+      hints:
+      - In a 1:N, the FK travels to the N side.
+      - Can a box exist without a branch? Look at the minimum cardinality next to BRANCH.
+      explain: 'The FK goes to the **N** side (SAFE_BOX) and, since every box is in a branch (minimum 1), it has **NN**: SAFE_BOX(`box_number`, …, `branch_code`) · FK: `branch_code` → BRANCH · NN: `branch_code`.'
+      ref: 4.4 1:N relationships
+      ref_url: /ud03-modelo-relacional/ud03-teoria/#44-transformación-de-relaciones-binarias-1n
+      reward:
+        icon: 🗝️
+        text: "Left half of the manager's key"
+    - id: caja33
+      img: ud03-caja33
+      kind: puzzle
+      type: multi
+      icon: 🔐
+      name: Safe deposit box 33
+      story: 'Diagram: EMPLOYEE (0,1) — USES — (1,1) ACCESS_CARD. Each card belongs to exactly one employee and each employee has at most one card. It is transformed like this: ACCESS_CARD(`card_id`, `access_level`, `emp_id`) · PK: `card_id`.'
+      prompt: Which constraints does `emp_id` have in ACCESS_CARD?
+      options:
+      - PK
+      - FK → EMPLOYEE
+      - UQ
+      - NN
+      answer:
+      - 1
+      - 2
+      - 3
+      hints:
+      - Can it be missing? Every card belongs to an employee.
+      - Can it be repeated? An employee has at most one card.
+      - The table's PK is already `card_id`.
+      explain: '`emp_id` is an **FK** (it points to EMPLOYEE), **NN** (every card has an owner) and **UQ** (an employee cannot have two cards). This is the pattern for the 1:1 (1,1)-(0,1).'
+      ref: 4.6 1:1 relationships
+      ref_url: /ud03-modelo-relacional/ud03-teoria/#46-transformación-de-relaciones-binarias-11
+      reward:
+        icon: 🗝️
+        text: "Right half of the manager's key"
+    - id: carro
+      kind: puzzle
+      type: number
+      icon: 💰
+      name: Gold bar trolley
+      story: 'On top of the gold bars there is a label with the bank''s E/R model, as a list:'
+      list:
+      - 'Entities: BRANCH, EMPLOYEE, CUSTOMER, ACCOUNT and SAFE_BOX.'
+      - Each employee works in a branch; a branch has one or more employees.
+      - An employee can supervise others; each employee has at most one supervisor.
+      - A customer can be the holder of several accounts and an account can have several holders.
+      - Each account is domiciled in a branch.
+      - A customer can have several phone numbers (multivalued attribute).
+      - A customer rents boxes; each box is rented by at most one customer.
+      prompt: How many tables will the relational schema have?
+      answer: 7
+      hints:
+      - Each entity is a table. Then look at which relationships produce a new table.
+      - 'The 1:N ones (including the recursive one) are resolved with an FK: they do not create a table.'
+      - The N:M and the multivalued attribute do create a table each.
+      explain: 5 entities + 1 table for the N:M (HOLDER) + 1 for the multivalued attribute (PHONE) = **7**. Working, supervising, being domiciled and renting are 1:N and are resolved with an FK.
+      ref: 4.12 Summary table
+      ref_url: /ud03-modelo-relacional/ud03-teoria/#412-tabla-resumen-patrones-de-transformación
+      reward:
+        icon: 💰
+        text: Tables in the schema = **7**
+    - id: terminal
+      kind: puzzle
+      type: multi
+      icon: 🧾
+      name: Terminal
+      story: The terminal asks you to review the constraints documentation. It shows six of the bank's business rules.
+      prompt: Which ones **cannot** be expressed with PK, FK, UQ and NN alone?
+      options:
+      - Every branch has at least one employee.
+      - Each account is domiciled in exactly one branch.
+      - Every customer is the holder of at least one account.
+      - The employee number is not repeated.
+      - No employee can supervise themselves, either directly or indirectly.
+      - A box is rented by at most one customer.
+      answer:
+      - 0
+      - 2
+      - 4
+      hints:
+      - The minimum of 1 on the «1» side of a 1:N and the minimum of 1 in an N:M are lost in the transformation.
+      - Cycles in a recursive relationship require going through several rows.
+      - «Exactly one» on the N side is achieved with FK + NN.
+      explain: '**3** are lost: the minimum of 1 for BRANCH in WORKS_IN (the FK is in EMPLOYEE), the minimum of 1 for CUSTOMER in the N:M and the cycles of the recursive relationship. They are documented and implemented later with *triggers* or procedures (UD08).'
+      ref: 4.11 Semantic losses
+      ref_url: /ud03-modelo-relacional/ud03-teoria/#411-pérdidas-semánticas-en-la-transformación
+      reward:
+        icon: 🧾
+        text: Rules that cannot be expressed = **3**
+    - id: laser
+      kind: decoy
+      icon: 🚨
+      name: Laser grid
+      text: 'A grid of red lasers. Better not touch it: it hides no clue, only trouble.'
+    - id: puerta
+      kind: door
+      icon: 🏦
+      name: Vault door
+      needs:
+      - caja27
+      - caja33
+      locked: "The two side locks are empty: you need the two halves of the manager's key."
+      story: 'You insert the two halves of the key and they turn at the same time. The combination wheel remains:'
+      list:
+      - 1st the number of **PK columns** of AUTHORISES
+      - 2nd the number of **tables** in the trolley schema
+      - 3rd the number of **rules the schema cannot express**
+      lock:
+        type: digits
+        code: '273'
+      hints:
+      - You need what you found in box 12, the trolley and the terminal.
+      - The first two digits are 2 and 7.
+      explain: 2 · 7 · 3. The wheel turns, the bolts slide back and the vault door opens.
+  - id: despacho
+    scene: ud03-despacho
+    name: "Manager's office"
+    story: 'The last obstacle: the manager''s office, with the exit to the garage. The keypad asks for **three digits** and there are no stickers: the order is that of the objects on the wall, from left to right (whiteboard, map), and then the wastepaper bin. The door will not open while the painting is still crooked either.'
+    hotspots:
+    - id: pizarra
+      kind: puzzle
+      type: number
+      icon: 🧮
+      name: Whiteboard
+      story: 'On the whiteboard, a relation with two candidate keys: `R(A, B, C)`, with CK1 = `A` and CK2 = (`B`, `C`).'
+      prompt: How many **superkeys** does R have?
+      answer: 5
+      hints:
+      - A superkey is any set of attributes that **contains** a candidate key (it does not have to be minimal).
+      - 'The ones containing `A`: {A}, {A,B}, {A,C}, {A,B,C}. Which ones contain (B, C) and have not already been counted?'
+      explain: 'Containing `A`: {A}, {A,B}, {A,C}, {A,B,C}. Containing (B, C): {B,C} and {A,B,C}, which was already there. In total, **5**. Only two of them are minimal: the candidate keys.'
+      ref: 2.1 Keys
+      ref_url: /ud03-modelo-relacional/ud03-teoria/#21-clave-candidata-y-clave-primaria-primary-key---pk
+      reward:
+        icon: 🧮
+        text: 🧮 = **5** superkeys
+    - id: mapa
+      kind: puzzle
+      type: number
+      icon: 🗺️
+      name: Map
+      story: 'The branch map is modelled with a chain of weak entities by identification:'
+      list:
+      - COUNTRY (`country_code`) is strong.
+      - REGION is weak, depending on COUNTRY, with partial key `region_number`.
+      - CITY is weak, depending on REGION, with partial key `city_number`.
+      - DISTRICT is weak, depending on CITY, with partial key `district_number`.
+      prompt: How many columns does the primary key of the DISTRICT table have?
+      answer: 4
+      hints:
+      - The PK of a weak entity by identification is the complete PK of its strong entity plus its partial key.
+      - REGION has 2 columns in its PK; CITY, 3…
+      explain: 'DISTRICT inherits the complete PK of CITY (`country_code`, `region_number`, `city_number`) and adds `district_number`: **4** columns, and the first three also form a composite FK to CITY.'
+      ref: 4.2 Weak entities
+      ref_url: /ud03-modelo-relacional/ud03-teoria/#42-transformación-de-entidades-débiles-por-identificación-y-existencia
+      reward:
+        icon: 🗺️
+        text: 🗺️ = **4** columns
+    - id: papelera
+      kind: puzzle
+      type: number
+      icon: 🗑️
+      name: Wastepaper bin
+      story: 'In the bin, the command the manager was about to issue: **delete department D1**. These are the tables and their policies:'
+      pre: 'EMPLOYEE.dept_id      → DEPARTMENT  (on delete: set null)
+
+        PROJECT.dept_id       → DEPARTMENT  (on delete: cascade)
+
+        ASSIGNS.emp_id        → EMPLOYEE    (on delete: cascade)
+
+        ASSIGNS.project_id    → PROJECT     (on delete: cascade)
+
+
+        EMPLOYEE: E1(D1), E2(D1), E3(D1), E4(D2)
+
+        PROJECT:  P1(D1), P2(D1), P3(D2)
+
+        ASSIGNS:  (E1,P1) (E2,P1) (E3,P2) (E4,P2) (E4,P3)'
+      prompt: How many rows are **deleted** in total (counting the department's)?
+      answer: 7
+      hints:
+      - 'The employees of D1 are **not** deleted: their `dept_id` becomes `NULL`.'
+      - The projects of D1 are deleted, and with them all their assignments, whoever the employee is.
+      explain: 'D1 is deleted (**1**). Employees E1, E2 and E3 are left with `dept_id` set to `NULL`. Projects P1 and P2 are deleted in cascade (**2**) and, with them, the assignments (E1,P1), (E2,P1), (E3,P2) and (E4,P2) (**4**). Total: **7** rows deleted and 3 modified.'
+      ref: 3.3 Deletion policies
+      ref_url: /ud03-modelo-relacional/ud03-teoria/#33-integridad-referencial-y-políticas-de-borradomodificación
+      reward:
+        icon: 🗑️
+        text: 🗑️ = **7** rows
+    - id: cuadro
+      kind: puzzle
+      type: choice
+      icon: 🖼️
+      name: Crooked painting
+      story: 'The painting shows the hierarchy CUSTOMER → INDIVIDUAL, COMPANY, which is **(P, D)**: there are customers who have not been classified yet. Underneath, a question from the manager.'
+      prompt: Which transformation **loses information** with this hierarchy?
+      options:
+      - One table for the supertype and another for each subtype
+      - A single CUSTOMER table with a `customer_type` column that allows nulls
+      - Only one table for each subtype, with no CUSTOMER table
+      - CUSTOMER table and, in each subtype, the same PK as an FK
+      answer: 2
+      hints:
+      - 'Look at the «P»: there are customers with no subtype.'
+      - Where would you store a customer who is neither an individual nor a company?
+      explain: 'If there are only subtype tables, **unclassified** customers have nowhere to be stored: that option is only valid for **total** hierarchies. The others keep all the information.'
+      ref: 4.9 Hierarchies
+      ref_url: /ud03-modelo-relacional/ud03-teoria/#49-transformación-de-jerarquías-de-generalización--especialización
+      reward:
+        icon: 🖼️
+        text: Painting straightened
+    - id: trofeos
+      kind: decoy
+      icon: 🏆
+      name: Trophies
+      text: «Best relational schema 1998». The cup is empty and there is nothing written on the base.
+    - id: puerta
+      kind: door
+      icon: 🚪
+      name: Exit to the garage
+      needs:
+      - cuadro
+      locked: The door does not respond while the painting is still crooked.
+      story: 'Three digits: whiteboard, map and wastepaper bin.'
+      lock:
+        type: digits
+        code: '547'
+      hints:
+      - The order is the one given in the room's story.
+      explain: '5 · 4 · 7. The garage door rises: you are free!'
+  ending:
+    title: You have escaped from Codd Bank!
+    text:
+    - 'The security system records your exit at 03:40 with a message: «Integrity verified».'
+    - 'Keys, referential integrity and transformation rules: everything you have used tonight is what you will need in UD05 to create the tables in Oracle.'
