@@ -339,7 +339,7 @@ L'alternativa artesanal (`SELECT MAX(id_alumno) FROM alumno`) **és incorrecta**
 
 | Error d'Oracle | Significat | Causa típica a EduGest |
 |---|---|---|
-| `ORA-00001: unique constraint (EDUGEST.UQ_MATRICULA) violated` | Clau primària o única repetida | Matricular dos voltes el mateix alumne en el mateix mòdul i curs |
+| `ORA-00001: unique constraint (EDUGEST.UK_MATRICULA) violated` | Clau primària o única repetida | Matricular dos voltes el mateix alumne en el mateix mòdul i curs |
 | `ORA-01400: cannot insert NULL into (...)` | Falta un valor obligatori | Oblidar `nia`, `fecha_nacimiento` o escriure `''` |
 | `ORA-02291: integrity constraint (EDUGEST.FK_MATRICULA_MODULO) violated - parent key not found` | La fila pare no existix | `id_modulo = 99`, o inserir la matrícula abans que l'alumne |
 | `ORA-02290: check constraint (EDUGEST.CK_MATRICULA_CURSO) violated` | Incompleix un `CHECK` | `curso_academico = '2026/27'` en lloc de `'2026-27'` |
@@ -1609,7 +1609,7 @@ COMMIT;
 
 | Mesura | On s'implanta | Exemple a EduGest |
 |---|---|---|
-| Restriccions declaratives | En l'esquema (UD05) | `UQ_MATRICULA`, `CK_MATRICULA_NOTA`, claus alienes |
+| Restriccions declaratives | En l'esquema (UD05) | `UK_MATRICULA`, `CK_MATRICULA_NOTA`, claus alienes |
 | Transaccions | En el guió o l'aplicació | Matrícula + ajust de places |
 | Regles que un `CHECK` no pot expressar | Disparadors (UD08) | «Un professor no pot tindre més de 20 hores setmanals» |
 | Validació d'entrada | En l'aplicació | Format del NIA abans d'arribar a la base de dades |
