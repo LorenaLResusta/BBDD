@@ -1331,3 +1331,441 @@ en:
     text:
       - "As Kepler station drifts away through the porthole, the incident report saves itself: someone programmed a trigger for that."
       - "Blocks, cursors, exceptions, functions, procedures and triggers: you now know how to put the logic where the data lives."
+ar:
+  title: انقطاع التيار في محطة Kepler
+  sub: غرفة الهروب · الوحدة UD08 البرمجة بلغة PL/SQL
+  target_min: 45
+  intro:
+  - أنت عضو فريق البرمجيات المناوب في **محطة Kepler المدارية**. أعادت عاصفة شمسية تشغيل الأنظمة فأُقفلت كل الكوّات. ولحسن الحظ (أو لسوئه)، كل كوّة تتحكّم بها كتلة PL/SQL في قاعدة بيانات Oracle الخاصة بالمحطة.
+  - 'للوصول إلى سفينة الإنقاذ عليك أن تخرج من **غرفة القيادة**، وتعبر **المختبر**، وتفتح **حجرة معادلة الضغط**. اقرأ الشيفرة بعناية: الخادم لا يرحم.'
+  rooms:
+  - id: puente
+    scene: ud08-puente
+    name: غرفة القيادة
+    story: تطلب كوّة غرفة القيادة **ثلاثة أرقام** (🖥️ 🧭 📘)، لكنها لن تستجيب حتى تعود التدفئة إلى العمل.
+    hotspots:
+    - id: consola
+      kind: puzzle
+      type: number
+      icon: 🖥️
+      name: وحدة التحكم الرئيسية
+      story: 'على وحدة التحكم تومض الكتلة التي تحسب الرقم الأول:'
+      pre: "DECLARE\n  v_total NUMBER := 0;\nBEGIN\n  FOR i IN 1 .. 5 LOOP\n    IF MOD(i, 2) = 0 THEN\n      v_total := v_total + i;\n    END IF;\n  END LOOP;\n  DBMS_OUTPUT.PUT_LINE(v_total);\nEND;\n/\n"
+      prompt: ماذا يعرض `DBMS_OUTPUT`؟
+      answer: 6
+      hints:
+      - يأخذ `i` القيم 1 و2 و3 و4 و5.
+      - '`MOD(i, 2) = 0` صحيح للأعداد الزوجية فقط.'
+      explain: 'تُجمع الأعداد الزوجية فقط: 2 + 4 = **6**. في حلقة `FOR` العددية يُعرَّف المتغير `i` تلقائيًا ولا يمكن تغييره داخل الحلقة.'
+      ref: 5.3 الحلقات
+      ref_url: /ud08-plsql/ud08-teoria/
+      reward:
+        icon: 🖥️
+        text: 🖥️ = **6**
+    - id: navegacion
+      kind: puzzle
+      type: number
+      icon: 🧭
+      name: لوحة الملاحة
+      story: 'يشغّل الرادار حلقة `WHILE` لحساب عدد القفزات المتبقية:'
+      img: ud08-while
+      img_text: []
+      pre: "DECLARE\n  v_n     NUMBER := 1;\n  v_steps NUMBER := 0;\nBEGIN\n  WHILE v_n < 50 LOOP\n    v_n     := v_n * 3;\n    v_steps := v_steps + 1;\n  END LOOP;\n  DBMS_OUTPUT.PUT_LINE(v_steps);\nEND;\n/\n"
+      prompt: ماذا يعرض `DBMS_OUTPUT`؟
+      answer: 4
+      hints:
+      - دوّن في جدول قيم `v_n` و`v_steps` في نهاية كل تكرار.
+      - يُتحقَّق من الشرط **قبل** كل تكرار.
+      explain: 'يمرّ `v_n` بالقيم 3 و9 و27 و81. بعد التكرار الرابع تكون قيمته 81 ويكون الشرط `81 < 50` خاطئًا: **4** خطوات.'
+      ref: 5.3 الحلقات
+      ref_url: /ud08-plsql/ud08-teoria/
+      reward:
+        icon: 🧭
+        text: 🧭 = **4**
+    - id: manual
+      kind: puzzle
+      type: match
+      icon: 📘
+      name: دليل المركبة
+      story: على الرفّ دليل PL/SQL الخاص بالمحطة، وقد مُزّقت منه الصفحة الخاصة ببنية الكتلة.
+      prompt: ما وظيفة كل جزء؟
+      items:
+      - '`EXCEPTION`'
+      - '`DECLARE`'
+      - '`/` (في SQL*Plus أو SQLcl)'
+      - '`BEGIN`'
+      - '`END;`'
+      choices:
+      - تعريف المتغيرات والثوابت والمؤشّرات (اختياري)
+      - بدء العبارات التنفيذية (إلزامي)
+      - معالجة أي أخطاء تحدث (اختياري)
+      - إغلاق الكتلة
+      - إرسال الكتلة إلى الخادم لتنفيذها
+      answer:
+      - 2
+      - 0
+      - 4
+      - 1
+      - 3
+      hints:
+      - القسمان الاختياريان هما قسم التعريفات وقسم الاستثناءات.
+      - 'الشرطة المائلة ليست من PL/SQL: إنها أمر لأداة العميل.'
+      explain: 'للكتلة **4** أجزاء: `DECLARE` (اختياري)، و`BEGIN` (إلزامي)، و`EXCEPTION` (اختياري)، و`END;`. الشرطة المائلة `/` تطلب من SQL*Plus أو SQLcl إرسال الكتلة إلى الخادم.'
+      ref: 3.1 الأقسام الأربعة
+      ref_url: /ud08-plsql/ud08-teoria/
+      reward:
+        icon: 📘
+        text: 📘 = **4** (أجزاء الكتلة)
+    - id: termostato
+      kind: puzzle
+      type: choice
+      icon: 🌡️
+      name: منظّم الحرارة
+      story: 'فقد حسّاس الحرارة قراءته بعد إعادة التشغيل. ينفّذ منظّم الحرارة ما يلي:'
+      pre: "DECLARE\n  v_temp NUMBER;      -- not initialised\nBEGIN\n  IF v_temp > 30 THEN\n    DBMS_OUTPUT.PUT_LINE('HIGH');\n  ELSIF v_temp <= 30 THEN\n    DBMS_OUTPUT.PUT_LINE('NORMAL');\n  ELSE\n    DBMS_OUTPUT.PUT_LINE('SENSOR');\n  END IF;\nEND;\n/\n"
+      prompt: ماذا يعرض؟
+      options:
+      - '`HIGH`'
+      - '`NORMAL`'
+      - '`SENSOR`'
+      - خطأ، لأن `v_temp` ليست له قيمة
+      answer: 2
+      hints:
+      - المتغير من نوع `NUMBER` غير المهيّأ قيمته `NULL`.
+      - 'مع `NULL` يكون كلٌّ من `> 30` و`<= 30` مجهولًا: لا أحد منهما صحيح.'
+      explain: 'قيمة `v_temp` هي `NULL`، فيكون الشرطان **مجهولين** ويُنفَّذ فرع `ELSE`: **SENSOR**. إنه المنطق ثلاثي القيم نفسه الموجود في `WHERE`.'
+      ref: 5.1 IF وELSIF وELSE
+      ref_url: /ud08-plsql/ud08-teoria/
+      reward:
+        icon: 🌡️
+        text: أُعيدت التدفئة
+    - id: ventanal
+      kind: decoy
+      icon: 🪐
+      name: نافذة المراقبة
+      text: كوكب ذو حلقات يملأ نصف النافذة. جميل، لكن ليس لديه ما يقوله عن PL/SQL.
+    - id: comida
+      kind: decoy
+      icon: 🥘
+      name: وجبة مجفّفة بالتجميد
+      text: «بايلا فضائية». تاريخ انتهاء صلاحيتها بعد 40 عامًا. الدليل ليس هنا.
+    - id: puerta
+      kind: door
+      icon: 🚪
+      name: كوّة غرفة القيادة
+      needs:
+      - termostato
+      locked: 'الكوّة متجمّدة ولا تستجيب: أعد التدفئة أولًا.'
+      story: يذوب الجليد عن لوحة المفاتيح. ثلاثة أرقام بالترتيب 🖥️ 🧭 📘.
+      lock:
+        type: digits
+        code: '644'
+        order: 🖥️ 🧭 📘
+      hints:
+      - 'وحدة التحكم ولوحة الملاحة والدليل: الأرقام الثلاثة كلها في حقيبتك.'
+      explain: 6 · 4 · 4. تنفتح الكوّة بفحيح.
+  - id: laboratorio
+    scene: ud08-laboratorio
+    name: المختبر
+    story: في المختبر تعرض الشاشة الجدول CREW_MEMBER. تطلب الكوّة LAB-2 **أربعة أرقام** (🧬 📟 🧪) وأن يكون نظام المؤشّرات مُعايَرًا.
+    hotspots:
+    - id: pantalla
+      kind: note
+      icon: 📺
+      name: شاشة الطاقم
+      text: الجدول CREW_MEMBER ببيانات هذا الصباح. تعمل تحديات هذه الغرفة عليه (وكل تحدٍّ ينطلق من هذه البيانات، دون التغييرات التي أجرتها التحديات الأخرى).
+      table:
+        caption: CREW_MEMBER
+        head:
+        - crew_id
+        - name
+        - module
+        - crew_rank
+        rows:
+        - - '1'
+          - Ada
+          - Lab
+          - '3'
+        - - '2'
+          - Bo
+          - Puente
+          - '2'
+        - - '3'
+          - Cyn
+          - Lab
+          - '1'
+        - - '4'
+          - Dev
+          - Motores
+          - '2'
+        - - '5'
+          - Eli
+          - Lab
+          - '2'
+        - - '6'
+          - Fer
+          - Puente
+          - '3'
+    - id: centrifugadora
+      kind: puzzle
+      type: number
+      icon: 🧬
+      name: جهاز الطرد المركزي
+      story: 'يمرّ جهاز الطرد المركزي على الجدول بحلقة `FOR` على مؤشّر (cursor):'
+      pre: "DECLARE\n  v_c NUMBER := 0;\nBEGIN\n  FOR r IN (SELECT crew_rank FROM crew_member WHERE module <> 'Motores') LOOP\n    v_c := v_c + r.crew_rank;\n  END LOOP;\n  DBMS_OUTPUT.PUT_LINE(v_c);\nEND;\n/\n"
+      prompt: ماذا يعرض `DBMS_OUTPUT`؟
+      answer: 11
+      hints:
+      - يمرّ المؤشّر على كل صف ليس في Motores (المحرّكات).
+      - صف Dev وحده يُستبعد.
+      explain: 'تُجمع رتب Ada وBo وCyn وEli وFer: 3 + 2 + 1 + 2 + 3 = **11**. حلقة `FOR` على المؤشّر تفتحه وتجلب منه وتغلقه من تلقاء نفسها، وتعرّف `r` تلقائيًا.'
+      ref: 7.3 حلقة FOR على المؤشّر
+      ref_url: /ud08-plsql/ud08-teoria/
+      reward:
+        icon: 🧬
+        text: 🧬 = **11**
+    - id: terminal
+      kind: puzzle
+      type: number
+      icon: 📟
+      name: الطرفية
+      story: 'تُرقّي الطرفية أعضاء الطاقم الذين أمضوا وقتًا قصيرًا على متن المحطة:'
+      pre: "BEGIN\n  UPDATE crew_member\n     SET crew_rank = crew_rank + 1\n   WHERE crew_rank < 3;\n  DBMS_OUTPUT.PUT_LINE(SQL%ROWCOUNT);\nEND;\n/\n"
+      prompt: ماذا يعرض `DBMS_OUTPUT`؟
+      answer: 4
+      hints:
+      - '`SQL%ROWCOUNT` واصفة للمؤشّر الضمني: عدد الصفوف التي تأثّرت بآخر عبارة DML.'
+      - عُدّ الصفوف ذات الرتبة 1 أو 2.
+      explain: 'لدى Bo وCyn وDev وEli رتبة أقل من 3: **4** صفوف. افحص `SQL%ROWCOUNT` مباشرة بعد العبارة، لأن العبارة التالية تستبدل قيمته.'
+      ref: 7.1 المؤشّر الضمني
+      ref_url: /ud08-plsql/ud08-teoria/
+      reward:
+        icon: 📟
+        text: 📟 = **4**
+    - id: microscopio
+      kind: puzzle
+      type: choice
+      icon: 🧪
+      name: المجهر
+      story: 'يريد المجهر اسم «عضو الطاقم في المختبر»:'
+      pre: "DECLARE\n  v_name crew_member.name%TYPE;\nBEGIN\n  SELECT name INTO v_name\n  FROM   crew_member\n  WHERE  module = 'Lab';\n  DBMS_OUTPUT.PUT_LINE(v_name);\nEND;\n/\n"
+      prompt: ماذا يحدث عند التنفيذ؟
+      options:
+      - يعرض `Ada`، أول صف يجده
+      - يُطلق `NO_DATA_FOUND`
+      - يُطلق `TOO_MANY_ROWS`، لأن الاستعلام يُرجع 3 صفوف
+      - يُطلق `VALUE_ERROR`، لأن `%TYPE` غير متوافق
+      answer: 2
+      hints:
+      - يحتاج `SELECT … INTO` إلى أن يُرجع الاستعلام صفًا **واحدًا بالضبط**.
+      - كم عضوًا من الطاقم في الوحدة Lab؟
+      explain: 'يُرجع الاستعلام **3** صفوف (Ada وCyn وEli) و`SELECT … INTO` لا يقبل إلا واحدًا: يُطلق **TOO_MANY_ROWS** (ORA-01422). ولو لم يُرجع شيئًا لأُطلق `NO_DATA_FOUND`. لعدّة صفوف استخدم مؤشّرًا.'
+      ref: 9.2 الاستثناءات المعرّفة مسبقًا
+      ref_url: /ud08-plsql/ud08-teoria/
+      reward:
+        icon: 🧪
+        text: 🧪 = **3** (صفوف `SELECT … INTO`)
+    - id: probetas
+      kind: puzzle
+      type: order
+      icon: ⚗️
+      name: حامل أنابيب الاختبار
+      story: خمسة أنابيب اختبار، خمس خطوات لمؤشّر صريح. خلطها أحدهم ولا يبدأ نظام المؤشّرات بالعمل.
+      prompt: رتّب خطوات المرور على مؤشّر صريح.
+      items:
+      - 'عرّفه: `CURSOR c_lab IS SELECT … ;`'
+      - 'افتحه: `OPEN c_lab;`'
+      - 'اقرأ صفًا: `FETCH c_lab INTO v_row;`'
+      - 'اخرج إذا لم تبقَ صفوف: `EXIT WHEN c_lab%NOTFOUND;`'
+      - 'أغلقه: `CLOSE c_lab;`'
+      hints:
+      - يوضع التعريف في قسم `DECLARE`؛ والباقي في `BEGIN`.
+      - يأتي فحص `%NOTFOUND` مباشرة بعد كل `FETCH`.
+      explain: التعريف ← `OPEN` ← `FETCH` ← `EXIT WHEN %NOTFOUND` (داخل `LOOP`) ← `CLOSE`. حلقة `FOR` على المؤشّر تفعل كل ذلك من تلقاء نفسها، ولهذا هي الطريقة المعتادة.
+      ref: 7.2 المؤشّرات الصريحة
+      ref_url: /ud08-plsql/ud08-teoria/
+      reward:
+        icon: ⚗️
+        text: عُويِر نظام المؤشّرات
+    - id: frasco
+      kind: decoy
+      icon: 🫙
+      name: وعاء الطحالب
+      text: مزرعة طحالب لإنتاج الأكسجين. رائحتها كرائحة البركة. لا تخفي أي رمز.
+    - id: puerta
+      kind: door
+      icon: 🚪
+      name: الكوّة LAB-2
+      needs:
+      - probetas
+      locked: 'لا تبدأ الكوّة بالعمل: نظام المؤشّرات غير مُعايَر.'
+      story: 'أربعة أرقام: جهاز الطرد المركزي يعطي رقمين، والطرفية والمجهر رقمًا لكل منهما (🧬 📟 🧪).'
+      lock:
+        type: digits
+        code: '1143'
+        order: 🧬 📟 🧪
+      hints:
+      - 11 · ? · ?
+      explain: 11 · 4 · 3. تنزلق الكوّة LAB-2 جانبًا.
+  - id: esclusa
+    scene: ud08-esclusa
+    name: حجرة معادلة الضغط
+    story: على الجانب الآخر من الكوّة تنتظر سفينة الإنقاذ. تطلب الكوّة **ثلاثة أرقام** (🛰️ 🚨) وأن تكون قد راجعت الإجراءات والقوادح ولوحة الجدولة.
+    hotspots:
+    - id: funcion
+      kind: puzzle
+      type: number
+      icon: 🛰️
+      name: لوحة الأكسجين
+      story: 'تحسب اللوحة احتياطي الأكسجين باستخدام دالة:'
+      pre: "CREATE OR REPLACE FUNCTION fn_oxygen (\n  p_crew  IN NUMBER,\n  p_hours IN NUMBER\n) RETURN NUMBER IS\nBEGIN\n  IF p_hours > 10 THEN\n    RETURN p_crew * 2;\n  END IF;\n  RETURN p_crew + p_hours;\nEND fn_oxygen;\n/\n\nSELECT fn_oxygen(3, 12) + fn_oxygen(2, 5) AS reserve\nFROM   dual;\n"
+      prompt: ما القيمة التي يُرجعها الاستعلام؟
+      answer: 13
+      hints:
+      - احسب كل استدعاء على حدة.
+      - '`RETURN` تُنهي الدالة في اللحظة نفسها.'
+      explain: '`fn_oxygen(3, 12)`: بما أن 12 > 10 فإنها تُرجع 3 · 2 = 6. `fn_oxygen(2, 5)`: لا تدخل في `IF` وتُرجع 2 + 5 = 7. المجموع: **13**. يمكن استخدام الدالة في `SELECT` لأنها **تُرجع قيمة**.'
+      ref: 8.4 استخدام دالة
+      ref_url: /ud08-plsql/ud08-teoria/
+      reward:
+        icon: 🛰️
+        text: 🛰️ = **13**
+    - id: herramientas
+      kind: puzzle
+      type: number
+      icon: 🧰
+      name: صندوق الأدوات
+      story: 'داخل الصندوق إجراء ضبط بمعاملات من الأنواع الثلاثة:'
+      img: ud08-parametros
+      img_text:
+      - - bloque que llama
+        - الكتلة المستدعية
+      - - 'IN: entra · OUT: sale · IN OUT: entra y vuelve modificado'
+        - 'IN: يدخل · OUT: يخرج · IN OUT: يدخل ويعود معدَّلًا'
+      pre: "CREATE OR REPLACE PROCEDURE pr_adjust (\n  p_a IN     NUMBER,\n  p_b IN OUT NUMBER,\n  p_c OUT    NUMBER\n) IS\nBEGIN\n  p_b := p_b + p_a;\n  p_c := p_b * 2;\nEND pr_adjust;\n/\n\nDECLARE\n  x NUMBER := 2;\n  y NUMBER := 5;\n  z NUMBER;\nBEGIN\n  pr_adjust(x, y, z);\n  DBMS_OUTPUT.PUT_LINE(y || '-' || z);\nEND;\n/\n"
+      prompt: ما قيمتا `y` و`z` بعد الاستدعاء؟
+      fields:
+      - '`y`'
+      - '`z`'
+      answer:
+      - 7
+      - 14
+      hints:
+      - '`p_b` من نوع `IN OUT`: يستقبل قيمة `y` ويعود التغيير إلى `y`.'
+      - يُحسب `p_c` بالقيمة **الجديدة** لـ `p_b`.
+      explain: يبدأ `p_b` بالقيمة 5 ويصبح 5 + 2 = **7**، وتعود إلى `y`. و`p_c` = 7 · 2 = **14**، وتخرج عبر `z`. يعرض `7-14`. لا يمكن تعديل معامل `IN` داخل الإجراء.
+      ref: 10.2 المعاملات IN وOUT وIN OUT
+      ref_url: /ud08-plsql/ud08-teoria/
+      reward:
+        icon: 🧰
+        text: 'تم التحقق من الإجراء: `7-14`'
+    - id: alarma
+      kind: puzzle
+      type: number
+      icon: 🚨
+      name: الإنذار
+      story: 'يُطلق الإنذارَ هذان القادحان (triggers) على الجدول SENSOR:'
+      img: ud08-disparo
+      img_text:
+      - - (n filas)
+        - (n صف)
+      - - BEFORE sentencia
+        - BEFORE على مستوى العبارة
+      - - AFTER sentencia
+        - AFTER على مستوى العبارة
+      - - '>cambio<'
+        - '>تغيير<'
+      - - 'Disparadores de sentencia: una vez por orden · de fila (FOR EACH ROW): una vez por fila'
+        - 'قوادح العبارة: مرة واحدة لكل أمر · قوادح الصف (FOR EACH ROW): مرة واحدة لكل صف'
+      pre: "CREATE OR REPLACE TRIGGER trg_sensor_alert\n  BEFORE UPDATE ON sensor\nBEGIN\n  pkg_alarm.notify;\nEND;\n/\nCREATE OR REPLACE TRIGGER trg_sensor_log\n  AFTER UPDATE ON sensor\n  FOR EACH ROW\nBEGIN\n  INSERT INTO sensor_log VALUES (:OLD.sensor_id, :OLD.reading, :NEW.reading, SYSDATE);\nEND;\n/\n\nUPDATE sensor SET reading = 0 WHERE zone = 'Esclusa';   -- affects 4 rows\n"
+      prompt: كم مرة تُنفَّذ القوادح إجمالًا مع عبارة `UPDATE` هذه؟
+      answer: 5
+      hints:
+      - 'الأول ليس فيه `FOR EACH ROW`: إنه قادح على مستوى العبارة.'
+      - 'الثاني قادح على مستوى الصف: يُنفَّذ مرة لكل صف معدَّل.'
+      explain: '`trg_sensor_alert` قادح على مستوى **العبارة**: مرة واحدة. `trg_sensor_log` قادح على مستوى **الصف**: 4 مرات، مرة لكل صف. المجموع: **5**.'
+      ref: 11.1 ما القادح
+      ref_url: /ud08-plsql/ud08-teoria/
+      reward:
+        icon: 🚨
+        text: 🚨 = **5**
+    - id: antena
+      kind: puzzle
+      type: choice
+      icon: 📡
+      name: هوائي :NEW / :OLD
+      story: يستقبل الهوائي أسماء الطاقم بخليط من الأحرف الكبيرة والصغيرة. نريد قادحًا يخزّنها دائمًا **بالأحرف الكبيرة** عند الإدراج.
+      prompt: أيّ تركيبة تعمل؟
+      options:
+      - '`BEFORE INSERT … FOR EACH ROW` مع `:NEW.name := UPPER(:NEW.name);`'
+      - '`AFTER INSERT … FOR EACH ROW` مع `:NEW.name := UPPER(:NEW.name);`'
+      - '`BEFORE INSERT` (دون `FOR EACH ROW`) مع `:NEW.name := UPPER(:NEW.name);`'
+      - '`BEFORE INSERT … FOR EACH ROW` مع `:OLD.name := UPPER(:NEW.name);`'
+      answer: 0
+      hints:
+      - '`:NEW` و`:OLD` لا يوجدان إلا في قوادح **الصف**.'
+      - لتغيير القيمة التي ستُخزَّن، يجب أن تفعل ذلك **قبل** تخزينها.
+      explain: لا يمكنك تعديل `:NEW` إلا في قادح **BEFORE … FOR EACH ROW**. في قادح `AFTER` يكون الصف قد خُزّن بالفعل (ORA-04084)، وقادح العبارة ليس فيه `:NEW` (ORA-04082)، وفي `INSERT` لا قيم في `:OLD`.
+      ref: 11.4 توحيد صيغة البيانات عند الحفظ
+      ref_url: /ud08-plsql/ud08-teoria/
+      reward:
+        icon: 📡
+        text: تم التحقق من قادح الأحرف الكبيرة
+    - id: tablero
+      kind: puzzle
+      type: match
+      icon: 📋
+      name: لوحة الجدولة
+      story: على اللوحة أربع مهام معلّقة لبرمجيات المحطة.
+      prompt: ما الأداة المناسبة لكل مهمة؟
+      items:
+      - تشغيل تنظيف السجلات القديمة كل ليلة عند الساعة 3:00
+      - حساب ساعات الأكسجين المتبقية داخل `SELECT`
+      - تسجيل من يغيّر مستوى أحد أعضاء الطاقم تلقائيًا
+      - تسجيل عضو طاقم جديد (عدّة جداول دفعة واحدة) من التطبيق
+      choices:
+      - دالة (Function)
+      - إجراء (Procedure)
+      - قادح (Trigger)
+      - مهمة مجدولة (DBMS_SCHEDULER)
+      answer:
+      - 3
+      - 0
+      - 2
+      - 1
+      hints:
+      - كل ما يُستخدم داخل `SELECT` يجب أن **يُرجع قيمة**.
+      - القادح يستجيب لتغيير في جدول؛ والمهمة المجدولة تستجيب للساعة.
+      explain: كل ليلة ← **مهمة مجدولة**؛ داخل `SELECT` ← **دالة**؛ الاستجابة للتغييرات ← **قادح**؛ عملية عمل تُستدعى من التطبيق ← **إجراء**.
+      ref: 12.1 قادح أم إجراء أم مهمة مجدولة
+      ref_url: /ud08-plsql/ud08-teoria/
+      reward:
+        icon: 📋
+        text: اللوحة مرتّبة
+    - id: traje
+      kind: decoy
+      icon: 🧑‍🚀
+      name: بدلة الفضاء
+      text: إنها على مقاسك، لكن الخوذة متصدّعة. الأفضل أن تخرج عبر الكوّة، وسفينة الإنقاذ ملتحمة بالمحطة.
+    - id: puerta
+      kind: door
+      icon: 🛸
+      name: الكوّة
+      needs:
+      - herramientas
+      - antena
+      - tablero
+      locked: لن تُفتح الكوّة حتى تتحقّق من إجراء صندوق الأدوات والهوائي واللوحة.
+      story: 'ثلاثة أرقام: الرقمان من لوحة الأكسجين والرقم من الإنذار (🛰️ 🚨).'
+      lock:
+        type: digits
+        code: '135'
+        order: 🛰️ 🚨
+      hints:
+      - 13 · ?
+      explain: 13 · 5. تنفتح الكوّة وسفينة الإنقاذ في انتظارك. `COMMIT`!
+  ending:
+    title: بأمان على متن سفينة الإنقاذ!
+    text:
+    - 'بينما تبتعد محطة Kepler عبر الكوّة، يحفظ تقرير الحادث نفسه بنفسه: لقد برمج أحدهم قادحًا لذلك.'
+    - 'الكتل والمؤشّرات والاستثناءات والدوال والإجراءات والقوادح: أنت تعرف الآن كيف تضع المنطق حيث تعيش البيانات.'

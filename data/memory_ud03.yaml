@@ -836,3 +836,282 @@ en:
         - EMPLOYEE({emp_id}, …, emp_type, licence, specialism)
         - '[emp_type: NULL, D or M · the rest allow nulls]'
     explain: '(P, D): a **single table** with a discriminator column and subtype attributes that allow nulls.'
+ar:
+  title: الذاكرة · من المخطط إلى الجداول
+  tag_a: مخطط E/R
+  tag_b: المخطط العلائقي
+  intro: 'طابِق كل **جزء من المخطط** مع **المخطط العلائقي** الذي تحصل عليه عند تحويله. كثير من البطاقات تستخدم الكيانات نفسها ولا يتغيّر إلا التعدديات: اقرأها بعناية. في المخططات العلائقية يكون المفتاح الأساسي (PK) مُسطَّرًا، وللمفاتيح الأجنبية (FK) سهم نحو الجدول الذي تشير إليه.'
+  pairs:
+  - a:
+      fig:
+        t: rel
+        a: EMPLOYEE
+        r: WORKS_IN
+        b: DEPARTMENT
+        ca: (0,n)
+        cb: (1,1)
+    b:
+      fig:
+        t: tables
+        rows:
+        - EMPLOYEE({emp_id}, …, dept_id →DEPARTMENT)
+        - '[NN: dept_id]'
+    explain: '1:N مع حد أدنى 1 في الطرف N: يوضع المفتاح الأجنبي في EMPLOYEE ويكون **إلزاميًا (NN)**.'
+  - a:
+      fig:
+        t: rel
+        a: EMPLOYEE
+        r: WORKS_IN
+        b: DEPARTMENT
+        ca: (0,n)
+        cb: (0,1)
+    b:
+      fig:
+        t: tables
+        rows:
+        - EMPLOYEE({emp_id}, …, dept_id →DEPARTMENT)
+        - '[dept_id allows nulls]'
+    explain: '1:N مع حد أدنى 0: يوضع المفتاح الأجنبي في EMPLOYEE و**يقبل القيم الفارغة (nulls)**.'
+  - a:
+      fig:
+        t: rel
+        a: EMPLOYEE
+        r: WORKS_IN
+        b: DEPARTMENT
+        ca: (1,n)
+        cb: (1,1)
+    b:
+      fig:
+        t: tables
+        rows:
+        - EMPLOYEE({emp_id}, …, dept_id →DEPARTMENT)
+        - '[NN: dept_id · «every department has some employee» cannot be expressed]'
+    explain: 'مثل السابقة، لكن (1,n) بجانب EMPLOYEE تقول إن لكل قسم موظفًا ما على الأقل: وهذا **يضيع** عند التحويل.'
+  - a:
+      fig:
+        t: rel
+        a: EMPLOYEE
+        r: WORKS_IN
+        b: DEPARTMENT
+        ca: (0,n)
+        cb: (0,n)
+    b:
+      fig:
+        t: tables
+        rows:
+        - WORKS_IN({emp_id} →EMPLOYEE, {dept_id} →DEPARTMENT)
+    explain: 'N:M: **جدول جديد** بمفتاح أساسي مكوّن من المفتاحين.'
+  - a:
+      fig:
+        t: rel
+        a: EMPLOYEE
+        r: MANAGES
+        b: DEPARTMENT
+        ca: (1,1)
+        cb: (0,1)
+    b:
+      fig:
+        t: tables
+        rows:
+        - DEPARTMENT({dept_id}, …, manager_id →EMPLOYEE)
+        - '[UQ + NN: manager_id]'
+    explain: '1:1 (1,1)–(0,1): يوضع المفتاح الأجنبي في DEPARTMENT (الطرف الذي له مدير دائمًا) مع **UQ و NN**.'
+  - a:
+      fig:
+        t: rel
+        a: EMPLOYEE
+        r: MANAGES
+        b: DEPARTMENT
+        ca: (0,1)
+        cb: (0,1)
+    b:
+      fig:
+        t: tables
+        rows:
+        - DEPARTMENT({dept_id}, …, manager_id →EMPLOYEE)
+        - '[UQ: manager_id · allows nulls]'
+    explain: '1:1 (0,1)–(0,1): مفتاح أجنبي في أحد الطرفين مع **UQ**، ويقبل القيم الفارغة.'
+  - a:
+      fig:
+        t: refl
+        a: EMPLOYEE
+        r: SUPERVISES
+        ca: (0,1)
+        cb: (0,n)
+        roles: boss / subordinate
+    b:
+      fig:
+        t: tables
+        rows:
+        - EMPLOYEE({emp_id}, …, boss_id →EMPLOYEE)
+    explain: 'علاقة انعكاسية 1:N: **مفتاح أجنبي يشير إلى الجدول نفسه**.'
+  - a:
+      fig:
+        t: refl
+        a: EMPLOYEE
+        r: MENTORS
+        ca: (0,n)
+        cb: (0,n)
+        roles: mentor / mentee
+    b:
+      fig:
+        t: tables
+        rows:
+        - MENTORS({mentor_id} →EMPLOYEE, {mentee_id} →EMPLOYEE)
+    explain: 'علاقة انعكاسية N:M: **جدول جديد** بمفتاحين أجنبيين نحو الجدول نفسه، واحد لكل دور.'
+  - a:
+      fig:
+        t: tern
+        a: STUDENT
+        b: EXAM
+        c: CLASSROOM
+        r: R
+        ca: N
+        cb: N
+        cc: '1'
+    b:
+      fig:
+        t: tables
+        rows:
+        - R({student_id} →STUDENT, {exam_id} →EXAM, room_id →CLASSROOM)
+    explain: 'علاقة ثلاثية 1:N:N: يتكوّن المفتاح الأساسي من مفتاحي الطرفين **N**؛ ومفتاح الطرف 1 مجرد خاصية أخرى.'
+  - a:
+      fig:
+        t: tern
+        a: STUDENT
+        b: EXAM
+        c: CLASSROOM
+        r: R
+        ca: N
+        cb: N
+        cc: N
+    b:
+      fig:
+        t: tables
+        rows:
+        - R({student_id} →STUDENT, {exam_id} →EXAM, {room_id} →CLASSROOM)
+    explain: 'علاقة ثلاثية N:N:N: يتكوّن المفتاح الأساسي من المفاتيح **الثلاثة**.'
+  - a:
+      fig:
+        t: tern
+        a: STUDENT
+        b: EXAM
+        c: CLASSROOM
+        r: R
+        ca: N
+        cb: '1'
+        cc: '1'
+    b:
+      fig:
+        t: tables
+        rows:
+        - R({student_id} →STUDENT, {exam_id} →EXAM, room_id →CLASSROOM)
+        - '[UQ: (student_id, room_id)]'
+    explain: 'علاقة ثلاثية 1:1:N: المفتاح الأساسي (الطالب، الامتحان) و **UQ** (الطالب، القاعة)، لأن كل زوج يتضمّن الطرف N يحدّد الثالث.'
+  - a:
+      fig:
+        t: weak
+        a: BUILDING
+        r: R
+        b: CLASSROOM
+        id: true
+        ca: (1,1)
+        cb: (0,n)
+        note: ID
+    b:
+      fig:
+        t: tables
+        rows:
+        - CLASSROOM({building_code} →BUILDING, {room_number}, …)
+    explain: 'ضعيف بالتعريف: المفتاح الأساسي لـ CLASSROOM **يتضمّن** مفتاح BUILDING.'
+  - a:
+      fig:
+        t: weak
+        a: CUSTOMER
+        r: R
+        b: INVOICE
+        id: false
+        ca: (1,1)
+        cb: (0,n)
+        note: E
+    b:
+      fig:
+        t: tables
+        rows:
+        - INVOICE({invoice_number}, …, id_card →CUSTOMER)
+        - '[NN: id_card · ON DELETE CASCADE]'
+    explain: 'ضعيف بالوجود: مفتاح أساسي خاص به ومفتاح أجنبي **إلزامي**، عادةً مع الحذف المتتالي (cascade delete).'
+  - a:
+      fig:
+        t: mv
+        e: PERSON
+        attr: phones
+    b:
+      fig:
+        t: tables
+        rows:
+        - PHONES({id_card} →PERSON, {phone})
+    explain: 'متعددة القيم: **جدول جديد** يضم مفتاح الكيان والقيمة.'
+  - a:
+      fig:
+        t: mv
+        e: PERSON
+        attr: address
+        multi: false
+        parts:
+        - street
+        - street_no
+        - postcode
+    b:
+      fig:
+        t: tables
+        rows:
+        - PERSON({id_card}, street, street_no, postcode, …)
+    explain: 'مركّبة: تُستبدل بـ**مكوّناتها**.'
+  - a:
+      fig:
+        t: isa
+        top: VEHICLE
+        subs:
+        - CAR
+        - MOTORBIKE
+        label: (T, D)
+    b:
+      fig:
+        t: tables
+        rows:
+        - CAR({reg_number}, …)
+        - MOTORBIKE({reg_number}, …)
+        - '[no table for the supertype]'
+    explain: '(T, D): يكفي **جدول لكل نوع فرعي**، لأنه لا توجد نسخ بلا نوع فرعي أو في نوعين فرعيين.'
+  - a:
+      fig:
+        t: isa
+        top: PERSON
+        subs:
+        - TEACHER
+        - STUDENT
+        label: (P, S)
+    b:
+      fig:
+        t: tables
+        rows:
+        - PERSON({id_card}, …)
+        - TEACHER({id_card} →PERSON, …)
+        - STUDENT({id_card} →PERSON, …)
+    explain: '(P, S): **النوع الأعلى والأنواع الفرعية** بالمفتاح الأساسي نفسه، وهو في الأنواع الفرعية مفتاح أجنبي أيضًا.'
+  - a:
+      fig:
+        t: isa
+        top: EMPLOYEE
+        subs:
+        - DRIVER
+        - MECHANIC
+        label: (P, D)
+    b:
+      fig:
+        t: tables
+        rows:
+        - EMPLOYEE({emp_id}, …, emp_type, licence, specialism)
+        - '[emp_type: NULL, D or M · the rest allow nulls]'
+    explain: '(P, D): **جدول واحد** مع عمود مميِّز (discriminator) وخصائص الأنواع الفرعية التي تقبل القيم الفارغة.'

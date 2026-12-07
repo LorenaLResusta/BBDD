@@ -332,3 +332,127 @@ en:
     label: ENROLS relationship
     title: ENROLS
     explain: It is a binary relationship between MEMBER and CLASS, named with a verb. (But check the cardinalities at its ends…)
+ar:
+  title: صيد الأخطاء · نادي FitZone الرياضي
+  img: caza-ud02
+  img_text:
+  - - RECOMIENDA
+    - RECOMMENDS
+  - - INSCRIBE
+    - ENROLS
+  - - IMPARTE
+    - TEACHES
+  - - VALORA
+    - RATES
+  - - SOCIO
+    - MEMBER
+  - - CLASE
+    - CLASS
+  - - MONITOR
+    - INSTRUCTOR
+  - - fecha_nac
+    - birth_date
+  - - '>edad<'
+    - '>age<'
+  - - '>telefonos<'
+    - '>phones<'
+  - - '>nombre<'
+    - '>name<'
+  - - especialidad
+    - specialism
+  - - cod_clase
+    - class_code
+  - - '>dni<'
+    - '>id_card<'
+  - - '>hora<'
+    - '>start_time<'
+  intro: 'رسم المتدرّب في نادي FitZone الرياضي مخطط الكيان/العلاقة (E/R) هذا: يسجّل الأعضاء في الحصص، ويقدّم كلَّ حصة مدرّبٌ واحد، ويقيّم الأعضاء مدرّبَ الحصص التي يحضرونها، ويمكن للعضو أن يوصي بالنادي لأعضاء آخرين.'
+  errors:
+  - x: 455
+    y: 196
+    w: 60
+    h: 30
+    label: التعددية (cardinality) بجانب CLASS
+    title: تعددية مستحيلة (2,1)
+    explain: لا يمكن أن يكون الحد الأدنى أكبر من الحد الأقصى. إذا كان العضو يستطيع التسجيل في عدة حصص، فالقيمة الصحيحة بجانب CLASS هي (0,n) أو (1,n).
+    ref: 2.4 التعدديات
+    ref_url: /ud02-modelo-er/ud02-teoria/
+  - x: 300
+    y: 262
+    w: 120
+    h: 165
+    label: العلاقة RATES
+    title: علاقة مرتبطة بعلاقة أخرى
+    explain: العلاقات تربط **الكيانات** فقط. لكي يقيّم العضو مدرّبَ تسجيلٍ معيّن، يجب أن تتحوّل ENROLS إلى **تجميع (aggregation)** وأن ترتبط بـ INSTRUCTOR.
+    ref: 4.3 التجميع
+    ref_url: /ud02-modelo-er/ud02-teoria/
+  - x: 380
+    y: 415
+    w: 450
+    h: 75
+    label: الكيان INSTRUCTOR
+    title: الكيان INSTRUCTOR بلا معرّف
+    explain: 'كل كيان قوي يحتاج إلى معرّف مُسطَّر، مثل `instructor_id`. لا يصلح `name`: فقد يحمل مدرّبان الاسم نفسه.'
+    ref: 2.2 الخصائص
+    ref_url: /ud02-modelo-er/ud02-teoria/
+  - x: 240
+    y: 105
+    w: 70
+    h: 40
+    label: الخاصية age
+    title: يجب أن تكون age خاصية مشتقة
+    explain: 'يُحسب العمر انطلاقًا من `birth_date`: فهو خاصية **مشتقة (derived)** وتُرسم بقطع ناقص متقطّع (أو لا تُخزَّن أصلًا).'
+    ref: 2.2 الخصائص
+    ref_url: /ud02-modelo-er/ud02-teoria/
+  - x: 30
+    y: 256
+    w: 230
+    h: 175
+    label: العلاقة RECOMMENDS
+    title: علاقة انعكاسية بلا أسماء أدوار
+    explain: في العلاقة الانعكاسية (reflexive) يجب تحديد دور كل طرف (*يوصي* / *يُوصى به من*)؛ ومن دون الأدوار لا يمكن معرفة اتجاه قراءة التعدديات.
+    ref: 2.3 العلاقات والأدوار
+    ref_url: /ud02-modelo-er/ud02-teoria/
+  decoys:
+  - x: 40
+    y: 102
+    w: 60
+    h: 36
+    label: الخاصية id_card
+    title: id_card مُسطَّرة
+    explain: إنها المعرّف الرئيسي للكيان MEMBER، وهي مُسطَّرة.
+  - x: 266
+    y: 310
+    w: 105
+    h: 40
+    label: الخاصية phones
+    title: phones بقطع ناقص مزدوج
+    explain: 'يمكن أن يكون للعضو عدة أرقام هاتف: فهي خاصية متعددة القيم (multivalued) وتُرسم بقطع ناقص مزدوج.'
+  - x: 212
+    y: 196
+    w: 56
+    h: 30
+    label: التعددية بجانب MEMBER
+    title: (0,n) بجانب MEMBER
+    explain: يمكن أن يكون في الحصة الواحدة من صفر إلى عدة أعضاء مسجّلين.
+  - x: 515
+    y: 270
+    w: 125
+    h: 145
+    label: العلاقة TEACHES
+    title: TEACHES (0,n)–(1,1)
+    explain: كل حصة يقدّمها مدرّب واحد فقط (1,1)، ويمكن للمدرّب أن يقدّم من صفر إلى عدة حصص (0,n).
+  - x: 515
+    y: 97
+    w: 92
+    h: 36
+    label: الخاصية class_code
+    title: class_code مُسطَّرة
+    explain: إنها معرّف الكيان CLASS.
+  - x: 295
+    y: 202
+    w: 130
+    h: 58
+    label: العلاقة ENROLS
+    title: ENROLS
+    explain: إنها علاقة ثنائية بين MEMBER و CLASS، وتُسمّى بفعل. (لكن تحقّق من التعدديات عند طرفيها…)

@@ -1105,3 +1105,458 @@ en:
     text:
       - "Dawn breaks over the venue and the Brisa Fest database is ready, with its constraints in place and its permissions properly shared out."
       - "In UD06 you will start getting information out of it with `SELECT`."
+ar:
+  title: 'خلف الكواليس: فليبدأ المهرجان'
+  sub: غرفة الهروب · الوحدة UD05 لغتا DDL وDCL في Oracle
+  target_min: 40
+  intro:
+  - 'يُفتتح **Brisa Fest** غدًا، وأنت من يبني قاعدة بياناته في Oracle: الفنانون والمسارح والحفلات والتذاكر. في الثانية فجرًا ينطلق نظام إطفاء الحريق، وتُقفل أبواب المكان، وتبقى قاعدة بيانات الاختبار نصف مبنية.'
+  - للخروج عليك أن تعبر **مخزن الإنتاج** و**المسرح الرئيسي** و**شبّاك التذاكر**. كل باب يُفتح بما تعرفه عن `CREATE TABLE` والقيود و`ALTER` والمستخدمين والصلاحيات.
+  rooms:
+  - id: almacen
+    scene: ud05-almacen
+    name: مخزن الإنتاج
+    story: 'صناديق وكابلات، ولوحة مفاتيح من **أربعة أرقام** على باب الموظفين. بجانب اللوحة أربعة ملصقات تحدّد الترتيب: 🧳 📦 💻 📋.'
+    hotspots:
+    - id: flightcase
+      kind: puzzle
+      type: match
+      icon: 🧳
+      name: صندوق أنواع البيانات
+      story: داخل الصندوق بطاقات الأعمدة التي لم تُنشأ بعد. كل بطاقة تذكر ما سيُخزَّن فيها.
+      prompt: ما نوع البيانات في Oracle الأنسب لكل عمود؟
+      items:
+      - '`capacity`: عدد صحيح من الأشخاص، حتى 50,000'
+      - '`postcode`: ''03690'' (يجب الاحتفاظ بالصفر في البداية)'
+      - '`photo`: صورة الفنان'
+      - '`price`: مبلغ باليورو مع السنتات، حتى 9,999.99'
+      - '`biography`: نص قد يمتدّ عدّة صفحات'
+      - '`concert_date`: يوم الحفل وساعته'
+      choices:
+      - VARCHAR2(5)
+      - NUMBER(6,2)
+      - DATE
+      - CLOB
+      - BLOB
+      - NUMBER(6)
+      answer:
+      - 5
+      - 0
+      - 4
+      - 1
+      - 3
+      - 2
+      hints:
+      - الرمز البريدي لا يُستخدم في الحسابات، ولو خُزّن رقمًا لفقد الصفر في بدايته.
+      - 'في Oracle يخزّن `DATE` الوقتَ أيضًا. وللمال: `NUMBER(p,s)` بمنزلتين عشريتين.'
+      - '`CLOB` نص طويل و`BLOB` بيانات ثنائية (صور، ملفات PDF…).'
+      explain: 'الرمز البريدي **نص** (`VARCHAR2(5)`): لا تُجري عليه عمليات حسابية أبدًا ويحتفظ بالصفر. المال في `NUMBER(6,2)`، والأعداد الصحيحة في `NUMBER(6)`، واليوم والساعة في `DATE`، والنص الطويل في `CLOB`، والصورة في `BLOB`.'
+      ref: 3.1 أنواع البيانات الرئيسية في Oracle
+      ref_url: /ud05-ddl-dcl/ud05-teoria/
+      reward:
+        icon: 🧳
+        text: 🧳 = **6** (الأعمدة الستة)
+    - id: palet
+      kind: puzzle
+      type: number
+      icon: 📦
+      name: منصّة صناديق
+      story: تُظهر الصناديق على المنصّة نوع بيانات العمود `price` وقائمة بالقيم التي حاول فريق شبّاك التذاكر إدراجها.
+      img: ud05-number
+      list:
+      - '`45.5`'
+      - '`999.99`'
+      - '`1000`'
+      - '`12.345`'
+      - '`123456`'
+      - '`-999.99`'
+      prompt: كم عملية إدراج من هذه العمليات الست في `price NUMBER(5,2)` تُنتج **خطأً**؟
+      answer: 2
+      hints:
+      - '`NUMBER(5,2)`: 5 أرقام إجمالًا، منها 2 عشريان. كم رقمًا يبقى للجزء الصحيح؟'
+      - إذا زادت المنازل العشرية **يقرّب** Oracle القيمة؛ وإذا زادت أرقام الجزء الصحيح يُطلق الخطأ ORA-01438.
+      explain: يتّسع لـ **3 أرقام صحيحة** على الأكثر (حتى 999.99). `12.345` تُقرَّب إلى 12.35 وتُخزَّن؛ أما `1000` و`123456` فتحتاجان إلى أكثر من 3 أرقام صحيحة وتُطلقان **ORA-01438**. إذن هناك **2** خطآن.
+      ref: 3.2 الدقة (precision) والمقياس (scale) في NUMBER
+      ref_url: /ud05-ddl-dcl/ud05-teoria/
+      reward:
+        icon: 📦
+        text: 📦 = **2**
+    - id: portatil
+      kind: puzzle
+      type: order
+      icon: 💻
+      name: حاسوب محمول على صندوق
+      story: 'اختلط ترتيب سكربت الإنشاء. هذا مخطط الجداول: تتّجه الأسهم من كل مفتاح أجنبي إلى الجدول الذي يشير إليه.'
+      img: ud05-festival
+      prompt: بأيّ ترتيب يجب تنفيذ عبارات `CREATE TABLE` كي لا تفشل أيّ منها؟
+      items:
+      - '`CREATE TABLE festival (...)`'
+      - '`CREATE TABLE stage (...)`'
+      - '`CREATE TABLE concert (...)`'
+      - '`CREATE TABLE ticket (...)`'
+      hints:
+      - لا يمكن تعريف مفتاح أجنبي إلا إذا كان الجدول الذي يشير إليه **موجودًا مسبقًا**.
+      - ابدأ بالجدول الذي لا يحتوي على مفتاح أجنبي.
+      explain: 'الجداول الآباء أولًا: FESTIVAL، ثم STAGE (يشير إلى FESTIVAL)، ثم CONCERT (يشير إلى STAGE)، وأخيرًا TICKET. ولحذفها اتبع الترتيب **المعاكس** (أو استخدم `DROP TABLE ... CASCADE CONSTRAINTS`).'
+      ref: 5.3 المفاتيح الأجنبية
+      ref_url: /ud05-ddl-dcl/ud05-teoria/
+      reward:
+        icon: 💻
+        text: 💻 = **4** (الجداول الأربعة، بالترتيب)
+    - id: pizarra
+      kind: puzzle
+      type: number
+      icon: 📋
+      name: سبّورة عليها السكربت
+      story: على السبّورة العبارة التي أنشأت الجدول ARTIST… والتي رفضها Oracle.
+      pre: "CREATE TABLE artist (\n  artist_id    NUMBER(6)      PRIMARY KEY,\n  name         VARCHAR2       NOT NULL,\n  country      VARCHAR2(40)   DEFAULT 'España',\n  fee          NUMBER(8,2)    CHECK (fee > 0)\n  genre        VARCHAR2(20),\n  CONSTRAINT uq_artist_name UNIQUE (name),\n);\n"
+      prompt: كم **خطأً نحويًا** (syntax error) تحتوي العبارة؟
+      answer: 3
+      hints:
+      - 'راجع أنواع البيانات: هل ينقص أحدها شيء إلزامي؟'
+      - تُفصل تعريفات الأعمدة والقيود بفواصل… لا زيادة ولا نقصان.
+      explain: 'هناك **3**: `VARCHAR2` يحتاج إلى طول (`VARCHAR2(80)`)، والفاصلة في نهاية سطر `fee` ناقصة، وهناك فاصلة زائدة قبل القوس الختامي. أما `DEFAULT ''España''` و`CHECK` المكتوب داخل السطر فصحيحان.'
+      ref: 4.2 مثال، عنصرًا عنصرًا
+      ref_url: /ud05-ddl-dcl/ud05-teoria/
+      reward:
+        icon: 📋
+        text: 📋 = **3**
+    - id: carretilla
+      kind: decoy
+      icon: 🚜
+      name: رافعة شوكية
+      text: 'لا مفتاح تشغيل، وعليها لافتة: «للموظفين المرخَّصين فقط». رخصتك في Oracle، لا في الرافعات الشوكية.'
+    - id: puerta
+      kind: door
+      icon: 🚪
+      name: باب الموظفين
+      story: لوحة مفاتيح من أربعة أرقام. الملصقات تحدّد الترتيب.
+      lock:
+        type: digits
+        code: '6243'
+        order: 🧳 📦 💻 📋
+      hints:
+      - 'كل تحدٍّ في هذه الغرفة أعطاك رقمًا: إنه في حقيبتك.'
+      explain: 6 · 2 · 4 · 3. ينفتح باب الموظفين.
+  - id: escenario
+    scene: ud05-escenario
+    name: المسرح الرئيسي
+    story: 'المسرح مظلم إلا من أضواء الاختبار. لباب *الكواليس* **قفل من خمسة أحرف**، وعلى شريط لاصق الترتيب: 🎤 🥁 🔊 📜 🎛️.'
+    hotspots:
+    - id: microfono
+      kind: puzzle
+      type: match
+      icon: 🎤
+      name: الميكروفون
+      story: على حامل الميكروفون خمس قواعد يريد المنظّمون أن تفرضها **قاعدة البيانات**.
+      prompt: أيّ قيد يعرّف كل قاعدة؟
+      items:
+      - لا يمكن أن يكون لفنانَين الاسم الفني نفسه.
+      - كل تذكرة تُعرَّف برمزها.
+      - يجب أن يكون لكل حفل تاريخ.
+      - يجب أن يكون سعر التذكرة أكبر من 0.
+      - يجب أن يكون مسرح الحفل موجودًا في STAGE.
+      choices:
+      - PRIMARY KEY
+      - UNIQUE
+      - NOT NULL
+      - CHECK
+      - FOREIGN KEY
+      answer:
+      - 1
+      - 0
+      - 2
+      - 3
+      - 4
+      hints:
+      - التعريف ← مفتاح أساسي. عدم التكرار دون أن يكون المفتاح ← `UNIQUE`.
+      - شرط يحقّقه كل صف بمفرده ← `CHECK`. يجب أن تكون القيمة موجودة في جدول آخر ← مفتاح أجنبي.
+      explain: الاسم الفني ← **UNIQUE** (مفتاح بديل)، والرمز ← **PRIMARY KEY**، والتاريخ الإلزامي ← **NOT NULL**، والسعر > 0 ← **CHECK**، والمسرح الموجود ← **FOREIGN KEY**.
+      ref: 5.1 ملخّص القيود
+      ref_url: /ud05-ddl-dcl/ud05-teoria/
+      reward:
+        icon: 🎤
+        text: 🎤 = **C**
+    - id: bateria
+      kind: puzzle
+      type: choice
+      icon: 🥁
+      name: طقم الطبول
+      story: 'على الطبلة الكبيرة تعريف عمود من أعمدة STAGE:'
+      pre: "capacity NUMBER(6)\n         CONSTRAINT ck_stage_capacity CHECK (capacity BETWEEN 100 AND 50000)\n"
+      prompt: يُدرج مسرح وقيمة `capacity` فيه `NULL`. ماذا يحدث؟
+      options:
+      - يرفضه `CHECK`، لأن `NULL` ليست بين 100 و50,000
+      - 'يُقبل: الشرط مجهول و`CHECK` لا يرفض إلا ما هو خاطئ'
+      - يُقبل، لكن Oracle يخزّن 100، وهي الحد الأدنى في `CHECK`
+      - يُطلق خطأً لأن عمود `NUMBER` لا يقبل `NULL`
+      answer: 1
+      hints:
+      - 'ماذا يُرجع `NULL BETWEEN 100 AND 50000`: صحيح أم خاطئ أم مجهول؟'
+      - يشترط `CHECK` ألّا يكون الشرط **خاطئًا**.
+      explain: مع `NULL` يكون الشرط **مجهولًا** فيسمح به `CHECK`. إذا كانت السعة إلزامية فعليك إضافة `NOT NULL`.
+      ref: 5.4 قيود CHECK
+      ref_url: /ud05-ddl-dcl/ud05-teoria/
+      reward:
+        icon: 🥁
+        text: 🥁 = **H**
+    - id: altavoces
+      kind: puzzle
+      type: choice
+      icon: 🔊
+      name: أبراج مكبّرات الصوت
+      story: خلف أحد مكبّرات الصوت مفتاح أجنبي مكتوب نصفه. يريد المنظّمون أنه إذا أُلغي حفل وحُذف، **تختفي تذاكره معه**.
+      img: ud05-fk
+      pre: "CONSTRAINT fk_ticket_concert FOREIGN KEY (concert_id)\n    REFERENCES concert (concert_id)\n    ______________\n"
+      prompt: ما الذي يُكمل العبارة في Oracle؟
+      options:
+      - '`ON DELETE CASCADE`'
+      - '`ON UPDATE CASCADE`'
+      - '`ON DELETE SET DEFAULT`'
+      - '`CASCADE CONSTRAINTS`'
+      answer: 0
+      hints:
+      - نريد حذف الصفوف الأبناء عند حذف الصف الأب.
+      - لا يوجد في Oracle `ON UPDATE` ولا `SET DEFAULT`، و`CASCADE CONSTRAINTS` تنتمي إلى عبارة أخرى.
+      explain: '`ON DELETE CASCADE` يحذف التذاكر عند حذف حفلها. لا يوفّر Oracle إلا `ON DELETE CASCADE` أو `ON DELETE SET NULL`، أو رفض الحذف إذا لم تكتب شيئًا. `CASCADE CONSTRAINTS` خيار من خيارات `DROP TABLE`.'
+      ref: 5.3 المفاتيح الأجنبية
+      ref_url: /ud05-ddl-dcl/ud05-teoria/
+      reward:
+        icon: 🔊
+        text: 🔊 = **E**
+    - id: setlist
+      kind: puzzle
+      type: match
+      icon: 📜
+      name: قائمة الأغاني على الأرض
+      story: بدلًا من الأغاني، تسرد القائمة تغييرات اللحظة الأخيرة على الجداول.
+      prompt: أيّ صيغة من `ALTER TABLE` يحتاج إليها كل تغيير؟
+      items:
+      - إعادة تسمية العمود `year_no` إلى `edition`
+      - إضافة العمود `email` إلى ARTIST
+      - حذف القيد `ck_stage_capacity`
+      - توسيع `name` من `VARCHAR2(60)` إلى `VARCHAR2(100)`
+      choices:
+      - ALTER TABLE … ADD (…)
+      - ALTER TABLE … MODIFY (…)
+      - ALTER TABLE … DROP CONSTRAINT …
+      - ALTER TABLE … RENAME COLUMN … TO …
+      answer:
+      - 3
+      - 0
+      - 2
+      - 1
+      hints:
+      - '`ADD` تُنشئ شيئًا جديدًا و`MODIFY` تغيّر نوع عمود موجود أو حجمه.'
+      - 'تُحذف القيود **باسمها**: لهذا ينبغي أن تسمّيها دائمًا.'
+      explain: إعادة التسمية ← `RENAME COLUMN … TO`، والإضافة ← `ADD`، وحذف قيد ← `DROP CONSTRAINT` (باسمه)، وتوسيع عمود ← `MODIFY`.
+      ref: 6.1 ALTER TABLE
+      ref_url: /ud05-ddl-dcl/ud05-teoria/
+      reward:
+        icon: 📜
+        text: 📜 = **C**
+    - id: mesa
+      kind: puzzle
+      type: choice
+      icon: 🎛️
+      name: طاولة المزج
+      story: 'على شاشة طاولة المزج ملاحظة من الفنّي: «نحتاج إلى **تفريغ** الجدول `ticket_test` (مليونا صف اختباري). الجدول ما زال مستخدمًا، لذا **يجب الحفاظ على بنيته**. لا نحتاج إلى إمكانية التراجع، ويجب أن يكون الأمر **سريعًا**».'
+      prompt: أيّ عبارة ستستخدم؟
+      options:
+      - '`DELETE FROM ticket_test;`'
+      - '`TRUNCATE TABLE ticket_test;`'
+      - '`DROP TABLE ticket_test;`'
+      - '`DROP TABLE ticket_test PURGE;`'
+      answer: 1
+      hints:
+      - '`DROP` يحذف البنية أيضًا.'
+      - '`DELETE` من لغة DML: يمكن التراجع عنه، لكنه بطيء مع ملايين الصفوف.'
+      explain: '`TRUNCATE TABLE` يفرّغ الجدول دفعة واحدة ويحافظ على بنيته، لكن **لا يمكن التراجع عنه** (إنه من DDL). `DELETE` أبطأ ويسمح بـ `ROLLBACK`؛ و`DROP` يحذف الجدول.'
+      ref: 6.2 DROP TABLE وسلة المحذوفات وTRUNCATE
+      ref_url: /ud05-ddl-dcl/ud05-teoria/
+      reward:
+        icon: 🎛️
+        text: 🎛️ = **K**
+    - id: focos
+      kind: decoy
+      icon: 💡
+      name: هيكل الإضاءة
+      text: تومض الأضواء بالوردي والأزرق والأصفر والأخضر. جميلة لفيديو موسيقي، لكنها لا تخفي شيئًا.
+    - id: puerta
+      kind: door
+      icon: 🚪
+      name: باب الكواليس
+      story: قفل من خمسة أحرف. الشريط اللاصق يحدّد الترتيب.
+      lock:
+        type: letters
+        code: CHECK
+        order: 🎤 🥁 🔊 📜 🎛️
+      hints:
+      - كل تحدٍّ في هذه الغرفة أعطاك حرفًا.
+      - إنها كلمة مفتاحية في SQL استخدمتها بالفعل في هذه الغرفة.
+      explain: '**C·H·E·C·K**: القيد الذي يتحقّق من كل صف.'
+  - id: taquilla
+    scene: ud05-taquilla
+    name: شبّاك التذاكر
+    story: 'الطريق إلى ساحة المهرجان يمرّ عبر شبّاك التذاكر. تطلب البوابة الدوّارة **رمزًا من أربعة أرقام** (🔢 🖥️)، وتطلب أيضًا أن تكون قد اجتزت فحص الأمان: التصاريح والسحب والفهارس.'
+    hotspots:
+    - id: acreditaciones
+      kind: puzzle
+      type: match
+      icon: 🎟️
+      name: لوحة التصاريح
+      story: على كل تصريح حاجة من حاجات موظفي المهرجان.
+      prompt: ما الذي يلبّي كل حاجة؟
+      items:
+      - منح الحزمة نفسها من الصلاحيات لموظفي شبّاك التذاكر الأربعين بأمر واحد
+      - السماح للصحافة برؤية اسم الحفلات وتاريخها ومسرحها، دون أجور الفنانين
+      - السماح للموظفين **بالاتصال** بقاعدة البيانات
+      - السماح لبائع التذاكر **بإدراج** صفوف في `festival.ticket`
+      choices:
+      - صلاحية نظام
+      - صلاحية كائن
+      - دور (Role)
+      - عرض (View)
+      answer:
+      - 2
+      - 3
+      - 0
+      - 1
+      hints:
+      - صلاحية النظام تسمح بإجراء في قاعدة البيانات؛ وصلاحية الكائن تسمح بإجراء على كائن محدّد.
+      - لإخفاء أعمدة، تمنح الوصول إلى استعلام مخزَّن بدلًا من الجدول.
+      explain: مجموعة مسمّاة من الصلاحيات ← **دور**؛ إخفاء الأعمدة ← **عرض**؛ `CREATE SESSION` ← **صلاحية نظام**؛ `INSERT ON festival.ticket` ← **صلاحية كائن**.
+      ref: 10.3 صلاحيات النظام وصلاحيات الكائنات
+      ref_url: /ud05-ddl-dcl/ud05-teoria/
+      reward:
+        icon: 🎟️
+        text: تصريح الموظفين
+    - id: terminal
+      kind: puzzle
+      type: multi
+      icon: 🖥️
+      name: طرفية شبّاك التذاكر
+      story: 'تبدأ لوسيا العمل في شبّاك التذاكر غدًا: تحتاج إلى أن تتمكّن من **الاتصال** و**بيع التذاكر** (الإدراج في `festival.ticket`). لا شيء غير ذلك.'
+      prompt: وفقًا لمبدأ الحدّ الأدنى من الصلاحيات (least privilege)، ما العبارات التي تحتاج إليها؟
+      options:
+      - '`CREATE USER lucia IDENTIFIED BY "Brisa#2026";`'
+      - '`GRANT CREATE SESSION TO lucia;`'
+      - '`GRANT INSERT ON festival.ticket TO lucia;`'
+      - '`GRANT DBA TO lucia;`'
+      - '`GRANT SELECT ANY TABLE TO lucia;`'
+      - '`GRANT CREATE TABLE TO lucia;`'
+      answer:
+      - 0
+      - 1
+      - 2
+      hints:
+      - دون `CREATE SESSION` لا يمكنها حتى الاتصال.
+      - صلاحيات `ANY` والدور `DBA` تمنح أكثر بكثير مما تحتاج إليه.
+      explain: 'تكفي **3** عبارات: إنشاء المستخدمة، والسماح لها بالاتصال، والسماح لها بالإدراج في `festival.ticket` فقط. `DBA` و`SELECT ANY TABLE` و`CREATE TABLE` تخرق مبدأ **الحدّ الأدنى من الصلاحيات**.'
+      ref: 10.1 مبدأ الحدّ الأدنى من الصلاحيات
+      ref_url: /ud05-ddl-dcl/ud05-teoria/
+      reward:
+        icon: 🖥️
+        text: 🖥️ = **3** عبارات
+    - id: secuencia
+      kind: puzzle
+      type: number
+      icon: 🔢
+      name: عدّاد التذاكر
+      story: 'يرقّم العدّاد التذاكر باستخدام متسلسلة (sequence):'
+      pre: 'CREATE SEQUENCE seq_ticket START WITH 100 INCREMENT BY 5;
+
+
+        -- the first ticket is sold
+
+        INSERT INTO ticket (ticket_code, ...) VALUES (seq_ticket.NEXTVAL, ...);
+
+        -- and then three more, the same way
+
+        '
+      prompt: ما الرمز الذي تحصل عليه التذكرة **الرابعة** المبيعة؟
+      answer: 115
+      hints:
+      - أول `NEXTVAL` يُرجع قيمة `START WITH`.
+      - كل `NEXTVAL` تالٍ يضيف `INCREMENT BY`.
+      explain: 100 و105 و110 و**115**. منذ Oracle 12c يمكنك أيضًا استخدام عمود `GENERATED AS IDENTITY`، الذي يُنشئ المتسلسلة نيابةً عنك.
+      ref: 7. المتسلسلات وأعمدة الهوية
+      ref_url: /ud05-ddl-dcl/ud05-teoria/
+      reward:
+        icon: 🔢
+        text: 🔢 = **115**
+    - id: revocacion
+      kind: puzzle
+      type: choice
+      icon: 📝
+      name: ملاحظة السحب
+      story: 'ملاحظة مثبّتة بالدبّاسة على نافذة التذاكر تشرح ما حدث أمس مع صلاحيات Ana وBea:'
+      img: ud05-grant
+      prompt: يسحب المستخدم FESTIVAL صلاحية `SELECT` على `concert` من Ana. ماذا يحدث لـ Bea؟
+      options:
+      - 'تحتفظ بها: Ana هي من منحتها إياها، لا FESTIVAL'
+      - 'تفقدها أيضًا: مع `WITH GRANT OPTION` يتتالى السحب'
+      - تحتفظ بها فقط إذا كانت متصلة في تلك اللحظة
+      - يفشل السحب ما دامت Bea تملك الصلاحية
+      answer: 1
+      hints:
+      - '`WITH GRANT OPTION` لصلاحيات **الكائنات**؛ و`WITH ADMIN OPTION` لصلاحيات النظام والأدوار.'
+      - في حالة واحدة فقط من الحالتين يجرّ السحبُ الآخرين معه.
+      explain: 'مع صلاحيات **الكائنات** الممنوحة `WITH GRANT OPTION` **يتتالى** السحب: تفقدها Bea. ومع `WITH ADMIN OPTION` (صلاحيات النظام والأدوار) لا يحدث ذلك.'
+      ref: 10.3 صلاحيات النظام وصلاحيات الكائنات
+      ref_url: /ud05-ddl-dcl/ud05-teoria/
+      reward:
+        icon: 📝
+        text: تم اجتياز فحص السحب
+    - id: fichero
+      kind: puzzle
+      type: multi
+      icon: 📇
+      name: فهرس بطاقات INDEX
+      story: يبحث شبّاك التذاكر عن التذاكر بواسطة `email` آلاف المرات يوميًا، والعملية بطيئة. قبل إنشاء الفهارس، يريد الفنّي أن يعرف أيّها يُنشئه Oracle **من تلقاء نفسه**.
+      prompt: لأيّ القيود يُنشئ Oracle فهرسًا تلقائيًا؟
+      options:
+      - PRIMARY KEY
+      - UNIQUE
+      - FOREIGN KEY
+      - CHECK
+      - NOT NULL
+      answer:
+      - 0
+      - 1
+      hints:
+      - للتحقّق من أن قيمة لا تتكرّر، يحتاج Oracle إلى إيجادها بسرعة.
+      - المفاتيح الأجنبية **لا** تُفهرس تلقائيًا، مع أن فهرستها فكرة جيدة.
+      explain: 'يُنشئ Oracle فهرسًا لكل **PRIMARY KEY** ولكل **UNIQUE**. المفاتيح الأجنبية لا تُفهرس تلقائيًا: أنشئ الفهرس بنفسك (`CREATE INDEX ix_ticket_concert ON ticket (concert_id);`)، كما تفعل مع `email` إذا كان البحث به متكرّرًا.'
+      ref: 8. الفهارس
+      ref_url: /ud05-ddl-dcl/ud05-teoria/
+      reward:
+        icon: 📇
+        text: سوار الموظفين (تم فحص الفهارس)
+    - id: pulseras
+      kind: decoy
+      icon: 🎗️
+      name: صندوق الأساور
+      text: 'أساور قماشية ملوّنة. لا يحتوي أيّ منها على شريحة: إنها تذكارات.'
+    - id: puerta
+      kind: door
+      icon: 🚧
+      name: بوابة الخروج الدوّارة
+      needs:
+      - acreditaciones
+      - revocacion
+      - fichero
+      locked: 'لا تتعرّف البوابة الدوّارة على تصريحك: عليك أولًا أن تجتاز فحص الأمان كاملًا.'
+      story: تضيء البوابة الدوّارة. تطلب **رمز آخر تذكرة** و**عدد العبارات** التي احتاجت إليها لوسيا.
+      lock:
+        type: digits
+        code: '1153'
+        order: 🔢 🖥️
+      hints:
+      - الأرقام الثلاثة الأولى من العدّاد؛ والأخير من الطرفية.
+      explain: 115 · 3. تدور البوابة وتخرج إلى ساحة المهرجان. فليبدأ المهرجان!
+  ending:
+    title: لقد خرجت من الكواليس!
+    text:
+    - يطلع الفجر على ساحة المهرجان، وقاعدة بيانات Brisa Fest جاهزة، بقيودها في مكانها وصلاحياتها موزّعة كما ينبغي.
+    - في UD06 ستبدأ باستخراج المعلومات منها باستخدام `SELECT`.
