@@ -197,7 +197,7 @@
     sv('rect', { x: 220, y: 54, width: 280, height: 10, fill: '#2d3a6b' }, svg);
     for (var r = 0; r < 4; r++) for (var c = 0; c < 8; c++) sv('rect', { x: 242 + c * 30, y: 76 + r * 22, width: 16, height: 12, fill: (r * 8 + c) % 5 === 0 ? '#ffd966' : '#26305e', 'class': (r * 8 + c) % 7 === 0 ? 'esc-win' : '' }, svg);
     sv('rect', { x: 345, y: H - 80, width: 30, height: 42, fill: '#0b1022', stroke: '#ffd966', 'stroke-width': 2 }, svg);
-    var tx = sv('text', { x: 360, y: 52, 'text-anchor': 'middle', 'font-size': 13, fill: '#ffd966', 'font-weight': 700, 'font-family': 'system-ui,sans-serif' }, svg); tx.textContent = 'AEROLÍNEA · BASE DE DATOS';
+    var tx = sv('text', { x: 360, y: 52, 'text-anchor': 'middle', 'font-size': 13, fill: '#ffd966', 'font-weight': 700, 'font-family': 'system-ui,sans-serif' }, svg); tx.textContent = {{ if in (slice "en" "ar") $lang }}'AIRLINE · DATABASE'{{ else }}'AEROLÍNEA · BASE DE DATOS'{{ end }};
     detective(svg, 140, H - 34, 1.25);
     return svg;
   }

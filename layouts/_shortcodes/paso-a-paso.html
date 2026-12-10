@@ -6,6 +6,14 @@
   {{% /paso-a-paso %}}
   Sin JavaScript se muestran todas las etapas seguidas.
 */ -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $S := dict
+  "es" (dict "badge" "Paso a paso" "prev" "← Anterior" "next" "Siguiente →" "step" "Paso ")
+  "val" (dict "badge" "Pas a pas" "prev" "← Anterior" "next" "Següent →" "step" "Pas ")
+  "en" (dict "badge" "Step by step" "prev" "← Previous" "next" "Next →" "step" "Step ")
+  "ar" (dict "badge" "خطوة بخطوة" "prev" "→ السابق" "next" "التالي ←" "step" "الخطوة ")
+-}}
+{{- $T := index $S $lang | default (index $S "es") -}}
 <div class="bd-pasos" data-titulo="{{ .Get "titulo" }}">
 
 {{ .Inner }}
@@ -15,20 +23,21 @@
 {{- .Page.Store.Set "bdPasosJS" true -}}
 <script>
 (function () {
+  var T = {{ $T | jsonify | safeJS }};
   function build(box) {
     var et = Array.prototype.slice.call(box.querySelectorAll(':scope > .bd-etapa'));
     if (et.length < 2) return;
     box.classList.add('is-js');
     var nav = document.createElement('div'); nav.className = 'bd-pasos-nav';
     var head = document.createElement('div'); head.className = 'bd-pasos-head';
-    head.innerHTML = '<span class="bd-pasos-badge">Paso a paso</span> <strong>' + (box.dataset.titulo || '') + '</strong>';
+    head.innerHTML = '<span class="bd-pasos-badge">' + T.badge + '</span> <strong>' + (box.dataset.titulo || '') + '</strong>';
     var bar = document.createElement('div'); bar.className = 'bd-pasos-bar'; var fill = document.createElement('i'); bar.appendChild(fill);
     var dots = document.createElement('div'); dots.className = 'bd-pasos-dots';
-    var prev = document.createElement('button'); prev.type = 'button'; prev.className = 'bd-btn bd-btn--ghost'; prev.textContent = '← Anterior';
-    var next = document.createElement('button'); next.type = 'button'; next.className = 'bd-btn'; next.textContent = 'Siguiente →';
+    var prev = document.createElement('button'); prev.type = 'button'; prev.className = 'bd-btn bd-btn--ghost'; prev.textContent = T.prev;
+    var next = document.createElement('button'); next.type = 'button'; next.className = 'bd-btn'; next.textContent = T.next;
     var cnt = document.createElement('span'); cnt.className = 'bd-pasos-count';
     et.forEach(function (e, i) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'bd-pasos-dot'; b.title = e.dataset.titulo || ('Paso ' + (i + 1)); b.textContent = i + 1;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'bd-pasos-dot'; b.title = e.dataset.titulo || (T.step + (i + 1)); b.textContent = i + 1;
       b.addEventListener('click', function () { show(i); }); dots.appendChild(b);
     });
     var foot = document.createElement('div'); foot.className = 'bd-pasos-foot'; foot.appendChild(prev); foot.appendChild(cnt); foot.appendChild(next);

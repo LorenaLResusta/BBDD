@@ -1,13 +1,15 @@
 {{- /* Calendario interactivo del curso 2026/27. Lee data/planificacion.json (generado por el reparto de horas). */ -}}
 {{- $id := printf "cal-%d" .Ordinal -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $T := dict "meses" (i18n "cal_meses") "mesesDe" (i18n "cal_meses_de") "dias" (i18n "cal_dias") "letras" (i18n "cal_letras") "fecha" (i18n "cal_fecha") "tabs" (i18n "cal_tabs") "festivo" (i18n "cal_festivo") "vacaciones" (i18n "cal_vacaciones") "fe" (i18n "cal_fe") "sesev" (i18n "cal_sesev") "unidad" (i18n "cal_unidad") "quitada" (i18n "cal_quitada") "hora" (i18n "cal_hora") "semana" (i18n "cal_semana") -}}
 <details class="bd-fold"><summary>{{ i18n "calendario_curso" }}</summary>
 <div class="bd-w" id="{{ $id }}" style="--c: var(--color-accent-important)">
-  <div class="bd-w-head"><span class="bd-w-tag">Interactivo</span> Calendario del curso 2026/27 <span class="bd-w-sub">Pulsa un día o una unidad</span></div>
+  <div class="bd-w-head"><span class="bd-w-tag">{{ i18n "cal_tag" }}</span> {{ i18n "cal_title" }} <span class="bd-w-sub">{{ i18n "cal_sub" }}</span></div>
   <div class="bd-w-body">
     <div class="bd-cal-tabs" data-c="tabs" role="tablist"></div>
     <div class="bd-cal-legend" data-c="legend"></div>
-    <div class="bd-cal-grid" data-c="grid"></div>
-    <div class="bd-w-out bd-cal-info" data-c="info" aria-live="polite">Pulsa un día coloreado para ver qué toca ese día.</div>
+    <div class="bd-cal-grid" data-c="grid"{{ if eq $lang "ar" }} dir="ltr"{{ end }}></div>
+    <div class="bd-w-out bd-cal-info" data-c="info" aria-live="polite">{{ i18n "cal_info" }}</div>
     <div class="bd-cal-legend" data-c="kinds"></div>
   </div>
 </div>
@@ -17,15 +19,17 @@
   var root = document.getElementById({{ $id }});
   var q = function (n) { return root.querySelector('[data-c="' + n + '"]'); };
   var PLAN = {{ site.Data.planificacion | jsonify | safeJS }};
-  var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-  var DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+  var L = {{ $T | jsonify | safeJS }};
+  function F(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); }
+  var MESES = L.meses.split('|'), MESES_DE = L.mesesDe.split('|');
+  var DIAS = L.dias.split('|'), TL = L.tabs.split('|');
   var byDate = {}, ord = {}, colorOf = {}, units = PLAN.unidades;
   units.forEach(function (u, i) { colorOf[u.c] = u.c === 'REF' ? 'hsl(200 15% 45%)' : /^EV/.test(u.c) ? 'hsl(0 65% 48%)' : 'hsl(' + ((i * 47 + 205) % 360) + ' 55% 42%)'; });
   var cnt = {};
   PLAN.dias.forEach(function (d) { byDate[d.d] = d; if (d.k === 'lectivo') { cnt[d.u] = (cnt[d.u] || 0) + 1; d.n = cnt[d.u]; } });
   var hitos = {}; PLAN.hitos.forEach(function (h) { hitos[h.d] = h.n; });
   var uinfo = {}; units.forEach(function (u) { uinfo[u.c] = u; });
-  var TABS = [['Curso completo', [8, 9, 10, 11, 0, 1, 2, 3, 4, 5], 0], ['1ª evaluación', [8, 9, 10, 11], 1], ['2ª evaluación', [11, 0, 1], 2], ['3ª evaluación', [2, 3, 4, 5], 3]];
+  var TABS = [[TL[0], [8, 9, 10, 11, 0, 1, 2, 3, 4, 5], 0], [TL[1], [8, 9, 10, 11], 1], [TL[2], [11, 0, 1], 2], [TL[3], [2, 3, 4, 5], 3]];
   var tab = 0, focus = null, selDay = null;
   function fmt(iso) { var p = iso.split('-'); return +p[2] + '/' + +p[1] + '/' + p[0]; }
   function drawTabs() {
@@ -37,12 +41,12 @@
     units.forEach(function (u) { var b = document.createElement('button'); b.type = 'button'; b.className = 'bd-chip' + (focus === u.c ? ' on' : ''); b.style.borderColor = colorOf[u.c]; if (focus === u.c) b.style.background = colorOf[u.c]; else b.style.color = colorOf[u.c];
       b.textContent = u.c + ' · ' + u.h + ' h'; b.title = u.n; b.addEventListener('click', function () { focus = focus === u.c ? null : u.c; drawLegend(); drawGrid(); showUnit(u); }); l.appendChild(b); });
     var k = q('kinds'); while (k.firstChild) k.removeChild(k.firstChild);
-    [['var(--color-accent-caution)', 'Festivo'], ['var(--color-accent-warning)', 'Vacaciones'], ['var(--color-accent-default)', 'Formación en Empresa (desde el 3 de mayo)'], ['#facc15', 'Sesiones de evaluación (borde amarillo)']].forEach(function (x) { var s = document.createElement('span'); var i = document.createElement('i'); i.style.background = x[0]; s.appendChild(i); s.appendChild(document.createTextNode(x[1])); k.appendChild(s); });
+    [['var(--color-accent-caution)', L.festivo], ['var(--color-accent-warning)', L.vacaciones], ['var(--color-accent-default)', L.fe], ['#facc15', L.sesev]].forEach(function (x) { var s = document.createElement('span'); var i = document.createElement('i'); i.style.background = x[0]; s.appendChild(i); s.appendChild(document.createTextNode(x[1])); k.appendChild(s); });
   }
   function showUnit(u) {
     var o = q('info'); while (o.firstChild) o.removeChild(o.firstChild);
     var p = document.createElement('p'); p.innerHTML = '<strong></strong>'; p.firstChild.textContent = u.c + ' · ' + u.n; o.appendChild(p);
-    var p2 = document.createElement('p'); p2.textContent = u.h + ' h de aula · del ' + fmt(u.ini) + ' al ' + fmt(u.fin) + (focus === u.c ? '' : ' (selección quitada)'); o.appendChild(p2);
+    var p2 = document.createElement('p'); p2.textContent = F(L.unidad, { h: u.h, ini: fmt(u.ini), fin: fmt(u.fin) }) + (focus === u.c ? '' : L.quitada); o.appendChild(p2);
   }
   function weekOf(iso) {
     var d = new Date(iso + 'T00:00:00'); var dow = (d.getDay() + 6) % 7; var m = new Date(d); m.setDate(d.getDate() - dow);
@@ -52,11 +56,11 @@
   }
   function showDay(iso) {
     selDay = iso; var d = byDate[iso], o = q('info'); while (o.firstChild) o.removeChild(o.firstChild);
-    var dt = new Date(iso + 'T00:00:00'), nm = DIAS[(dt.getDay() + 6) % 7] + ' ' + dt.getDate() + ' de ' + MESES[dt.getMonth()] + ' de ' + dt.getFullYear();
+    var dt = new Date(iso + 'T00:00:00'), nm = F(L.fecha, { wd: DIAS[(dt.getDay() + 6) % 7], d: dt.getDate(), m: MESES_DE[dt.getMonth()], y: dt.getFullYear() });
     var p = document.createElement('p'); var s = document.createElement('strong'); s.textContent = nm; p.appendChild(s); o.appendChild(p);
     function P(t, c) { var e = document.createElement('p'); if (c) e.className = c; e.textContent = t; o.appendChild(e); }
-    if (d.k === 'lectivo') { var u = uinfo[d.u]; P(d.u + ' · ' + u.n + ' — hora ' + d.n + ' de ' + u.h + ' de la unidad.');
-      var w = weekOf(iso); P('Semana: ' + Object.keys(w.res).map(function (k) { return k + ' (' + w.res[k] + ' h)'; }).join(' · ') + ' · ' + w.tot + ' h lectivas.', 'bd-w-note'); }
+    if (d.k === 'lectivo') { var u = uinfo[d.u]; P(F(L.hora, { c: d.u, n: u.n, k: d.n, h: u.h }));
+      var w = weekOf(iso); P(F(L.semana, { l: Object.keys(w.res).map(function (k) { return k + ' (' + w.res[k] + ' h)'; }).join(' · '), t: w.tot }), 'bd-w-note'); }
     else P(d.n, d.k === 'festivo' ? 'ko' : 'warn');
     if (hitos[iso]) P('★ ' + hitos[iso], 'ok');
   }
@@ -67,7 +71,7 @@
       var yr = mi >= 8 ? 2026 : 2027, box = document.createElement('div'); box.className = 'bd-month';
       var h = document.createElement('h4'); h.textContent = MESES[mi] + ' ' + yr; box.appendChild(h);
       var grid = document.createElement('div'); grid.className = 'bd-month-g';
-      ['L', 'M', 'X', 'J', 'V', 'S', 'D'].forEach(function (x) { var b = document.createElement('b'); b.textContent = x; grid.appendChild(b); });
+      L.letras.split('|').forEach(function (x) { var b = document.createElement('b'); b.textContent = x; grid.appendChild(b); });
       var first = new Date(yr, mi, 1), lead = (first.getDay() + 6) % 7, nd = new Date(yr, mi + 1, 0).getDate();
       for (var i = 0; i < lead; i++) grid.appendChild(document.createElement('span'));
       for (var day = 1; day <= nd; day++) {

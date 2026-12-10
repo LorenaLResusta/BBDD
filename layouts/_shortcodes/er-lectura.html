@@ -1,43 +1,146 @@
-{{- /* Widget UD02: leer una cardinalidad en notación de Chen (rombo dividido), en pata de gallo y en pares (mín, máx). */ -}}
+{{- /* Widget UD02: leer una cardinalidad en notación de Chen (rombo dividido), en pata de gallo y en pares (mín, máx). Textos por idioma (es, val, en, ar) en $S; en/ar usan identificadores en inglés. */ -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $S := `{
+"es": {
+  "tag": "Interactivo", "title": "Laboratorio de cardinalidades", "sub": "Elige un caso o fija tú los valores",
+  "caso": "Caso", "entA": "Entidad A", "rel": "Relación", "entB": "Entidad B", "dA": "ALUMNO", "dV": "PERTENECE", "dB": "GRUPO",
+  "abmin": "Cada A se asocia como mínimo con…", "abmax": "…y como máximo con", "bamin": "Cada B se asocia como mínimo con…", "bamax": "…y como máximo con",
+  "i0B": "0 instancias de B", "i1B": "1 instancia de B", "iNB": "N instancias de B", "i0A": "0 instancias de A", "i1A": "1 instancia de A", "iNA": "N instancias de A",
+  "note": "Convención de este widget: el par (mín, máx) de una entidad indica <strong>con cuántas instancias de la otra entidad</strong> se relaciona cada una de sus instancias (como en el apartado 2.4). El símbolo de pata de gallo junto a una entidad indica <strong>cuántas instancias de esa entidad</strong> se relacionan con una de la otra: por eso se lee «al revés» que el par.",
+  "presets": [
+    ["Alumno – Grupo (un alumno, 0 o 1 grupo; un grupo, 0 a N alumnos)", "ALUMNO", "PERTENECE", "GRUPO", 0, "1", 0, "N"],
+    ["Empleado – Departamento (todo empleado en 1 departamento)", "EMPLEADO", "TRABAJA_EN", "DEPARTAMENTO", 1, "1", 0, "N"],
+    ["Alumno – Módulo (N:M, matrícula)", "ALUMNO", "SE_MATRICULA", "MODULO", 0, "N", 0, "N"],
+    ["Profesor – Grupo (tutoría opcional en ambos lados)", "PROFESOR", "TUTORIZA", "GRUPO", 0, "1", 0, "1"],
+    ["Persona – Pasaporte (1:1 obligatorio para el pasaporte)", "PASAPORTE", "PERTENECE_A", "PERSONA", 1, "1", 0, "1"],
+    ["Paciente – Médico (todo paciente atendido al menos una vez)", "PACIENTE", "ES_ATENDIDO_POR", "MEDICO", 1, "N", 0, "N"],
+    ["Personalizado", null]
+  ],
+  "ariaCrow": "Diagrama en notación de pata de gallo", "ariaChen": "Diagrama en notación de Chen", "of": "de",
+  "phrase": "Cada {n} se relaciona con {x} instancia(s) de {o}.", "x01": "cero o una", "x11": "exactamente una", "x0N": "cero o muchas", "x1N": "una o muchas",
+  "defRel": "RELACIONA",
+  "chenT": "<strong>Notación de Chen</strong> (la de estos apuntes): la mitad del rombo que mira a una entidad va en negro si su máximo es N.",
+  "crowT": "<strong>Pata de gallo</strong> (la misma relación):",
+  "t11": "1:1", "tNM": "N:M (muchos a muchos)", "t1N": "1:N · {one} es el lado «1» y {n} el lado «N»",
+  "tipo": "<strong>Tipo de relación:</strong> ", "pairs": "<strong>Pares (mín, máx):</strong> ",
+  "mermaid": "<strong>Mermaid</strong> (pégalo en un bloque <code>mermaid</code>):",
+  "chkWarn": "<span class=\"warn\">Revisa:</span> con mínimos 1 en las dos direcciones, ¿cómo se crea la primera instancia? Una de las dos participaciones suele ser opcional.",
+  "chkOk": "<span class=\"ok\">Siguiente paso:</span> en la UD03 verás cómo se transforma este caso en tablas (apartados 4.4 a 4.6)."
+},
+"val": {
+  "tag": "Interactiu", "title": "Laboratori de cardinalitats", "sub": "Tria un cas o fixa tu els valors",
+  "caso": "Cas", "entA": "Entitat A", "rel": "Relació", "entB": "Entitat B", "dA": "ALUMNO", "dV": "PERTENECE", "dB": "GRUPO",
+  "abmin": "Cada A s'associa com a mínim amb…", "abmax": "…i com a màxim amb", "bamin": "Cada B s'associa com a mínim amb…", "bamax": "…i com a màxim amb",
+  "i0B": "0 instàncies de B", "i1B": "1 instància de B", "iNB": "N instàncies de B", "i0A": "0 instàncies d'A", "i1A": "1 instància d'A", "iNA": "N instàncies d'A",
+  "note": "Convenció d'este widget: el parell (mín, màx) d'una entitat indica <strong>amb quantes instàncies de l'altra entitat</strong> es relaciona cadascuna de les seues instàncies (com en l'apartat 2.4). El símbol de pota de gall junt a una entitat indica <strong>quantes instàncies d'eixa entitat</strong> es relacionen amb una de l'altra: per això es llig «a l'inrevés» que el parell.",
+  "presets": [
+    ["Alumne – Grup (un alumne, 0 o 1 grup; un grup, de 0 a N alumnes)", "ALUMNO", "PERTENECE", "GRUPO", 0, "1", 0, "N"],
+    ["Empleat – Departament (tot empleat en 1 departament)", "EMPLEADO", "TRABAJA_EN", "DEPARTAMENTO", 1, "1", 0, "N"],
+    ["Alumne – Mòdul (N:M, matrícula)", "ALUMNO", "SE_MATRICULA", "MODULO", 0, "N", 0, "N"],
+    ["Professor – Grup (tutoria opcional en els dos costats)", "PROFESOR", "TUTORIZA", "GRUPO", 0, "1", 0, "1"],
+    ["Persona – Passaport (1:1 obligatori per al passaport)", "PASAPORTE", "PERTENECE_A", "PERSONA", 1, "1", 0, "1"],
+    ["Pacient – Metge (tot pacient atés almenys una vegada)", "PACIENTE", "ES_ATENDIDO_POR", "MEDICO", 1, "N", 0, "N"],
+    ["Personalitzat", null]
+  ],
+  "ariaCrow": "Diagrama en notació de pota de gall", "ariaChen": "Diagrama en notació de Chen", "of": "de",
+  "phrase": "Cada {n} es relaciona amb {x} instància/es de {o}.", "x01": "zero o una", "x11": "exactament una", "x0N": "zero o moltes", "x1N": "una o moltes",
+  "defRel": "RELACIONA",
+  "chenT": "<strong>Notació de Chen</strong> (la d'estos apunts): la meitat del rombe que mira a una entitat va en negre si el seu màxim és N.",
+  "crowT": "<strong>Pota de gall</strong> (la mateixa relació):",
+  "t11": "1:1", "tNM": "N:M (molts a molts)", "t1N": "1:N · {one} és el costat «1» i {n} el costat «N»",
+  "tipo": "<strong>Tipus de relació:</strong> ", "pairs": "<strong>Parells (mín, màx):</strong> ",
+  "mermaid": "<strong>Mermaid</strong> (apega-ho en un bloc <code>mermaid</code>):",
+  "chkWarn": "<span class=\"warn\">Revisa:</span> amb mínims 1 en les dues direccions, com es crea la primera instància? Una de les dues participacions sol ser opcional.",
+  "chkOk": "<span class=\"ok\">Següent pas:</span> a la UD03 veuràs com es transforma este cas en taules (apartats 4.4 a 4.6)."
+},
+"en": {
+  "tag": "Interactive", "title": "Cardinality lab", "sub": "Choose a case or set the values yourself",
+  "caso": "Case", "entA": "Entity A", "rel": "Relationship", "entB": "Entity B", "dA": "STUDENT", "dV": "BELONGS_TO", "dB": "STUDENT_GROUP",
+  "abmin": "Each A is associated with at least…", "abmax": "…and at most", "bamin": "Each B is associated with at least…", "bamax": "…and at most",
+  "i0B": "0 instances of B", "i1B": "1 instance of B", "iNB": "N instances of B", "i0A": "0 instances of A", "i1A": "1 instance of A", "iNA": "N instances of A",
+  "note": "Convention used in this widget: the (min, max) pair of an entity states <strong>how many instances of the other entity</strong> each of its instances is related to (as in section 2.4). The crow's foot symbol next to an entity states <strong>how many instances of that entity</strong> are related to one instance of the other: that is why it is read \"the other way round\" from the pair.",
+  "presets": [
+    ["Student – Group (a student, 0 or 1 group; a group, 0 to N students)", "STUDENT", "BELONGS_TO", "STUDENT_GROUP", 0, "1", 0, "N"],
+    ["Employee – Department (every employee in 1 department)", "EMPLOYEE", "WORKS_IN", "DEPARTMENT", 1, "1", 0, "N"],
+    ["Student – Module (N:M, enrolment)", "STUDENT", "ENROLS_IN", "MODULE", 0, "N", 0, "N"],
+    ["Teacher – Group (tutoring optional on both sides)", "TEACHER", "TUTORS", "STUDENT_GROUP", 0, "1", 0, "1"],
+    ["Person – Passport (1:1, mandatory for the passport)", "PASSPORT", "BELONGS_TO", "PERSON", 1, "1", 0, "1"],
+    ["Patient – Doctor (every patient treated at least once)", "PATIENT", "IS_TREATED_BY", "DOCTOR", 1, "N", 0, "N"],
+    ["Custom", null]
+  ],
+  "ariaCrow": "Diagram in crow's foot notation", "ariaChen": "Diagram in Chen notation", "of": "of",
+  "phrase": "Each {n} is related to {x} instance(s) of {o}.", "x01": "zero or one", "x11": "exactly one", "x0N": "zero or many", "x1N": "one or many",
+  "defRel": "RELATES",
+  "chenT": "<strong>Chen notation</strong> (the one used in these notes): the half of the diamond facing an entity is black if its maximum is N.",
+  "crowT": "<strong>Crow's foot</strong> (the same relationship):",
+  "t11": "1:1", "tNM": "N:M (many to many)", "t1N": "1:N · {one} is the \"1\" side and {n} the \"N\" side",
+  "tipo": "<strong>Type of relationship:</strong> ", "pairs": "<strong>(min, max) pairs:</strong> ",
+  "mermaid": "<strong>Mermaid</strong> (paste it into a <code>mermaid</code> block):",
+  "chkWarn": "<span class=\"warn\">Check:</span> with minimums of 1 in both directions, how is the first instance created? One of the two participations is usually optional.",
+  "chkOk": "<span class=\"ok\">Next step:</span> in UD03 you will see how this case is mapped to tables (sections 4.4 to 4.6)."
+},
+"ar": {
+  "tag": "تفاعلي", "title": "مختبر التعدديات", "sub": "اختر حالة أو حدّد القيم بنفسك",
+  "caso": "الحالة", "entA": "الكيان A", "rel": "العلاقة", "entB": "الكيان B", "dA": "STUDENT", "dV": "BELONGS_TO", "dB": "STUDENT_GROUP",
+  "abmin": "كل A يرتبط على الأقل بـ…", "abmax": "…وعلى الأكثر بـ", "bamin": "كل B يرتبط على الأقل بـ…", "bamax": "…وعلى الأكثر بـ",
+  "i0B": "0 نسخة من B", "i1B": "نسخة واحدة من B", "iNB": "N نسخة من B", "i0A": "0 نسخة من A", "i1A": "نسخة واحدة من A", "iNA": "N نسخة من A",
+  "note": "اصطلاح هذه الأداة: الزوج (الأدنى، الأقصى) لكيان ما يدلّ على <strong>عدد نسخ الكيان الآخر</strong> التي ترتبط بها كل نسخة من نسخه (كما في القسم 2.4). أما رمز قدم الغراب بجانب كيان ما فيدلّ على <strong>عدد نسخ ذلك الكيان</strong> التي ترتبط بنسخة واحدة من الآخر: ولهذا يُقرأ «بالعكس» مقارنةً بالزوج.",
+  "presets": [
+    ["طالب – مجموعة (للطالب 0 أو مجموعة واحدة؛ وللمجموعة من 0 إلى N طالب)", "STUDENT", "BELONGS_TO", "STUDENT_GROUP", 0, "1", 0, "N"],
+    ["موظف – قسم (كل موظف في قسم واحد)", "EMPLOYEE", "WORKS_IN", "DEPARTMENT", 1, "1", 0, "N"],
+    ["طالب – وحدة دراسية (N:M، التسجيل)", "STUDENT", "ENROLS_IN", "MODULE", 0, "N", 0, "N"],
+    ["أستاذ – مجموعة (إشراف اختياري في الجهتين)", "TEACHER", "TUTORS", "STUDENT_GROUP", 0, "1", 0, "1"],
+    ["شخص – جواز سفر (1:1 إلزامي لجواز السفر)", "PASSPORT", "BELONGS_TO", "PERSON", 1, "1", 0, "1"],
+    ["مريض – طبيب (كل مريض عولج مرة واحدة على الأقل)", "PATIENT", "IS_TREATED_BY", "DOCTOR", 1, "N", 0, "N"],
+    ["مخصّص", null]
+  ],
+  "ariaCrow": "مخطط بترميز قدم الغراب", "ariaChen": "مخطط بترميز Chen", "of": "of",
+  "phrase": "كل {n} يرتبط بـ{x} من {o}.", "x01": "صفر أو نسخة واحدة", "x11": "نسخة واحدة بالضبط", "x0N": "صفر أو نسخ كثيرة", "x1N": "نسخة واحدة أو نسخ كثيرة",
+  "defRel": "RELATES",
+  "chenT": "<strong>ترميز Chen</strong> (المعتمد في هذه المذكّرات): يُلوَّن نصف المعيّن المواجه لكيان ما بالأسود إذا كان حدّه الأقصى N.",
+  "crowT": "<strong>قدم الغراب</strong> (العلاقة نفسها):",
+  "t11": "1:1", "tNM": "N:M (متعدّد إلى متعدّد)", "t1N": "1:N · {one} هو جهة «1» و{n} هو جهة «N»",
+  "tipo": "<strong>نوع العلاقة:</strong> ", "pairs": "<strong>الأزواج (الأدنى، الأقصى):</strong> ",
+  "mermaid": "<strong>Mermaid</strong> (الصقه في كتلة <code>mermaid</code>):",
+  "chkWarn": "<span class=\"warn\">راجِع:</span> مع حدود دنيا قدرها 1 في الاتجاهين، كيف تُنشأ النسخة الأولى؟ عادةً تكون إحدى المشاركتين اختيارية.",
+  "chkOk": "<span class=\"ok\">الخطوة التالية:</span> في UD03 سترى كيف تُحوَّل هذه الحالة إلى جداول (الأقسام 4.4 إلى 4.6)."
+}
+}` | transform.Unmarshal -}}
+{{- $t := index $S $lang | default (index $S "es") -}}
+{{- $ar := eq $lang "ar" -}}
 {{- $id := printf "erl-%d" .Ordinal -}}
 <div class="bd-w" id="{{ $id }}" style="--c: var(--color-accent-note)">
-  <div class="bd-w-head"><span class="bd-w-tag">Interactivo</span> Laboratorio de cardinalidades <span class="bd-w-sub">Elige un caso o fija tú los valores</span></div>
+  <div class="bd-w-head"><span class="bd-w-tag">{{ $t.tag }}</span> {{ $t.title }} <span class="bd-w-sub">{{ $t.sub }}</span></div>
   <div class="bd-w-body">
     <div class="bd-w-row">
-      <label class="bd-f">Caso
+      <label class="bd-f">{{ $t.caso }}
         <select data-r="preset"></select>
       </label>
-      <label class="bd-f">Entidad A <input type="text" data-r="a" value="ALUMNO" size="12"></label>
-      <label class="bd-f">Relación <input type="text" data-r="v" value="PERTENECE" size="12"></label>
-      <label class="bd-f">Entidad B <input type="text" data-r="b" value="GRUPO" size="12"></label>
+      <label class="bd-f">{{ $t.entA }} <input type="text" data-r="a" value="{{ $t.dA }}" size="12"{{ if $ar }} dir="ltr"{{ end }}></label>
+      <label class="bd-f">{{ $t.rel }} <input type="text" data-r="v" value="{{ $t.dV }}" size="12"{{ if $ar }} dir="ltr"{{ end }}></label>
+      <label class="bd-f">{{ $t.entB }} <input type="text" data-r="b" value="{{ $t.dB }}" size="12"{{ if $ar }} dir="ltr"{{ end }}></label>
     </div>
     <div class="bd-w-row">
-      <label class="bd-f">Cada A se asocia como mínimo con…
-        <select data-r="abmin"><option value="0">0 instancias de B</option><option value="1">1 instancia de B</option></select></label>
-      <label class="bd-f">…y como máximo con
-        <select data-r="abmax"><option value="1">1 instancia de B</option><option value="N">N instancias de B</option></select></label>
-      <label class="bd-f">Cada B se asocia como mínimo con…
-        <select data-r="bamin"><option value="0">0 instancias de A</option><option value="1">1 instancia de A</option></select></label>
-      <label class="bd-f">…y como máximo con
-        <select data-r="bamax"><option value="1">1 instancia de A</option><option value="N">N instancias de A</option></select></label>
+      <label class="bd-f">{{ $t.abmin }}
+        <select data-r="abmin"><option value="0">{{ $t.i0B }}</option><option value="1">{{ $t.i1B }}</option></select></label>
+      <label class="bd-f">{{ $t.abmax }}
+        <select data-r="abmax"><option value="1">{{ $t.i1B }}</option><option value="N">{{ $t.iNB }}</option></select></label>
+      <label class="bd-f">{{ $t.bamin }}
+        <select data-r="bamin"><option value="0">{{ $t.i0A }}</option><option value="1">{{ $t.i1A }}</option></select></label>
+      <label class="bd-f">{{ $t.bamax }}
+        <select data-r="bamax"><option value="1">{{ $t.i1A }}</option><option value="N">{{ $t.iNA }}</option></select></label>
     </div>
     <div class="bd-w-out" data-r="out" aria-live="polite"></div>
-    <p class="bd-w-note">Convención de este widget: el par (mín, máx) de una entidad indica <strong>con cuántas instancias de la otra entidad</strong> se relaciona cada una de sus instancias (como en el apartado 2.4). El símbolo de pata de gallo junto a una entidad indica <strong>cuántas instancias de esa entidad</strong> se relacionan con una de la otra: por eso se lee «al revés» que el par.</p>
+    <p class="bd-w-note">{{ $t.note | safeHTML }}</p>
   </div>
 </div>
 <script>
 (function () {
   var root = document.getElementById({{ $id }});
+  var T = {{ $t | jsonify | safeJS }}, LTR = {{ $ar }};
   var q = function (n) { return root.querySelector('[data-r="' + n + '"]'); };
-  var presets = [
-    ['Alumno – Grupo (un alumno, 0 o 1 grupo; un grupo, 0 a N alumnos)', 'ALUMNO', 'PERTENECE', 'GRUPO', 0, '1', 0, 'N'],
-    ['Empleado – Departamento (todo empleado en 1 departamento)', 'EMPLEADO', 'TRABAJA_EN', 'DEPARTAMENTO', 1, '1', 0, 'N'],
-    ['Alumno – Módulo (N:M, matrícula)', 'ALUMNO', 'SE_MATRICULA', 'MODULO', 0, 'N', 0, 'N'],
-    ['Profesor – Grupo (tutoría opcional en ambos lados)', 'PROFESOR', 'TUTORIZA', 'GRUPO', 0, '1', 0, '1'],
-    ['Persona – Pasaporte (1:1 obligatorio para el pasaporte)', 'PASAPORTE', 'PERTENECE_A', 'PERSONA', 1, '1', 0, '1'],
-    ['Paciente – Médico (todo paciente atendido al menos una vez)', 'PACIENTE', 'ES_ATENDIDO_POR', 'MEDICO', 1, 'N', 0, 'N'],
-    ['Personalizado', null]
-  ];
+  function f(s, v) { return s.replace(/\{(\w+)\}/g, function (m, n) { return n in v ? v[n] : m; }); }
+  var presets = T.presets;
   presets.forEach(function (p, i) { var o = document.createElement('option'); o.value = i; o.textContent = p[0]; q('preset').appendChild(o); });
   function sym(minv, maxv) { return maxv === 'N' ? (minv === 1 ? 'one-many' : 'zero-many') : (minv === 1 ? 'one' : 'zero-one'); }
   var NS = 'http://www.w3.org/2000/svg';
@@ -54,7 +157,8 @@
     else g.appendChild(s('circle', { cx: x + dir * 26, cy: y, r: 5, stroke: 'currentColor', 'stroke-width': 2, fill: 'var(--body-background)' }));
   }
   function draw(a, b, v, ab, ba) {
-    var svg = s('svg', { viewBox: '0 0 520 120', width: '100%', role: 'img', 'aria-label': 'Diagrama en notación de pata de gallo' });
+    var svg = s('svg', { viewBox: '0 0 520 120', width: '100%', role: 'img', 'aria-label': T.ariaCrow });
+    if (LTR) svg.setAttribute('dir', 'ltr');
     svg.appendChild(s('rect', { x: 8, y: 30, width: 130, height: 50, rx: 4, fill: 'none', stroke: 'currentColor', 'stroke-width': 2 }));
     svg.appendChild(s('rect', { x: 382, y: 30, width: 130, height: 50, rx: 4, fill: 'none', stroke: 'currentColor', 'stroke-width': 2 }));
     svg.appendChild(s('text', { x: 73, y: 60, 'text-anchor': 'middle', 'font-weight': 700, 'font-size': 13 }, a));
@@ -64,13 +168,14 @@
     var g = s('g', {}); svg.appendChild(g);
     drawEnd(g, 138, 55, 1, ba[0], ba[1]);      // junto a A: cuántas A por cada B
     drawEnd(g, 382, 55, -1, ab[0], ab[1]);     // junto a B: cuántas B por cada A
-    svg.appendChild(s('text', { x: 160, y: 100, 'text-anchor': 'middle', 'font-size': 11 }, '(' + ba[0] + ',' + ba[1] + ') de ' + a));
-    svg.appendChild(s('text', { x: 360, y: 100, 'text-anchor': 'middle', 'font-size': 11 }, '(' + ab[0] + ',' + ab[1] + ') de ' + b));
+    svg.appendChild(s('text', { x: 160, y: 100, 'text-anchor': 'middle', 'font-size': 11 }, '(' + ba[0] + ',' + ba[1] + ') ' + T.of + ' ' + a));
+    svg.appendChild(s('text', { x: 360, y: 100, 'text-anchor': 'middle', 'font-size': 11 }, '(' + ab[0] + ',' + ab[1] + ') ' + T.of + ' ' + b));
     return svg;
   }
   // Notación de Chen de los apuntes: rombo dividido; mitad negra hacia la entidad cuyo máximo es N
   function chen(a, b, v, ab, ba) {
-    var svg = s('svg', { viewBox: '0 0 520 100', width: '100%', role: 'img', 'aria-label': 'Diagrama en notación de Chen' });
+    var svg = s('svg', { viewBox: '0 0 520 100', width: '100%', role: 'img', 'aria-label': T.ariaChen });
+    if (LTR) svg.setAttribute('dir', 'ltr');
     var st = { stroke: 'currentColor', 'stroke-width': 2, fill: 'none' };
     svg.appendChild(s('rect', Object.assign({ x: 8, y: 30, width: 130, height: 44 }, st)));
     svg.appendChild(s('rect', Object.assign({ x: 382, y: 30, width: 130, height: 44 }, st)));
@@ -89,36 +194,36 @@
     return svg;
   }
   function phrase(n, mn, mx, other) {
-    var m = mx === 'N' ? 'muchas' : 'una';
-    var lo = mn === 0 ? 'ninguna' : 'al menos una';
-    return 'Cada ' + n + ' se relaciona con ' + (mn === 0 && mx === '1' ? 'cero o una' : mn === 1 && mx === '1' ? 'exactamente una' : mn === 0 ? 'cero o muchas' : 'una o muchas') + ' instancia(s) de ' + other + '.';
+    return f(T.phrase, { n: n, o: other, x: (mn === 0 && mx === '1' ? T.x01 : mn === 1 && mx === '1' ? T.x11 : mn === 0 ? T.x0N : T.x1N) });
   }
   var L = { 'zero-one': '|o ', 'one': '|| ', 'zero-many': '}o ', 'one-many': '}| ' };
   var R = { 'zero-one': 'o|', 'one': '||', 'zero-many': 'o{', 'one-many': '|{' };
   function render() {
-    var a = q('a').value.trim().toUpperCase() || 'A', b = q('b').value.trim().toUpperCase() || 'B', v = q('v').value.trim().toUpperCase() || 'RELACIONA';
+    var a = q('a').value.trim().toUpperCase() || 'A', b = q('b').value.trim().toUpperCase() || 'B', v = q('v').value.trim().toUpperCase() || T.defRel;
     var ab = [+q('abmin').value, q('abmax').value], ba = [+q('bamin').value, q('bamax').value];
     var out = q('out'); while (out.firstChild) out.removeChild(out.firstChild);
-    var t1 = document.createElement('p'); t1.innerHTML = '<strong>Notación de Chen</strong> (la de estos apuntes): la mitad del rombo que mira a una entidad va en negro si su máximo es N.'; out.appendChild(t1);
+    var t1 = document.createElement('p'); t1.innerHTML = T.chenT; out.appendChild(t1);
     out.appendChild(chen(a, b, v, ab, ba));
-    var t2 = document.createElement('p'); t2.innerHTML = '<strong>Pata de gallo</strong> (la misma relación):'; out.appendChild(t2);
+    var t2 = document.createElement('p'); t2.innerHTML = T.crowT; out.appendChild(t2);
     out.appendChild(draw(a, b, v, ab, ba));
     var tipo;
-    if (ab[1] === '1' && ba[1] === '1') tipo = '1:1';
-    else if (ab[1] === 'N' && ba[1] === 'N') tipo = 'N:M (muchos a muchos)';
-    else if (ab[1] === '1') tipo = '1:N · ' + b + ' es el lado «1» y ' + a + ' el lado «N»';
-    else tipo = '1:N · ' + a + ' es el lado «1» y ' + b + ' el lado «N»';
-    var p = document.createElement('p'); p.innerHTML = '<strong>Tipo de relación:</strong> '; p.appendChild(document.createTextNode(tipo)); out.appendChild(p);
+    if (ab[1] === '1' && ba[1] === '1') tipo = T.t11;
+    else if (ab[1] === 'N' && ba[1] === 'N') tipo = T.tNM;
+    else if (ab[1] === '1') tipo = f(T.t1N, { one: b, n: a });
+    else tipo = f(T.t1N, { one: a, n: b });
+    var p = document.createElement('p'); p.innerHTML = T.tipo; p.appendChild(document.createTextNode(tipo)); out.appendChild(p);
     [phrase(a, ab[0], ab[1], b), phrase(b, ba[0], ba[1], a)].forEach(function (t) { var e = document.createElement('p'); e.textContent = '• ' + t; out.appendChild(e); });
-    var pairs = document.createElement('p'); pairs.innerHTML = '<strong>Pares (mín, máx):</strong> ';
-    pairs.appendChild(document.createTextNode(a + ' → (' + ab[0] + ',' + ab[1] + ')   ·   ' + b + ' → (' + ba[0] + ',' + ba[1] + ')')); out.appendChild(pairs);
-    var m = document.createElement('pre');
+    var pairs = document.createElement('p'); pairs.innerHTML = T.pairs;
+    var pt = document.createTextNode(a + ' → (' + ab[0] + ',' + ab[1] + ')   ·   ' + b + ' → (' + ba[0] + ',' + ba[1] + ')');
+    if (LTR) { var sp = document.createElement('span'); sp.dir = 'ltr'; sp.appendChild(pt); pairs.appendChild(sp); } else pairs.appendChild(pt);
+    out.appendChild(pairs);
+    var m = document.createElement('pre'); if (LTR) m.dir = 'ltr';
     m.textContent = 'erDiagram\n    ' + a + ' ' + L[sym(ba[0], ba[1])].trim() + '--' + R[sym(ab[0], ab[1])] + ' ' + b + ' : "' + v.toLowerCase().replace(/_/g, ' ') + '"';
-    var mt = document.createElement('p'); mt.innerHTML = '<strong>Mermaid</strong> (pégalo en un bloque <code>mermaid</code>):'; out.appendChild(mt); out.appendChild(m);
+    var mt = document.createElement('p'); mt.innerHTML = T.mermaid; out.appendChild(mt); out.appendChild(m);
     var chk = document.createElement('p');
     if (ab[0] === 1 && ab[1] === 'N' && ba[0] === 1 && ba[1] === 'N')
-      chk.innerHTML = '<span class="warn">Revisa:</span> con mínimos 1 en las dos direcciones, ¿cómo se crea la primera instancia? Una de las dos participaciones suele ser opcional.';
-    else chk.innerHTML = '<span class="ok">Siguiente paso:</span> en la UD03 verás cómo se transforma este caso en tablas (apartados 4.4 a 4.6).';
+      chk.innerHTML = T.chkWarn;
+    else chk.innerHTML = T.chkOk;
     out.appendChild(chk);
   }
   q('preset').addEventListener('change', function () {

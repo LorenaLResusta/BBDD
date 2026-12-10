@@ -316,7 +316,7 @@ es:
           name: "Caja de herramientas"
           story: "Dentro de la caja hay un procedimiento de ajuste con parámetros de los tres tipos:"
           img: ud08-parametros
-          img_text: [["bloque que llama", "bloc que crida"], ["IN: entra · OUT: sale · IN OUT: entra y vuelve modificado", "IN: entra · OUT: ix · IN OUT: entra i torna modificat"]]
+          img_text: []
           pre: |
             CREATE OR REPLACE PROCEDURE pr_ajuste (
               p_a IN     NUMBER,
@@ -355,7 +355,7 @@ es:
           name: "Alarma"
           story: "La alarma se dispara con estos dos disparadores sobre la tabla SENSOR:"
           img: ud08-disparo
-          img_text: [["(n filas)", "(n files)"], ["BEFORE sentencia", "BEFORE sentència"], ["AFTER sentencia", "AFTER sentència"], [">cambio<", ">canvi<"], ["Disparadores de sentencia: una vez por orden · de fila (FOR EACH ROW): una vez por fila", "Disparadors de sentència: una vegada per orde · de fila (FOR EACH ROW): una vegada per fila"]]
+          img_text: []
           pre: |
             CREATE OR REPLACE TRIGGER trg_sensor_aviso
               BEFORE UPDATE ON sensor
@@ -1204,7 +1204,7 @@ en:
           name: "Toolbox"
           story: "Inside the box there is an adjustment procedure with parameters of all three kinds:"
           img: ud08-parametros
-          img_text: [["bloque que llama", "calling block"], ["IN: entra · OUT: sale · IN OUT: entra y vuelve modificado", "IN: goes in · OUT: comes out · IN OUT: goes in and comes back modified"]]
+          img_text: []
           pre: |
             CREATE OR REPLACE PROCEDURE pr_adjust (
               p_a IN     NUMBER,
@@ -1243,7 +1243,7 @@ en:
           name: "Alarm"
           story: "The alarm is set off by these two triggers on the SENSOR table:"
           img: ud08-disparo
-          img_text: [["(n filas)", "(n rows)"], ["BEFORE sentencia", "BEFORE statement"], ["AFTER sentencia", "AFTER statement"], [">cambio<", ">change<"], ["Disparadores de sentencia: una vez por orden · de fila (FOR EACH ROW): una vez por fila", "Statement triggers: once per command · row triggers (FOR EACH ROW): once per row"]]
+          img_text: []
           pre: |
             CREATE OR REPLACE TRIGGER trg_sensor_alert
               BEFORE UPDATE ON sensor
@@ -1638,9 +1638,9 @@ ar:
       story: 'داخل الصندوق إجراء ضبط بمعاملات من الأنواع الثلاثة:'
       img: ud08-parametros
       img_text:
-      - - bloque que llama
+      - - calling block
         - الكتلة المستدعية
-      - - 'IN: entra · OUT: sale · IN OUT: entra y vuelve modificado'
+      - - 'IN: goes in · OUT: comes out · IN OUT: goes in and comes back modified'
         - 'IN: يدخل · OUT: يخرج · IN OUT: يدخل ويعود معدَّلًا'
       pre: "CREATE OR REPLACE PROCEDURE pr_adjust (\n  p_a IN     NUMBER,\n  p_b IN OUT NUMBER,\n  p_c OUT    NUMBER\n) IS\nBEGIN\n  p_b := p_b + p_a;\n  p_c := p_b * 2;\nEND pr_adjust;\n/\n\nDECLARE\n  x NUMBER := 2;\n  y NUMBER := 5;\n  z NUMBER;\nBEGIN\n  pr_adjust(x, y, z);\n  DBMS_OUTPUT.PUT_LINE(y || '-' || z);\nEND;\n/\n"
       prompt: ما قيمتا `y` و`z` بعد الاستدعاء؟
@@ -1667,15 +1667,15 @@ ar:
       story: 'يُطلق الإنذارَ هذان القادحان (triggers) على الجدول SENSOR:'
       img: ud08-disparo
       img_text:
-      - - (n filas)
+      - - (n rows)
         - (n صف)
-      - - BEFORE sentencia
+      - - BEFORE statement
         - BEFORE على مستوى العبارة
-      - - AFTER sentencia
+      - - AFTER statement
         - AFTER على مستوى العبارة
-      - - '>cambio<'
+      - - '>change<'
         - '>تغيير<'
-      - - 'Disparadores de sentencia: una vez por orden · de fila (FOR EACH ROW): una vez por fila'
+      - - 'Statement triggers: once per command · row triggers (FOR EACH ROW): once per row'
         - 'قوادح العبارة: مرة واحدة لكل أمر · قوادح الصف (FOR EACH ROW): مرة واحدة لكل صف'
       pre: "CREATE OR REPLACE TRIGGER trg_sensor_alert\n  BEFORE UPDATE ON sensor\nBEGIN\n  pkg_alarm.notify;\nEND;\n/\nCREATE OR REPLACE TRIGGER trg_sensor_log\n  AFTER UPDATE ON sensor\n  FOR EACH ROW\nBEGIN\n  INSERT INTO sensor_log VALUES (:OLD.sensor_id, :OLD.reading, :NEW.reading, SYSDATE);\nEND;\n/\n\nUPDATE sensor SET reading = 0 WHERE zone = 'Esclusa';   -- affects 4 rows\n"
       prompt: كم مرة تُنفَّذ القوادح إجمالًا مع عبارة `UPDATE` هذه؟

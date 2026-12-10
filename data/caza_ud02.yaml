@@ -211,37 +211,7 @@ val:
 en:
   title: Error hunt · FitZone gym
   img: caza-ud02
-  img_text:
-  - - RECOMIENDA
-    - RECOMMENDS
-  - - INSCRIBE
-    - ENROLS
-  - - IMPARTE
-    - TEACHES
-  - - VALORA
-    - RATES
-  - - SOCIO
-    - MEMBER
-  - - CLASE
-    - CLASS
-  - - MONITOR
-    - INSTRUCTOR
-  - - fecha_nac
-    - birth_date
-  - - '>edad<'
-    - '>age<'
-  - - '>telefonos<'
-    - '>phones<'
-  - - '>nombre<'
-    - '>name<'
-  - - especialidad
-    - specialism
-  - - cod_clase
-    - class_code
-  - - '>dni<'
-    - '>id_card<'
-  - - '>hora<'
-    - '>start_time<'
+  img_text: []
   intro: 'The FitZone gym intern has drawn this E/R diagram: members enrol in classes, each class is taught by one instructor, members rate the instructor of the classes they attend, and a member can recommend the gym to other members.'
   errors:
   - x: 455
@@ -335,37 +305,7 @@ en:
 ar:
   title: صيد الأخطاء · نادي FitZone الرياضي
   img: caza-ud02
-  img_text:
-  - - RECOMIENDA
-    - RECOMMENDS
-  - - INSCRIBE
-    - ENROLS
-  - - IMPARTE
-    - TEACHES
-  - - VALORA
-    - RATES
-  - - SOCIO
-    - MEMBER
-  - - CLASE
-    - CLASS
-  - - MONITOR
-    - INSTRUCTOR
-  - - fecha_nac
-    - birth_date
-  - - '>edad<'
-    - '>age<'
-  - - '>telefonos<'
-    - '>phones<'
-  - - '>nombre<'
-    - '>name<'
-  - - especialidad
-    - specialism
-  - - cod_clase
-    - class_code
-  - - '>dni<'
-    - '>id_card<'
-  - - '>hora<'
-    - '>start_time<'
+  img_text: []
   intro: 'رسم المتدرّب في نادي FitZone الرياضي مخطط الكيان/العلاقة (E/R) هذا: يسجّل الأعضاء في الحصص، ويقدّم كلَّ حصة مدرّبٌ واحد، ويقيّم الأعضاء مدرّبَ الحصص التي يحضرونها، ويمكن للعضو أن يوصي بالنادي لأعضاء آخرين.'
   errors:
   - x: 455

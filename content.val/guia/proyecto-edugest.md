@@ -49,74 +49,7 @@ El diagrama següent és la **solució de referència** que es publica quan acab
 
 {{% details title="Vore el diagrama de la solució de referència (no l'òbris fins a acabar la UD03)" %}}
 
-```mermaid
-erDiagram
-    DEPARTAMENTO ||--|{ PROFESOR : "agrupa"
-    DEPARTAMENTO |o--o| PROFESOR : "és cap de"
-    CICLO ||--|{ MODULO : "es compon de"
-    CICLO ||--o{ GRUPO : "organitza"
-    PROFESOR |o--o| GRUPO : "tutoritza"
-    GRUPO |o--o{ ALUMNO : "pertany"
-    ALUMNO ||--o{ MATRICULA : "realitza"
-    MODULO ||--o{ MATRICULA : "és objecte de"
-    MATRICULA ||--o{ FALTA_ASISTENCIA : "acumula"
-    PROFESOR ||--o{ IMPARTE : "imparteix"
-    MODULO ||--o{ IMPARTE : "s'imparteix en"
-    GRUPO ||--o{ IMPARTE : "rep"
-
-    DEPARTAMENTO {
-        number id_departamento PK
-        varchar nombre UK
-        number id_jefe FK
-    }
-    PROFESOR {
-        number id_profesor PK
-        char dni UK
-        varchar email UK
-        date fecha_alta
-        number id_departamento FK
-    }
-    CICLO {
-        varchar cod_ciclo PK
-        varchar grado
-    }
-    MODULO {
-        number id_modulo PK
-        char codigo
-        varchar cod_ciclo FK
-        number curso
-    }
-    GRUPO {
-        varchar cod_grupo PK
-        char turno
-        number id_tutor FK
-    }
-    ALUMNO {
-        number id_alumno PK
-        char nia UK
-        char dni UK
-        varchar cod_grupo FK
-    }
-    MATRICULA {
-        number id_matricula PK
-        number id_alumno FK
-        number id_modulo FK
-        char curso_academico
-        number nota_final
-    }
-    IMPARTE {
-        number id_modulo PK
-        varchar cod_grupo PK
-        char curso_academico PK
-        number id_profesor FK
-    }
-    FALTA_ASISTENCIA {
-        number id_falta PK
-        number id_matricula FK
-        date fecha
-        char justificada
-    }
-```
+{{< diagrama src="edugest-referencia.svg" caption="EduGest: model E/R de referència en la notació dels apunts" >}}
 
 **Esquema relacional** (subratllat = clau primària, *cursiva* = clau aliena):
 

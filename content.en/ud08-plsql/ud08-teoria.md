@@ -1199,7 +1199,7 @@ The following debugger reproduces, line by line, three of the blocks in this uni
 **Experiment 1 · One query, three outcomes.** Choose the block "`SELECT … INTO` and the `EXCEPTION` section" and run it with its three inputs:
 
 1. With student number `10450740`, step through to the end. Check that `INTO` copies the two values and that the `EXCEPTION` section is **not** reached.
-2. With `10459999` (a student number that does not exist), see which line execution jumps to when the query returns no rows, and what values `v_nia` and `v_nombre` have at that point.
+2. With `10459999` (a student number that does not exist), see which line execution jumps to when the query returns no rows, and what values `v_student_number` and `v_name` have at that point.
 3. With `104507%` the query matches three students. Notice that Oracle does not assign **even the first row**, and that the `NO_DATA_FOUND` handler is skipped.
 
 {{% details title="What you should have observed" %}}
@@ -1209,7 +1209,7 @@ With no rows, `NO_DATA_FOUND` is raised, execution leaves the body of the block 
 **Experiment 2 · When does the cursor find out there are no rows left?** Switch to the block "Explicit cursor: `OPEN`, `FETCH`, `CLOSE`" and step through to the fifth `FETCH`:
 
 1. After `OPEN`, what are the values of `%ROWCOUNT` and `%NOTFOUND`? Has any row been read yet?
-2. On the fifth `FETCH`, see what happens to `%NOTFOUND`, `%ROWCOUNT` and `v_codigo`/`v_nota`.
+2. On the fifth `FETCH`, see what happens to `%NOTFOUND`, `%ROWCOUNT` and `v_code`/`v_mark`.
 3. Now switch to block 1 ("`FOR` loop") and compare: which explicit cursor instructions have disappeared, and who performs them?
 
 {{% details title="What you should have observed" %}}

@@ -318,7 +318,7 @@ en:
   - 'Each **match** has an identifier, a date and a result, and is played by two teams: one at home and the other away. Matches are played in **rounds** numbered 1, 2, 3… within each match; the map is stored for each round.'
   - The system records which players take part in each match and their statistics (*kills* and deaths). A **referee** (licence number and name) can penalise a specific participation, stating the reason; each participation receives one penalty at most.
   - '**Sponsors** (tax ID and name) sponsor teams, and the amount of each sponsorship is stored.'
-  solution_img: duelo-eer-es
+  solution_img: duelo-eer-en
   solution_txt: This is the EER diagram of the UniArena league. In UD03 you will map it to tables in the unit duel.
   rounds:
   - pts: 100
@@ -472,7 +472,7 @@ ar:
   - 'لكل **مباراة** معرّف وتاريخ ونتيجة، ويلعبها فريقان: أحدهما على أرضه والآخر ضيف. تُلعب المباريات في **جولات** مرقّمة 1، 2، 3… داخل كل مباراة؛ وتُخزَّن الخريطة لكل جولة.'
   - يسجّل النظام اللاعبين الذين يشاركون في كل مباراة وإحصاءاتهم (*kills* والوفيات). ويمكن لـ **حَكَم** (رقم الرخصة والاسم) أن يعاقب مشاركة معيّنة مع ذكر السبب؛ وكل مشاركة تتلقى عقوبة واحدة على الأكثر.
   - 'يرعى **الرعاة** (الرقم الضريبي والاسم) الفرقَ، ويُخزَّن مبلغ كل رعاية.'
-  solution_img: duelo-eer-es
+  solution_img: duelo-eer-en
   solution_txt: هذا هو مخطط EER لدوري UniArena. في الوحدة UD03 ستحوّله إلى جداول في مبارزة الوحدة.
   rounds:
   - pts: 100

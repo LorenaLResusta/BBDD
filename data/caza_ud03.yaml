@@ -197,41 +197,7 @@ val:
 en:
   title: Error hunt · FitZone schema
   img: caza-ud03
-  img_text:
-  - - dni_recomienda
-    - recommender_id
-  - - INSCRIPCION
-    - ENROLMENT
-  - - SOCIO
-    - MEMBER
-  - - CLASE
-    - CLASS
-  - - MONITOR
-    - INSTRUCTOR
-  - - SALA
-    - ROOM
-  - - fecha_nac
-    - birth_date
-  - - '>fecha<'
-    - '>enrolment_date<'
-  - - '>telefonos<'
-    - '>phones<'
-  - - '>nombre<'
-    - '>name<'
-  - - especialidad
-    - specialism
-  - - cod_clase
-    - class_code
-  - - id_monitor
-    - instructor_id
-  - - num_sala
-    - room_number
-  - - '>aforo<'
-    - '>capacity<'
-  - - '>dni<'
-    - '>id_card<'
-  - - '>hora<'
-    - '>start_time<'
+  img_text: []
   intro: 'This is the relational schema the intern obtained from the gym''s **already corrected** E/R diagram: MEMBER (with the multivalued `phones` and the reflexive 1:N *recommends*), CLASS, INSTRUCTOR (identified by `instructor_id`), the N:M ENROLS between MEMBER and CLASS with the attribute `enrolment_date`, the 1:N TEACHES between INSTRUCTOR and CLASS, and ROOM, identified by `room_number`. The arrows go from each foreign key to the column it references.'
   errors:
   - x: 32
@@ -318,41 +284,7 @@ en:
 ar:
   title: صيد الأخطاء · مخطط FitZone
   img: caza-ud03
-  img_text:
-  - - dni_recomienda
-    - recommender_id
-  - - INSCRIPCION
-    - ENROLMENT
-  - - SOCIO
-    - MEMBER
-  - - CLASE
-    - CLASS
-  - - MONITOR
-    - INSTRUCTOR
-  - - SALA
-    - ROOM
-  - - fecha_nac
-    - birth_date
-  - - '>fecha<'
-    - '>enrolment_date<'
-  - - '>telefonos<'
-    - '>phones<'
-  - - '>nombre<'
-    - '>name<'
-  - - especialidad
-    - specialism
-  - - cod_clase
-    - class_code
-  - - id_monitor
-    - instructor_id
-  - - num_sala
-    - room_number
-  - - '>aforo<'
-    - '>capacity<'
-  - - '>dni<'
-    - '>id_card<'
-  - - '>hora<'
-    - '>start_time<'
+  img_text: []
   intro: 'هذا هو المخطط العلائقي الذي حصل عليه المتدرّب من مخطط الكيان/العلاقة للنادي **بعد تصحيحه**: MEMBER (مع الخاصية متعددة القيم `phones` والعلاقة الانعكاسية 1:N *recommends*)، و CLASS، و INSTRUCTOR (المعرَّف بـ `instructor_id`)، والعلاقة N:M المسماة ENROLS بين MEMBER و CLASS مع الخاصية `enrolment_date`، والعلاقة 1:N المسماة TEACHES بين INSTRUCTOR و CLASS، و ROOM المعرَّفة بـ `room_number`. تتجه الأسهم من كل مفتاح أجنبي إلى العمود الذي يشير إليه.'
   errors:
   - x: 32

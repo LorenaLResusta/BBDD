@@ -1,24 +1,32 @@
 {{- /* Widget UD06: lógica de tres valores y filtrado de WHERE. */ -}}
 {{- $id := printf "nul-%d" .Ordinal -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $S := dict
+  "es" (dict "tag" "Interactivo" "title" "Lógica de tres valores" "ttA" "A · Tablas de verdad" "ttB" "B · ¿Qué filas deja pasar WHERE?" "condOn" "Condición sobre" "col" "nota_final" "hRow" "matrícula" "hCond" "condición" "yes" "sale" "no" "no sale" "out" "Devuelve {p} de {n} filas; {u} se evalúan como UNKNOWN y se descartan." "n3" "Cualquier comparación con NULL (incluida «= NULL») es UNKNOWN: nunca devuelve filas. Para detectar nulos se usa IS NULL." "n2" "NOT (UNKNOWN) sigue siendo UNKNOWN: las notas nulas no aparecen ni con «>= 5» ni con su negación. Compáralo con la condición «< 5»." "n0" "Observa que las condiciones «>= 5» y «< 5» juntas no cubren las filas con NULL.")
+  "val" (dict "tag" "Interactiu" "title" "Lògica de tres valors" "ttA" "A · Taules de veritat" "ttB" "B · Quines files deixa passar WHERE?" "condOn" "Condició sobre" "col" "nota_final" "hRow" "matrícula" "hCond" "condició" "yes" "ix" "no" "no ix" "out" "Torna {p} de {n} files; {u} s'avaluen com a UNKNOWN i es descarten." "n3" "Qualsevol comparació amb NULL (inclosa «= NULL») és UNKNOWN: mai no torna files. Per a detectar nuls s'usa IS NULL." "n2" "NOT (UNKNOWN) continua sent UNKNOWN: les notes nul·les no apareixen ni amb «>= 5» ni amb la seua negació. Compara-ho amb la condició «< 5»." "n0" "Observa que les condicions «>= 5» i «< 5» juntes no cobrixen les files amb NULL.")
+  "en" (dict "tag" "Interactive" "title" "Three-valued logic" "ttA" "A · Truth tables" "ttB" "B · Which rows does WHERE let through?" "condOn" "Condition on" "col" "final_mark" "hRow" "enrolment" "hCond" "condition" "yes" "returned" "no" "not returned" "out" "Returns {p} of {n} rows; {u} evaluate to UNKNOWN and are discarded." "n3" "Any comparison with NULL (including “= NULL”) is UNKNOWN: it never returns rows. To detect nulls, use IS NULL." "n2" "NOT (UNKNOWN) is still UNKNOWN: null marks appear neither with “>= 5” nor with its negation. Compare it with the condition “< 5”." "n0" "Notice that the conditions “>= 5” and “< 5” together do not cover the rows with NULL.")
+  "ar" (dict "tag" "تفاعلي" "title" "المنطق ثلاثي القيم" "ttA" "A · جداول الحقيقة" "ttB" "B · ما الصفوف التي يمرّرها WHERE؟" "condOn" "الشرط على" "col" "final_mark" "hRow" "التسجيل" "hCond" "الشرط" "yes" "يُعاد" "no" "لا يُعاد" "out" "يعيد {p} من أصل {n} صفوف؛ و{u} منها تُقيَّم UNKNOWN فتُستبعَد." "n3" "أي مقارنة مع NULL (بما فيها «= NULL») نتيجتها UNKNOWN: لا تعيد أي صف أبدًا. للكشف عن القيم الفارغة استخدم IS NULL." "n2" "NOT (UNKNOWN) تبقى UNKNOWN: العلامات الفارغة لا تظهر لا مع «>= 5» ولا مع نفيه. قارن ذلك بالشرط «< 5»." "n0" "لاحظ أن الشرطين «>= 5» و«< 5» معًا لا يغطيان الصفوف التي فيها NULL.")
+-}}
+{{- $T := index $S $lang | default (index $S "es") -}}
 <div class="bd-w" id="{{ $id }}" style="--c: var(--color-accent-warning)">
-  <div class="bd-w-head"><span class="bd-w-tag">Interactivo</span> Lógica de tres valores <span class="bd-w-sub">TRUE · FALSE · UNKNOWN (NULL)</span></div>
+  <div class="bd-w-head"><span class="bd-w-tag">{{ $T.tag }}</span> {{ $T.title }} <span class="bd-w-sub">TRUE · FALSE · UNKNOWN (NULL)</span></div>
   <div class="bd-w-body">
     <div class="bd-w-cols">
       <div>
-        <p style="margin:0 0 .3rem"><strong>A · Tablas de verdad</strong></p>
-        <div class="bd-w-row">
+        <p style="margin:0 0 .3rem"><strong>{{ $T.ttA }}</strong></p>
+        <div class="bd-w-row"{{ if eq $lang "ar" }} dir="ltr"{{ end }}>
           <label class="bd-f">A <select data-u="a"><option>TRUE</option><option>FALSE</option><option>UNKNOWN</option></select></label>
           <label class="bd-f">B <select data-u="b"><option>TRUE</option><option>FALSE</option><option>UNKNOWN</option></select></label>
         </div>
-        <table data-u="tt"></table>
+        <table data-u="tt"{{ if eq $lang "ar" }} dir="ltr"{{ end }}></table>
       </div>
       <div>
-        <p style="margin:0 0 .3rem"><strong>B · ¿Qué filas deja pasar WHERE?</strong></p>
+        <p style="margin:0 0 .3rem"><strong>{{ $T.ttB }}</strong></p>
         <div class="bd-w-row">
-          <label class="bd-f">Condición sobre <code>nota_final</code>
+          <label class="bd-f">{{ $T.condOn }} <code>{{ $T.col }}</code>
             <select data-u="cond"></select></label>
         </div>
-        <table data-u="rows"></table>
+        <table data-u="rows"{{ if eq $lang "ar" }} dir="ltr"{{ end }}></table>
       </div>
     </div>
     <div class="bd-w-out" data-u="out" aria-live="polite"></div>
@@ -28,6 +36,8 @@
 (function () {
   var root = document.getElementById({{ $id }});
   var q = function (n) { return root.querySelector('[data-u="' + n + '"]'); };
+  var T = {{ $T | jsonify | safeJS }};
+  function F(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); }
   var V = { TRUE: true, FALSE: false, UNKNOWN: null };
   function show(v) { return v === true ? 'TRUE' : v === false ? 'FALSE' : 'UNKNOWN'; }
   function cls(v) { return v === true ? 'ok' : v === false ? 'ko' : 'warn'; }
@@ -48,20 +58,20 @@
     ['nota_final IS NULL', function (n) { return n === null; }],
     ['nota_final >= 5 OR nota_final IS NULL', function (n) { return or3(n === null ? null : n >= 5, n === null); }]
   ];
-  conds.forEach(function (c, i) { var o = document.createElement('option'); o.value = i; o.textContent = c[0]; q('cond').appendChild(o); });
+  conds.forEach(function (c, i) { var o = document.createElement('option'); o.value = i; o.textContent = c[0].replace(/nota_final/g, T.col); q('cond').appendChild(o); });
   function rows() {
     var c = conds[+q('cond').value], t = q('rows'); while (t.firstChild) t.removeChild(t.firstChild);
-    var h = document.createElement('tr'); ['matrícula', 'nota_final', 'condición', 'WHERE'].forEach(function (x) { var th = document.createElement('th'); th.textContent = x; h.appendChild(th); }); t.appendChild(h);
+    var h = document.createElement('tr'); [T.hRow, T.col, T.hCond, 'WHERE'].forEach(function (x) { var th = document.createElement('th'); th.textContent = x; h.appendChild(th); }); t.appendChild(h);
     var pass = 0, unk = 0;
     notas.forEach(function (n, i) {
       var v = c[1](n), tr = document.createElement('tr');
-      [i + 1, n === null ? 'NULL' : n, show(v), v === true ? 'sale' : 'no sale'].forEach(function (x, k) { var td = document.createElement('td'); td.textContent = x; if (k === 1 && n === null) td.className = 'null'; if (k === 2) td.className = cls(v); tr.appendChild(td); });
+      [i + 1, n === null ? 'NULL' : n, show(v), v === true ? T.yes : T.no].forEach(function (x, k) { var td = document.createElement('td'); td.textContent = x; if (k === 1 && n === null) td.className = 'null'; if (k === 2) td.className = cls(v); tr.appendChild(td); });
       if (v === true) pass++; if (v === null) unk++; t.appendChild(tr);
     });
     var out = q('out'); while (out.firstChild) out.removeChild(out.firstChild);
-    var p = document.createElement('p'); p.textContent = 'Devuelve ' + pass + ' de ' + notas.length + ' filas; ' + unk + ' se evalúan como UNKNOWN y se descartan.'; out.appendChild(p);
+    var p = document.createElement('p'); p.textContent = F(T.out, { p: pass, n: notas.length, u: unk }); out.appendChild(p);
     var cmp = document.createElement('p'); cmp.className = 'bd-w-note';
-    cmp.textContent = (+q('cond').value === 3) ? 'Cualquier comparación con NULL (incluida «= NULL») es UNKNOWN: nunca devuelve filas. Para detectar nulos se usa IS NULL.' : (+q('cond').value === 2) ? 'NOT (UNKNOWN) sigue siendo UNKNOWN: las notas nulas no aparecen ni con «>= 5» ni con su negación. Compáralo con la condición «< 5».' : 'Observa que las condiciones «>= 5» y «< 5» juntas no cubren las filas con NULL.';
+    cmp.textContent = (+q('cond').value === 3) ? T.n3 : (+q('cond').value === 2) ? T.n2 : T.n0;
     out.appendChild(cmp);
   }
   ['a', 'b'].forEach(function (n) { q(n).addEventListener('change', tt); }); q('cond').addEventListener('change', rows);

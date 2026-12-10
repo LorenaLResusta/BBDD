@@ -1,26 +1,37 @@
 {{- /* Widget UD08: depurador didáctico de bloques PL/SQL sobre EduGest.
-       Las trazas están precalculadas a mano: no hay intérprete. */ -}}
+       Las trazas están precalculadas a mano: no hay intérprete.
+       Multilingüe: es (por defecto), val, en, ar. En en/ar el código usa los
+       identificadores ingleses de content.en/ud08-plsql/ud08-teoria.md. */ -}}
 {{- $id := printf "plt-%d" .Ordinal -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $S := dict
+  "es" (dict "tag" "Interactivo" "title" "Depurador de bloques PL/SQL" "sub" "Esquema EDUGEST · trazas precalculadas · simulación didáctica, no es un SGBD" "blq" "Bloque" "ent" "Entrada de" "pat" "&patron" "paso" "Paso" "todo" "Ejecutar todo" "reset" "Reiniciar" "code" "Bloque PL/SQL" "vars" "Variables" "buf" "Buffer de DBMS_OUTPUT")
+  "val" (dict "tag" "Interactiu" "title" "Depurador de blocs PL/SQL" "sub" "Esquema EDUGEST · traces precalculades · simulació didàctica, no és un SGBD" "blq" "Bloc" "ent" "Entrada de" "pat" "&patron" "paso" "Pas" "todo" "Executa-ho tot" "reset" "Reinicia" "code" "Bloc PL/SQL" "vars" "Variables" "buf" "Búfer de DBMS_OUTPUT")
+  "en" (dict "tag" "Interactive" "title" "PL/SQL block debugger" "sub" "EDUGEST schema · precalculated traces · teaching simulation, not a DBMS" "blq" "Block" "ent" "Input for" "pat" "&pattern" "paso" "Step" "todo" "Run all" "reset" "Reset" "code" "PL/SQL block" "vars" "Variables" "buf" "DBMS_OUTPUT buffer")
+  "ar" (dict "tag" "تفاعلي" "title" "مُصحّح أخطاء كتل PL/SQL" "sub" "مخطط EDUGEST · مسارات محسوبة مسبقًا · محاكاة تعليمية، لا نظام إدارة قواعد بيانات" "blq" "الكتلة" "ent" "مُدخل" "pat" "&pattern" "paso" "خطوة" "todo" "تنفيذ الكل" "reset" "إعادة البدء" "code" "كتلة PL/SQL" "vars" "المتغيرات" "buf" "المخزن المؤقت لـ DBMS_OUTPUT")
+-}}
+{{- $s := index $S $lang | default (index $S "es") -}}
+{{- $ltr := cond (eq $lang "ar") " dir=\"ltr\"" "" -}}
 <div class="bd-w" id="{{ $id }}" style="--c: var(--color-accent-note)">
-  <div class="bd-w-head"><span class="bd-w-tag">Interactivo</span> Depurador de bloques PL/SQL <span class="bd-w-sub">Esquema EDUGEST · trazas precalculadas · simulación didáctica, no es un SGBD</span></div>
+  <div class="bd-w-head"><span class="bd-w-tag">{{ $s.tag }}</span> {{ $s.title }} <span class="bd-w-sub">{{ $s.sub }}</span></div>
   <div class="bd-w-body">
     <div class="bd-w-row">
-      <label class="bd-f">Bloque <select data-t="blq"></select></label>
-      <label class="bd-f" data-t="entbox">Entrada de <code>&amp;patron</code> <select data-t="ent"></select></label>
-      <button type="button" data-t="paso">Paso</button>
-      <button type="button" class="ghost" data-t="todo">Ejecutar todo</button>
-      <button type="button" class="ghost" data-t="reset">Reiniciar</button>
+      <label class="bd-f">{{ $s.blq }} <select data-t="blq"></select></label>
+      <label class="bd-f" data-t="entbox">{{ $s.ent }} <code>{{ $s.pat }}</code> <select data-t="ent"></select></label>
+      <button type="button" data-t="paso">{{ $s.paso }}</button>
+      <button type="button" class="ghost" data-t="todo">{{ $s.todo }}</button>
+      <button type="button" class="ghost" data-t="reset">{{ $s.reset }}</button>
     </div>
     <div class="bd-w-cols">
       <div>
-        <p class="bd-w-note" style="margin:0 0 .2rem;font-weight:700;opacity:1">Bloque PL/SQL <span data-t="pos" style="font-weight:400"></span></p>
-        <div style="overflow-x:auto"><table data-t="code"></table></div>
+        <p class="bd-w-note" style="margin:0 0 .2rem;font-weight:700;opacity:1">{{ $s.code }} <span data-t="pos" style="font-weight:400"></span></p>
+        <div style="overflow-x:auto"{{ $ltr | safeHTMLAttr }}><table data-t="code"></table></div>
       </div>
       <div>
-        <p class="bd-w-note" style="margin:0 0 .2rem;font-weight:700;opacity:1">Variables</p>
-        <table data-t="vars"></table>
-        <p class="bd-w-note" style="margin:.6rem 0 .2rem;font-weight:700;opacity:1">Buffer de DBMS_OUTPUT</p>
-        <div class="bd-w-log" data-t="log"></div>
+        <p class="bd-w-note" style="margin:0 0 .2rem;font-weight:700;opacity:1">{{ $s.vars }}</p>
+        <table data-t="vars"{{ $ltr | safeHTMLAttr }}></table>
+        <p class="bd-w-note" style="margin:.6rem 0 .2rem;font-weight:700;opacity:1">{{ $s.buf }}</p>
+        <div class="bd-w-log" data-t="log"{{ $ltr | safeHTMLAttr }}></div>
       </div>
     </div>
     <div class="bd-w-out" data-t="msg" aria-live="polite"></div>
@@ -33,7 +44,89 @@
   if (!root) return;
   var q = function (n) { return root.querySelector('[data-t="' + n + '"]'); };
 
-  /* ---------- Bloque 1: cursor FOR con contador y condición ---------- */
+  /* ---------- Código de los tres bloques (identificadores según idioma) ---------- */
+{{- if or (eq $lang "en") (eq $lang "ar") }}
+  var COD1 = [
+    "DECLARE",
+    "    v_passed  PLS_INTEGER := 0;",
+    "    v_failed  PLS_INTEGER := 0;",
+    "    v_sum     NUMBER      := 0;",
+    "BEGIN",
+    "    FOR r IN (SELECT module_id, final_mark",
+    "              FROM   enrolment",
+    "              WHERE  student_id = 1",
+    "              ORDER  BY module_id) LOOP",
+    "        v_sum := v_sum + r.final_mark;",
+    "        IF r.final_mark >= 5 THEN",
+    "            v_passed := v_passed + 1;",
+    "        ELSE",
+    "            v_failed := v_failed + 1;",
+    "        END IF;",
+    "    END LOOP;",
+    "    DBMS_OUTPUT.PUT_LINE('Passed:  ' || v_passed);",
+    "    DBMS_OUTPUT.PUT_LINE('Failed:  ' || v_failed);",
+    "    DBMS_OUTPUT.PUT_LINE('Average: ' || ROUND(v_sum / (v_passed + v_failed), 2));",
+    "END;"
+  ];
+  var COD2 = [
+    "DECLARE",
+    "    v_pattern         VARCHAR2(10) := '&pattern';",
+    "    v_student_number  student.student_number%TYPE;",
+    "    v_name            VARCHAR2(130);",
+    "BEGIN",
+    "    SELECT student_number, surnames || ', ' || name",
+    "    INTO   v_student_number, v_name",
+    "    FROM   student",
+    "    WHERE  student_number LIKE v_pattern;",
+    "",
+    "    DBMS_OUTPUT.PUT_LINE('Found: ' || v_student_number || ' · ' || v_name);",
+    "EXCEPTION",
+    "    WHEN NO_DATA_FOUND THEN",
+    "        DBMS_OUTPUT.PUT_LINE('No student matches the pattern ' || v_pattern);",
+    "    WHEN TOO_MANY_ROWS THEN",
+    "        DBMS_OUTPUT.PUT_LINE('The pattern ' || v_pattern || ' matches several students');",
+    "END;"
+  ];
+  var COD3 = [
+    "DECLARE",
+    "    CURSOR c_marks IS",
+    "        SELECT mo.code, e.final_mark",
+    "        FROM   enrolment e JOIN module mo ON mo.module_id = e.module_id",
+    "        WHERE  e.student_id = 20",
+    "        ORDER  BY mo.code;",
+    "    v_code  module.code%TYPE;",
+    "    v_mark  enrolment.final_mark%TYPE;",
+    "    v_rows  PLS_INTEGER := 0;",
+    "BEGIN",
+    "    OPEN c_marks;",
+    "    LOOP",
+    "        FETCH c_marks INTO v_code, v_mark;",
+    "        EXIT WHEN c_marks%NOTFOUND;                  -- right after the FETCH",
+    "        v_rows := v_rows + 1;",
+    "        DBMS_OUTPUT.PUT_LINE(v_code || '  ' || v_mark);",
+    "    END LOOP;",
+    "    CLOSE c_marks;",
+    "    DBMS_OUTPUT.PUT_LINE('Modules read: ' || v_rows);",
+    "END;"
+  ];
+  /* Nombre visible de cada variable de la traza y texto real de cada PUT_LINE */
+  var VN = {
+    v_aprobados: 'v_passed', v_suspensos: 'v_failed', v_suma: 'v_sum',
+    'r.id_modulo': 'r.module_id', 'r.nota_final': 'r.final_mark',
+    v_patron: 'v_pattern', v_nia: 'v_student_number', v_nombre: 'v_name',
+    v_codigo: 'v_code', v_nota: 'v_mark', v_filas: 'v_rows',
+    'c_notas%ISOPEN': 'c_marks%ISOPEN', 'c_notas%ROWCOUNT': 'c_marks%ROWCOUNT', 'c_notas%NOTFOUND': 'c_marks%NOTFOUND'
+  };
+  var OUT = {
+    'Aprobados: 3': 'Passed:  3',
+    'Suspensos: 2': 'Failed:  2',
+    'Media:     6.45': 'Average: 6.45',
+    'Encontrado: 10450740 · Sala Brotons, Mateo': 'Found: 10450740 · Sala Brotons, Mateo',
+    'Ningún alumno con el patrón 10459999': 'No student matches the pattern 10459999',
+    'El patrón 104507% coincide con varios alumnos': 'The pattern 104507% matches several students',
+    'Módulos leídos: 4': 'Modules read: 4'
+  };
+{{- else }}
   var COD1 = [
     "DECLARE",
     "    v_aprobados  PLS_INTEGER := 0;",
@@ -56,36 +149,6 @@
     "    DBMS_OUTPUT.PUT_LINE('Media:     ' || ROUND(v_suma / (v_aprobados + v_suspensos), 2));",
     "END;"
   ];
-  var P1 = [
-    { l: 5, v: { v_aprobados: '0', v_suspensos: '0', v_suma: '0' }, x: 'Se entra en el cuerpo del bloque. Las tres variables ya tienen valor porque se inicializaron en la sección DECLARE.' },
-    { l: 6, v: { 'r.id_modulo': '1', 'r.nota_final': '8.75' }, x: 'El cursor FOR abre la consulta y lee la primera fila: módulo 1, nota 8,75. El registro r se declara automáticamente.' },
-    { l: 10, v: { v_suma: '8.75' }, x: 'v_suma := 0 + 8,75 = 8,75.' },
-    { l: 11, x: 'Se evalúa la condición: 8,75 >= 5 → verdadero.' },
-    { l: 12, v: { v_aprobados: '1' }, x: 'Rama THEN: v_aprobados pasa a 1.' },
-    { l: 6, v: { 'r.id_modulo': '2', 'r.nota_final': '4.75' }, x: 'Segunda iteración: fila 2 (módulo 2, nota 4,75).' },
-    { l: 10, v: { v_suma: '13.5' }, x: 'v_suma := 8,75 + 4,75 = 13,5.' },
-    { l: 11, x: 'Se evalúa la condición: 4,75 >= 5 → falso.' },
-    { l: 14, v: { v_suspensos: '1' }, x: 'Rama ELSE: v_suspensos pasa a 1.' },
-    { l: 6, v: { 'r.id_modulo': '3', 'r.nota_final': '7.25' }, x: 'Tercera iteración: fila 3 (módulo 3, nota 7,25).' },
-    { l: 10, v: { v_suma: '20.75' }, x: 'v_suma := 13,5 + 7,25 = 20,75.' },
-    { l: 11, x: 'Se evalúa la condición: 7,25 >= 5 → verdadero.' },
-    { l: 12, v: { v_aprobados: '2' }, x: 'Rama THEN: v_aprobados pasa a 2.' },
-    { l: 6, v: { 'r.id_modulo': '4', 'r.nota_final': '4.75' }, x: 'Cuarta iteración: fila 4 (módulo 4, nota 4,75).' },
-    { l: 10, v: { v_suma: '25.5' }, x: 'v_suma := 20,75 + 4,75 = 25,5.' },
-    { l: 11, x: 'Se evalúa la condición: 4,75 >= 5 → falso.' },
-    { l: 14, v: { v_suspensos: '2' }, x: 'Rama ELSE: v_suspensos pasa a 2.' },
-    { l: 6, v: { 'r.id_modulo': '5', 'r.nota_final': '6.75' }, x: 'Quinta iteración: fila 5 (módulo 5, nota 6,75).' },
-    { l: 10, v: { v_suma: '32.25' }, x: 'v_suma := 25,5 + 6,75 = 32,25.' },
-    { l: 11, x: 'Se evalúa la condición: 6,75 >= 5 → verdadero.' },
-    { l: 12, v: { v_aprobados: '3' }, x: 'Rama THEN: v_aprobados pasa a 3.' },
-    { l: 16, x: 'La consulta no tiene más filas: el bucle termina y el cursor implícito se cierra por sí mismo. El registro r deja de existir.' },
-    { l: 17, o: 'Aprobados: 3', x: 'PUT_LINE no escribe en la pantalla: deja el texto en el buffer de DBMS_OUTPUT.' },
-    { l: 18, o: 'Suspensos: 2', x: 'Segunda línea en el buffer.' },
-    { l: 19, o: 'Media:     6.45', x: 'ROUND(32,25 / (3 + 2), 2) = ROUND(6,45, 2) = 6,45.' },
-    { l: 20, x: 'Fin del bloque. Con SET SERVEROUTPUT ON el cliente vuelca ahora el buffer; sin esa orden el bloque funciona igual, pero no se ve nada.', c: 'ok' }
-  ];
-
-  /* ---------- Bloque 2: SELECT INTO y excepciones ---------- */
   var COD2 = [
     "DECLARE",
     "    v_patron  VARCHAR2(10) := '&patron';",
@@ -105,42 +168,6 @@
     "        DBMS_OUTPUT.PUT_LINE('El patrón ' || v_patron || ' coincide con varios alumnos');",
     "END;"
   ];
-  var ENT2 = [
-    {
-      n: "'10450740' · NIA completo de un alumno",
-      p: [
-        { l: 2, v: { v_patron: '10450740' }, x: 'La variable de sustitución &patron la resuelve el cliente ANTES de enviar el bloque: Oracle recibe ya el literal 10450740.' },
-        { l: 6, x: 'Empieza el SELECT … INTO. Oracle ejecuta la consulta completa; no se detiene al encontrar la primera fila.' },
-        { l: 7, v: { v_nia: '10450740', v_nombre: 'Sala Brotons, Mateo' }, x: 'La consulta ha devuelto exactamente una fila: INTO copia los dos valores en las dos variables, en el mismo orden.', c: 'ok' },
-        { l: 11, o: 'Encontrado: 10450740 · Sala Brotons, Mateo', x: 'Se escribe la línea en el buffer.' },
-        { l: 17, x: 'Fin del bloque. La sección EXCEPTION no se ha ejecutado porque no ha habido ningún error.', c: 'ok' }
-      ]
-    },
-    {
-      n: "'10459999' · NIA que no existe",
-      p: [
-        { l: 2, v: { v_patron: '10459999' }, x: 'v_patron recibe un NIA que no está en la tabla ALUMNO.' },
-        { l: 6, x: 'Empieza el SELECT … INTO.' },
-        { l: 9, x: 'La consulta devuelve CERO filas. SELECT … INTO exige exactamente una, así que Oracle lanza la excepción predefinida NO_DATA_FOUND (ORA-01403: no data found) y abandona el cuerpo del bloque.', c: 'ko' },
-        { l: 13, x: 'Oracle busca un manejador en la sección EXCEPTION del bloque actual: el primer WHEN que coincide es NO_DATA_FOUND.', c: 'warn' },
-        { l: 14, o: 'Ningún alumno con el patrón 10459999', x: 'v_nia y v_nombre siguen valiendo NULL: INTO no ha asignado nada.' },
-        { l: 17, x: 'El bloque termina SIN error, porque la excepción se ha tratado. Si no existiera la sección EXCEPTION, el cliente mostraría «ORA-01403: no data found» y el bloque fallaría.', c: 'ok' }
-      ]
-    },
-    {
-      n: "'104507%' · patrón que coincide con tres alumnos",
-      p: [
-        { l: 2, v: { v_patron: '104507%' }, x: 'Ahora el filtro no es una igualdad sobre una columna UNIQUE, sino un LIKE: puede coincidir con varias filas.' },
-        { l: 6, x: 'Empieza el SELECT … INTO.' },
-        { l: 9, x: 'La consulta devuelve TRES filas (10450703, 10450740 y 10450777). Oracle lanza TOO_MANY_ROWS (ORA-01422: exact fetch returns more than requested number of rows) y NO asigna nada a las variables, ni siquiera la primera fila.', c: 'ko' },
-        { l: 15, x: 'El manejador que coincide es TOO_MANY_ROWS. Fíjate en que el WHEN NO_DATA_FOUND se ha saltado: solo se ejecuta el manejador que corresponde.', c: 'warn' },
-        { l: 16, o: 'El patrón 104507% coincide con varios alumnos', x: 'Se informa al usuario de que debe concretar la búsqueda.' },
-        { l: 17, x: 'Conclusión: para recorrer varias filas no sirve SELECT … INTO; hace falta un cursor (apartado 7) o un bucle FOR.', c: 'ok' }
-      ]
-    }
-  ];
-
-  /* ---------- Bloque 3: cursor explícito ---------- */
   var COD3 = [
     "DECLARE",
     "    CURSOR c_notas IS",
@@ -163,42 +190,509 @@
     "    DBMS_OUTPUT.PUT_LINE('Módulos leídos: ' || v_filas);",
     "END;"
   ];
-  var P3 = [
-    { l: 10, v: { v_filas: '0', 'c_notas%ISOPEN': 'FALSE' }, x: 'El cursor está declarado pero cerrado. %ISOPEN vale FALSE; consultar %ROWCOUNT o %NOTFOUND ahora daría ORA-01001: invalid cursor.' },
-    { l: 11, v: { 'c_notas%ISOPEN': 'TRUE', 'c_notas%ROWCOUNT': '0', 'c_notas%NOTFOUND': 'NULL' }, x: 'OPEN ejecuta la consulta y deja el cursor situado ANTES de la primera fila: todavía no se ha leído nada.' },
-    { l: 13, v: { v_codigo: '0612', v_nota: '6.5', 'c_notas%ROWCOUNT': '1', 'c_notas%NOTFOUND': 'FALSE' }, x: 'Primer FETCH: copia la fila 1 en las variables (una por columna, en orden) y avanza el cursor.' },
-    { l: 14, x: '%NOTFOUND es FALSE: no se sale del bucle.' },
-    { l: 15, v: { v_filas: '1' }, x: 'Se cuenta la fila leída.' },
-    { l: 16, o: '0612  6.5', x: 'Línea al buffer de DBMS_OUTPUT.' },
-    { l: 13, v: { v_codigo: '0613', v_nota: '5.25', 'c_notas%ROWCOUNT': '2' }, x: 'Segundo FETCH: fila 2. %ROWCOUNT cuenta las filas leídas HASTA AHORA, no las que quedan.' },
-    { l: 14, x: '%NOTFOUND sigue siendo FALSE.' },
-    { l: 15, v: { v_filas: '2' }, x: 'v_filas pasa a 2.' },
-    { l: 16, o: '0613  5.25', x: 'Segunda línea del boletín.' },
-    { l: 13, v: { v_codigo: '0614', v_nota: '7.5', 'c_notas%ROWCOUNT': '3' }, x: 'Tercer FETCH: fila 3.' },
-    { l: 14, x: '%NOTFOUND sigue siendo FALSE.' },
-    { l: 15, v: { v_filas: '3' }, x: 'v_filas pasa a 3.' },
-    { l: 16, o: '0614  7.5', x: 'Tercera línea del boletín.' },
-    { l: 13, v: { v_codigo: '0615', v_nota: '9.25', 'c_notas%ROWCOUNT': '4' }, x: 'Cuarto FETCH: fila 4, la última que devuelve la consulta.' },
-    { l: 14, x: '%NOTFOUND sigue siendo FALSE: el cursor todavía no sabe que no hay más filas.' },
-    { l: 15, v: { v_filas: '4' }, x: 'v_filas pasa a 4.' },
-    { l: 16, o: '0615  9.25', x: 'Cuarta línea del boletín.' },
-    { l: 13, v: { 'c_notas%NOTFOUND': 'TRUE' }, x: 'Quinto FETCH: ya no hay filas. %NOTFOUND pasa a TRUE, %ROWCOUNT se queda en 4 y las variables CONSERVAN los valores de la última fila leída. Por eso hay que comprobar %NOTFOUND antes de usarlas.', c: 'warn' },
-    { l: 14, x: 'Ahora la condición del EXIT WHEN es verdadera: se sale del bucle. Sin esta línea el bucle sería infinito repitiendo la última fila.' },
-    { l: 18, v: { 'c_notas%ISOPEN': 'FALSE' }, x: 'CLOSE libera el cursor y sus recursos. Si se olvida, queda abierto hasta el final de la sesión y puede agotarse el límite OPEN_CURSORS (ORA-01000).' },
-    { l: 19, o: 'Módulos leídos: 4', x: 'Cuatro módulos: es el boletín de Mateo Sala Brotons (2DAW).' },
-    { l: 20, x: 'Fin del bloque. Compara este código con el cursor FOR del apartado 7.3: hace lo mismo sin OPEN, sin FETCH, sin CLOSE y sin declarar las variables.', c: 'ok' }
+  var VN = {};
+  var OUT = {};
+{{- end }}
+
+  /* ---------- Textos de la interfaz y explicaciones de cada paso ---------- */
+{{- if eq $lang "en" }}
+  var L = {
+    ui: {
+      vv: 'Variable', val: 'Value', empty: '(empty buffer)',
+      ini1: 'Press "Step" to run the block line by line, or "Run all" to see the final result.',
+      ini2: 'The highlighted line is the one just executed. Variables that change in that step are marked.',
+      line: 'Line ', def: 'The statement is executed.',
+      fin: 'Trace finished. Change block or press "Reset".',
+      step: '· step ', of: ' of '
+    },
+    n: ['1 · FOR loop: passes and fails of student 1', '2 · SELECT … INTO and the EXCEPTION section', '3 · Explicit cursor: OPEN, FETCH, CLOSE'],
+    pie: [
+      'Anonymous block with a cursor FOR loop over ENROLMENT. Notice the order in which the cycle repeats: reading the row, accumulating, condition, branch.',
+      'Change the input and see which line execution jumps to. A SELECT … INTO is only correct if the query returns exactly one row.',
+      'Report card of student 20 with an explicit cursor. Look at the fifth FETCH: it is the one that discovers there are no rows left.'
+    ],
+    en: ["'10450740' · full student number of a student", "'10459999' · student number that does not exist", "'104507%' · pattern that matches three students"],
+    x1: [
+      'Execution enters the body of the block. The three variables already have a value because they were initialised in the DECLARE section.',
+      'The cursor FOR loop opens the query and reads the first row: module 1, mark 8.75. The record r is declared automatically.',
+      'v_sum := 0 + 8.75 = 8.75.',
+      'The condition is evaluated: 8.75 >= 5 → true.',
+      'THEN branch: v_passed becomes 1.',
+      'Second iteration: row 2 (module 2, mark 4.75).',
+      'v_sum := 8.75 + 4.75 = 13.5.',
+      'The condition is evaluated: 4.75 >= 5 → false.',
+      'ELSE branch: v_failed becomes 1.',
+      'Third iteration: row 3 (module 3, mark 7.25).',
+      'v_sum := 13.5 + 7.25 = 20.75.',
+      'The condition is evaluated: 7.25 >= 5 → true.',
+      'THEN branch: v_passed becomes 2.',
+      'Fourth iteration: row 4 (module 4, mark 4.75).',
+      'v_sum := 20.75 + 4.75 = 25.5.',
+      'The condition is evaluated: 4.75 >= 5 → false.',
+      'ELSE branch: v_failed becomes 2.',
+      'Fifth iteration: row 5 (module 5, mark 6.75).',
+      'v_sum := 25.5 + 6.75 = 32.25.',
+      'The condition is evaluated: 6.75 >= 5 → true.',
+      'THEN branch: v_passed becomes 3.',
+      'The query has no more rows: the loop ends and the implicit cursor closes by itself. The record r ceases to exist.',
+      'PUT_LINE does not write to the screen: it leaves the text in the DBMS_OUTPUT buffer.',
+      'Second line in the buffer.',
+      'ROUND(32.25 / (3 + 2), 2) = ROUND(6.45, 2) = 6.45.',
+      'End of the block. With SET SERVEROUTPUT ON the client now prints the buffer; without that command the block works just the same, but nothing is shown.'
+    ],
+    x2: [
+      [
+        'The substitution variable &pattern is resolved by the client BEFORE the block is sent: Oracle already receives the literal 10450740.',
+        'The SELECT … INTO starts. Oracle runs the whole query; it does not stop when it finds the first row.',
+        'The query has returned exactly one row: INTO copies the two values into the two variables, in the same order.',
+        'The line is written to the buffer.',
+        'End of the block. The EXCEPTION section has not run because there has been no error.'
+      ],
+      [
+        'v_pattern receives a student number that is not in the STUDENT table.',
+        'The SELECT … INTO starts.',
+        'The query returns ZERO rows. SELECT … INTO requires exactly one, so Oracle raises the predefined exception NO_DATA_FOUND (ORA-01403: no data found) and leaves the body of the block.',
+        'Oracle looks for a handler in the EXCEPTION section of the current block: the first WHEN that matches is NO_DATA_FOUND.',
+        'v_student_number and v_name are still NULL: INTO has not assigned anything.',
+        'The block ends WITHOUT an error, because the exception has been handled. If there were no EXCEPTION section, the client would show "ORA-01403: no data found" and the block would fail.'
+      ],
+      [
+        'Now the filter is not an equality on a UNIQUE column but a LIKE: it may match several rows.',
+        'The SELECT … INTO starts.',
+        'The query returns THREE rows (10450703, 10450740 and 10450777). Oracle raises TOO_MANY_ROWS (ORA-01422: exact fetch returns more than requested number of rows) and does NOT assign anything to the variables, not even the first row.',
+        'The matching handler is TOO_MANY_ROWS. Notice that the WHEN NO_DATA_FOUND has been skipped: only the handler that matches is run.',
+        'The user is told to narrow down the search.',
+        'Conclusion: SELECT … INTO is no use for going through several rows; you need a cursor (section 7) or a FOR loop.'
+      ]
+    ],
+    x3: [
+      'The cursor is declared but closed. %ISOPEN is FALSE; checking %ROWCOUNT or %NOTFOUND now would give ORA-01001: invalid cursor.',
+      'OPEN runs the query and leaves the cursor positioned BEFORE the first row: nothing has been read yet.',
+      'First FETCH: copies row 1 into the variables (one per column, in order) and moves the cursor forward.',
+      '%NOTFOUND is FALSE: the loop is not exited.',
+      'The row read is counted.',
+      'Line to the DBMS_OUTPUT buffer.',
+      'Second FETCH: row 2. %ROWCOUNT counts the rows read SO FAR, not the ones remaining.',
+      '%NOTFOUND is still FALSE.',
+      'v_rows becomes 2.',
+      'Second line of the report card.',
+      'Third FETCH: row 3.',
+      '%NOTFOUND is still FALSE.',
+      'v_rows becomes 3.',
+      'Third line of the report card.',
+      'Fourth FETCH: row 4, the last one the query returns.',
+      '%NOTFOUND is still FALSE: the cursor does not know yet that there are no more rows.',
+      'v_rows becomes 4.',
+      'Fourth line of the report card.',
+      'Fifth FETCH: there are no rows left. %NOTFOUND becomes TRUE, %ROWCOUNT stays at 4 and the variables KEEP the values of the last row read. That is why %NOTFOUND must be checked before using them.',
+      'Now the EXIT WHEN condition is true: the loop is exited. Without this line the loop would be infinite, repeating the last row.',
+      'CLOSE frees the cursor and its resources. If you forget it, it stays open until the end of the session and the OPEN_CURSORS limit may be exhausted (ORA-01000).',
+      'Four modules: this is the report card of Mateo Sala Brotons (2DAW).',
+      'End of the block. Compare this code with the cursor FOR loop in section 7.3: it does the same without OPEN, FETCH or CLOSE and without declaring the variables.'
+    ]
+  };
+{{- else if eq $lang "ar" }}
+  var L = (function () {
+    /* Aísla fragmentos de código/fórmulas como LTR dentro del texto árabe */
+    var f = function (s) { return '⁦' + s + '⁩'; };
+    return {
+      ui: {
+        vv: 'المتغير', val: 'القيمة', empty: '(المخزن المؤقت فارغ)',
+        ini1: 'اضغط «خطوة» لتنفيذ الكتلة سطرًا بسطر، أو «تنفيذ الكل» لرؤية النتيجة النهائية.',
+        ini2: 'السطر المُبرز هو الذي نُفّذ للتو. والمتغيرات التي تتغيّر في تلك الخطوة تظهر مُعلَّمة.',
+        line: 'السطر ', def: 'تُنفَّذ التعليمة.',
+        fin: 'انتهى المسار. غيّر الكتلة أو اضغط «إعادة البدء».',
+        step: '· الخطوة ', of: ' من '
+      },
+      n: ['1 · حلقة FOR: الناجحون والراسبون للطالب 1', '2 · SELECT … INTO وقسم EXCEPTION', '3 · المؤشّر الصريح: OPEN وFETCH وCLOSE'],
+      pie: [
+        'كتلة مجهولة الاسم مع حلقة مؤشّر FOR على الجدول ENROLMENT. لاحظ الترتيب الذي تتكرّر به الدورة: قراءة الصف، ثم التجميع، ثم الشرط، ثم الفرع.',
+        'غيّر المُدخل ولاحظ إلى أي سطر يقفز التنفيذ. لا تصحّ ' + f('SELECT … INTO') + ' إلا إذا أعاد الاستعلام صفًا واحدًا بالضبط.',
+        'كشف علامات الطالب 20 بمؤشّر صريح. انتبه إلى FETCH الخامس: فهو الذي يكتشف أنه لم تبقَ صفوف.'
+      ],
+      en: ["'10450740' · رقم طالب كامل", "'10459999' · رقم طالب غير موجود", "'104507%' · نمط يطابق ثلاثة طلاب"],
+      x1: [
+        'يدخل التنفيذ جسم الكتلة. للمتغيرات الثلاثة قيمة مسبقًا لأنها هُيّئت في قسم DECLARE.',
+        'تفتح حلقة المؤشّر FOR الاستعلام وتقرأ الصف الأول: الوحدة 1، العلامة 8.75. ويُصرَّح بالسجل r تلقائيًا.',
+        f('v_sum := 0 + 8.75 = 8.75') + '.',
+        'يُقيَّم الشرط: ' + f('8.75 >= 5') + ' ← صحيح.',
+        'فرع THEN: تصبح قيمة v_passed مساوية لـ 1.',
+        'التكرار الثاني: الصف 2 (الوحدة 2، العلامة 4.75).',
+        f('v_sum := 8.75 + 4.75 = 13.5') + '.',
+        'يُقيَّم الشرط: ' + f('4.75 >= 5') + ' ← خطأ.',
+        'فرع ELSE: تصبح قيمة v_failed مساوية لـ 1.',
+        'التكرار الثالث: الصف 3 (الوحدة 3، العلامة 7.25).',
+        f('v_sum := 13.5 + 7.25 = 20.75') + '.',
+        'يُقيَّم الشرط: ' + f('7.25 >= 5') + ' ← صحيح.',
+        'فرع THEN: تصبح قيمة v_passed مساوية لـ 2.',
+        'التكرار الرابع: الصف 4 (الوحدة 4، العلامة 4.75).',
+        f('v_sum := 20.75 + 4.75 = 25.5') + '.',
+        'يُقيَّم الشرط: ' + f('4.75 >= 5') + ' ← خطأ.',
+        'فرع ELSE: تصبح قيمة v_failed مساوية لـ 2.',
+        'التكرار الخامس: الصف 5 (الوحدة 5، العلامة 6.75).',
+        f('v_sum := 25.5 + 6.75 = 32.25') + '.',
+        'يُقيَّم الشرط: ' + f('6.75 >= 5') + ' ← صحيح.',
+        'فرع THEN: تصبح قيمة v_passed مساوية لـ 3.',
+        'لا توجد صفوف أخرى في الاستعلام: تنتهي الحلقة ويُغلق المؤشّر الضمني من تلقاء نفسه. ويزول السجل r.',
+        'لا تكتب PUT_LINE على الشاشة: بل تترك النص في المخزن المؤقت لـ DBMS_OUTPUT.',
+        'السطر الثاني في المخزن المؤقت.',
+        f('ROUND(32.25 / (3 + 2), 2) = ROUND(6.45, 2) = 6.45') + '.',
+        'نهاية الكتلة. مع ' + f('SET SERVEROUTPUT ON') + ' يعرض العميل الآن محتوى المخزن المؤقت؛ ومن دون هذا الأمر تعمل الكتلة بالطريقة نفسها، لكن لا يظهر شيء.'
+      ],
+      x2: [
+        [
+          'يحلّ العميلُ متغيرَ الاستبدال ' + f('&pattern') + ' قبل إرسال الكتلة: فتتلقّى Oracle القيمة الحرفية 10450740 جاهزة.',
+          'تبدأ ' + f('SELECT … INTO') + '. تنفّذ Oracle الاستعلام كاملًا؛ ولا تتوقف عند العثور على الصف الأول.',
+          'أعاد الاستعلام صفًا واحدًا بالضبط: ينسخ INTO القيمتين في المتغيرين، بالترتيب نفسه.',
+          'يُكتب السطر في المخزن المؤقت.',
+          'نهاية الكتلة. لم يُنفَّذ قسم EXCEPTION لأنه لم يقع أي خطأ.'
+        ],
+        [
+          'يتلقّى v_pattern رقم طالب غير موجود في الجدول STUDENT.',
+          'تبدأ ' + f('SELECT … INTO') + '.',
+          'يُعيد الاستعلام صفر صفوف. وتشترط ' + f('SELECT … INTO') + ' صفًا واحدًا بالضبط، فتُطلق Oracle الاستثناء المعرَّف مسبقًا NO_DATA_FOUND ' + f('(ORA-01403: no data found)') + ' وتغادر جسم الكتلة.',
+          'تبحث Oracle عن معالج في قسم EXCEPTION للكتلة الحالية: أول WHEN يطابق هو NO_DATA_FOUND.',
+          'ما زالت قيمة v_student_number وv_name هي NULL: لم يُسند INTO أي شيء.',
+          'تنتهي الكتلة دون خطأ، لأن الاستثناء عولج. ولو لم يوجد قسم EXCEPTION لعرض العميل «' + f('ORA-01403: no data found') + '» ولفشلت الكتلة.'
+        ],
+        [
+          'لم يعد المرشّح مساواةً على عمود UNIQUE، بل LIKE: وقد يطابق عدة صفوف.',
+          'تبدأ ' + f('SELECT … INTO') + '.',
+          'يُعيد الاستعلام ثلاثة صفوف (10450703 و10450740 و10450777). فتُطلق Oracle الاستثناء TOO_MANY_ROWS ' + f('(ORA-01422: exact fetch returns more than requested number of rows)') + ' ولا تُسند أي شيء إلى المتغيرات، ولا حتى الصف الأول.',
+          'المعالج المطابق هو TOO_MANY_ROWS. لاحظ أن ' + f('WHEN NO_DATA_FOUND') + ' قد تُجووِز: لا يُنفَّذ إلا المعالج المطابق.',
+          'يُبلَّغ المستخدم بأن عليه تضييق البحث.',
+          'الخلاصة: لا تصلح ' + f('SELECT … INTO') + ' للمرور على عدة صفوف؛ بل يلزم مؤشّر (القسم 7) أو حلقة FOR.'
+        ]
+      ],
+      x3: [
+        'المؤشّر مُصرَّح به لكنه مغلق. قيمة %ISOPEN هي FALSE؛ والاستعلام عن %ROWCOUNT أو %NOTFOUND الآن يعطي ' + f('ORA-01001: invalid cursor') + '.',
+        'تنفّذ OPEN الاستعلام وتترك المؤشّر قبل الصف الأول: لم يُقرأ شيء بعد.',
+        'أول FETCH: ينسخ الصف 1 في المتغيرات (متغير لكل عمود، بالترتيب) ويُقدّم المؤشّر.',
+        'قيمة %NOTFOUND هي FALSE: لا يُخرج من الحلقة.',
+        'يُعدّ الصف المقروء.',
+        'سطر إلى المخزن المؤقت لـ DBMS_OUTPUT.',
+        'FETCH الثاني: الصف 2. تَعُدّ %ROWCOUNT الصفوف المقروءة حتى الآن، لا الصفوف المتبقية.',
+        'ما زالت %NOTFOUND مساوية لـ FALSE.',
+        'تصبح قيمة v_rows مساوية لـ 2.',
+        'السطر الثاني من كشف العلامات.',
+        'FETCH الثالث: الصف 3.',
+        'ما زالت %NOTFOUND مساوية لـ FALSE.',
+        'تصبح قيمة v_rows مساوية لـ 3.',
+        'السطر الثالث من كشف العلامات.',
+        'FETCH الرابع: الصف 4، وهو آخر صف يُعيده الاستعلام.',
+        'ما زالت %NOTFOUND مساوية لـ FALSE: لا يعلم المؤشّر بعدُ أنه لا توجد صفوف أخرى.',
+        'تصبح قيمة v_rows مساوية لـ 4.',
+        'السطر الرابع من كشف العلامات.',
+        'FETCH الخامس: لم تبقَ صفوف. تصبح %NOTFOUND مساوية لـ TRUE، وتبقى %ROWCOUNT عند 4، وتحتفظ المتغيرات بقيم آخر صف مقروء. ولهذا يجب التحقق من %NOTFOUND قبل استعمالها.',
+        'الآن شرط ' + f('EXIT WHEN') + ' صحيح: يُخرج من الحلقة. ومن دون هذا السطر تصبح الحلقة لا نهائية تكرّر الصف الأخير.',
+        'تحرّر CLOSE المؤشّر وموارده. وإن نُسيت يبقى مفتوحًا حتى نهاية الجلسة وقد يُستنفد الحد OPEN_CURSORS ' + f('(ORA-01000)') + '.',
+        'أربع وحدات: إنه كشف علامات Mateo Sala Brotons ‏(2DAW).',
+        'نهاية الكتلة. قارن هذه الشيفرة بحلقة المؤشّر FOR في القسم 7.3: إنها تؤدي الشيء نفسه دون OPEN ولا FETCH ولا CLOSE، ودون التصريح بالمتغيرات.'
+      ]
+    };
+  })();
+{{- else if eq $lang "val" }}
+  var L = {
+    ui: {
+      vv: 'Variable', val: 'Valor', empty: '(búfer buit)',
+      ini1: 'Prem «Pas» per a executar el bloc línia a línia, o «Executa-ho tot» per a veure el resultat final.',
+      ini2: 'La línia ressaltada és la que s\'acaba d\'executar. Les variables que canvien en eixe pas apareixen marcades.',
+      line: 'Línia ', def: 'S\'executa la sentència.',
+      fin: 'Traça acabada. Canvia de bloc o prem «Reinicia».',
+      step: '· pas ', of: ' de '
+    },
+    n: ['1 · Bucle FOR: aprovats i suspesos de l\'alumne 1', '2 · SELECT … INTO i la secció EXCEPTION', '3 · Cursor explícit: OPEN, FETCH, CLOSE'],
+    pie: [
+      'Bloc anònim amb un cursor FOR sobre MATRICULA. Observa l\'orde en què es repetix el cicle: lectura de la fila, acumulació, condició, branca.',
+      'Canvia l\'entrada i observa a quina línia salta l\'execució. Un SELECT … INTO només és correcte si la consulta torna exactament una fila.',
+      'Butlletí de l\'alumne 20 amb un cursor explícit. Fixa\'t en el cinqué FETCH: és el que descobrix que no queden files.'
+    ],
+    en: ["'10450740' · NIA complet d'un alumne", "'10459999' · NIA que no existix", "'104507%' · patró que coincidix amb tres alumnes"],
+    x1: [
+      'S\'entra en el cos del bloc. Les tres variables ja tenen valor perquè es van inicialitzar en la secció DECLARE.',
+      'El cursor FOR obri la consulta i llig la primera fila: mòdul 1, nota 8,75. El registre r es declara automàticament.',
+      'v_suma := 0 + 8,75 = 8,75.',
+      'S\'avalua la condició: 8,75 >= 5 → vertader.',
+      'Branca THEN: v_aprobados passa a 1.',
+      'Segona iteració: fila 2 (mòdul 2, nota 4,75).',
+      'v_suma := 8,75 + 4,75 = 13,5.',
+      'S\'avalua la condició: 4,75 >= 5 → fals.',
+      'Branca ELSE: v_suspensos passa a 1.',
+      'Tercera iteració: fila 3 (mòdul 3, nota 7,25).',
+      'v_suma := 13,5 + 7,25 = 20,75.',
+      'S\'avalua la condició: 7,25 >= 5 → vertader.',
+      'Branca THEN: v_aprobados passa a 2.',
+      'Quarta iteració: fila 4 (mòdul 4, nota 4,75).',
+      'v_suma := 20,75 + 4,75 = 25,5.',
+      'S\'avalua la condició: 4,75 >= 5 → fals.',
+      'Branca ELSE: v_suspensos passa a 2.',
+      'Cinquena iteració: fila 5 (mòdul 5, nota 6,75).',
+      'v_suma := 25,5 + 6,75 = 32,25.',
+      'S\'avalua la condició: 6,75 >= 5 → vertader.',
+      'Branca THEN: v_aprobados passa a 3.',
+      'La consulta no té més files: el bucle acaba i el cursor implícit es tanca per si mateix. El registre r deixa d\'existir.',
+      'PUT_LINE no escriu en la pantalla: deixa el text en el búfer de DBMS_OUTPUT.',
+      'Segona línia en el búfer.',
+      'ROUND(32,25 / (3 + 2), 2) = ROUND(6,45, 2) = 6,45.',
+      'Fi del bloc. Amb SET SERVEROUTPUT ON el client bolca ara el búfer; sense eixa ordre el bloc funciona igual, però no es veu res.'
+    ],
+    x2: [
+      [
+        'La variable de substitució &patron la resol el client ABANS d\'enviar el bloc: Oracle rep ja el literal 10450740.',
+        'Comença el SELECT … INTO. Oracle executa la consulta completa; no es deté en trobar la primera fila.',
+        'La consulta ha tornat exactament una fila: INTO copia els dos valors en les dues variables, en el mateix orde.',
+        'S\'escriu la línia en el búfer.',
+        'Fi del bloc. La secció EXCEPTION no s\'ha executat perquè no hi ha hagut cap error.'
+      ],
+      [
+        'v_patron rep un NIA que no està en la taula ALUMNO.',
+        'Comença el SELECT … INTO.',
+        'La consulta torna ZERO files. SELECT … INTO exigix exactament una, així que Oracle llança l\'excepció predefinida NO_DATA_FOUND (ORA-01403: no data found) i abandona el cos del bloc.',
+        'Oracle busca un manejador en la secció EXCEPTION del bloc actual: el primer WHEN que coincidix és NO_DATA_FOUND.',
+        'v_nia i v_nombre continuen valent NULL: INTO no ha assignat res.',
+        'El bloc acaba SENSE error, perquè l\'excepció s\'ha tractat. Si no existira la secció EXCEPTION, el client mostraria «ORA-01403: no data found» i el bloc fallaria.'
+      ],
+      [
+        'Ara el filtre no és una igualtat sobre una columna UNIQUE, sinó un LIKE: pot coincidir amb diverses files.',
+        'Comença el SELECT … INTO.',
+        'La consulta torna TRES files (10450703, 10450740 i 10450777). Oracle llança TOO_MANY_ROWS (ORA-01422: exact fetch returns more than requested number of rows) i NO assigna res a les variables, ni tan sols la primera fila.',
+        'El manejador que coincidix és TOO_MANY_ROWS. Fixa\'t que el WHEN NO_DATA_FOUND s\'ha saltat: només s\'executa el manejador que correspon.',
+        'S\'informa l\'usuari que ha de concretar la busca.',
+        'Conclusió: per a recórrer diverses files no servix SELECT … INTO; cal un cursor (apartat 7) o un bucle FOR.'
+      ]
+    ],
+    x3: [
+      'El cursor està declarat però tancat. %ISOPEN val FALSE; consultar %ROWCOUNT o %NOTFOUND ara donaria ORA-01001: invalid cursor.',
+      'OPEN executa la consulta i deixa el cursor situat ABANS de la primera fila: encara no s\'ha llegit res.',
+      'Primer FETCH: copia la fila 1 en les variables (una per columna, en orde) i avança el cursor.',
+      '%NOTFOUND és FALSE: no s\'ix del bucle.',
+      'Es compta la fila llegida.',
+      'Línia al búfer de DBMS_OUTPUT.',
+      'Segon FETCH: fila 2. %ROWCOUNT compta les files llegides FINS ARA, no les que queden.',
+      '%NOTFOUND continua sent FALSE.',
+      'v_filas passa a 2.',
+      'Segona línia del butlletí.',
+      'Tercer FETCH: fila 3.',
+      '%NOTFOUND continua sent FALSE.',
+      'v_filas passa a 3.',
+      'Tercera línia del butlletí.',
+      'Quart FETCH: fila 4, l\'última que torna la consulta.',
+      '%NOTFOUND continua sent FALSE: el cursor encara no sap que no hi ha més files.',
+      'v_filas passa a 4.',
+      'Quarta línia del butlletí.',
+      'Cinqué FETCH: ja no hi ha files. %NOTFOUND passa a TRUE, %ROWCOUNT es queda en 4 i les variables CONSERVEN els valors de l\'última fila llegida. Per això cal comprovar %NOTFOUND abans d\'usar-les.',
+      'Ara la condició de l\'EXIT WHEN és vertadera: s\'ix del bucle. Sense esta línia el bucle seria infinit repetint l\'última fila.',
+      'CLOSE allibera el cursor i els seus recursos. Si s\'oblida, queda obert fins al final de la sessió i pot esgotar-se el límit OPEN_CURSORS (ORA-01000).',
+      'Quatre mòduls: és el butlletí de Mateo Sala Brotons (2DAW).',
+      'Fi del bloc. Compara este codi amb el cursor FOR de l\'apartat 7.3: fa el mateix sense OPEN, sense FETCH, sense CLOSE i sense declarar les variables.'
+    ]
+  };
+{{- else }}
+  var L = {
+    ui: {
+      vv: 'Variable', val: 'Valor', empty: '(buffer vacío)',
+      ini1: 'Pulsa «Paso» para ejecutar el bloque línea a línea, o «Ejecutar todo» para ver el resultado final.',
+      ini2: 'La línea resaltada es la que se acaba de ejecutar. Las variables que cambian en ese paso aparecen marcadas.',
+      line: 'Línea ', def: 'Se ejecuta la sentencia.',
+      fin: 'Traza terminada. Cambia de bloque o pulsa «Reiniciar».',
+      step: '· paso ', of: ' de '
+    },
+    n: ['1 · Bucle FOR: aprobados y suspensos del alumno 1', '2 · SELECT … INTO y la sección EXCEPTION', '3 · Cursor explícito: OPEN, FETCH, CLOSE'],
+    pie: [
+      'Bloque anónimo con un cursor FOR sobre MATRICULA. Observa el orden en que se repite el ciclo: lectura de la fila, acumulación, condición, rama.',
+      'Cambia la entrada y observa a qué línea salta la ejecución. Un SELECT … INTO solo es correcto si la consulta devuelve exactamente una fila.',
+      'Boletín del alumno 20 con un cursor explícito. Fíjate en el quinto FETCH: es el que descubre que no quedan filas.'
+    ],
+    en: ["'10450740' · NIA completo de un alumno", "'10459999' · NIA que no existe", "'104507%' · patrón que coincide con tres alumnos"],
+    x1: [
+      'Se entra en el cuerpo del bloque. Las tres variables ya tienen valor porque se inicializaron en la sección DECLARE.',
+      'El cursor FOR abre la consulta y lee la primera fila: módulo 1, nota 8,75. El registro r se declara automáticamente.',
+      'v_suma := 0 + 8,75 = 8,75.',
+      'Se evalúa la condición: 8,75 >= 5 → verdadero.',
+      'Rama THEN: v_aprobados pasa a 1.',
+      'Segunda iteración: fila 2 (módulo 2, nota 4,75).',
+      'v_suma := 8,75 + 4,75 = 13,5.',
+      'Se evalúa la condición: 4,75 >= 5 → falso.',
+      'Rama ELSE: v_suspensos pasa a 1.',
+      'Tercera iteración: fila 3 (módulo 3, nota 7,25).',
+      'v_suma := 13,5 + 7,25 = 20,75.',
+      'Se evalúa la condición: 7,25 >= 5 → verdadero.',
+      'Rama THEN: v_aprobados pasa a 2.',
+      'Cuarta iteración: fila 4 (módulo 4, nota 4,75).',
+      'v_suma := 20,75 + 4,75 = 25,5.',
+      'Se evalúa la condición: 4,75 >= 5 → falso.',
+      'Rama ELSE: v_suspensos pasa a 2.',
+      'Quinta iteración: fila 5 (módulo 5, nota 6,75).',
+      'v_suma := 25,5 + 6,75 = 32,25.',
+      'Se evalúa la condición: 6,75 >= 5 → verdadero.',
+      'Rama THEN: v_aprobados pasa a 3.',
+      'La consulta no tiene más filas: el bucle termina y el cursor implícito se cierra por sí mismo. El registro r deja de existir.',
+      'PUT_LINE no escribe en la pantalla: deja el texto en el buffer de DBMS_OUTPUT.',
+      'Segunda línea en el buffer.',
+      'ROUND(32,25 / (3 + 2), 2) = ROUND(6,45, 2) = 6,45.',
+      'Fin del bloque. Con SET SERVEROUTPUT ON el cliente vuelca ahora el buffer; sin esa orden el bloque funciona igual, pero no se ve nada.'
+    ],
+    x2: [
+      [
+        'La variable de sustitución &patron la resuelve el cliente ANTES de enviar el bloque: Oracle recibe ya el literal 10450740.',
+        'Empieza el SELECT … INTO. Oracle ejecuta la consulta completa; no se detiene al encontrar la primera fila.',
+        'La consulta ha devuelto exactamente una fila: INTO copia los dos valores en las dos variables, en el mismo orden.',
+        'Se escribe la línea en el buffer.',
+        'Fin del bloque. La sección EXCEPTION no se ha ejecutado porque no ha habido ningún error.'
+      ],
+      [
+        'v_patron recibe un NIA que no está en la tabla ALUMNO.',
+        'Empieza el SELECT … INTO.',
+        'La consulta devuelve CERO filas. SELECT … INTO exige exactamente una, así que Oracle lanza la excepción predefinida NO_DATA_FOUND (ORA-01403: no data found) y abandona el cuerpo del bloque.',
+        'Oracle busca un manejador en la sección EXCEPTION del bloque actual: el primer WHEN que coincide es NO_DATA_FOUND.',
+        'v_nia y v_nombre siguen valiendo NULL: INTO no ha asignado nada.',
+        'El bloque termina SIN error, porque la excepción se ha tratado. Si no existiera la sección EXCEPTION, el cliente mostraría «ORA-01403: no data found» y el bloque fallaría.'
+      ],
+      [
+        'Ahora el filtro no es una igualdad sobre una columna UNIQUE, sino un LIKE: puede coincidir con varias filas.',
+        'Empieza el SELECT … INTO.',
+        'La consulta devuelve TRES filas (10450703, 10450740 y 10450777). Oracle lanza TOO_MANY_ROWS (ORA-01422: exact fetch returns more than requested number of rows) y NO asigna nada a las variables, ni siquiera la primera fila.',
+        'El manejador que coincide es TOO_MANY_ROWS. Fíjate en que el WHEN NO_DATA_FOUND se ha saltado: solo se ejecuta el manejador que corresponde.',
+        'Se informa al usuario de que debe concretar la búsqueda.',
+        'Conclusión: para recorrer varias filas no sirve SELECT … INTO; hace falta un cursor (apartado 7) o un bucle FOR.'
+      ]
+    ],
+    x3: [
+      'El cursor está declarado pero cerrado. %ISOPEN vale FALSE; consultar %ROWCOUNT o %NOTFOUND ahora daría ORA-01001: invalid cursor.',
+      'OPEN ejecuta la consulta y deja el cursor situado ANTES de la primera fila: todavía no se ha leído nada.',
+      'Primer FETCH: copia la fila 1 en las variables (una por columna, en orden) y avanza el cursor.',
+      '%NOTFOUND es FALSE: no se sale del bucle.',
+      'Se cuenta la fila leída.',
+      'Línea al buffer de DBMS_OUTPUT.',
+      'Segundo FETCH: fila 2. %ROWCOUNT cuenta las filas leídas HASTA AHORA, no las que quedan.',
+      '%NOTFOUND sigue siendo FALSE.',
+      'v_filas pasa a 2.',
+      'Segunda línea del boletín.',
+      'Tercer FETCH: fila 3.',
+      '%NOTFOUND sigue siendo FALSE.',
+      'v_filas pasa a 3.',
+      'Tercera línea del boletín.',
+      'Cuarto FETCH: fila 4, la última que devuelve la consulta.',
+      '%NOTFOUND sigue siendo FALSE: el cursor todavía no sabe que no hay más filas.',
+      'v_filas pasa a 4.',
+      'Cuarta línea del boletín.',
+      'Quinto FETCH: ya no hay filas. %NOTFOUND pasa a TRUE, %ROWCOUNT se queda en 4 y las variables CONSERVAN los valores de la última fila leída. Por eso hay que comprobar %NOTFOUND antes de usarlas.',
+      'Ahora la condición del EXIT WHEN es verdadera: se sale del bucle. Sin esta línea el bucle sería infinito repitiendo la última fila.',
+      'CLOSE libera el cursor y sus recursos. Si se olvida, queda abierto hasta el final de la sesión y puede agotarse el límite OPEN_CURSORS (ORA-01000).',
+      'Cuatro módulos: es el boletín de Mateo Sala Brotons (2DAW).',
+      'Fin del bloque. Compara este código con el cursor FOR del apartado 7.3: hace lo mismo sin OPEN, sin FETCH, sin CLOSE y sin declarar las variables.'
+    ]
+  };
+{{- end }}
+
+  /* ---------- Esqueleto común de las trazas (l: línea, v: variables, o: salida, c: estado) ---------- */
+  /* Bloque 1: cursor FOR con contador y condición */
+  var P1 = [
+    { l: 5, v: { v_aprobados: '0', v_suspensos: '0', v_suma: '0' } },
+    { l: 6, v: { 'r.id_modulo': '1', 'r.nota_final': '8.75' } },
+    { l: 10, v: { v_suma: '8.75' } },
+    { l: 11 },
+    { l: 12, v: { v_aprobados: '1' } },
+    { l: 6, v: { 'r.id_modulo': '2', 'r.nota_final': '4.75' } },
+    { l: 10, v: { v_suma: '13.5' } },
+    { l: 11 },
+    { l: 14, v: { v_suspensos: '1' } },
+    { l: 6, v: { 'r.id_modulo': '3', 'r.nota_final': '7.25' } },
+    { l: 10, v: { v_suma: '20.75' } },
+    { l: 11 },
+    { l: 12, v: { v_aprobados: '2' } },
+    { l: 6, v: { 'r.id_modulo': '4', 'r.nota_final': '4.75' } },
+    { l: 10, v: { v_suma: '25.5' } },
+    { l: 11 },
+    { l: 14, v: { v_suspensos: '2' } },
+    { l: 6, v: { 'r.id_modulo': '5', 'r.nota_final': '6.75' } },
+    { l: 10, v: { v_suma: '32.25' } },
+    { l: 11 },
+    { l: 12, v: { v_aprobados: '3' } },
+    { l: 16 },
+    { l: 17, o: 'Aprobados: 3' },
+    { l: 18, o: 'Suspensos: 2' },
+    { l: 19, o: 'Media:     6.45' },
+    { l: 20, c: 'ok' }
   ];
 
+  /* Bloque 2: SELECT INTO y excepciones (una traza por entrada) */
+  var ENT2 = [
+    { p: [
+      { l: 2, v: { v_patron: '10450740' } },
+      { l: 6 },
+      { l: 7, v: { v_nia: '10450740', v_nombre: 'Sala Brotons, Mateo' }, c: 'ok' },
+      { l: 11, o: 'Encontrado: 10450740 · Sala Brotons, Mateo' },
+      { l: 17, c: 'ok' }
+    ] },
+    { p: [
+      { l: 2, v: { v_patron: '10459999' } },
+      { l: 6 },
+      { l: 9, c: 'ko' },
+      { l: 13, c: 'warn' },
+      { l: 14, o: 'Ningún alumno con el patrón 10459999' },
+      { l: 17, c: 'ok' }
+    ] },
+    { p: [
+      { l: 2, v: { v_patron: '104507%' } },
+      { l: 6 },
+      { l: 9, c: 'ko' },
+      { l: 15, c: 'warn' },
+      { l: 16, o: 'El patrón 104507% coincide con varios alumnos' },
+      { l: 17, c: 'ok' }
+    ] }
+  ];
+
+  /* Bloque 3: cursor explícito */
+  var P3 = [
+    { l: 10, v: { v_filas: '0', 'c_notas%ISOPEN': 'FALSE' } },
+    { l: 11, v: { 'c_notas%ISOPEN': 'TRUE', 'c_notas%ROWCOUNT': '0', 'c_notas%NOTFOUND': 'NULL' } },
+    { l: 13, v: { v_codigo: '0612', v_nota: '6.5', 'c_notas%ROWCOUNT': '1', 'c_notas%NOTFOUND': 'FALSE' } },
+    { l: 14 },
+    { l: 15, v: { v_filas: '1' } },
+    { l: 16, o: '0612  6.5' },
+    { l: 13, v: { v_codigo: '0613', v_nota: '5.25', 'c_notas%ROWCOUNT': '2' } },
+    { l: 14 },
+    { l: 15, v: { v_filas: '2' } },
+    { l: 16, o: '0613  5.25' },
+    { l: 13, v: { v_codigo: '0614', v_nota: '7.5', 'c_notas%ROWCOUNT': '3' } },
+    { l: 14 },
+    { l: 15, v: { v_filas: '3' } },
+    { l: 16, o: '0614  7.5' },
+    { l: 13, v: { v_codigo: '0615', v_nota: '9.25', 'c_notas%ROWCOUNT': '4' } },
+    { l: 14 },
+    { l: 15, v: { v_filas: '4' } },
+    { l: 16, o: '0615  9.25' },
+    { l: 13, v: { 'c_notas%NOTFOUND': 'TRUE' }, c: 'warn' },
+    { l: 14 },
+    { l: 18, v: { 'c_notas%ISOPEN': 'FALSE' } },
+    { l: 19, o: 'Módulos leídos: 4' },
+    { l: 20, c: 'ok' }
+  ];
+
+  /* Une el esqueleto con los textos del idioma y traduce la salida de PUT_LINE */
+  function textos(ps, xs) {
+    ps.forEach(function (p, k) {
+      p.x = xs[k];
+      if (p.o && OUT[p.o]) p.o = OUT[p.o];
+    });
+    return ps;
+  }
+  textos(P1, L.x1);
+  ENT2.forEach(function (e, k) { e.n = L.en[k]; textos(e.p, L.x2[k]); });
+  textos(P3, L.x3);
+  var vn = function (nom) { return VN[nom] || nom; };
+
   var BLQ = [
-    { n: '1 · Bucle FOR: aprobados y suspensos del alumno 1', cod: COD1, pasos: P1,
+    { n: L.n[0], cod: COD1, pasos: P1,
       vars: ['v_aprobados', 'v_suspensos', 'v_suma', 'r.id_modulo', 'r.nota_final'],
-      pie: 'Bloque anónimo con un cursor FOR sobre MATRICULA. Observa el orden en que se repite el ciclo: lectura de la fila, acumulación, condición, rama.' },
-    { n: '2 · SELECT … INTO y la sección EXCEPTION', cod: COD2, ent: ENT2,
+      pie: L.pie[0] },
+    { n: L.n[1], cod: COD2, ent: ENT2,
       vars: ['v_patron', 'v_nia', 'v_nombre'],
-      pie: 'Cambia la entrada y observa a qué línea salta la ejecución. Un SELECT … INTO solo es correcto si la consulta devuelve exactamente una fila.' },
-    { n: '3 · Cursor explícito: OPEN, FETCH, CLOSE', cod: COD3, pasos: P3,
+      pie: L.pie[1] },
+    { n: L.n[2], cod: COD3, pasos: P3,
       vars: ['v_codigo', 'v_nota', 'v_filas', 'c_notas%ISOPEN', 'c_notas%ROWCOUNT', 'c_notas%NOTFOUND'],
-      pie: 'Boletín del alumno 20 con un cursor explícito. Fíjate en el quinto FETCH: es el que descubre que no quedan filas.' }
+      pie: L.pie[2] }
   ];
 
   var ib = 0, ie = 0, i = -1;
@@ -232,12 +726,12 @@
     }
     if (i >= 0 && ps[i].v) for (m in ps[i].v) if (Object.prototype.hasOwnProperty.call(ps[i].v, m)) cambio[m] = 1;
     var h = t.insertRow(-1);
-    ['Variable', 'Valor'].forEach(function (x) { var th = document.createElement('th'); th.textContent = x; h.appendChild(th); });
+    [L.ui.vv, L.ui.val].forEach(function (x) { var th = document.createElement('th'); th.textContent = x; h.appendChild(th); });
     bloque().vars.forEach(function (nom) {
       var tr = t.insertRow(-1);
       if (cambio[nom]) tr.className = 'chg';
       var a = tr.insertCell(-1);
-      a.textContent = nom;
+      a.textContent = vn(nom);
       a.style.fontFamily = 'ui-monospace, monospace';
       var c = tr.insertCell(-1);
       c.style.fontFamily = 'ui-monospace, monospace';
@@ -252,7 +746,7 @@
     for (var k = 0; k <= i; k++) {
       if (ps[k].o) { var li = document.createElement('div'); li.textContent = ps[k].o; d.appendChild(li); n++; }
     }
-    if (!n) { var vac = document.createElement('div'); vac.textContent = '(buffer vacío)'; vac.style.opacity = '.55'; d.appendChild(vac); }
+    if (!n) { var vac = document.createElement('div'); vac.textContent = L.ui.empty; vac.style.opacity = '.55'; d.appendChild(vac); }
   }
 
   function pintarMsg() {
@@ -260,14 +754,14 @@
     var ps = pasos();
     function P(cls, txt) { var p = document.createElement('p'); if (cls) p.className = cls; p.textContent = txt; m.appendChild(p); }
     if (i < 0) {
-      P('', 'Pulsa «Paso» para ejecutar el bloque línea a línea, o «Ejecutar todo» para ver el resultado final.');
-      P('bd-w-note', 'La línea resaltada es la que se acaba de ejecutar. Las variables que cambian en ese paso aparecen marcadas.');
+      P('', L.ui.ini1);
+      P('bd-w-note', L.ui.ini2);
     } else {
       var p = ps[i];
-      P(p.c || '', 'Línea ' + p.l + ' · ' + (p.x || 'Se ejecuta la sentencia.'));
-      if (i === ps.length - 1) P('bd-w-note', 'Traza terminada. Cambia de bloque o pulsa «Reiniciar».');
+      P(p.c || '', L.ui.line + p.l + ' · ' + (p.x || L.ui.def));
+      if (i === ps.length - 1) P('bd-w-note', L.ui.fin);
     }
-    q('pos').textContent = '· paso ' + (i + 1) + ' de ' + ps.length;
+    q('pos').textContent = L.ui.step + (i + 1) + L.ui.of + ps.length;
     q('paso').disabled = i >= ps.length - 1;
     q('todo').disabled = i >= ps.length - 1;
   }

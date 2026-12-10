@@ -433,7 +433,7 @@ Define columns, types and constraints and look at the script it generates. Const
 {{< ddl-builder >}}
 
 > [!TIP]
-> Switch to the **MATRICULA** (enrolment) example and find the composite primary key and the two foreign keys. Then remove one of them and work out which integrity you lose.
+> Switch to the **ENROLMENT** example and find the composite primary key and the two foreign keys. Then remove one of them and work out which integrity you lose.
 
 {{< quiz >}}
 - q: "What does Oracle do with an empty string `''` in a `VARCHAR2` column with `NOT NULL`?"

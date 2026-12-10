@@ -1,33 +1,210 @@
-{{- /* Widget UD03: del modelo E/R al modelo relacional, sin SQL. */ -}}
+{{- /* Widget UD03: del modelo E/R al modelo relacional, sin SQL. Textos por idioma (es, val, en, ar) en $S; en/ar usan identificadores en inglés. */ -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $S := `{
+"es": {
+  "tag": "Interactivo", "title": "Del E/R a las tablas", "sub": "Elige el caso y obtén la regla y el esquema relacional",
+  "caso": "Caso", "o_bin": "Relación binaria (según cardinalidades)", "o_debil": "Entidad débil por identificación",
+  "o_refl1n": "Reflexiva 1:N", "o_reflnm": "Reflexiva N:M", "o_multi": "Atributo multivaluado", "o_tern": "Ternaria N:M:P",
+  "entA": "Entidad A", "entB": "Entidad B", "entC": "Entidad C", "dA": "alumno", "dB": "grupo", "dC": "modulo",
+  "abmin": "Cada A se asocia con… (mín.)", "max": "(máx.)", "bamin": "Cada B se asocia con… (mín.)",
+  "pol": "Al borrar el padre", "polR": "Rechazar (por defecto)", "polC": "Borrado en cascada", "polN": "Puesta a nulos",
+  "idp": "id_", "ids": "", "nump": "num_", "nums": "", "boss": "id_jefe", "src": "id_origen", "dst": "id_destino",
+  "lblRule": "Regla aplicada: ", "lblSchema": "<strong>Esquema relacional</strong> (* = clave ajena):",
+  "nmR": "4.5 · Relación N:M → tabla intermedia con las dos claves, que forman la clave primaria compuesta.",
+  "nmF": "{A}({ka}, …)\n{B}({kb}, …)\n{AB}({ka}*, {kb}*, atributos de la relación)",
+  "nmN": "Si el mismo par puede repetirse (por ejemplo, varias matrículas en distintos cursos), la clave primaria debe incluir el atributo que los distingue (curso académico) o usar una clave artificial con UNIQUE sobre la clave natural.",
+  "r11": "4.6 · Relación 1:1 → depende de las participaciones mínimas.",
+  "f11both": "Las dos participaciones son obligatorias: lo habitual es una única tabla {A}_{B}(id, atributos de A, atributos de B).",
+  "n11both": "Solo se fusionan si describen siempre el mismo objeto. Si no, es preferible mantener dos tablas, con la clave ajena NOT NULL UNIQUE en una de ellas.",
+  "f11one": "{FK}({kfk}, …, {kot}*)  con {kot} NOT NULL y UNIQUE",
+  "n11one": "La clave ajena va en la tabla de la entidad con participación obligatoria ({fk}): así no necesita admitir NULL. UNIQUE garantiza el «1» del otro lado.",
+  "f11none": "{A}({ka}, …, {kb}*)  con {kb} UNIQUE y admite NULL",
+  "n11none": "Ambas participaciones son opcionales. Opción simple (la mostrada, como en la tutoría de EduGest): clave ajena UNIQUE que admite NULL. Alternativa sin NULL: una tabla intermedia {a}_{b}({ka} PK, {kb} UNIQUE NOT NULL).",
+  "n11null": "La clave ajena única admite valores nulos, por eso funciona la participación opcional (varias filas sin pareja).",
+  "r1n": "4.4 · Relación 1:N → la clave primaria del lado «1» ({one}) se propaga como clave ajena al lado «N» ({n}).",
+  "f1n": "{ONE}({kone}, …)\n{N}({kn}, …, {kone}*)",
+  "f1nNN": "  · {kone} NOT NULL (participación obligatoria)", "f1nNull": "  · {kone} admite NULL (participación opcional)",
+  "n1nSetNull": "⚠ La puesta a nulos es incompatible con una clave ajena obligatoria (mínimo 1): el SGBD no podría cumplir las dos reglas. Elige cascada o rechazar.",
+  "n1nAttr": "Si la relación tuviera atributos propios, pasarían a la tabla del lado N.",
+  "n1nIdx": "Recuerda que las claves ajenas se consultan mucho: en la UD05 verás cómo se indexan.",
+  "rDeb": "4.2 · Entidad débil por identificación → su clave primaria incluye la clave de la entidad propietaria (que además es clave ajena).",
+  "fDeb": "{B}({kb}, …)\n{A}({kb}*, {na}, …)  ·  PK ({kb}, {na})  ·  FK {kb} ON DELETE CASCADE",
+  "nDeb": "Aquí A es la entidad débil y B la propietaria. El número de A solo es único dentro de cada B (aula 101 del edificio 1 y del edificio 2).",
+  "rR1": "4.7 · Reflexiva 1:N → clave ajena en la propia tabla, que apunta a su clave primaria.",
+  "fR1": "{A}({ka}, …, {boss}*)  ·  FK {boss} → {A}({ka})",
+  "nR1": "La clave ajena admite NULL: quien está en la cima no tiene jefe. Este esquema no impide ciclos (A es jefe de B y B de A); eso es una restricción no representable (apartado 6).",
+  "rRN": "4.7 · Reflexiva N:M → tabla intermedia con dos claves ajenas hacia la misma tabla (uno por rol).",
+  "fRN": "{A}({ka}, …)\n{AREL}({src}*, {dst}*)  ·  PK ({src}, {dst})",
+  "nRN": "El CHECK impide que una instancia se relacione consigo misma, si el enunciado así lo exige.",
+  "rMV": "4.3 · Atributo multivaluado → tabla nueva con la clave de la entidad y el propio atributo.",
+  "fMV": "{A}({ka}, …)\n{A}_TELEFONO({ka}*, telefono)  ·  PK ({ka}, telefono)",
+  "nMV": "Una celda guarda un único valor atómico (1FN): nunca una lista «600111222, 965000000».",
+  "rT": "4.8 · Ternaria N:M:P → tabla intermedia con las tres claves ajenas, que forman la clave primaria.",
+  "fT": "{ABC}({ka}*, {kb}*, {kc}*, atributos)  ·  PK ({ka}, {kb}, {kc})",
+  "nT1": "Si la conectividad no es N:M:P (por ejemplo, una pareja A–B solo puede estar con un C), la clave primaria se reduce: quita la columna del lado «1». Es el método de «fijar un par» de la UD02 (4.4).",
+  "nT2": "Las tablas A, B y C se crean antes con su propia clave primaria (como en los casos anteriores)."
+},
+"val": {
+  "tag": "Interactiu", "title": "De l'E/R a les taules", "sub": "Tria el cas i obtín la regla i l'esquema relacional",
+  "caso": "Cas", "o_bin": "Relació binària (segons cardinalitats)", "o_debil": "Entitat feble per identificació",
+  "o_refl1n": "Reflexiva 1:N", "o_reflnm": "Reflexiva N:M", "o_multi": "Atribut multivalorat", "o_tern": "Ternària N:M:P",
+  "entA": "Entitat A", "entB": "Entitat B", "entC": "Entitat C", "dA": "alumno", "dB": "grupo", "dC": "modulo",
+  "abmin": "Cada A s'associa amb… (mín.)", "max": "(màx.)", "bamin": "Cada B s'associa amb… (mín.)",
+  "pol": "En esborrar el pare", "polR": "Rebutjar (per defecte)", "polC": "Esborrat en cascada", "polN": "Posada a nuls",
+  "idp": "id_", "ids": "", "nump": "num_", "nums": "", "boss": "id_jefe", "src": "id_origen", "dst": "id_destino",
+  "lblRule": "Regla aplicada: ", "lblSchema": "<strong>Esquema relacional</strong> (* = clau aliena):",
+  "nmR": "4.5 · Relació N:M → taula intermèdia amb les dues claus, que formen la clau primària composta.",
+  "nmF": "{A}({ka}, …)\n{B}({kb}, …)\n{AB}({ka}*, {kb}*, atributs de la relació)",
+  "nmN": "Si el mateix parell es pot repetir (per exemple, diverses matrícules en cursos diferents), la clau primària ha d'incloure l'atribut que els distingix (curs acadèmic) o usar una clau artificial amb UNIQUE sobre la clau natural.",
+  "r11": "4.6 · Relació 1:1 → depén de les participacions mínimes.",
+  "f11both": "Les dues participacions són obligatòries: el més habitual és una única taula {A}_{B}(id, atributs d'A, atributs de B).",
+  "n11both": "Només es fusionen si descriuen sempre el mateix objecte. Si no, és preferible mantindre dues taules, amb la clau aliena NOT NULL UNIQUE en una d'elles.",
+  "f11one": "{FK}({kfk}, …, {kot}*)  amb {kot} NOT NULL i UNIQUE",
+  "n11one": "La clau aliena va en la taula de l'entitat amb participació obligatòria ({fk}): així no necessita admetre NULL. UNIQUE garantix l'«1» de l'altre costat.",
+  "f11none": "{A}({ka}, …, {kb}*)  amb {kb} UNIQUE i admet NULL",
+  "n11none": "Les dues participacions són opcionals. Opció simple (la mostrada, com en la tutoria d'EduGest): clau aliena UNIQUE que admet NULL. Alternativa sense NULL: una taula intermèdia {a}_{b}({ka} PK, {kb} UNIQUE NOT NULL).",
+  "n11null": "La clau aliena única admet valors nuls, per això funciona la participació opcional (diverses files sense parella).",
+  "r1n": "4.4 · Relació 1:N → la clau primària del costat «1» ({one}) es propaga com a clau aliena al costat «N» ({n}).",
+  "f1n": "{ONE}({kone}, …)\n{N}({kn}, …, {kone}*)",
+  "f1nNN": "  · {kone} NOT NULL (participació obligatòria)", "f1nNull": "  · {kone} admet NULL (participació opcional)",
+  "n1nSetNull": "⚠ La posada a nuls és incompatible amb una clau aliena obligatòria (mínim 1): el SGBD no podria complir les dues regles. Tria cascada o rebutjar.",
+  "n1nAttr": "Si la relació tinguera atributs propis, passarien a la taula del costat N.",
+  "n1nIdx": "Recorda que les claus alienes es consulten molt: a la UD05 veuràs com s'indexen.",
+  "rDeb": "4.2 · Entitat feble per identificació → la seua clau primària inclou la clau de l'entitat propietària (que a més és clau aliena).",
+  "fDeb": "{B}({kb}, …)\n{A}({kb}*, {na}, …)  ·  PK ({kb}, {na})  ·  FK {kb} ON DELETE CASCADE",
+  "nDeb": "Ací A és l'entitat feble i B la propietària. El número d'A només és únic dins de cada B (aula 101 de l'edifici 1 i de l'edifici 2).",
+  "rR1": "4.7 · Reflexiva 1:N → clau aliena en la mateixa taula, que apunta a la seua clau primària.",
+  "fR1": "{A}({ka}, …, {boss}*)  ·  FK {boss} → {A}({ka})",
+  "nR1": "La clau aliena admet NULL: qui està al cim no té cap. Este esquema no impedix cicles (A és cap de B i B d'A); això és una restricció no representable (apartat 6).",
+  "rRN": "4.7 · Reflexiva N:M → taula intermèdia amb dues claus alienes cap a la mateixa taula (una per rol).",
+  "fRN": "{A}({ka}, …)\n{AREL}({src}*, {dst}*)  ·  PK ({src}, {dst})",
+  "nRN": "El CHECK impedix que una instància es relacione amb si mateixa, si l'enunciat així ho exigix.",
+  "rMV": "4.3 · Atribut multivalorat → taula nova amb la clau de l'entitat i el mateix atribut.",
+  "fMV": "{A}({ka}, …)\n{A}_TELEFONO({ka}*, telefono)  ·  PK ({ka}, telefono)",
+  "nMV": "Una cel·la guarda un únic valor atòmic (1FN): mai una llista «600111222, 965000000».",
+  "rT": "4.8 · Ternària N:M:P → taula intermèdia amb les tres claus alienes, que formen la clau primària.",
+  "fT": "{ABC}({ka}*, {kb}*, {kc}*, atributs)  ·  PK ({ka}, {kb}, {kc})",
+  "nT1": "Si la connectivitat no és N:M:P (per exemple, una parella A–B només pot estar amb un C), la clau primària es reduïx: lleva la columna del costat «1». És el mètode de «fixar un parell» de la UD02 (4.4).",
+  "nT2": "Les taules A, B i C es creen abans amb la seua pròpia clau primària (com en els casos anteriors)."
+},
+"en": {
+  "tag": "Interactive", "title": "From E/R to tables", "sub": "Choose the case and get the rule and the relational schema",
+  "caso": "Case", "o_bin": "Binary relationship (by cardinalities)", "o_debil": "Weak entity by identification",
+  "o_refl1n": "Reflexive 1:N", "o_reflnm": "Reflexive N:M", "o_multi": "Multivalued attribute", "o_tern": "Ternary N:M:P",
+  "entA": "Entity A", "entB": "Entity B", "entC": "Entity C", "dA": "student", "dB": "student_group", "dC": "module",
+  "abmin": "Each A is associated with… (min.)", "max": "(max.)", "bamin": "Each B is associated with… (min.)",
+  "pol": "On deleting the parent", "polR": "Restrict (default)", "polC": "Cascade delete", "polN": "Set null",
+  "idp": "", "ids": "_id", "nump": "", "nums": "_number", "boss": "boss_id", "src": "source_id", "dst": "target_id",
+  "lblRule": "Rule applied: ", "lblSchema": "<strong>Relational schema</strong> (* = foreign key, FK):",
+  "nmR": "4.5 · N:M relationship → intermediate table with both keys, which form the composite primary key.",
+  "nmF": "{A}({ka}, …)\n{B}({kb}, …)\n{AB}({ka}*, {kb}*, relationship attributes)",
+  "nmN": "If the same pair can be repeated (for example, several enrolments in different years), the primary key must include the attribute that tells them apart (academic year) or use an artificial key with UQ on the natural key.",
+  "r11": "4.6 · 1:1 relationship → depends on the minimum participations.",
+  "f11both": "Both participations are mandatory: the usual choice is a single table {A}_{B}(id, attributes of A, attributes of B).",
+  "n11both": "Merge them only if they always describe the same object. Otherwise it is better to keep two tables, with the foreign key NN and UQ in one of them.",
+  "f11one": "{FK}({kfk}, …, {kot}*)  with {kot} NN and UQ",
+  "n11one": "The foreign key goes in the table of the entity with mandatory participation ({fk}): that way it does not need to allow NULL. UQ guarantees the \"1\" on the other side.",
+  "f11none": "{A}({ka}, …, {kb}*)  with {kb} UQ, allowing NULL",
+  "n11none": "Both participations are optional. Simple option (the one shown, as in EduGest's tutoring): a UQ foreign key that allows NULL. Alternative without NULL: an intermediate table {a}_{b}({ka} PK, {kb} UQ NN).",
+  "n11null": "A unique foreign key allows null values, which is why optional participation works (several rows without a partner).",
+  "r1n": "4.4 · 1:N relationship → the primary key of the \"1\" side ({one}) is propagated as a foreign key to the \"N\" side ({n}).",
+  "f1n": "{ONE}({kone}, …)\n{N}({kn}, …, {kone}*)",
+  "f1nNN": "  · {kone} NN (mandatory participation)", "f1nNull": "  · {kone} allows NULL (optional participation)",
+  "n1nSetNull": "⚠ Set null is incompatible with a mandatory foreign key (minimum 1): the DBMS could not satisfy both rules. Choose cascade or restrict.",
+  "n1nAttr": "If the relationship had its own attributes, they would move to the table on the N side.",
+  "n1nIdx": "Remember that foreign keys are queried a lot: in UD05 you will see how they are indexed.",
+  "rDeb": "4.2 · Weak entity by identification → its primary key includes the key of the owner entity (which is also a foreign key).",
+  "fDeb": "{B}({kb}, …)\n{A}({kb}*, {na}, …)  ·  PK ({kb}, {na})  ·  FK {kb} ON DELETE CASCADE",
+  "nDeb": "Here A is the weak entity and B the owner. The number of A is only unique within each B (classroom 101 in building 1 and in building 2).",
+  "rR1": "4.7 · Reflexive 1:N → foreign key in the same table, pointing to its own primary key.",
+  "fR1": "{A}({ka}, …, {boss}*)  ·  FK {boss} → {A}({ka})",
+  "nR1": "The foreign key allows NULL: whoever is at the top has no boss. This schema does not prevent cycles (A is B's boss and B is A's); that is a constraint that cannot be represented (section 6).",
+  "rRN": "4.7 · Reflexive N:M → intermediate table with two foreign keys to the same table (one per role).",
+  "fRN": "{A}({ka}, …)\n{AREL}({src}*, {dst}*)  ·  PK ({src}, {dst})",
+  "nRN": "A CHECK prevents an instance from being related to itself, if the problem statement requires it.",
+  "rMV": "4.3 · Multivalued attribute → new table with the key of the entity and the attribute itself.",
+  "fMV": "{A}({ka}, …)\n{A}_PHONE({ka}*, phone)  ·  PK ({ka}, phone)",
+  "nMV": "A cell holds a single atomic value (1NF): never a list \"600111222, 965000000\".",
+  "rT": "4.8 · Ternary N:M:P → intermediate table with the three foreign keys, which form the primary key.",
+  "fT": "{ABC}({ka}*, {kb}*, {kc}*, attributes)  ·  PK ({ka}, {kb}, {kc})",
+  "nT1": "If the connectivity is not N:M:P (for example, an A–B pair can only be with one C), the primary key shrinks: remove the column of the \"1\" side. It is the \"fixing a pair\" method from UD02 (4.4).",
+  "nT2": "Tables A, B and C are created first, each with its own primary key (as in the previous cases)."
+},
+"ar": {
+  "tag": "تفاعلي", "title": "من E/R إلى الجداول", "sub": "اختر الحالة واحصل على القاعدة والمخطط العلائقي",
+  "caso": "الحالة", "o_bin": "علاقة ثنائية (حسب التعدديات)", "o_debil": "كيان ضعيف بالتعريف",
+  "o_refl1n": "انعكاسية 1:N", "o_reflnm": "انعكاسية N:M", "o_multi": "سمة متعدّدة القيم", "o_tern": "ثلاثية N:M:P",
+  "entA": "الكيان A", "entB": "الكيان B", "entC": "الكيان C", "dA": "student", "dB": "student_group", "dC": "module",
+  "abmin": "كل A يرتبط بـ… (الحد الأدنى)", "max": "(الحد الأقصى)", "bamin": "كل B يرتبط بـ… (الحد الأدنى)",
+  "pol": "عند حذف الأب", "polR": "الرفض (افتراضي)", "polC": "الحذف المتتالي", "polN": "التعيين إلى فارغ",
+  "idp": "", "ids": "_id", "nump": "", "nums": "_number", "boss": "boss_id", "src": "source_id", "dst": "target_id",
+  "lblRule": "القاعدة المطبّقة: ", "lblSchema": "<strong>المخطط العلائقي</strong> (* = مفتاح أجنبي، FK):",
+  "nmR": "4.5 · علاقة N:M ← جدول وسيط بالمفتاحين، اللذين يشكّلان المفتاح الأساسي المركّب.",
+  "nmF": "{A}({ka}, …)\n{B}({kb}, …)\n{AB}({ka}*, {kb}*, relationship attributes)",
+  "nmN": "إذا أمكن تكرار الزوج نفسه (مثلًا، عدّة تسجيلات في سنوات مختلفة)، فيجب أن يتضمّن المفتاح الأساسي السمة التي تميّزها (السنة الدراسية) أو أن يُستخدم مفتاح اصطناعي مع UQ على المفتاح الطبيعي.",
+  "r11": "4.6 · علاقة 1:1 ← تعتمد على المشاركات الدنيا.",
+  "f11both": "المشاركتان إلزاميتان: الشائع جدول واحد {A}_{B}(id, attributes of A, attributes of B).",
+  "n11both": "لا يُدمجان إلا إذا كانا يصفان دائمًا الشيء نفسه. وإلا فالأفضل الإبقاء على جدولين، مع مفتاح أجنبي NN وUQ في أحدهما.",
+  "f11one": "{FK}({kfk}, …, {kot}*)  ·  {kot} NN + UQ",
+  "n11one": "يوضع المفتاح الأجنبي في جدول الكيان ذي المشاركة الإلزامية ({fk}): وبذلك لا يحتاج إلى قبول NULL. ويضمن UQ الـ\"1\" في الجهة الأخرى.",
+  "f11none": "{A}({ka}, …, {kb}*)  ·  {kb} UQ + NULL",
+  "n11none": "المشاركتان اختياريتان. الخيار البسيط (المعروض، كما في إشراف EduGest): مفتاح أجنبي UQ يقبل NULL. البديل دون NULL: جدول وسيط {a}_{b}({ka} PK, {kb} UQ NN).",
+  "n11null": "المفتاح الأجنبي الفريد يقبل القيم الفارغة، ولهذا تنجح المشاركة الاختيارية (عدّة صفوف بلا شريك).",
+  "r1n": "4.4 · علاقة 1:N ← يُنقل المفتاح الأساسي لجهة \"1\" ({one}) بوصفه مفتاحًا أجنبيًا إلى جهة \"N\" ({n}).",
+  "f1n": "{ONE}({kone}, …)\n{N}({kn}, …, {kone}*)",
+  "f1nNN": "  · {kone} NN", "f1nNull": "  · {kone} NULL",
+  "n1nSetNull": "⚠ التعيين إلى فارغ لا يتوافق مع مفتاح أجنبي إلزامي (الحد الأدنى 1): لن يستطيع نظام الإدارة الالتزام بالقاعدتين معًا. اختر الحذف المتتالي أو الرفض.",
+  "n1nAttr": "لو كانت للعلاقة سمات خاصة بها، لانتقلت إلى جدول جهة N.",
+  "n1nIdx": "تذكّر أن المفاتيح الأجنبية يُستعلم عنها كثيرًا: في UD05 سترى كيف تُفهرس.",
+  "rDeb": "4.2 · كيان ضعيف بالتعريف ← يتضمّن مفتاحه الأساسي مفتاح الكيان المالك (وهو أيضًا مفتاح أجنبي).",
+  "fDeb": "{B}({kb}, …)\n{A}({kb}*, {na}, …)  ·  PK ({kb}, {na})  ·  FK {kb} ON DELETE CASCADE",
+  "nDeb": "هنا A هو الكيان الضعيف وB هو المالك. رقم A فريد فقط داخل كل B (القاعة 101 في المبنى 1 وفي المبنى 2).",
+  "rR1": "4.7 · انعكاسية 1:N ← مفتاح أجنبي في الجدول نفسه يشير إلى مفتاحه الأساسي.",
+  "fR1": "{A}({ka}, …, {boss}*)  ·  FK {boss} → {A}({ka})",
+  "nR1": "المفتاح الأجنبي يقبل NULL: من هو في القمة ليس له رئيس. هذا المخطط لا يمنع الحلقات (A رئيس B وB رئيس A)؛ وهذا قيد لا يمكن تمثيله (القسم 6).",
+  "rRN": "4.7 · انعكاسية N:M ← جدول وسيط بمفتاحين أجنبيين نحو الجدول نفسه (واحد لكل دور).",
+  "fRN": "{A}({ka}, …)\n{AREL}({src}*, {dst}*)  ·  PK ({src}, {dst})",
+  "nRN": "يمنع CHECK أن ترتبط نسخة بنفسها، إذا اشترط نص المسألة ذلك.",
+  "rMV": "4.3 · سمة متعدّدة القيم ← جدول جديد بمفتاح الكيان والسمة نفسها.",
+  "fMV": "{A}({ka}, …)\n{A}_PHONE({ka}*, phone)  ·  PK ({ka}, phone)",
+  "nMV": "تحفظ الخلية قيمة ذرّية واحدة (1NF): وليس قائمة أبدًا مثل \"600111222, 965000000\".",
+  "rT": "4.8 · ثلاثية N:M:P ← جدول وسيط بالمفاتيح الأجنبية الثلاثة، التي تشكّل المفتاح الأساسي.",
+  "fT": "{ABC}({ka}*, {kb}*, {kc}*, attributes)  ·  PK ({ka}, {kb}, {kc})",
+  "nT1": "إذا لم تكن الاتصالية N:M:P (مثلًا، لا يمكن لزوج A–B أن يكون إلا مع C واحد)، يتقلّص المفتاح الأساسي: احذف عمود جهة \"1\". إنها طريقة \"تثبيت زوج\" من UD02 (4.4).",
+  "nT2": "تُنشأ الجداول A وB وC أولًا، لكل منها مفتاحه الأساسي (كما في الحالات السابقة)."
+}
+}` | transform.Unmarshal -}}
+{{- $t := index $S $lang | default (index $S "es") -}}
+{{- $ar := eq $lang "ar" -}}
 {{- $id := printf "era-%d" .Ordinal -}}
 <div class="bd-w" id="{{ $id }}" style="--c: var(--color-accent-important)">
-  <div class="bd-w-head"><span class="bd-w-tag">Interactivo</span> Del E/R a las tablas <span class="bd-w-sub">Elige el caso y obtén la regla y el esquema relacional</span></div>
+  <div class="bd-w-head"><span class="bd-w-tag">{{ $t.tag }}</span> {{ $t.title }} <span class="bd-w-sub">{{ $t.sub }}</span></div>
   <div class="bd-w-body">
     <div class="bd-w-row">
-      <label class="bd-f">Caso
+      <label class="bd-f">{{ $t.caso }}
         <select data-t="caso">
-          <option value="bin">Relación binaria (según cardinalidades)</option>
-          <option value="debil">Entidad débil por identificación</option>
-          <option value="refl1n">Reflexiva 1:N</option>
-          <option value="reflnm">Reflexiva N:M</option>
-          <option value="multi">Atributo multivaluado</option>
-          <option value="tern">Ternaria N:M:P</option>
+          <option value="bin">{{ $t.o_bin }}</option>
+          <option value="debil">{{ $t.o_debil }}</option>
+          <option value="refl1n">{{ $t.o_refl1n }}</option>
+          <option value="reflnm">{{ $t.o_reflnm }}</option>
+          <option value="multi">{{ $t.o_multi }}</option>
+          <option value="tern">{{ $t.o_tern }}</option>
         </select></label>
-      <label class="bd-f">Entidad A <input type="text" data-t="a" value="alumno" size="12"></label>
-      <label class="bd-f" data-t="wb">Entidad B <input type="text" data-t="b" value="grupo" size="12"></label>
-      <label class="bd-f" data-t="wc">Entidad C <input type="text" data-t="c" value="modulo" size="12"></label>
+      <label class="bd-f">{{ $t.entA }} <input type="text" data-t="a" value="{{ $t.dA }}" size="12"{{ if $ar }} dir="ltr"{{ end }}></label>
+      <label class="bd-f" data-t="wb">{{ $t.entB }} <input type="text" data-t="b" value="{{ $t.dB }}" size="12"{{ if $ar }} dir="ltr"{{ end }}></label>
+      <label class="bd-f" data-t="wc">{{ $t.entC }} <input type="text" data-t="c" value="{{ $t.dC }}" size="12"{{ if $ar }} dir="ltr"{{ end }}></label>
     </div>
     <div class="bd-w-row" data-t="cards">
-      <label class="bd-f">Cada A se asocia con… (mín.)
+      <label class="bd-f">{{ $t.abmin }}
         <select data-t="abmin"><option value="0">0 B</option><option value="1">1 B</option></select></label>
-      <label class="bd-f">(máx.)
+      <label class="bd-f">{{ $t.max }}
         <select data-t="abmax"><option value="1">1 B</option><option value="N">N B</option></select></label>
-      <label class="bd-f">Cada B se asocia con… (mín.)
+      <label class="bd-f">{{ $t.bamin }}
         <select data-t="bamin"><option value="0">0 A</option><option value="1">1 A</option></select></label>
-      <label class="bd-f">(máx.)
+      <label class="bd-f">{{ $t.max }}
         <select data-t="bamax"><option value="N">N A</option><option value="1">1 A</option></select></label>
-      <label class="bd-f">Al borrar el padre
-        <select data-t="pol"><option value="">Rechazar (por defecto)</option><option value="CASCADE">Borrado en cascada</option><option value="SET NULL">Puesta a nulos</option></select></label>
+      <label class="bd-f">{{ $t.pol }}
+        <select data-t="pol"><option value="">{{ $t.polR }}</option><option value="CASCADE">{{ $t.polC }}</option><option value="SET NULL">{{ $t.polN }}</option></select></label>
     </div>
     <div class="bd-w-out" data-t="out" aria-live="polite"></div>
   </div>
@@ -35,62 +212,73 @@
 <script>
 (function () {
   var root = document.getElementById({{ $id }});
+  var T = {{ $t | jsonify | safeJS }}, LTR = {{ $ar }};
   var q = function (n) { return root.querySelector('[data-t="' + n + '"]'); };
   function id(s) { return (s || 'x').trim().toLowerCase().replace(/[^a-z0-9_]/g, '_').replace(/^([0-9])/, '_$1') || 'x'; }
+  function k(x) { return T.idp + x + T.ids; }
+  function f(s, v) { return s.replace(/\{(\w+)\}/g, function (m, n) { return n in v ? v[n] : m; }); }
   function gen() {
     var caso = q('caso').value, a = id(q('a').value), b = id(q('b').value), c = id(q('c').value), pol = q('pol').value;
     var ab = [+q('abmin').value, q('abmax').value], ba = [+q('bamin').value, q('bamax').value];
+    var v = { a: a, b: b, c: c, A: a.toUpperCase(), B: b.toUpperCase(), ka: k(a), kb: k(b), kc: k(c) };
     var r = { regla: '', formal: '', notas: [] };
     if (caso === 'bin') {
       if (ab[1] === 'N' && ba[1] === 'N') {
-        r.regla = '4.5 · Relación N:M → tabla intermedia con las dos claves, que forman la clave primaria compuesta.';
-        r.formal = a.toUpperCase() + '(id_' + a + ', …)\n' + b.toUpperCase() + '(id_' + b + ', …)\n' + (a + '_' + b).toUpperCase() + '(id_' + a + '*, id_' + b + '*, atributos de la relación)';
-        r.notas.push('Si el mismo par puede repetirse (por ejemplo, varias matrículas en distintos cursos), la clave primaria debe incluir el atributo que los distingue (curso académico) o usar una clave artificial con UNIQUE sobre la clave natural.');
+        v.AB = (a + '_' + b).toUpperCase();
+        r.regla = T.nmR;
+        r.formal = f(T.nmF, v);
+        r.notas.push(T.nmN);
       } else if (ab[1] === '1' && ba[1] === '1') {
         var nnA = ab[0] === 1, nnB = ba[0] === 1;
-        r.regla = '4.6 · Relación 1:1 → depende de las participaciones mínimas.';
+        r.regla = T.r11;
         if (nnA && nnB) {
-          r.formal = 'Las dos participaciones son obligatorias: lo habitual es una única tabla ' + a.toUpperCase() + '_' + b.toUpperCase() + '(id, atributos de A, atributos de B).';
-          r.notas.push('Solo se fusionan si describen siempre el mismo objeto. Si no, es preferible mantener dos tablas, con la clave ajena NOT NULL UNIQUE en una de ellas.');
+          r.formal = f(T.f11both, v);
+          r.notas.push(T.n11both);
         } else if (nnA || nnB) {
           var fk = nnA ? a : b, ot = nnA ? b : a;
-          r.formal = fk.toUpperCase() + '(id_' + fk + ', …, id_' + ot + '*)  con id_' + ot + ' NOT NULL y UNIQUE';
-          r.notas.push('La clave ajena va en la tabla de la entidad con participación obligatoria (' + fk + '): así no necesita admitir NULL. UNIQUE garantiza el «1» del otro lado.');
+          v.fk = fk; v.FK = fk.toUpperCase(); v.kfk = k(fk); v.kot = k(ot);
+          r.formal = f(T.f11one, v);
+          r.notas.push(f(T.n11one, v));
         } else {
-          r.formal = a.toUpperCase() + '(id_' + a + ', …, id_' + b + '*)  con id_' + b + ' UNIQUE y admite NULL';
-          r.notas.push('Ambas participaciones son opcionales. Opción simple (la mostrada, como en la tutoría de EduGest): clave ajena UNIQUE que admite NULL. Alternativa sin NULL: una tabla intermedia ' + a + '_' + b + '(id_' + a + ' PK, id_' + b + ' UNIQUE NOT NULL).');
+          r.formal = f(T.f11none, v);
+          r.notas.push(f(T.n11none, v));
         }
-        r.notas.push('La clave ajena única admite valores nulos, por eso funciona la participación opcional (varias filas sin pareja).');
+        r.notas.push(T.n11null);
       } else {
         // 1:N: lado N guarda la clave ajena
         var nSide = ab[1] === '1' ? a : b, oneSide = ab[1] === '1' ? b : a, mn = ab[1] === '1' ? ab[0] : ba[0];
-        r.regla = '4.4 · Relación 1:N → la clave primaria del lado «1» (' + oneSide + ') se propaga como clave ajena al lado «N» (' + nSide + ').';
-        r.formal = oneSide.toUpperCase() + '(id_' + oneSide + ', …)\n' + nSide.toUpperCase() + '(id_' + nSide + ', …, id_' + oneSide + '*)' + (mn === 1 ? '  · id_' + oneSide + ' NOT NULL (participación obligatoria)' : '  · id_' + oneSide + ' admite NULL (participación opcional)');
-        if (pol === 'SET NULL' && mn === 1) r.notas.push('⚠ La puesta a nulos es incompatible con una clave ajena obligatoria (mínimo 1): el SGBD no podría cumplir las dos reglas. Elige cascada o rechazar.');
-        r.notas.push('Si la relación tuviera atributos propios, pasarían a la tabla del lado N.');
-        r.notas.push('Recuerda que las claves ajenas se consultan mucho: en la UD05 verás cómo se indexan.');
+        v.n = nSide; v.N = nSide.toUpperCase(); v.kn = k(nSide); v.one = oneSide; v.ONE = oneSide.toUpperCase(); v.kone = k(oneSide);
+        r.regla = f(T.r1n, v);
+        r.formal = f(T.f1n, v) + f(mn === 1 ? T.f1nNN : T.f1nNull, v);
+        if (pol === 'SET NULL' && mn === 1) r.notas.push(T.n1nSetNull);
+        r.notas.push(T.n1nAttr);
+        r.notas.push(T.n1nIdx);
       }
     } else if (caso === 'debil') {
-      r.regla = '4.2 · Entidad débil por identificación → su clave primaria incluye la clave de la entidad propietaria (que además es clave ajena).';
-      r.formal = b.toUpperCase() + '(id_' + b + ', …)\n' + a.toUpperCase() + '(id_' + b + '*, num_' + a + ', …)  ·  PK (id_' + b + ', num_' + a + ')  ·  FK id_' + b + ' ON DELETE CASCADE';
-      r.notas.push('Aquí A es la entidad débil y B la propietaria. El número de A solo es único dentro de cada B (aula 101 del edificio 1 y del edificio 2).');
+      v.na = T.nump + a + T.nums;
+      r.regla = T.rDeb;
+      r.formal = f(T.fDeb, v);
+      r.notas.push(T.nDeb);
     } else if (caso === 'refl1n') {
-      r.regla = '4.7 · Reflexiva 1:N → clave ajena en la propia tabla, que apunta a su clave primaria.';
-      r.formal = a.toUpperCase() + '(id_' + a + ', …, id_jefe*)  ·  FK id_jefe → ' + a.toUpperCase() + '(id_' + a + ')';
-      r.notas.push('La clave ajena admite NULL: quien está en la cima no tiene jefe. Este esquema no impide ciclos (A es jefe de B y B de A); eso es una restricción no representable (apartado 6).');
+      v.boss = T.boss;
+      r.regla = T.rR1;
+      r.formal = f(T.fR1, v);
+      r.notas.push(T.nR1);
     } else if (caso === 'reflnm') {
-      r.regla = '4.7 · Reflexiva N:M → tabla intermedia con dos claves ajenas hacia la misma tabla (uno por rol).';
-      r.formal = a.toUpperCase() + '(id_' + a + ', …)\n' + (a + '_rel').toUpperCase() + '(id_origen*, id_destino*)  ·  PK (id_origen, id_destino)';
-      r.notas.push('El CHECK impide que una instancia se relacione consigo misma, si el enunciado así lo exige.');
+      v.AREL = (a + '_rel').toUpperCase(); v.src = T.src; v.dst = T.dst;
+      r.regla = T.rRN;
+      r.formal = f(T.fRN, v);
+      r.notas.push(T.nRN);
     } else if (caso === 'multi') {
-      r.regla = '4.3 · Atributo multivaluado → tabla nueva con la clave de la entidad y el propio atributo.';
-      r.formal = a.toUpperCase() + '(id_' + a + ', …)\n' + a.toUpperCase() + '_TELEFONO(id_' + a + '*, telefono)  ·  PK (id_' + a + ', telefono)';
-      r.notas.push('Una celda guarda un único valor atómico (1FN): nunca una lista «600111222, 965000000».');
+      r.regla = T.rMV;
+      r.formal = f(T.fMV, v);
+      r.notas.push(T.nMV);
     } else {
-      r.regla = '4.8 · Ternaria N:M:P → tabla intermedia con las tres claves ajenas, que forman la clave primaria.';
-      r.formal = (a + '_' + b + '_' + c).toUpperCase() + '(id_' + a + '*, id_' + b + '*, id_' + c + '*, atributos)  ·  PK (id_' + a + ', id_' + b + ', id_' + c + ')';
-      r.notas.push('Si la conectividad no es N:M:P (por ejemplo, una pareja A–B solo puede estar con un C), la clave primaria se reduce: quita la columna del lado «1». Es el método de «fijar un par» de la UD02 (4.4).');
-      r.notas.push('Las tablas A, B y C se crean antes con su propia clave primaria (como en los casos anteriores).');
+      v.ABC = (a + '_' + b + '_' + c).toUpperCase();
+      r.regla = T.rT;
+      r.formal = f(T.fT, v);
+      r.notas.push(T.nT1);
+      r.notas.push(T.nT2);
     }
     return r;
   }
@@ -100,9 +288,9 @@
     q('wc').style.display = caso === 'tern' ? '' : 'none';
     q('cards').style.display = caso === 'bin' ? '' : 'none';
     var r = gen(), out = q('out'); while (out.firstChild) out.removeChild(out.firstChild);
-    var p = document.createElement('p'); var s = document.createElement('strong'); s.textContent = 'Regla aplicada: '; p.appendChild(s); p.appendChild(document.createTextNode(r.regla)); out.appendChild(p);
-    var h = document.createElement('p'); h.innerHTML = '<strong>Esquema relacional</strong> (* = clave ajena):'; out.appendChild(h);
-    var f = document.createElement('pre'); f.textContent = r.formal; out.appendChild(f);
+    var p = document.createElement('p'); var s = document.createElement('strong'); s.textContent = T.lblRule; p.appendChild(s); p.appendChild(document.createTextNode(r.regla)); out.appendChild(p);
+    var h = document.createElement('p'); h.innerHTML = T.lblSchema; out.appendChild(h);
+    var fm = document.createElement('pre'); if (LTR) fm.dir = 'ltr'; fm.textContent = r.formal; out.appendChild(fm);
     r.notas.forEach(function (n) { var e = document.createElement('p'); e.className = 'bd-w-note'; e.textContent = n; out.appendChild(e); });
   }
   ['caso', 'a', 'b', 'c', 'abmin', 'abmax', 'bamin', 'bamax', 'pol'].forEach(function (n) { q(n).addEventListener('input', render); q(n).addEventListener('change', render); });

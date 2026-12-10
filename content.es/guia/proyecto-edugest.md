@@ -49,74 +49,7 @@ El diagrama siguiente es la **solución de referencia** que se publica cuando te
 
 {{% details title="Ver el diagrama de la solución de referencia (no lo abras hasta acabar la UD03)" %}}
 
-```mermaid
-erDiagram
-    DEPARTAMENTO ||--|{ PROFESOR : "agrupa"
-    DEPARTAMENTO |o--o| PROFESOR : "es jefe de"
-    CICLO ||--|{ MODULO : "se compone de"
-    CICLO ||--o{ GRUPO : "organiza"
-    PROFESOR |o--o| GRUPO : "tutoriza"
-    GRUPO |o--o{ ALUMNO : "pertenece"
-    ALUMNO ||--o{ MATRICULA : "realiza"
-    MODULO ||--o{ MATRICULA : "es objeto de"
-    MATRICULA ||--o{ FALTA_ASISTENCIA : "acumula"
-    PROFESOR ||--o{ IMPARTE : "imparte"
-    MODULO ||--o{ IMPARTE : "se imparte en"
-    GRUPO ||--o{ IMPARTE : "recibe"
-
-    DEPARTAMENTO {
-        number id_departamento PK
-        varchar nombre UK
-        number id_jefe FK
-    }
-    PROFESOR {
-        number id_profesor PK
-        char dni UK
-        varchar email UK
-        date fecha_alta
-        number id_departamento FK
-    }
-    CICLO {
-        varchar cod_ciclo PK
-        varchar grado
-    }
-    MODULO {
-        number id_modulo PK
-        char codigo
-        varchar cod_ciclo FK
-        number curso
-    }
-    GRUPO {
-        varchar cod_grupo PK
-        char turno
-        number id_tutor FK
-    }
-    ALUMNO {
-        number id_alumno PK
-        char nia UK
-        char dni UK
-        varchar cod_grupo FK
-    }
-    MATRICULA {
-        number id_matricula PK
-        number id_alumno FK
-        number id_modulo FK
-        char curso_academico
-        number nota_final
-    }
-    IMPARTE {
-        number id_modulo PK
-        varchar cod_grupo PK
-        char curso_academico PK
-        number id_profesor FK
-    }
-    FALTA_ASISTENCIA {
-        number id_falta PK
-        number id_matricula FK
-        date fecha
-        char justificada
-    }
-```
+{{< diagrama src="edugest-referencia.svg" caption="EduGest: modelo E/R de referencia en la notación de los apuntes" >}}
 
 **Esquema relacional** (subrayado = clave primaria, *cursiva* = clave ajena):
 
