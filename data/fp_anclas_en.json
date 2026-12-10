@@ -25,7 +25,7 @@
  },
  "ud08-plsql/ud08-teoria/": {
   "10-procedimientos-almacenados": "10-stored-procedures",
-  "12-eventos-tareas-programadas": "12-eventos-tareas-programadas"
+  "12-eventos-tareas-programadas": "12-events-and-scheduled-jobs"
  },
  "ud09-nosql/ud09-teoria/": {
   "1-qué-son-las-bases-de-datos-nosql": "1-what-nosql-databases-are",
