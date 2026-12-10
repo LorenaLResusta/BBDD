@@ -1634,21 +1634,17 @@ Aplicamos las reglas del apartado 4 al diagrama de la UD02. Cada paso cita la re
 > En `MATRICULA` se ha usado una **clave artificial** (`id_matricula`) en lugar de la clave compuesta (id_alumno, id_modulo, curso_academico). Las dos opciones son correctas. La clave artificial simplifica las claves ajenas que apuntan a la matrícula (como las faltas de asistencia), pero **obliga** a declarar la clave natural como clave alternativa (UK); si no, se podrían duplicar matrículas.
 
 {{% details title="Ver el diagrama relacional completo de EduGest" %}}
-```mermaid
-erDiagram
-    DEPARTAMENTO ||--|{ PROFESOR : "id_departamento"
-    PROFESOR |o--o| DEPARTAMENTO : "id_jefe"
-    CICLO ||--o{ MODULO : "cod_ciclo"
-    CICLO ||--o{ GRUPO : "cod_ciclo"
-    PROFESOR |o--o| GRUPO : "id_tutor"
-    GRUPO |o--o{ ALUMNO : "cod_grupo"
-    ALUMNO ||--o{ MATRICULA : "id_alumno"
-    MODULO ||--o{ MATRICULA : "id_modulo"
-    MATRICULA ||--o{ FALTA_ASISTENCIA : "id_matricula"
-    MODULO ||--o{ IMPARTE : "id_modulo"
-    GRUPO ||--o{ IMPARTE : "cod_grupo"
-    PROFESOR ||--o{ IMPARTE : "id_profesor"
-```
+Esquema relacional en la notación de clase:
+
+- DEPARTAMENTO(id_departamento, nombre, id_jefe) CP(id_departamento) UNI(nombre) CAj(id_jefe) → PROFESOR UNI(id_jefe)
+- PROFESOR(id_profesor, dni, nombre, apellidos, email, fecha_alta, especialidad, id_departamento) CP(id_profesor) UNI(dni) UNI(email) CAj(id_departamento) → DEPARTAMENTO VNN(id_departamento)
+- CICLO(cod_ciclo, nombre, grado, horas_totales) CP(cod_ciclo)
+- MODULO(id_modulo, codigo, nombre, curso, horas, cod_ciclo) CP(id_modulo) UNI(codigo, cod_ciclo) CAj(cod_ciclo) → CICLO VNN(cod_ciclo)
+- GRUPO(cod_grupo, cod_ciclo, curso, turno, id_tutor) CP(cod_grupo) CAj(cod_ciclo) → CICLO VNN(cod_ciclo) CAj(id_tutor) → PROFESOR UNI(id_tutor)
+- ALUMNO(id_alumno, nia, dni, nombre, apellidos, fecha_nacimiento, email, telefono, localidad, cod_grupo) CP(id_alumno) UNI(nia) VNN(nia) UNI(dni) CAj(cod_grupo) → GRUPO
+- MATRICULA(id_matricula, id_alumno, id_modulo, curso_academico, fecha_matricula, convocatoria, nota_final) CP(id_matricula) UNI(id_alumno, id_modulo, curso_academico) CAj(id_alumno) → ALUMNO CAj(id_modulo) → MODULO VNN(id_alumno, id_modulo, curso_academico)
+- IMPARTE(id_modulo, cod_grupo, curso_academico, id_profesor, horas_semanales) CP(id_modulo, cod_grupo, curso_academico) CAj(id_modulo) → MODULO CAj(cod_grupo) → GRUPO CAj(id_profesor) → PROFESOR VNN(id_profesor)
+- FALTA_ASISTENCIA(id_falta, id_matricula, fecha, horas, justificada) CP(id_falta) UNI(id_matricula, fecha) CAj(id_matricula) → MATRICULA VNN(id_matricula)
 {{% /details %}}
 
 ---

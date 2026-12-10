@@ -12,18 +12,24 @@
 {{- $d := index $all $lang | default (index $all "es") -}}
 {{- $ui := index hugo.Data.escape_ui $lang | default hugo.Data.escape_ui.es -}}
 {{- $id := printf "ec-%s-%d" $name .Ordinal -}}
+{{- /* en/ar: usa assets/escape/en/ y assets/escape/fig/en/ si existe la versión en inglés */ -}}
+{{- $en := in (slice "en" "ar") $lang -}}
 <div class="ec" id="{{ $id }}" data-base="{{ "" | relLangURL }}" data-key="bd-ec-{{ $name }}-{{ $lang }}"></div>
 <script type="application/json" id="{{ $id }}-data">{{ dict "d" $d "ui" $ui | jsonify | safeJS }}</script>
 {{- range $d.rooms }}
 {{- $sc := .scene }}
-{{- with resources.Get (printf "escape/%s.svg" $sc) }}
+{{- $res := resources.Get (printf "escape/%s.svg" $sc) }}
+{{- if $en }}{{ with resources.Get (printf "escape/en/%s.svg" $sc) }}{{ $res = . }}{{ end }}{{ end }}
+{{- with $res }}
 <template id="{{ $id }}-sc-{{ $sc }}">{{ .Content | safeHTML }}</template>
 {{- else }}{{ warnf "escape-click: falta assets/escape/%s.svg" $sc }}
 {{- end }}
 {{- end }}
 {{- /* Figuras de los retos: assets/escape/fig/<img>.svg; img_text = [[texto, traducción], ...] */ -}}
 {{- range $r := $d.rooms }}{{ range $h := $r.hotspots }}{{ with $h.img }}
-{{- with resources.Get (printf "escape/fig/%s.svg" .) }}
+{{- $res := resources.Get (printf "escape/fig/%s.svg" .) }}
+{{- if $en }}{{ with resources.Get (printf "escape/fig/en/%s.svg" .) }}{{ $res = . }}{{ end }}{{ end }}
+{{- with $res }}
 {{- $c := .Content }}{{ range $h.img_text }}{{ $c = replace $c (index . 0) (index . 1) }}{{ end }}
 <template id="{{ $id }}-fig-{{ $r.id }}-{{ $h.id }}">{{ $c | safeHTML }}</template>
 {{- else }}{{ warnf "escape-click: falta assets/escape/fig/%s.svg" . }}

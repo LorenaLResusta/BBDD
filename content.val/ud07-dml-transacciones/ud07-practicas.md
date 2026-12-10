@@ -94,7 +94,7 @@ Inserir, modificar i esborrar dades amb SQL i amb l'eina gràfica, comprovant en
 #### Comprovació
 
 {{% comprobacion %}}
-- [ ] El pas 4 produïx ORA-00001 (`UQ_MATRICULA`), ORA-02290 (`CK_MATRICULA_CURSO`) i ORA-02290 (`CK_MATRICULA_NOTA`).
+- [ ] El pas 4 produïx ORA-00001 (`UK_MATRICULA`), ORA-02290 (`CK_MATRICULA_CURSO`) i ORA-02290 (`CK_MATRICULA_NOTA`).
 - [ ] La matrícula del pas 3 té `convocatoria = 1` (valor per defecte) i `nota_final` a `NULL`.
 - [ ] Després del pas 7, `SELECT COUNT(*) FROM alumno;` torna 32.
 {{% /comprobacion %}}

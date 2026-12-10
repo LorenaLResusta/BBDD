@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="660 473 477 339" width="477" height="339" role="img" aria-labelledby="t d" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<title id="t">Ternary N:N:N</title><desc id="d">TEACHER teaches MODULE to STUDENT_GROUP</desc>
+<rect x="660" y="473" width="477" height="339" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<g stroke="#1f2937" stroke-width="1.4" fill="none"><line x1="1024.3" y1="727.8" x2="1049.4" y2="734.6"/><line x1="968.1" y1="735.3" x2="961.4" y2="760.4"/><line x1="818.6" y1="544.3" x2="793.0" y2="539.8"/><line x1="773.5" y1="714.2" x2="751.0" y2="727.2"/><line x1="1008.2" y1="544.3" x2="1009.9" y2="524.8"/><line x1="1036.6" y1="593.6" x2="984.7" y2="693.3"/><line x1="1005.5" y1="539.6" x2="915.1" y2="548.2"/><line x1="974.3" y1="593.6" x2="844.6" y2="672.2"/></g>
+
+<rect x="923.2" y="693.3" width="101.1" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+
+<rect x="818.6" y="531.8" width="96.5" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+
+<rect x="729.6" y="672.2" width="160.5" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+
+<polygon points="1036.6,593.6 1021.1,566.6 1005.5,593.6" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="1005.5,539.6 989.9,566.6 1021.1,566.6" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="974.3,593.6 1005.5,593.6 989.9,566.6" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="989.9,566.6 1005.5,593.6 1021.1,566.6" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="1005.5,539.6 974.3,593.6 1036.6,593.6" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+
+<ellipse cx="1077.1" cy="742.0" rx="32.6" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="957.7" cy="774.3" rx="28.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="750.1" cy="532.2" rx="51.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="729.6" cy="739.6" rx="45.9" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="1011.1" cy="510.8" rx="27.9" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<g pointer-events="none">
+<rect x="978.7" y="659.5" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="997.6" y="673.0" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,N)</text>
+<rect x="924.1" y="536.6" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="943.0" y="550.1" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<rect x="849.6" y="648.7" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="868.5" y="662.2" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<text x="973.7" y="719.3" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">TEACHER</text>
+<text x="866.9" y="557.8" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">MODULE</text>
+<text x="809.9" y="698.2" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">STUDENT_GROUP</text>
+<text x="1079.1" y="580.1" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">teaches</text>
+<text x="1077.1" y="746.0" font-size="12" text-anchor="middle" fill="#111111">id_card</text>
+<line x1="1055.4" y1="750.0" x2="1098.7" y2="750.0" stroke="#111111" stroke-width="1.3"/>
+<text x="957.7" y="778.3" font-size="12" text-anchor="middle" fill="#111111">name</text>
+<text x="750.1" y="536.2" font-size="12" text-anchor="middle" fill="#111111">module_code</text>
+<line x1="710.2" y1="540.2" x2="790.1" y2="540.2" stroke="#111111" stroke-width="1.3"/>
+<text x="729.6" y="743.6" font-size="12" text-anchor="middle" fill="#111111">group_code</text>
+<line x1="694.7" y1="747.6" x2="764.5" y2="747.6" stroke="#111111" stroke-width="1.3"/>
+<text x="1011.1" y="514.8" font-size="12" text-anchor="middle" fill="#111111">hours</text>
+</g>
+</svg>

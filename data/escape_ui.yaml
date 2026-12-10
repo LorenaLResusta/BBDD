@@ -117,3 +117,121 @@ val:
   review: "El que has repassat"
   review_again: "et va costar: torna a llegir-ho"
   back_rooms: "Tornar a les sales"
+en:
+  tag: "Escape room"
+  start: "▶ Enter"
+  resume: "▶ Resume the game"
+  restart: "Start again"
+  confirm_restart: "Your progress will be deleted and the timer will be reset to zero. Are you sure?"
+  how: "How to play"
+  rules:
+    - "Click on the **objects in the scene** (or in the list below). Some hide a challenge, others a note… and some are no use at all."
+    - "Each challenge you solve gives you a **number, a letter or an arrow**, which is stored in your **backpack**."
+    - "The **door** of each room has a padlock: combine what you have found in the order it shows."
+    - "If you get stuck, ask for a **hint**: it adds 1 minute to the timer. Each wrong answer adds 10 seconds; each failed attempt at a padlock, 15."
+    - "Goal: get out in less than **{min} minutes**. Your progress is saved in this browser."
+  reveal: "Show objects"
+  objects: "Objects in the room"
+  bag: "Backpack"
+  bag_empty: "You haven't found anything yet. Explore the room!"
+  close: "Close"
+  locked: "You can't open this yet."
+  still_need: "First you need to solve"
+  got: "You put it in your backpack:"
+  check: "Check"
+  incomplete: "Your answer is not complete yet."
+  ok: "Correct!"
+  ko: "That's not right (+10 s). Read the question again calmly."
+  ko2: "Second mistake: maybe you should ask for a hint."
+  hint: "Hint {n} of {m} (+1 min)"
+  no_hint: "No hints left"
+  theory: "Review"
+  back: "Back to the room"
+  pick_many: "Tick all the correct ones"
+  order_help: "Put them in order with the arrows"
+  up: "Move up"
+  down: "Move down"
+  your_answer: "Your answer:"
+  wheel: "Wheel {n}"
+  erase: "Clear"
+  arrow_U: "Up"
+  arrow_D: "Down"
+  arrow_L: "Left"
+  arrow_R: "Right"
+  open: "Open"
+  door_ok: "Click! The padlock opens."
+  door_ko: "The padlock won't budge (+15 s). Check your backpack and the order."
+  door_open: "This door is already open."
+  next_room: "Go to the next room ➜"
+  escape_btn: "Escape! 🏁"
+  exit_tab: "Exit"
+  time_title: "Playing time plus penalties"
+  hints_used: "Hints used"
+  mistakes: "Mistakes"
+  final_time: "Final time"
+  play_time: "Time played"
+  rank_3: "Three stars! You escaped in less than {min} minutes."
+  rank_2: "Two stars: good work. Review the highlighted challenges and try again to get under {min} minutes."
+  rank_1: "One star: you escaped, and that's what matters. Review the highlighted challenges before the exam."
+  review: "What you have reviewed"
+  review_again: "you found this hard: read it again"
+  back_rooms: "Back to the rooms"
+ar:
+  tag: غرفة الهروب
+  start: ▶ ادخل
+  resume: ▶ تابع اللعبة
+  restart: ابدأ من جديد
+  confirm_restart: سيُحذف تقدّمك وسيعود المؤقّت إلى الصفر. هل أنت متأكد؟
+  how: طريقة اللعب
+  rules:
+  - انقر على **الأشياء الموجودة في المشهد** (أو في القائمة أدناه). بعضها يخفي تحديًا، وبعضها ملاحظة… وبعضها لا فائدة منه إطلاقًا.
+  - كل تحدٍّ تحلّه يمنحك **رقمًا أو حرفًا أو سهمًا**، ويُحفظ في **حقيبتك**.
+  - 'لكل **باب** غرفة قفل: ركّب ما وجدته بالترتيب الذي يشير إليه.'
+  - 'إذا علقت، فاطلب **تلميحًا**: يضيف دقيقة واحدة إلى المؤقّت. كل إجابة خاطئة تضيف 10 ثوانٍ، وكل محاولة فاشلة لفتح قفل تضيف 15.'
+  - 'الهدف: الخروج في أقل من **{min} دقيقة**. يُحفظ تقدّمك في هذا المتصفح.'
+  reveal: أظهر الأشياء
+  objects: الأشياء الموجودة في الغرفة
+  bag: الحقيبة
+  bag_empty: لم تجد شيئًا بعد. استكشف الغرفة!
+  close: إغلاق
+  locked: لا يمكنك فتح هذا بعد.
+  still_need: عليك أولًا أن تحلّ
+  got: 'وضعتَ في حقيبتك:'
+  check: تحقّق
+  incomplete: إجابتك لم تكتمل بعد.
+  ok: صحيح!
+  ko: هذا غير صحيح (+10 ث). اقرأ السؤال مرة أخرى بهدوء.
+  ko2: 'الخطأ الثاني: ربما عليك أن تطلب تلميحًا.'
+  hint: التلميح {n} من {m} (+1 د)
+  no_hint: لم تتبقَّ تلميحات
+  theory: مراجعة
+  back: العودة إلى الغرفة
+  pick_many: حدّد جميع الإجابات الصحيحة
+  order_help: رتّبها باستخدام الأسهم
+  up: إلى الأعلى
+  down: إلى الأسفل
+  your_answer: 'إجابتك:'
+  wheel: العجلة {n}
+  erase: مسح
+  arrow_U: أعلى
+  arrow_D: أسفل
+  arrow_L: يسار
+  arrow_R: يمين
+  open: افتح
+  door_ok: طَق! انفتح القفل.
+  door_ko: القفل لا يتحرّك (+15 ث). راجع حقيبتك والترتيب.
+  door_open: هذا الباب مفتوح بالفعل.
+  next_room: انتقل إلى الغرفة التالية ➜
+  escape_btn: اهرب! 🏁
+  exit_tab: الخروج
+  time_title: وقت اللعب مضافًا إليه العقوبات
+  hints_used: التلميحات المستخدمة
+  mistakes: الأخطاء
+  final_time: الوقت النهائي
+  play_time: وقت اللعب
+  rank_3: ثلاث نجوم! هربت في أقل من {min} دقيقة.
+  rank_2: 'نجمتان: عمل جيد. راجع التحديات المميّزة وحاول مرة أخرى للنزول تحت {min} دقيقة.'
+  rank_1: 'نجمة واحدة: لقد هربت، وهذا هو المهم. راجع التحديات المميّزة قبل الامتحان.'
+  review: ما راجعته
+  review_again: 'وجدت هذا صعبًا: اقرأه مرة أخرى'
+  back_rooms: العودة إلى الغرف

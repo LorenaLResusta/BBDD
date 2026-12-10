@@ -11,7 +11,8 @@
 {{- $id := printf "du-%s-%d" $name .Ordinal -}}
 <div class="du" id="{{ $id }}" data-base="{{ "" | relLangURL }}"></div>
 <script type="application/json" id="{{ $id }}-data">{{ dict "d" $d "ui" $ui | jsonify | safeJS }}</script>
-{{- range $k := slice "case_img" "solution_img" }}{{ with index $d $k }}{{ with resources.Get (printf "juegos/%s.svg" .) }}
+{{- range $k := slice "case_img" "solution_img" }}{{ with index $d $k }}{{ $res := resources.Get (printf "juegos/%s.svg" .) }}
+{{- if in (slice "en" "ar") $lang }}{{ with resources.Get (printf "juegos/en/%s.svg" .) }}{{ $res = . }}{{ end }}{{ end }}{{ with $res }}
 <template id="{{ $id }}-{{ $k }}">{{ .Content | safeHTML }}</template>{{ else }}{{ warnf "duelo: falta assets/juegos/%s.svg" . }}{{ end }}{{ end }}{{ end }}
 <style>
 .du { --a: #1e6fd9; --b: #d9361e; --ink: #1d1b2f; margin: 1rem 0; border-radius: .7rem; overflow: hidden; background: #171327; color: #f5f2ff; box-shadow: 0 6px 22px rgba(0,0,0,.25); }

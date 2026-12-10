@@ -1,12 +1,20 @@
 {{- /* Widget UD05: NUMBER(p, s) en Oracle. */ -}}
 {{- $id := printf "num-%d" .Ordinal -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $S := dict
+  "es" (dict "tag" "Interactivo" "title" "Calculadora de NUMBER(p, s)" "p" "Precisión p (dígitos en total)" "s" "Escala s (decimales)" "v" "Valor que se inserta" "admits" "NUMBER({p},{s}) admite {i} dígito(s) enteros y {s} decimal(es): de -{m} a {m}." "nan" "Escribe un número, por ejemplo 7.256." "err" "ORA-01438: valor mayor que el que permite la precisión especificada para esta columna. Tras redondear a {s} decimal(es) sería {r}, que necesita más de {i} dígito(s) enteros." "ok" "Se guarda {r}{x}." "rnd" " (Oracle redondea al insertar; no da error)" "rule" "Regla: primero se redondea a s decimales y después se comprueba que quepan p − s dígitos enteros.")
+  "val" (dict "tag" "Interactiu" "title" "Calculadora de NUMBER(p, s)" "p" "Precisió p (dígits en total)" "s" "Escala s (decimals)" "v" "Valor que s'insereix" "admits" "NUMBER({p},{s}) admet {i} dígit(s) enters i {s} decimal(s): de -{m} a {m}." "nan" "Escriu un número, per exemple 7.256." "err" "ORA-01438: valor major que el que permet la precisió especificada per a esta columna. Després d'arredonir a {s} decimal(s) seria {r}, que necessita més de {i} dígit(s) enters." "ok" "Es guarda {r}{x}." "rnd" " (Oracle arredoneix en inserir; no dona error)" "rule" "Regla: primer s'arredoneix a s decimals i després es comprova que hi caben p − s dígits enters.")
+  "en" (dict "tag" "Interactive" "title" "NUMBER(p, s) calculator" "p" "Precision p (total digits)" "s" "Scale s (decimal places)" "v" "Value being inserted" "admits" "NUMBER({p},{s}) allows {i} integer digit(s) and {s} decimal place(s): from -{m} to {m}." "nan" "Type a number, for example 7.256." "err" "ORA-01438: value larger than specified precision allowed for this column. After rounding to {s} decimal place(s) it would be {r}, which needs more than {i} integer digit(s)." "ok" "{r} is stored{x}." "rnd" " (Oracle rounds on insert; no error is raised)" "rule" "Rule: first the value is rounded to s decimal places, then Oracle checks that p − s integer digits are enough.")
+  "ar" (dict "tag" "تفاعلي" "title" "حاسبة NUMBER(p, s)" "p" "الدقّة p (إجمالي الأرقام)" "s" "المقياس s (المنازل العشرية)" "v" "القيمة المُدرَجة" "admits" "يقبل NUMBER({p},{s}) عدد {i} من الأرقام الصحيحة و{s} من المنازل العشرية: من ‎-{m}‎ إلى {m}." "nan" "اكتب رقمًا، مثلًا 7.256." "err" "ORA-01438: value larger than specified precision allowed for this column. بعد التقريب إلى {s} منزلة عشرية تصبح القيمة {r}، وهي تحتاج إلى أكثر من {i} من الأرقام الصحيحة." "ok" "تُخزَّن القيمة {r}{x}." "rnd" " (يقرّب Oracle عند الإدراج؛ ولا يظهر خطأ)" "rule" "القاعدة: تُقرَّب القيمة أولًا إلى s منزلة عشرية، ثم يُتحقَّق من أن p − s من الأرقام الصحيحة تكفي.")
+-}}
+{{- $T := index $S $lang | default (index $S "es") -}}
 <div class="bd-w" id="{{ $id }}" style="--c: var(--color-accent-warning)">
-  <div class="bd-w-head"><span class="bd-w-tag">Interactivo</span> Calculadora de NUMBER(p, s) <span class="bd-w-sub">{{ "Oracle 26ai" }}</span></div>
+  <div class="bd-w-head"><span class="bd-w-tag">{{ $T.tag }}</span> {{ $T.title }} <span class="bd-w-sub">{{ "Oracle 26ai" }}</span></div>
   <div class="bd-w-body">
     <div class="bd-w-row">
-      <label class="bd-f">Precisión p (dígitos en total) <input type="number" data-n="p" value="4" min="1" max="38"></label>
-      <label class="bd-f">Escala s (decimales) <input type="number" data-n="s" value="2" min="0" max="38"></label>
-      <label class="bd-f">Valor que se inserta <input type="text" data-n="v" value="7.256" size="12"></label>
+      <label class="bd-f">{{ $T.p }} <input type="number" data-n="p" value="4" min="1" max="38"></label>
+      <label class="bd-f">{{ $T.s }} <input type="number" data-n="s" value="2" min="0" max="38"></label>
+      <label class="bd-f">{{ $T.v }} <input type="text" data-n="v" value="7.256" size="12"{{ if eq $lang "ar" }} dir="ltr"{{ end }}></label>
     </div>
     <div class="bd-w-out" data-n="out" aria-live="polite"></div>
   </div>
@@ -15,18 +23,20 @@
 (function () {
   var root = document.getElementById({{ $id }});
   var q = function (n) { return root.querySelector('[data-n="' + n + '"]'); };
+  var T = {{ $T | jsonify | safeJS }};
+  function F(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); }
   function render() {
     var p = Math.max(1, Math.min(38, parseInt(q('p').value, 10) || 1)), s = Math.max(0, Math.min(p, parseInt(q('s').value, 10) || 0));
     var raw = q('v').value.trim().replace(',', '.'), v = Number(raw), out = q('out');
     while (out.firstChild) out.removeChild(out.firstChild);
     function P(cls, t) { var e = document.createElement('p'); if (cls) e.className = cls; e.textContent = t; out.appendChild(e); }
     var lim = Math.pow(10, p - s), max = (lim - Math.pow(10, -s)).toFixed(s);
-    P('', 'NUMBER(' + p + ',' + s + ') admite ' + (p - s) + ' dígito(s) enteros y ' + s + ' decimal(es): de -' + max + ' a ' + max + '.');
-    if (raw === '' || !isFinite(v)) { P('warn', 'Escribe un número, por ejemplo 7.256.'); return; }
+    P('', F(T.admits, { p: p, s: s, i: p - s, m: max }));
+    if (raw === '' || !isFinite(v)) { P('warn', T.nan); return; }
     var f = Math.pow(10, s), r = Math.sign(v) * Math.round(Math.abs(v) * f + 1e-9) / f;
-    if (Math.abs(r) >= lim) P('ko', 'ORA-01438: valor mayor que el que permite la precisión especificada para esta columna. Tras redondear a ' + s + ' decimal(es) sería ' + r.toFixed(s) + ', que necesita más de ' + (p - s) + ' dígito(s) enteros.');
-    else P('ok', 'Se guarda ' + r.toFixed(s) + (r !== v ? ' (Oracle redondea al insertar; no da error)' : '') + '.');
-    P('bd-w-note', 'Regla: primero se redondea a s decimales y después se comprueba que quepan p − s dígitos enteros.');
+    if (Math.abs(r) >= lim) P('ko', F(T.err, { s: s, r: r.toFixed(s), i: p - s }));
+    else P('ok', F(T.ok, { r: r.toFixed(s), x: r !== v ? T.rnd : '' }));
+    P('bd-w-note', T.rule);
   }
   ['p', 's', 'v'].forEach(function (n) { q(n).addEventListener('input', render); });
   render();

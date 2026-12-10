@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-236 -37 890 526" width="890" height="526" role="img" aria-labelledby="t d" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<title id="t">Aggregation ENROLMENT</title><desc id="d">The aggregated relationship takes is related to TEACHER</desc>
+<rect x="-236" y="-37" width="890" height="526" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<rect x="-211.9" y="3.0" width="842.0" height="150.0" fill="none" stroke="#111111" stroke-width="1.8"/>
+<g stroke="#1f2937" stroke-width="1.4" fill="none"><line x1="0.0" y1="81.0" x2="0.0" y2="107.0"/><line x1="-51.1" y1="60.0" x2="-77.1" y2="60.0"/><line x1="488.3" y1="60.0" x2="514.2" y2="60.0"/><line x1="440.0" y1="81.0" x2="440.0" y2="107.0"/><line x1="270.6" y1="390.0" x2="296.6" y2="390.0"/><line x1="220.0" y1="411.0" x2="220.0" y2="437.0"/><line x1="220.0" y1="81.0" x2="220.0" y2="111.0"/><line x1="186.0" y1="60.0" x2="51.1" y2="60.0"/><line x1="254.0" y1="60.0" x2="391.8" y2="60.0"/><line x1="220.0" y1="226.0" x2="214.7" y2="153.0"/><line x1="220.0" y1="294.0" x2="220.0" y2="369.0"/></g>
+
+<rect x="-51.1" y="39.0" width="102.2" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+
+<rect x="391.8" y="39.0" width="96.5" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+
+<rect x="169.4" y="369.0" width="101.1" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+
+<polygon points="186.0,60.0 220.0,81.0 220.0,39.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="254.0,60.0 220.0,81.0 220.0,39.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="186.0,60.0 220.0,81.0 254.0,60.0 220.0,39.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+
+
+<polygon points="220.0,226.0 199.0,260.0 241.0,260.0" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="220.0,294.0 199.0,260.0 241.0,260.0" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="220.0,226.0 199.0,260.0 220.0,294.0 241.0,260.0" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+
+<ellipse cx="0.0" cy="121.0" rx="28.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="-137.5" cy="60.0" rx="60.4" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="565.2" cy="60.0" rx="51.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="440.0" cy="121.0" rx="28.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="329.2" cy="390.0" rx="32.6" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="220.0" cy="451.0" rx="28.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="220.0" cy="125.0" rx="58.4" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<g pointer-events="none">
+<rect x="-194.2" y="-7.0" width="83.3" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="-152.5" y="6.5" font-size="11" fill="#111111" text-anchor="middle" font-style="italic" font-weight="700">ENROLMENT</text>
+<rect x="60.2" y="51.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="79.1" y="64.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<rect x="344.8" y="51.0" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="363.8" y="64.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(1,N)</text>
+<rect x="197.8" y="171.9" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="216.7" y="185.4" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<rect x="201.8" y="332.0" width="36.5" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="220.0" y="345.5" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,1)</text>
+<text x="0.0" y="65.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">STUDENT</text>
+<text x="440.0" y="65.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">MODULE</text>
+<text x="220.0" y="395.0" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">TEACHER</text>
+<text x="220.0" y="30.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">takes</text>
+<text x="282.5" y="264.5" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">assesses</text>
+<text x="0.0" y="125.0" font-size="12" text-anchor="middle" fill="#111111">name</text>
+<text x="-137.5" y="64.0" font-size="12" text-anchor="middle" fill="#111111">student_number</text>
+<line x1="-186.9" y1="68.0" x2="-88.1" y2="68.0" stroke="#111111" stroke-width="1.3"/>
+<text x="565.2" y="64.0" font-size="12" text-anchor="middle" fill="#111111">module_code</text>
+<line x1="525.2" y1="68.0" x2="605.2" y2="68.0" stroke="#111111" stroke-width="1.3"/>
+<text x="440.0" y="125.0" font-size="12" text-anchor="middle" fill="#111111">name</text>
+<text x="329.2" y="394.0" font-size="12" text-anchor="middle" fill="#111111">id_card</text>
+<line x1="307.6" y1="398.0" x2="350.8" y2="398.0" stroke="#111111" stroke-width="1.3"/>
+<text x="220.0" y="455.0" font-size="12" text-anchor="middle" fill="#111111">name</text>
+<text x="220.0" y="129.0" font-size="12" text-anchor="middle" fill="#111111">enrolment_date</text>
+</g>
+</svg>

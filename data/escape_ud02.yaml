@@ -1039,3 +1039,1021 @@ val:
     text:
     - 'Mara t''espera en l''aparcament amb un café (calent, esta vegada): «Si saps llegir un diagrama, ja pots tocar la meua base de dades».'
     - En la UD03 transformaràs este mateix model en taules.
+en:
+  title: "Cut! Escape from the set"
+  sub: Escape room · UD02 Entity/Relationship model
+  target_min: 45
+  intro:
+  - "You are an intern at **Chen Studios**, the production company that films the teen series *Instituto Cardinal*. When tonight's shoot finishes, the power goes out and the security system locks every door on the set."
+  - "Mara, the company's head of data, protected each lock with questions about the series' E/R model («if you can't read a diagram, don't touch my database»). You have to get through the **dressing room**, the **writers' room**, the **control room** and the **editing suite** before tomorrow's crew arrives."
+  rooms:
+  - id: camerino
+    scene: ud02-camerino
+    name: Dressing room
+    story: "The dressing room door has a three-digit keypad. Next to it, someone has stuck three stickers: 💄 🪞 👗. The room smells of hairspray and rushing."
+    hotspots:
+    - id: espejo
+      kind: puzzle
+      type: match
+      icon: 🪞
+      name: Mirror with light bulbs
+      story: "In one corner of the mirror there is a sticky note with the record the company keeps for each member of the cast, with Mara's notes."
+      prompt: What type of attribute is each one in the E/R model?
+      items:
+      - '`phones`: one or more per person'
+      - '`id_card`: no two are the same, and it is the one we use to identify'
+      - '`age`: calculated from the date of birth'
+      - '`real_name`: first name, first surname and second surname'
+      - '`stage_name`: what appears in the credits (two actors may share it)'
+      - "`social_security_number`: it is never repeated either, but we don't use it to identify"
+      choices:
+      - Primary identifier
+      - Alternative identifier
+      - Composite
+      - Multivalued
+      - Derived
+      - Simple (descriptor)
+      answer:
+      - 3
+      - 0
+      - 4
+      - 2
+      - 5
+      - 1
+      hints:
+      - 'Neither identifier is ever repeated: the primary one is the one chosen (underlined) and the alternative one is the one that could also have been chosen (dashed underline).'
+      - "If a value can be calculated, it is not stored: it is **derived** (dashed ellipse)."
+      - Several values for the same person → multivalued. Several parts with their own meaning → composite.
+      explain: '`id_card` identifies (primary) and `social_security_number` could also do so (alternative). `real_name` breaks down into parts (composite), `phones` allows several values (multivalued), `age` is calculated (derived) and `stage_name` is a simple descriptor that can be repeated.'
+      ref: '2.2 Attributes: classification'
+      ref_url: /ud02-modelo-er/ud02-teoria/#22-atributos-clasificación-estructura-y-dominio
+      reward:
+        icon: 🪞
+        text: 🪞 = **4** (written in lipstick on the back of the sticky note)
+    - id: vestuario
+      kind: puzzle
+      type: choice
+      icon: 👗
+      name: Costume rail
+      story:
+      - 'Each garment has a label sewn into it: *ICARD · garment 7*. Next to the rail, a note from the costume department:'
+      - '«Garments are numbered from 1 **within each series**: the ICARD series has its garment 7 and the MARINA series also has a garment 7. For each garment we store size, colour and condition. If a series is cancelled and deleted, its costumes are destroyed.»'
+      prompt: How do you model GARMENT in the E/R diagram?
+      options:
+      - Strong entity with identifier `garment_number`
+      - Weak entity by existence, identified only by `garment_number`
+      - 'Weak entity by identification: it is identified by the series code plus `garment_number`'
+      - Multivalued attribute `garments` of SERIES
+      answer: 2
+      hints:
+      - Is `garment_number` enough to tell garment 7 of ICARD apart from garment 7 of MARINA?
+      - If an entity needs another entity's key to be identified, it depends on it for more than just existing.
+      - A multivalued attribute is not enough when you store data of its own for each value (size, colour, condition…).
+      explain: 'GARMENT does not exist without its series (existence dependency) and, in addition, `garment_number` is only unique **within** each series: its identifier is (series code, `garment_number`). It is a **weak entity by identification**: double rectangle and identifying relationship with SERIES.'
+      ref: 2.1 Strong and weak entities
+      ref_url: /ud02-modelo-er/ud02-teoria/#21-entidades-fuertes-débiles-e-instancias
+      reward:
+        icon: 🔑
+        text: A tiny key in a jacket pocket · 👗 = **7**
+    - id: tocador
+      kind: puzzle
+      type: number
+      icon: 💄
+      name: Make-up table
+      needs:
+      - vestuario
+      locked: The make-up table drawer is locked. The lock is tiny… maybe the key is hidden somewhere in the dressing room.
+      story:
+      - 'With the tiny key you open the drawer. Inside there is a crumpled sheet of requirements:'
+      - «Chen Studios wants to store its series (code, title and TV channel) and the episodes of each series (number, title and length in minutes). Each episode stars several actors, for whom we store ID card number, name and hair colour, for make-up. Each actor plays one or more characters, whose name and nickname we are interested in. Dressing rooms (number and floor) are assigned to actors during filming.»
+      prompt: 'Mara has underlined eight words: *series, channel, episode, length, actor, hair colour, character, dressing room*. How many of them should be **entities** in the diagram?'
+      answer: 5
+      hints:
+      - An entity has its own properties worth storing and many different instances.
+      - A piece of data that only describes something else, and about which you store nothing more, is an attribute.
+      - 'Channel, length and hair colour describe something else: in the description they have no data of their own.'
+      explain: 'The entities are SERIES, EPISODE, ACTOR, CHARACTER and DRESSING_ROOM: several pieces of data are stored for each one. `channel`, `length` and `hair_colour` are attributes of SERIES, EPISODE and ACTOR. If tomorrow we had to store the phone number or website of each channel, CHANNEL would become an entity.'
+      ref: 5. Phases in building the schema
+      ref_url: /ud02-modelo-er/ud02-teoria/#5-fases-en-la-construcción-del-esquema-conceptual
+      reward:
+        icon: 💄
+        text: 💄 = **5**
+    - id: poster
+      kind: decoy
+      icon: 🖼️
+      name: Series poster
+      text: 'It is the poster for the first season of *Instituto Cardinal*. Someone has written in one corner: «love is 1:1, friendship is N:M». Very sweet, but there is no number here.'
+    - id: puerta
+      kind: door
+      icon: 🚪
+      name: Dressing room door
+      story: A three-digit keypad. The stickers show the order in which you must enter the numbers you find.
+      lock:
+        type: digits
+        code: '547'
+        order: 💄 🪞 👗
+      hints:
+      - 'Look in your backpack: each challenge you solved in this room gave you a number.'
+      - 'The order is that of the stickers: first the number from the make-up table, then the one from the mirror and finally the one from the costume rail.'
+      explain: 'Each digit was the reward for a challenge: 💄 5 · 🪞 4 · 👗 7.'
+  - id: guionistas
+    scene: ud02-guionistas
+    name: "Writers' room"
+    story: "The writers' room is full of cold coffee and theories about the second season. The door has an **arrow lock** and, stuck on it, four sentences about the cast. To know which arrow goes with each sentence you need the **legend**, which the writers have split into four pieces around the room."
+    hotspots:
+    - id: pizarra
+      kind: puzzle
+      type: match
+      icon: 📋
+      name: Plot whiteboard
+      story: There are four relationships drawn in a hurry on the whiteboard. Someone has crossed out the cardinalities.
+      prompt: What type is each relationship, according to its maximum cardinalities?
+      items:
+      - 'SERIES **has** EPISODE: a series has many episodes; each episode belongs to only one series.'
+      - 'ACTOR **plays** CHARACTER: an actor plays several characters and a character may be played by more than one actor (as a child and as an adult).'
+      - 'ACTOR **uses** DRESSING_ROOM: during filming each actor uses a single dressing room and each dressing room is used by a single actor.'
+      - 'DIRECTOR **directs** EPISODE: each episode is directed by a single person, who may direct many.'
+      choices:
+      - '1:1'
+      - 1:N
+      - N:M
+      answer:
+      - 1
+      - 2
+      - 0
+      - 1
+      hints:
+      - 'Ask both questions: «one instance of A, with at most how many of B?» and the other way round.'
+      - If both answers are «many», it is N:M; if both are «one», 1:1; if each says something different, 1:N.
+      explain: SERIES–EPISODE and DIRECTOR–EPISODE are **1:N** (the N side is EPISODE); ACTOR–CHARACTER is **N:M** and ACTOR–DRESSING_ROOM is **1:1**. To classify a relationship you only look at the **maximum** cardinalities.
+      ref: 2.4 Minimum and maximum cardinalities
+      ref_url: /ud02-modelo-er/ud02-teoria/#24-restricciones-de-cardinalidad-mínima-y-máxima
+      reward:
+        icon: 📋
+        text: 'Piece of the legend: **→ = (1,1)**'
+    - id: corcho
+      kind: puzzle
+      type: choice
+      icon: 🧵
+      name: Corkboard with red threads
+      story: 'On the corkboard, photos of characters joined with red thread and a note: «In the second season, a character can be the **mentor** of several characters, and each character has at most one mentor».'
+      prompt: How is the MENTORS relationship modelled?
+      options:
+      - Binary between CHARACTER and a new entity MENTOR
+      - Recursive (degree 1) 1:N on CHARACTER, with the roles *mentor* and *mentee*
+      - Recursive (degree 1) N:M on CHARACTER, with no need for roles
+      - A multivalued attribute `mentees` in CHARACTER
+      answer: 1
+      hints:
+      - The mentor and the mentee are… characters. How many different entities take part?
+      - In a recursive relationship you must state the part (role) played by each end.
+      - A mentor has many mentees; a mentee has at most one mentor.
+      explain: 'A single entity (CHARACTER) takes part twice: it is a **recursive** relationship of degree 1. Since a mentor has many mentees and each mentee has at most one mentor, it is **1:N**. The **role names** (*mentor*, *mentee*) are compulsory so that you know in which direction it is read.'
+      ref: '2.3 Relationships: degree and roles'
+      ref_url: /ud02-modelo-er/ud02-teoria/#23-relaciones-grado-semántica-y-nombres-de-rol
+      reward:
+        icon: 🧵
+        text: 'Piece of the legend: **← = (0,1)**'
+    - id: archivador
+      kind: note
+      icon: 🗄️
+      name: Script filing cabinet
+      text: "In the top drawer is the series *bible*, with the casting rules that Mara uses in her model:"
+      list:
+      - In the same episode, each character is played by **only one** actor.
+      - In the same episode, an actor can play **several** characters (the Ruiz twins are played by the same actress).
+      - An actor plays the same character in **many** episodes.
+      - At the bottom of the drawer there is a scrap of paper with an arrow drawn on it.
+      reward:
+        icon: 🗄️
+        text: 'Piece of the legend: **↑ = (0,n)**'
+    - id: portatil
+      img: ud02-aparece
+      kind: puzzle
+      type: choice
+      icon: 💻
+      name: "Mara's laptop"
+      story: The laptop shows the ternary relationship **APPEARS_IN** (ACTOR, CHARACTER, EPISODE) and asks for its connectivity to unlock. The casting rules are in the filing cabinet.
+      table:
+        head:
+        - If you fix…
+        - at most how many?
+        rows:
+        - - one CHARACTER and one EPISODE
+          - … ACTORS
+        - - one ACTOR and one EPISODE
+          - … CHARACTERS
+        - - one ACTOR and one CHARACTER
+          - … EPISODES
+      prompt: What is the connectivity of APPEARS_IN?
+      options:
+      - N:N:N, with no restriction
+      - 1:N:N, with ACTOR on the «1» side
+      - 1:N:N, with CHARACTER on the «1» side
+      - 1:1:N, with EPISODE on the «N» side
+      answer: 1
+      hints:
+      - The rules in the filing cabinet answer each of the three questions in the table.
+      - Only one of the three questions has «one» as its answer.
+      - 'Once a character and an episode are fixed, there is only one possible actor: ACTOR is the «1» side.'
+      explain: (CHARACTER, EPISODE) → at most **1** ACTOR; (ACTOR, EPISODE) → **N** characters; (ACTOR, CHARACTER) → **N** episodes. It is a **1:N:N** ternary with ACTOR on the 1 side. In UD03 you will see that this is why the primary key of APPEARS_IN will be (character, episode).
+      ref: 4.4 Ternary relationships
+      ref_url: /ud02-modelo-er/ud02-teoria/#44-relaciones-ternarias-y-análisis-formal-de-cardinalidad
+      reward:
+        icon: 💻
+        text: 'Piece of the legend: **↓ = (1,n)**'
+    - id: cafetera
+      kind: decoy
+      icon: ☕
+      name: Coffee maker
+      text: "It's empty. Like the writers' inspiration at three in the morning."
+    - id: puerta
+      kind: door
+      icon: 🚪
+      name: Room door
+      story: A four-arrow lock. Each sentence stuck on the door is completed with a (minimum, maximum) pair, and each pair corresponds to an arrow in the legend.
+      list:
+      - An episode belongs to ___ series.
+      - A series has ___ episodes (some announced series do not have any episodes filmed yet).
+      - A cast actor plays ___ characters (they all play at least one).
+      - A character has ___ mentors.
+      prompt: Enter the four arrows in the order of the sentences.
+      lock:
+        type: arrows
+        code: RUDL
+      hints:
+      - 'You need the four pieces of the legend: whiteboard, corkboard, filing cabinet and laptop.'
+      - 'For each sentence ask yourself: can it be zero? (minimum) Can it be more than one? (maximum)'
+      - 'The first sentence is (1,1): →.'
+      explain: (1,1) → · (0,n) ↑ · (1,n) ↓ · (0,1) ←. Turning each cardinality into a complete sentence is the best way to avoid reading it the wrong way round.
+  - id: control
+    scene: ud02-control
+    name: Control room
+    story: 'The control room is full of screens that are switched on. The door has a **four-letter padlock** and, next to it, a strip of stickers: 🔴 🎚️ 📺 🎬.'
+    hotspots:
+    - id: monitores
+      kind: puzzle
+      type: match
+      icon: 📺
+      name: Wall of monitors
+      story: Each screen shows a hierarchy from the company's model, with a note from Mara.
+      prompt: What type of hierarchy is each one?
+      items:
+      - Screen 1 · STAFF → ACTOR, TECHNICIAN, SCRIPTWRITER. There are administrative staff who are none of these, and some actresses also write scripts.
+      - Screen 2 · EPISODE → PILOT, REGULAR, SEASON_FINALE. Every episode is exactly one of the three types.
+      - Screen 3 · CONTRACT → PERMANENT, FIXED_TERM. There are internship contracts that are neither of the two, and none can be both at the same time.
+      - Screen 4 · SERIES → FREE_TO_AIR, STREAMING. Every series is broadcast in at least one of the two places, and many in both.
+      choices:
+      - Total and disjoint (T, D)
+      - Total and overlapping (T, O)
+      - Partial and disjoint (P, D)
+      - Partial and overlapping (P, O)
+      answer:
+      - 3
+      - 0
+      - 2
+      - 1
+      hints:
+      - 'Coverage: can there be instances of the supertype that are not in any subtype? If so, it is partial.'
+      - 'Overlap: can an instance be in two subtypes at the same time? If so, it is overlapping.'
+      explain: '1 → (P, O) · 2 → (T, D) · 3 → (P, D) · 4 → (T, O). They are two independent questions: **coverage** (total or partial) and **overlap** (disjoint or overlapping).'
+      ref: 4.2 Classification of hierarchies
+      ref_url: /ud02-modelo-er/ud02-teoria/#42-clasificación-de-jerarquías-totalparcial-disjuntasolapada
+      reward:
+        icon: 📺
+        text: 📺 = **E**
+    - id: mesa
+      kind: puzzle
+      type: choice
+      icon: 🎚️
+      name: Mixing desk
+      story: 'Stuck on the desk is a message from the casting team: «Actors do auditions (CASTING) for characters. Only some auditions are recorded on video, and each recorded video is assessed by **one** casting director. Mara, how do we put this in the model?»'
+      prompt: What is the best way to model it?
+      options:
+      - A ternary ACTOR–CHARACTER–CASTING_DIRECTOR
+      - 'An aggregation: CASTING (ACTOR–CHARACTER) as an aggregate entity, related to CASTING_DIRECTOR through ASSESSES, optionally'
+      - An attribute `casting_director` in ACTOR
+      - A hierarchy with CASTING_DIRECTOR as a subtype of ACTOR
+      answer: 1
+      hints:
+      - Can there be an audition that no director assesses?
+      - If the relationship between two entities exists without the third, a ternary would force you to invent a director.
+      explain: An audition (ACTOR–CHARACTER) exists even if nobody assesses it. With a ternary, every audition would need a director. **Aggregation** turns CASTING into a higher-order entity that is related, optionally, to CASTING_DIRECTOR.
+      ref: 4.3 Aggregation
+      ref_url: /ud02-modelo-er/ud02-teoria/#43-agregación-modelado-de-asociaciones-como-entidades
+      reward:
+        icon: 🎚️
+        text: 🎚️ = **H**
+    - id: onair
+      kind: puzzle
+      type: match
+      icon: 🔴
+      name: ON AIR light
+      story: When you press the light, a panel with four internal studio rules lights up.
+      prompt: Which constraint between relationships does each rule describe?
+      items:
+      - To **direct** an episode, a person must have written **the script of that same episode**.
+      - A technician can **operate cameras** or **mix sound** in the studio, but never does both, not even in different episodes.
+      - To **direct** any episode, a person must have **written** at least one script (for any episode).
+      - A technician can operate cameras in one episode and mix sound in another, but not both **in the same episode**.
+      choices:
+      - Exclusivity
+      - Exclusion
+      - Inclusivity
+      - Inclusion
+      answer:
+      - 3
+      - 0
+      - 2
+      - 1
+      hints:
+      - The constraints ending in *-ivity* are about an **instance** and the relationships it takes part in.
+      - 'Exclusion and inclusion are about specific **pairs**: (technician, episode) or (person, episode).'
+      explain: Exclusivity and inclusivity check whether an instance takes part in one relationship or another; exclusion and inclusion look at **the same pair** of instances in the two relationships.
+      ref: 3. Advanced constraints
+      ref_url: /ud02-modelo-er/ud02-teoria/#3-restricciones-avanzadas-sobre-relaciones
+      reward:
+        icon: 🔴
+        text: 🔴 = **C**
+    - id: claqueta
+      img: ud02-pata-gallo
+      kind: puzzle
+      type: choice
+      icon: 🎬
+      name: Clapperboard
+      story: "On the clapperboard, instead of the scene number, someone has drawn the SERIES — EPISODE relationship in crow's foot notation: «every series has one or many episodes»."
+      prompt: Which symbol goes next to EPISODE?
+      options:
+      - '`||`'
+      - '`o|`'
+      - '`o{`'
+      - '`|{`'
+      answer: 3
+      hints:
+      - "In crow's foot notation, the symbol next to an entity says how many instances **of that entity** are associated with one of the other."
+      - "The vertical bar means «minimum one»; the circle, «minimum zero»; the crow's foot, «many»."
+      explain: 'Next to EPISODE you draw how many episodes a series has: minimum 1 (`|`) and maximum many (`{`), that is, `|{`. In Chen notation it would be (1,n).'
+      ref: "7.1 Chen and crow's foot"
+      ref_url: /ud02-modelo-er/ud02-teoria/#71-equivalencia-entre-la-notación-de-chen-y-la-pata-de-gallo
+      reward:
+        icon: 🎬
+        text: 🎬 = **N**
+    - id: pizza
+      kind: decoy
+      icon: 🍕
+      name: Pizza box
+      text: Cold, and with no clue inside. There is only one slice left, with pineapple, which nobody on the team has dared to touch.
+    - id: puerta
+      kind: door
+      icon: 🚪
+      name: Control room door
+      story: A four-letter padlock. The stickers show the order.
+      lock:
+        type: letters
+        code: CHEN
+        order: 🔴 🎚️ 📺 🎬
+      hints:
+      - Each challenge in this room gave you a letter.
+      - The word is the surname of the author of the Entity/Relationship model (1976).
+      explain: '**C·H·E·N**: Peter Chen published the Entity/Relationship model in 1976.'
+  - id: montaje
+    scene: ud02-montaje
+    name: Editing suite
+    story: "The last room before the street. There are no coloured stickers here: the door has a **four-letter padlock** and a note from Mara: «the order is my monitor, my storyboard, my chair and my timeline». The questions in this room are the hard ones."
+    hotspots:
+    - id: storyboard
+      kind: puzzle
+      type: order
+      icon: 🎞️
+      name: Storyboard
+      story: The five panels of the storyboard explain how to build a conceptual schema, but they have fallen down and are out of order.
+      prompt: Put the phases of the methodology in order.
+      items:
+      - Identify and select the entities
+      - Define the identifiers (and detect weak entities)
+      - Establish the relationships and their cardinalities
+      - Assign the attributes to entities or relationships
+      - Optimise and remove redundancies
+      hints:
+      - Without entities you cannot decide how they are identified.
+      - Attributes are placed once you know which relationships there are (some go in the relationship).
+      explain: Entities → identifiers → relationships and cardinalities → attributes → optimisation. Attributes come after relationships because some (such as a mark or a rental date) depend on the combination of entities.
+      ref: 5. Phases of the conceptual schema
+      ref_url: /ud02-modelo-er/ud02-teoria/#5-fases-en-la-construcción-del-esquema-conceptual
+      reward:
+        icon: 🎞️
+        text: 🎞️ = **R**
+    - id: timeline
+      kind: puzzle
+      type: number
+      icon: ⏱️
+      name: Timeline
+      story: 'The description of the next production, a dance academy, has been edited onto the timeline:'
+      list:
+      - Each student enrols in several styles and each style has many students.
+      - Each style is coordinated by a teacher, who can coordinate several styles.
+      - Teachers teach in several studios and several teachers teach in each studio.
+      - Each student has a tutor, who is a teacher; a teacher tutors many students.
+      - Each studio is in a single building, which has several studios.
+      - A student can recommend several students and be recommended by several.
+      - Each teacher has a locker and each locker belongs to a single teacher.
+      prompt: How many of those seven relationships are **N:M**?
+      answer: 3
+      hints:
+      - 'For each sentence, ask both questions: «one A, with how many B?» and the other way round.'
+      - A recursive relationship can also be N:M.
+      explain: 'The N:M ones are enrolment (student–style), classes (teacher–studio) and recommendation between students (recursive): **3**. Coordinating, tutoring and being in a building are 1:N, and the locker is 1:1.'
+      ref: 2.4 Cardinalities
+      ref_url: /ud02-modelo-er/ud02-teoria/#24-restricciones-de-cardinalidad-mínima-y-máxima
+      reward:
+        icon: ⏱️
+        text: ⏱️ = **W** (there were 3 N:M)
+    - id: monitor
+      kind: puzzle
+      type: match
+      icon: 🖥️
+      name: Editing monitor
+      story: "The monitor converts the Chen diagram into crow's foot notation, but it has lost the table of equivalences."
+      prompt: "Which crow's foot symbol corresponds to each (minimum, maximum) pair?"
+      items:
+      - '`(1,n)`'
+      - '`(0,1)`'
+      - '`(1,1)`'
+      - '`(0,n)`'
+      choices:
+      - o|
+      - '||'
+      - o{
+      - '|{'
+      answer:
+      - 3
+      - 0
+      - 1
+      - 2
+      hints:
+      - 'The first symbol (next to the line) is the minimum: circle = 0, bar = 1.'
+      - "The second (next to the entity) is the maximum: bar = 1, crow's foot = many."
+      explain: (0,1) → `o|`, (1,1) → `||`, (0,n) → `o{`, (1,n) → `|{`. Minimum first, maximum second.
+      ref: "7.1 Chen and crow's foot"
+      ref_url: /ud02-modelo-er/ud02-teoria/#71-equivalencia-entre-la-notación-de-chen-y-la-pata-de-gallo
+      reward:
+        icon: 🖥️
+        text: 🖥️ = **C**
+    - id: silla
+      kind: puzzle
+      type: choice
+      icon: 🪑
+      name: "Director's chair"
+      story: "On the back of the chair, Mara's last problem: a ternary COURIER–PARCEL–ZONE from a delivery company."
+      list:
+      - For a parcel and a zone there is **only one** courier.
+      - A courier, in one zone, delivers **many** parcels.
+      - A parcel is delivered by a courier in **only one** zone.
+      prompt: What is the connectivity of the ternary?
+      options:
+      - N:N:N
+      - 1:N:N, with COURIER on the 1 side
+      - 1:1:N, with PARCEL on the N side
+      - '1:1:1'
+      answer: 2
+      hints:
+      - Each sentence fixes two entities and counts the third. Write the result next to the entity being counted.
+      - 'Two sentences give «one»: COURIER and ZONE.'
+      explain: '(parcel, zone) → 1 courier; (courier, parcel) → 1 zone; (courier, zone) → N parcels. COURIER and ZONE are «1» sides and PARCEL is the N side: **1:1:N**.'
+      ref: 4.4 Ternary relationships
+      ref_url: /ud02-modelo-er/ud02-teoria/#44-relaciones-ternarias-y-análisis-formal-de-cardinalidad
+      reward:
+        icon: 🪑
+        text: 🪑 = **O**
+    - id: bobinas
+      kind: decoy
+      icon: 📼
+      name: Film reels
+      text: Reels of bloopers. In one of them Mara gets «cardinality» wrong three times in a row.
+    - id: puerta
+      kind: door
+      icon: 🚪
+      name: Exit to the street
+      story: 'Four letters. Remember the note: monitor, storyboard, chair and timeline.'
+      lock:
+        type: letters
+        code: CROW
+        order: 🖥️ 🎞️ 🪑 ⏱️
+      hints:
+      - Each challenge in this room gives a letter.
+      - "It is the notation you used on the monitor."
+      explain: "**CROW**, from crow's foot. Now you really are outside!"
+  ending:
+    title: You have escaped from the set!
+    text:
+    - 'Mara is waiting for you in the car park with a coffee (a hot one, this time): «If you can read a diagram, you can touch my database».'
+    - In UD03 you will transform this same model into tables.
+ar:
+  title: اقطع! الهروب من موقع التصوير
+  sub: غرفة الهروب · الوحدة UD02 نموذج الكيان/العلاقة
+  target_min: 45
+  intro:
+  - أنت متدرّب في **Chen Studios**، شركة الإنتاج التي تصوّر مسلسل المراهقين *Instituto Cardinal*. عند انتهاء تصوير الليلة ينقطع التيار الكهربائي ويُقفل نظام الأمان كل أبواب موقع التصوير.
+  - مارا، رئيسة قسم البيانات في الشركة، حمت كل قفل بأسئلة عن نموذج الكيان/العلاقة (E/R) الخاص بالمسلسل («إن لم تكن تعرف قراءة مخطط، فلا تلمس قاعدة بياناتي»). عليك أن تعبر **غرفة الملابس** و**غرفة الكتّاب** و**غرفة التحكم** و**غرفة المونتاج** قبل وصول طاقم الغد.
+  rooms:
+  - id: camerino
+    scene: ud02-camerino
+    name: غرفة الملابس
+    story: 'لباب غرفة الملابس لوحة مفاتيح من ثلاثة أرقام. وبجانبها ألصق أحدهم ثلاثة ملصقات: 💄 🪞 👗. تفوح من الغرفة رائحة مثبّت الشعر والعجلة.'
+    hotspots:
+    - id: espejo
+      kind: puzzle
+      type: match
+      icon: 🪞
+      name: مرآة بمصابيح
+      story: في إحدى زوايا المرآة ورقة لاصقة عليها السجلّ الذي تحتفظ به الشركة لكل عضو في طاقم التمثيل، مع ملاحظات مارا.
+      prompt: ما نوع كل واصفة (attribute) في نموذج E/R؟
+      items:
+      - '`phones`: رقم واحد أو أكثر لكل شخص'
+      - '`id_card`: لا يتكرّر أبدًا، وهو الذي نستخدمه للتعريف'
+      - '`age`: يُحسب من تاريخ الميلاد'
+      - '`real_name`: الاسم الأول واللقب الأول واللقب الثاني'
+      - '`stage_name`: ما يظهر في شارة المسلسل (قد يشترك فيه ممثلان)'
+      - '`social_security_number`: لا يتكرّر أيضًا، لكننا لا نستخدمه للتعريف'
+      choices:
+      - معرّف رئيسي
+      - معرّف بديل
+      - مركّبة
+      - متعدّدة القيم
+      - مشتقّة
+      - بسيطة (واصفة)
+      answer:
+      - 3
+      - 0
+      - 4
+      - 2
+      - 5
+      - 1
+      hints:
+      - 'لا يتكرّر أيٌّ من المعرّفين أبدًا: الرئيسي هو الذي اختير (تحته خط) والبديل هو الذي كان يمكن اختياره أيضًا (تحته خط متقطّع).'
+      - 'إذا أمكن حساب قيمة فإنها لا تُخزَّن: إنها **مشتقّة** (شكل بيضاوي متقطّع).'
+      - عدّة قيم للشخص نفسه ← متعدّدة القيم. عدّة أجزاء لكل منها معنى خاص ← مركّبة.
+      explain: '`id_card` يعرّف (رئيسي) و`social_security_number` يمكنه ذلك أيضًا (بديل). `real_name` ينقسم إلى أجزاء (مركّبة)، و`phones` تقبل عدّة قيم (متعدّدة القيم)، و`age` تُحسب (مشتقّة)، و`stage_name` واصفة بسيطة يمكن أن تتكرّر.'
+      ref: '2.2 الواصفات: التصنيف'
+      ref_url: /ud02-modelo-er/ud02-teoria/#22-atributos-clasificación-estructura-y-dominio
+      reward:
+        icon: 🪞
+        text: 🪞 = **4** (مكتوب بأحمر الشفاه على ظهر الورقة اللاصقة)
+    - id: vestuario
+      kind: puzzle
+      type: choice
+      icon: 👗
+      name: علّاقة الأزياء
+      story:
+      - 'لكل قطعة ملابس بطاقة مخيطة: *ICARD · القطعة 7*. وبجانب العلّاقة ملاحظة من قسم الأزياء:'
+      - '«تُرقَّم القطع بدءًا من 1 **داخل كل مسلسل**: لمسلسل ICARD قطعته رقم 7 ولمسلسل MARINA أيضًا قطعة رقم 7. لكل قطعة نخزّن المقاس واللون والحالة. وإذا أُلغي مسلسل وحُذف، تُتلف أزياؤه.»'
+      prompt: كيف تنمذج GARMENT في مخطط E/R؟
+      options:
+      - كيان قوي معرّفه `garment_number`
+      - كيان ضعيف بالوجود، يُعرَّف بـ `garment_number` فقط
+      - 'كيان ضعيف بالتعريف: يُعرَّف برمز المسلسل مع `garment_number`'
+      - واصفة متعدّدة القيم `garments` في SERIES
+      answer: 2
+      hints:
+      - هل يكفي `garment_number` للتمييز بين القطعة 7 من ICARD والقطعة 7 من MARINA؟
+      - إذا احتاج كيان إلى مفتاح كيان آخر ليُعرَّف، فهو يعتمد عليه في أكثر من مجرد الوجود.
+      - لا تكفي الواصفة متعدّدة القيم عندما تخزّن بيانات خاصة لكل قيمة (المقاس، اللون، الحالة…).
+      explain: 'لا توجد GARMENT دون مسلسلها (اعتماد بالوجود)، وفوق ذلك فإن `garment_number` فريد **داخل** كل مسلسل فقط: معرّفها هو (رمز المسلسل، `garment_number`). إنها **كيان ضعيف بالتعريف**: مستطيل مزدوج وعلاقة معرِّفة مع SERIES.'
+      ref: 2.1 الكيانات القوية والضعيفة
+      ref_url: /ud02-modelo-er/ud02-teoria/#21-entidades-fuertes-débiles-e-instancias
+      reward:
+        icon: 🔑
+        text: مفتاح صغير في جيب سترة · 👗 = **7**
+    - id: tocador
+      kind: puzzle
+      type: number
+      icon: 💄
+      name: طاولة المكياج
+      needs:
+      - vestuario
+      locked: درج طاولة المكياج مقفل. القفل صغير جدًا… ربما المفتاح مخبّأ في مكان ما من غرفة الملابس.
+      story:
+      - 'تفتح الدرج بالمفتاح الصغير. في داخله ورقة متجعّدة فيها المتطلبات:'
+      - «تريد Chen Studios تخزين مسلسلاتها (الرمز والعنوان والقناة التلفزيونية) وحلقات كل مسلسل (الرقم والعنوان والمدة بالدقائق). في كل حلقة يشارك عدّة ممثلين، نخزّن لكل منهم رقم بطاقة الهوية والاسم ولون الشعر، لأجل المكياج. كل ممثل يؤدّي شخصية أو أكثر، ويهمّنا اسمها ولقبها. وتُخصَّص غرف الملابس (الرقم والطابق) للممثلين أثناء التصوير.»
+      prompt: 'وضعت مارا خطًا تحت ثماني كلمات: *series, channel, episode, length, actor, hair colour, character, dressing room* (مسلسل، قناة، حلقة، مدة، ممثل، لون الشعر، شخصية، غرفة ملابس). كم منها يجب أن يكون **كيانات** في المخطط؟'
+      answer: 5
+      hints:
+      - للكيان خصائص خاصة به تستحق التخزين ونسخ (instances) كثيرة مختلفة.
+      - المعلومة التي تصف شيئًا آخر فقط، ولا تخزّن عنها شيئًا إضافيًا، هي واصفة.
+      - 'القناة والمدة ولون الشعر تصف شيئًا آخر: ليست لها في الوصف بيانات خاصة بها.'
+      explain: 'الكيانات هي SERIES وEPISODE وACTOR وCHARACTER وDRESSING_ROOM: تُخزَّن عدّة بيانات لكل منها. `channel` و`length` و`hair_colour` واصفات لـ SERIES وEPISODE وACTOR. ولو احتجنا غدًا إلى تخزين رقم هاتف كل قناة أو موقعها الإلكتروني، لأصبحت CHANNEL كيانًا.'
+      ref: 5. مراحل بناء المخطط
+      ref_url: /ud02-modelo-er/ud02-teoria/#5-fases-en-la-construcción-del-esquema-conceptual
+      reward:
+        icon: 💄
+        text: 💄 = **5**
+    - id: poster
+      kind: decoy
+      icon: 🖼️
+      name: ملصق المسلسل
+      text: 'إنه ملصق الموسم الأول من *Instituto Cardinal*. كتب أحدهم في إحدى زواياه: «الحب 1:1، والصداقة N:M». لطيف جدًا، لكن لا يوجد رقم هنا.'
+    - id: puerta
+      kind: door
+      icon: 🚪
+      name: باب غرفة الملابس
+      story: لوحة مفاتيح من ثلاثة أرقام. تُظهر الملصقات الترتيب الذي يجب أن تُدخل به الأرقام التي تجدها.
+      lock:
+        type: digits
+        code: '547'
+        order: 💄 🪞 👗
+      hints:
+      - 'انظر في حقيبتك: كل تحدٍّ حللته في هذه الغرفة أعطاك رقمًا.'
+      - 'الترتيب هو ترتيب الملصقات: أولًا رقم طاولة المكياج، ثم رقم المرآة، وأخيرًا رقم علّاقة الأزياء.'
+      explain: 'كان كل رقم مكافأة لتحدٍّ: 💄 5 · 🪞 4 · 👗 7.'
+  - id: guionistas
+    scene: ud02-guionistas
+    name: غرفة الكتّاب
+    story: غرفة الكتّاب مليئة بالقهوة الباردة وبالنظريات حول الموسم الثاني. للباب **قفل أسهم** وقد أُلصقت عليه أربع جمل عن طاقم التمثيل. لمعرفة السهم المناسب لكل جملة تحتاج إلى **مفتاح الرموز**، الذي قسّمه الكتّاب إلى أربع قطع موزّعة في أرجاء الغرفة.
+    hotspots:
+    - id: pizarra
+      kind: puzzle
+      type: match
+      icon: 📋
+      name: سبّورة الحبكة
+      story: على السبّورة أربع علاقات رُسمت على عجل. شطب أحدهم الكاردينالية (cardinalities).
+      prompt: ما نوع كل علاقة بحسب كاردينالياتها القصوى؟
+      items:
+      - 'SERIES **has** EPISODE: للمسلسل حلقات كثيرة؛ وكل حلقة تنتمي إلى مسلسل واحد فقط.'
+      - 'ACTOR **plays** CHARACTER: الممثل يؤدّي عدّة شخصيات، وقد يؤدّي الشخصيةَ أكثرُ من ممثل (في الطفولة وفي الكبر).'
+      - 'ACTOR **uses** DRESSING_ROOM: أثناء التصوير يستخدم كل ممثل غرفة ملابس واحدة، وكل غرفة ملابس يستخدمها ممثل واحد.'
+      - 'DIRECTOR **directs** EPISODE: كل حلقة يخرجها شخص واحد، ويمكنه أن يخرج حلقات كثيرة.'
+      choices:
+      - '1:1'
+      - 1:N
+      - N:M
+      answer:
+      - 1
+      - 2
+      - 0
+      - 1
+      hints:
+      - 'اطرح السؤالين: «نسخة واحدة من A، مع كم من B على الأكثر؟» والعكس.'
+      - إذا كانت الإجابتان «كثير» فهي N:M؛ وإذا كانتا «واحد» فهي 1:1؛ وإذا اختلفت الإجابتان فهي 1:N.
+      explain: SERIES–EPISODE وDIRECTOR–EPISODE من نوع **1:N** (الطرف N هو EPISODE)؛ وACTOR–CHARACTER من نوع **N:M**، وACTOR–DRESSING_ROOM من نوع **1:1**. لتصنيف علاقة لا تنظر إلا إلى الكاردينالية **القصوى**.
+      ref: 2.4 الكاردينالية الدنيا والقصوى
+      ref_url: /ud02-modelo-er/ud02-teoria/#24-restricciones-de-cardinalidad-mínima-y-máxima
+      reward:
+        icon: 📋
+        text: 'قطعة من مفتاح الرموز: **→ = (1,1)**'
+    - id: corcho
+      kind: puzzle
+      type: choice
+      icon: 🧵
+      name: لوحة فلين بخيوط حمراء
+      story: 'على لوحة الفلين صور شخصيات موصولة بخيط أحمر وملاحظة: «في الموسم الثاني يمكن لشخصية أن تكون **مرشدة** لعدّة شخصيات، ولكل شخصية مرشد واحد على الأكثر».'
+      prompt: كيف تُنمذج العلاقة MENTORS؟
+      options:
+      - ثنائية بين CHARACTER وكيان جديد MENTOR
+      - انعكاسية (من الدرجة 1) من نوع 1:N على CHARACTER، بالدورين *mentor* (مرشد) و*mentee* (متدرّب)
+      - انعكاسية (من الدرجة 1) من نوع N:M على CHARACTER، دون حاجة إلى أدوار
+      - واصفة متعدّدة القيم `mentees` في CHARACTER
+      answer: 1
+      hints:
+      - المرشد والمتدرّب هما… شخصيتان. كم كيانًا مختلفًا يشارك؟
+      - في العلاقة الانعكاسية يجب أن تذكر الدور (role) الذي يؤدّيه كل طرف.
+      - للمرشد متدرّبون كثيرون؛ وللمتدرّب مرشد واحد على الأكثر.
+      explain: 'كيان واحد (CHARACTER) يشارك مرتين: إنها علاقة **انعكاسية** (recursive) من الدرجة 1. وبما أن للمرشد متدرّبين كثيرين ولكل متدرّب مرشدًا واحدًا على الأكثر، فهي **1:N**. **أسماء الأدوار** (*mentor*، *mentee*) إلزامية لمعرفة اتجاه القراءة.'
+      ref: '2.3 العلاقات: الدرجة والأدوار'
+      ref_url: /ud02-modelo-er/ud02-teoria/#23-relaciones-grado-semántica-y-nombres-de-rol
+      reward:
+        icon: 🧵
+        text: 'قطعة من مفتاح الرموز: **← = (0,1)**'
+    - id: archivador
+      kind: note
+      icon: 🗄️
+      name: خزانة النصوص
+      text: 'في الدرج العلوي *الدليل المرجعي* للمسلسل، مع قواعد توزيع الأدوار التي تستخدمها مارا في نموذجها:'
+      list:
+      - في الحلقة نفسها، يؤدّي كلَّ شخصية ممثلٌ **واحد فقط**.
+      - في الحلقة نفسها، يمكن لممثل أن يؤدّي **عدّة** شخصيات (توأما Ruiz تؤدّيهما الممثلة نفسها).
+      - يؤدّي الممثل الشخصية نفسها في حلقات **كثيرة**.
+      - في قاع الدرج قصاصة ورق مرسوم عليها سهم.
+      reward:
+        icon: 🗄️
+        text: 'قطعة من مفتاح الرموز: **↑ = (0,n)**'
+    - id: portatil
+      img: ud02-aparece
+      kind: puzzle
+      type: choice
+      icon: 💻
+      name: حاسوب مارا المحمول
+      story: يعرض الحاسوب العلاقة الثلاثية **APPEARS_IN** (ACTOR، CHARACTER، EPISODE) ويطلب اتصاليتها (connectivity) لفتح القفل. قواعد توزيع الأدوار موجودة في الخزانة.
+      table:
+        head:
+        - إذا ثبّتَّ…
+        - كم على الأكثر؟
+        rows:
+        - - CHARACTER واحدة وEPISODE واحدة
+          - … ACTORS
+        - - ACTOR واحد وEPISODE واحدة
+          - … CHARACTERS
+        - - ACTOR واحد وCHARACTER واحدة
+          - … EPISODES
+      prompt: ما اتصالية APPEARS_IN؟
+      options:
+      - N:N:N، دون أي قيد
+      - 1:N:N، مع ACTOR في الطرف «1»
+      - 1:N:N، مع CHARACTER في الطرف «1»
+      - 1:1:N، مع EPISODE في الطرف «N»
+      answer: 1
+      hints:
+      - قواعد الخزانة تجيب عن كل سؤال من الأسئلة الثلاثة في الجدول.
+      - سؤال واحد فقط من الثلاثة إجابته «واحد».
+      - 'بعد تثبيت شخصية وحلقة، لا يوجد إلا ممثل واحد ممكن: ACTOR هو الطرف «1».'
+      explain: (CHARACTER، EPISODE) ← **1** ACTOR على الأكثر؛ (ACTOR، EPISODE) ← **N** شخصيات؛ (ACTOR، CHARACTER) ← **N** حلقات. إنها علاقة ثلاثية **1:N:N** مع ACTOR في الطرف 1. وسترى في UD03 أن هذا هو سبب كون المفتاح الأساسي لـ APPEARS_IN هو (character، episode).
+      ref: 4.4 العلاقات الثلاثية
+      ref_url: /ud02-modelo-er/ud02-teoria/#44-relaciones-ternarias-y-análisis-formal-de-cardinalidad
+      reward:
+        icon: 💻
+        text: 'قطعة من مفتاح الرموز: **↓ = (1,n)**'
+    - id: cafetera
+      kind: decoy
+      icon: ☕
+      name: آلة القهوة
+      text: إنها فارغة. مثل إلهام الكتّاب في الثالثة فجرًا.
+    - id: puerta
+      kind: door
+      icon: 🚪
+      name: باب الغرفة
+      story: قفل بأربعة أسهم. كل جملة ملصقة على الباب تُكمَل بزوج (أدنى، أقصى)، وكل زوج يقابل سهمًا في مفتاح الرموز.
+      list:
+      - الحلقة تنتمي إلى ___ مسلسل.
+      - للمسلسل ___ حلقة (بعض المسلسلات المُعلَن عنها لم تُصوَّر لها أي حلقة بعد).
+      - ممثل الطاقم يؤدّي ___ شخصية (كلهم يؤدّون واحدة على الأقل).
+      - للشخصية ___ مرشد.
+      prompt: أدخل الأسهم الأربعة بترتيب الجمل.
+      lock:
+        type: arrows
+        code: RUDL
+      hints:
+      - 'تحتاج إلى قطع مفتاح الرموز الأربع: السبّورة ولوحة الفلين والخزانة والحاسوب المحمول.'
+      - 'اسأل نفسك عن كل جملة: هل يمكن أن تكون صفرًا؟ (الحد الأدنى) هل يمكن أن تكون أكثر من واحد؟ (الحد الأقصى)'
+      - 'الجملة الأولى هي (1,1): →.'
+      explain: (1,1) → · (0,n) ↑ · (1,n) ↓ · (0,1) ←. تحويل كل كاردينالية إلى جملة كاملة هو أفضل طريقة لتجنّب قراءتها بالاتجاه المعاكس.
+  - id: control
+    scene: ud02-control
+    name: غرفة التحكم
+    story: 'غرفة التحكم مليئة بالشاشات المضاءة. للباب **قفل من أربعة أحرف** وبجانبه شريط من الملصقات: 🔴 🎚️ 📺 🎬.'
+    hotspots:
+    - id: monitores
+      kind: puzzle
+      type: match
+      icon: 📺
+      name: جدار الشاشات
+      story: تعرض كل شاشة تسلسلًا هرميًا من نموذج الشركة، مع ملاحظة من مارا.
+      prompt: ما نوع كل تسلسل هرمي؟
+      items:
+      - الشاشة 1 · STAFF → ACTOR، TECHNICIAN، SCRIPTWRITER. هناك موظفون إداريون ليسوا من أيٍّ منها، وبعض الممثلات يكتبن النصوص أيضًا.
+      - الشاشة 2 · EPISODE → PILOT، REGULAR، SEASON_FINALE. كل حلقة هي بالضبط نوع واحد من الأنواع الثلاثة.
+      - الشاشة 3 · CONTRACT → PERMANENT، FIXED_TERM. هناك عقود تدريب ليست من أيٍّ من النوعين، ولا يمكن لعقد أن يكون الاثنين معًا.
+      - الشاشة 4 · SERIES → FREE_TO_AIR، STREAMING. كل مسلسل يُبثّ في واحد على الأقل من المكانين، وكثير منها في كليهما.
+      choices:
+      - كلّي ومنفصل (T, D)
+      - كلّي ومتداخل (T, O)
+      - جزئي ومنفصل (P, D)
+      - جزئي ومتداخل (P, O)
+      answer:
+      - 3
+      - 0
+      - 2
+      - 1
+      hints:
+      - 'التغطية: هل يمكن أن توجد نسخ من النوع الأعلى (supertype) ليست في أي نوع فرعي؟ إن كان كذلك فهو جزئي.'
+      - 'التداخل: هل يمكن أن تكون نسخة في نوعين فرعيين في الوقت نفسه؟ إن كان كذلك فهو متداخل.'
+      explain: '1 → (P, O) · 2 → (T, D) · 3 → (P, D) · 4 → (T, O). هما سؤالان مستقلان: **التغطية** (كلّي أو جزئي) و**التداخل** (منفصل أو متداخل).'
+      ref: 4.2 تصنيف التسلسلات الهرمية
+      ref_url: /ud02-modelo-er/ud02-teoria/#42-clasificación-de-jerarquías-totalparcial-disjuntasolapada
+      reward:
+        icon: 📺
+        text: 📺 = **E**
+    - id: mesa
+      kind: puzzle
+      type: choice
+      icon: 🎚️
+      name: طاولة المزج
+      story: 'على الطاولة رسالة ملصقة من فريق اختيار الممثلين: «يخضع الممثلون لتجارب أداء (CASTING) لشخصيات. بعض تجارب الأداء فقط تُسجَّل بالفيديو، وكل فيديو مسجَّل يقيّمه مدير اختيار ممثلين **واحد**. مارا، كيف نضع هذا في النموذج؟»'
+      prompt: ما أفضل طريقة لنمذجته؟
+      options:
+      - علاقة ثلاثية ACTOR–CHARACTER–CASTING_DIRECTOR
+      - 'تجميع (aggregation): CASTING (ACTOR–CHARACTER) ككيان مجمَّع، يرتبط بـ CASTING_DIRECTOR عبر ASSESSES، اختياريًا'
+      - واصفة `casting_director` في ACTOR
+      - تسلسل هرمي يكون فيه CASTING_DIRECTOR نوعًا فرعيًا من ACTOR
+      answer: 1
+      hints:
+      - هل يمكن أن توجد تجربة أداء لا يقيّمها أي مدير؟
+      - إذا كانت العلاقة بين كيانين موجودة دون الثالث، فإن العلاقة الثلاثية ستجبرك على اختلاق مدير.
+      explain: تجربة الأداء (ACTOR–CHARACTER) موجودة حتى لو لم يقيّمها أحد. ومع علاقة ثلاثية ستحتاج كل تجربة أداء إلى مدير. يحوّل **التجميع** CASTING إلى كيان من مرتبة أعلى يرتبط، اختياريًا، بـ CASTING_DIRECTOR.
+      ref: 4.3 التجميع
+      ref_url: /ud02-modelo-er/ud02-teoria/#43-agregación-modelado-de-asociaciones-como-entidades
+      reward:
+        icon: 🎚️
+        text: 🎚️ = **H**
+    - id: onair
+      kind: puzzle
+      type: match
+      icon: 🔴
+      name: ضوء ON AIR
+      story: عندما تضغط على الضوء، تضيء لوحة عليها أربع قواعد داخلية للاستوديو.
+      prompt: أيّ قيد بين العلاقات تصفه كل قاعدة؟
+      items:
+      - لكي **يخرج** شخص حلقةً، يجب أن يكون قد كتب **نص الحلقة نفسها**.
+      - يمكن للفني أن **يشغّل الكاميرات** أو **يمزج الصوت** في الاستوديو، لكنه لا يفعل الأمرين أبدًا، ولا حتى في حلقات مختلفة.
+      - لكي **يخرج** شخص أي حلقة، يجب أن يكون قد **كتب** نصًا واحدًا على الأقل (لأي حلقة).
+      - يمكن للفني أن يشغّل الكاميرات في حلقة ويمزج الصوت في أخرى، لكن ليس الأمرين **في الحلقة نفسها**.
+      choices:
+      - الحصرية (Exclusivity)
+      - الاستبعاد (Exclusion)
+      - الشمولية (Inclusivity)
+      - التضمين (Inclusion)
+      answer:
+      - 3
+      - 0
+      - 2
+      - 1
+      hints:
+      - القيود المنتهية بـ *-ivity* (الحصرية والشمولية) تتعلق **بنسخة** والعلاقات التي تشارك فيها.
+      - 'الاستبعاد والتضمين يتعلقان **بأزواج** محدّدة: (فنّي، حلقة) أو (شخص، حلقة).'
+      explain: الحصرية والشمولية تتحقّقان مما إذا كانت نسخة تشارك في علاقة أو في أخرى؛ أما الاستبعاد والتضمين فينظران إلى **الزوج نفسه** من النسخ في العلاقتين.
+      ref: 3. القيود المتقدّمة
+      ref_url: /ud02-modelo-er/ud02-teoria/#3-restricciones-avanzadas-sobre-relaciones
+      reward:
+        icon: 🔴
+        text: 🔴 = **C**
+    - id: claqueta
+      img: ud02-pata-gallo
+      kind: puzzle
+      type: choice
+      icon: 🎬
+      name: لوح الكلاكيت
+      story: 'على لوح الكلاكيت، وبدلًا من رقم المشهد، رسم أحدهم العلاقة SERIES — EPISODE بترميز قدم الغراب (crow''s foot): «لكل مسلسل حلقة واحدة أو حلقات كثيرة».'
+      prompt: أيّ رمز يوضع بجانب EPISODE؟
+      options:
+      - '`||`'
+      - '`o|`'
+      - '`o{`'
+      - '`|{`'
+      answer: 3
+      hints:
+      - في ترميز قدم الغراب، يدلّ الرمز المجاور لكيان على عدد نسخ **ذلك الكيان** المرتبطة بنسخة واحدة من الكيان الآخر.
+      - الخط العمودي يعني «واحد على الأقل»؛ والدائرة «صفر على الأقل»؛ وقدم الغراب «كثير».
+      explain: 'بجانب EPISODE ترسم عدد حلقات المسلسل: حدّ أدنى 1 (`|`) وحدّ أقصى كثير (`{`)، أي `|{`. وفي ترميز Chen تكون (1,n).'
+      ref: 7.1 ترميز Chen وقدم الغراب
+      ref_url: /ud02-modelo-er/ud02-teoria/#71-equivalencia-entre-la-notación-de-chen-y-la-pata-de-gallo
+      reward:
+        icon: 🎬
+        text: 🎬 = **N**
+    - id: pizza
+      kind: decoy
+      icon: 🍕
+      name: علبة بيتزا
+      text: باردة، ولا دليل في داخلها. لم يبقَ إلا شريحة واحدة بالأناناس، لم يجرؤ أحد من الفريق على لمسها.
+    - id: puerta
+      kind: door
+      icon: 🚪
+      name: باب غرفة التحكم
+      story: قفل من أربعة أحرف. تُظهر الملصقات الترتيب.
+      lock:
+        type: letters
+        code: CHEN
+        order: 🔴 🎚️ 📺 🎬
+      hints:
+      - كل تحدٍّ في هذه الغرفة أعطاك حرفًا.
+      - الكلمة هي لقب مؤلف نموذج الكيان/العلاقة (1976) بالأحرف اللاتينية.
+      explain: '**C·H·E·N**: نشر Peter Chen نموذج الكيان/العلاقة عام 1976.'
+  - id: montaje
+    scene: ud02-montaje
+    name: غرفة المونتاج
+    story: 'الغرفة الأخيرة قبل الشارع. لا توجد هنا ملصقات ملوّنة: للباب **قفل من أربعة أحرف** وملاحظة من مارا: «الترتيب هو شاشتي، ثم لوحة القصة، ثم كرسيّي، ثم الخط الزمني». أسئلة هذه الغرفة هي الصعبة.'
+    hotspots:
+    - id: storyboard
+      kind: puzzle
+      type: order
+      icon: 🎞️
+      name: لوحة القصة (storyboard)
+      story: تشرح اللوحات الخمس في لوحة القصة كيفية بناء مخطط مفاهيمي، لكنها سقطت واختلط ترتيبها.
+      prompt: رتّب مراحل المنهجية.
+      items:
+      - تحديد الكيانات واختيارها
+      - تعريف المعرّفات (واكتشاف الكيانات الضعيفة)
+      - إنشاء العلاقات وكاردينالياتها
+      - إسناد الواصفات إلى الكيانات أو العلاقات
+      - التحسين وإزالة التكرار
+      hints:
+      - لا يمكنك أن تقرّر كيف تُعرَّف الكيانات قبل أن توجد.
+      - توضع الواصفات بعد أن تعرف العلاقات الموجودة (بعضها يوضع في العلاقة).
+      explain: الكيانات ← المعرّفات ← العلاقات والكاردينالية ← الواصفات ← التحسين. تأتي الواصفات بعد العلاقات لأن بعضها (مثل العلامة أو تاريخ الاستئجار) يعتمد على تركيبة الكيانات.
+      ref: 5. مراحل المخطط المفاهيمي
+      ref_url: /ud02-modelo-er/ud02-teoria/#5-fases-en-la-construcción-del-esquema-conceptual
+      reward:
+        icon: 🎞️
+        text: 🎞️ = **R**
+    - id: timeline
+      kind: puzzle
+      type: number
+      icon: ⏱️
+      name: الخط الزمني
+      story: 'رُكّب على الخط الزمني وصف الإنتاج القادم، وهو أكاديمية رقص:'
+      list:
+      - كل طالب يسجّل في عدّة أساليب رقص، ولكل أسلوب طلاب كثيرون.
+      - كل أسلوب ينسّقه معلّم، ويمكنه تنسيق عدّة أساليب.
+      - يدرّس المعلّمون في عدّة قاعات، ويدرّس في كل قاعة عدّة معلّمين.
+      - لكل طالب مرشد، وهو معلّم؛ والمعلّم يرشد طلابًا كثيرين.
+      - كل قاعة في مبنى واحد، وفي المبنى عدّة قاعات.
+      - يمكن للطالب أن يزكّي عدّة طلاب وأن يزكّيه عدّة طلاب.
+      - لكل معلّم خزانة، وكل خزانة تخصّ معلّمًا واحدًا.
+      prompt: كم علاقة من هذه العلاقات السبع من نوع **N:M**؟
+      answer: 3
+      hints:
+      - 'اطرح السؤالين لكل جملة: «A واحد، مع كم B؟» والعكس.'
+      - يمكن للعلاقة الانعكاسية أيضًا أن تكون N:M.
+      explain: 'العلاقات N:M هي التسجيل (طالب–أسلوب)، والحصص (معلّم–قاعة)، والتزكية بين الطلاب (انعكاسية): **3**. التنسيق والإرشاد والوجود في مبنى من نوع 1:N، والخزانة 1:1.'
+      ref: 2.4 الكاردينالية
+      ref_url: /ud02-modelo-er/ud02-teoria/#24-restricciones-de-cardinalidad-mínima-y-máxima
+      reward:
+        icon: ⏱️
+        text: ⏱️ = **W** (كانت هناك 3 علاقات N:M)
+    - id: monitor
+      kind: puzzle
+      type: match
+      icon: 🖥️
+      name: شاشة المونتاج
+      story: تحوّل الشاشة مخطط Chen إلى ترميز قدم الغراب، لكنها فقدت جدول التكافؤات.
+      prompt: أيّ رمز من رموز قدم الغراب يقابل كل زوج (أدنى، أقصى)؟
+      items:
+      - '`(1,n)`'
+      - '`(0,1)`'
+      - '`(1,1)`'
+      - '`(0,n)`'
+      choices:
+      - o|
+      - '||'
+      - o{
+      - '|{'
+      answer:
+      - 3
+      - 0
+      - 1
+      - 2
+      hints:
+      - 'الرمز الأول (بجانب الخط) هو الحد الأدنى: دائرة = 0، خط = 1.'
+      - 'الثاني (بجانب الكيان) هو الحد الأقصى: خط = 1، قدم الغراب = كثير.'
+      explain: (0,1) → `o|`، (1,1) → `||`، (0,n) → `o{`، (1,n) → `|{`. الحد الأدنى أولًا، والحد الأقصى ثانيًا.
+      ref: 7.1 ترميز Chen وقدم الغراب
+      ref_url: /ud02-modelo-er/ud02-teoria/#71-equivalencia-entre-la-notación-de-chen-y-la-pata-de-gallo
+      reward:
+        icon: 🖥️
+        text: 🖥️ = **C**
+    - id: silla
+      kind: puzzle
+      type: choice
+      icon: 🪑
+      name: كرسي المخرج
+      story: 'على ظهر الكرسي آخر مسائل مارا: علاقة ثلاثية COURIER–PARCEL–ZONE لشركة توصيل.'
+      list:
+      - لطرد ومنطقة يوجد مندوب توصيل **واحد فقط**.
+      - مندوب التوصيل، في منطقة واحدة، يوصل طرودًا **كثيرة**.
+      - الطرد يوصله مندوب في منطقة **واحدة فقط**.
+      prompt: ما اتصالية العلاقة الثلاثية؟
+      options:
+      - N:N:N
+      - 1:N:N، مع COURIER في الطرف 1
+      - 1:1:N، مع PARCEL في الطرف N
+      - '1:1:1'
+      answer: 2
+      hints:
+      - كل جملة تثبّت كيانين وتعدّ الثالث. اكتب النتيجة بجانب الكيان المعدود.
+      - 'جملتان تعطيان «واحد»: COURIER وZONE.'
+      explain: '(parcel، zone) ← 1 مندوب؛ (courier، parcel) ← 1 منطقة؛ (courier، zone) ← N طرود. COURIER وZONE طرفان «1» وPARCEL هو الطرف N: **1:1:N**.'
+      ref: 4.4 العلاقات الثلاثية
+      ref_url: /ud02-modelo-er/ud02-teoria/#44-relaciones-ternarias-y-análisis-formal-de-cardinalidad
+      reward:
+        icon: 🪑
+        text: 🪑 = **O**
+    - id: bobinas
+      kind: decoy
+      icon: 📼
+      name: بكرات الأفلام
+      text: بكرات من الأخطاء الطريفة أثناء التصوير. في إحداها تخطئ مارا في نطق «cardinality» ثلاث مرات متتالية.
+    - id: puerta
+      kind: door
+      icon: 🚪
+      name: المخرج إلى الشارع
+      story: 'أربعة أحرف. تذكّر الملاحظة: الشاشة، ولوحة القصة، والكرسي، والخط الزمني.'
+      lock:
+        type: letters
+        code: CROW
+        order: 🖥️ 🎞️ 🪑 ⏱️
+      hints:
+      - كل تحدٍّ في هذه الغرفة يعطي حرفًا.
+      - إنه الترميز الذي استخدمته على الشاشة (بالإنجليزية).
+      explain: '**CROW** (الغراب)، من crow''s foot (قدم الغراب). الآن أنت في الخارج فعلًا!'
+  ending:
+    title: لقد هربت من موقع التصوير!
+    text:
+    - 'مارا تنتظرك في موقف السيارات ومعها قهوة (ساخنة هذه المرة): «إن كنت تعرف قراءة مخطط، فيمكنك أن تلمس قاعدة بياناتي».'
+    - في UD03 ستحوّل هذا النموذج نفسه إلى جداول.

@@ -1,50 +1,60 @@
 {{- /* Widget UD03: simulador de integridad referencial conceptual. */ -}}
 {{- $id := printf "int-%d" .Ordinal -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $S := dict
+  "es" (dict "tag" "Interactivo" "title" "Simulador de integridad referencial" "sub" "GRUPO (padre) ← ALUMNO (hija)" "pol" "Política de la clave ajena" "polNone" "Restringido (rechazar el borrado)" "polCas" "En cascada" "polNul" "Puesta a nulos" "attr" "Atributo cod_grupo" "optNull" "Opcional (admite nulos)" "optNN" "Obligatorio (no admite nulos)" "reset" "Reiniciar datos" "tG" "GRUPO" "tA" "ALUMNO" "parent" "(tabla padre)" "child" "(tabla hija)" "delL" "Borrar la fila del grupo" "delB" "Borrar" "updL" "Cambiar la clave del grupo" "updB" "Cambiar" "insL" "Añadir un alumno al grupo" "insB" "Añadir" "log0" "Resultado de las operaciones…" "logR" "Datos reiniciados." "ddl" "Regla declarada: cod_grupo de ALUMNO es clave ajena hacia GRUPO" "ddlNN" "Obligatorio: todo alumno debe tener grupo." "ddlNull" "Opcional: un alumno puede quedar sin grupo." "ddlPol" "Política de borrado: " "pC" "en cascada." "pN" "puesta a nulos." "pR" "restringido." "hG" "cod_grupo (PK)" "hA" (slice "id_alumno" "nombre" "cod_grupo (FK)") "newName" "Nuevo" "del_" "Borrar el grupo {g}" "delKo" "\n→ RECHAZADO: hay {n} alumnos que usan este grupo (la clave ajena quedaría apuntando a una fila inexistente)" "delNN" "\n→ RECHAZADO: la puesta a nulos contradice el atributo obligatorio; no pueden cumplirse las dos reglas a la vez" "delOk" "\n→ Fila borrada" "delCas" " · y {n} alumno(s) borrados en cascada" "delNul" " · {n} alumno(s) con cod_grupo = NULL" "upd" "Cambiar la clave de {g} por {h}" "updKo" "\n→ RECHAZADO: el grupo tiene alumnos y el cambio de clave no se propaga. Por eso las claves primarias deben ser estables." "updOk" "\n→ Clave cambiada (el grupo no tenía alumnos)" "noGroup" "sin grupo (nulo)" "ins" "Añadir el alumno {id} al grupo: {g}" "insNN" "\n→ RECHAZADO: el grupo es obligatorio y no puede quedar vacío" "insFk" "\n→ RECHAZADO: el grupo indicado no existe (integridad referencial)" "insOk" "\n→ Alumno añadido" "insNul" " (una clave ajena nula no se comprueba)")
+  "val" (dict "tag" "Interactiu" "title" "Simulador d'integritat referencial" "sub" "GRUPO (pare) ← ALUMNO (filla)" "pol" "Política de la clau aliena" "polNone" "Restringit (rebutjar l'esborrat)" "polCas" "En cascada" "polNul" "Posada a nuls" "attr" "Atribut cod_grupo" "optNull" "Opcional (admet nuls)" "optNN" "Obligatori (no admet nuls)" "reset" "Reiniciar les dades" "tG" "GRUPO" "tA" "ALUMNO" "parent" "(taula pare)" "child" "(taula filla)" "delL" "Esborrar la fila del grup" "delB" "Esborrar" "updL" "Canviar la clau del grup" "updB" "Canviar" "insL" "Afegir un alumne al grup" "insB" "Afegir" "log0" "Resultat de les operacions…" "logR" "Dades reiniciades." "ddl" "Regla declarada: cod_grupo d'ALUMNO és clau aliena cap a GRUPO" "ddlNN" "Obligatori: tot alumne ha de tindre grup." "ddlNull" "Opcional: un alumne pot quedar sense grup." "ddlPol" "Política d'esborrat: " "pC" "en cascada." "pN" "posada a nuls." "pR" "restringit." "hG" "cod_grupo (PK)" "hA" (slice "id_alumno" "nombre" "cod_grupo (FK)") "newName" "Nou" "del_" "Esborrar el grup {g}" "delKo" "\n→ REBUTJAT: hi ha {n} alumnes que usen este grup (la clau aliena quedaria apuntant a una fila inexistent)" "delNN" "\n→ REBUTJAT: la posada a nuls contradiu l'atribut obligatori; no es poden complir les dues regles alhora" "delOk" "\n→ Fila esborrada" "delCas" " · i {n} alumne(s) esborrats en cascada" "delNul" " · {n} alumne(s) amb cod_grupo = NULL" "upd" "Canviar la clau de {g} per {h}" "updKo" "\n→ REBUTJAT: el grup té alumnes i el canvi de clau no es propaga. Per això les claus primàries han de ser estables." "updOk" "\n→ Clau canviada (el grup no tenia alumnes)" "noGroup" "sense grup (nul)" "ins" "Afegir l'alumne {id} al grup: {g}" "insNN" "\n→ REBUTJAT: el grup és obligatori i no pot quedar buit" "insFk" "\n→ REBUTJAT: el grup indicat no existix (integritat referencial)" "insOk" "\n→ Alumne afegit" "insNul" " (una clau aliena nul·la no es comprova)")
+  "en" (dict "tag" "Interactive" "title" "Referential integrity simulator" "sub" "STUDENT_GROUP (parent) ← STUDENT (child)" "pol" "Foreign key policy" "polNone" "Restrict (reject the deletion)" "polCas" "Cascade" "polNul" "Set null" "attr" "Attribute group_code" "optNull" "Optional (allows nulls)" "optNN" "Mandatory (does not allow nulls)" "reset" "Reset data" "tG" "STUDENT_GROUP" "tA" "STUDENT" "parent" "(parent table)" "child" "(child table)" "delL" "Delete the group row" "delB" "Delete" "updL" "Change the group key" "updB" "Change" "insL" "Add a student to the group" "insB" "Add" "log0" "Result of the operations…" "logR" "Data reset." "ddl" "Declared rule: group_code in STUDENT is a foreign key to STUDENT_GROUP" "ddlNN" "Mandatory: every student must have a group." "ddlNull" "Optional: a student may be left without a group." "ddlPol" "Delete policy: " "pC" "cascade." "pN" "set null." "pR" "restrict." "hG" "group_code (PK)" "hA" (slice "student_id" "name" "group_code (FK)") "newName" "New" "del_" "Delete group {g}" "delKo" "\n→ REJECTED: {n} students use this group (the foreign key would be left pointing to a row that does not exist)" "delNN" "\n→ REJECTED: set null contradicts the mandatory attribute; both rules cannot be met at once" "delOk" "\n→ Row deleted" "delCas" " · and {n} student(s) deleted in cascade" "delNul" " · {n} student(s) with group_code = NULL" "upd" "Change the key {g} to {h}" "updKo" "\n→ REJECTED: the group has students and the key change is not propagated. That is why primary keys must be stable." "updOk" "\n→ Key changed (the group had no students)" "noGroup" "no group (null)" "ins" "Add student {id} to group: {g}" "insNN" "\n→ REJECTED: the group is mandatory and cannot be left empty" "insFk" "\n→ REJECTED: the group given does not exist (referential integrity)" "insOk" "\n→ Student added" "insNul" " (a null foreign key is not checked)")
+  "ar" (dict "tag" "تفاعلي" "title" "محاكي السلامة المرجعية" "sub" "الجدول الأب STUDENT_GROUP · الجدول الابن STUDENT" "pol" "سياسة المفتاح الأجنبي" "polNone" "التقييد (رفض الحذف)" "polCas" "الحذف المتتالي" "polNul" "التعيين إلى فارغ" "attr" "السمة group_code" "optNull" "اختيارية (تقبل القيم الفارغة)" "optNN" "إلزامية (لا تقبل القيم الفارغة)" "reset" "إعادة تعيين البيانات" "tG" "STUDENT_GROUP" "tA" "STUDENT" "parent" "(الجدول الأب)" "child" "(الجدول الابن)" "delL" "حذف صف المجموعة" "delB" "حذف" "updL" "تغيير مفتاح المجموعة" "updB" "تغيير" "insL" "إضافة طالب إلى المجموعة" "insB" "إضافة" "log0" "نتيجة العمليات…" "logR" "أُعيد تعيين البيانات." "ddl" "القاعدة المعلنة: group_code في STUDENT مفتاح أجنبي يشير إلى STUDENT_GROUP" "ddlNN" "إلزامية: يجب أن تكون لكل طالب مجموعة." "ddlNull" "اختيارية: يمكن أن يبقى الطالب بلا مجموعة." "ddlPol" "سياسة الحذف: " "pC" "الحذف المتتالي." "pN" "التعيين إلى فارغ." "pR" "التقييد." "hG" "group_code (PK)" "hA" (slice "student_id" "name" "group_code (FK)") "newName" "New" "del_" "حذف المجموعة {g}" "delKo" "\n← مرفوض: هناك {n} طلاب يستخدمون هذه المجموعة (سيبقى المفتاح الأجنبي مشيرًا إلى صف غير موجود)" "delNN" "\n← مرفوض: التعيين إلى فارغ يناقض السمة الإلزامية؛ لا يمكن استيفاء القاعدتين معًا" "delOk" "\n← حُذف الصف" "delCas" " · وحُذف {n} طالب/طلاب بالتتالي" "delNul" " · {n} طالب/طلاب أصبح لديهم group_code = NULL" "upd" "تغيير المفتاح {g} إلى {h}" "updKo" "\n← مرفوض: للمجموعة طلاب وتغيير المفتاح لا ينتشر إليهم. لهذا يجب أن تكون المفاتيح الأساسية مستقرّة." "updOk" "\n← تغيّر المفتاح (لم يكن للمجموعة طلاب)" "noGroup" "بلا مجموعة (فارغ)" "ins" "إضافة الطالب {id} إلى المجموعة: {g}" "insNN" "\n← مرفوض: المجموعة إلزامية ولا يمكن أن تبقى فارغة" "insFk" "\n← مرفوض: المجموعة المحدّدة غير موجودة (السلامة المرجعية)" "insOk" "\n← أُضيف الطالب" "insNul" " (المفتاح الأجنبي الفارغ لا يُتحقَّق منه)")
+-}}
+{{- $T := index $S $lang | default (index $S "es") -}}
 <div class="bd-w" id="{{ $id }}" style="--c: var(--color-accent-caution)">
-  <div class="bd-w-head"><span class="bd-w-tag">Interactivo</span> Simulador de integridad referencial <span class="bd-w-sub">GRUPO (padre) ← ALUMNO (hija)</span></div>
+  <div class="bd-w-head"><span class="bd-w-tag">{{ $T.tag }}</span> {{ $T.title }} <span class="bd-w-sub">{{ $T.sub }}</span></div>
   <div class="bd-w-body">
     <div class="bd-w-row">
-      <label class="bd-f">Política de la clave ajena
+      <label class="bd-f">{{ $T.pol }}
         <select data-i="pol">
-          <option value="none">Restringido (rechazar el borrado)</option>
-          <option value="cascade">En cascada</option>
-          <option value="setnull">Puesta a nulos</option>
+          <option value="none">{{ $T.polNone }}</option>
+          <option value="cascade">{{ $T.polCas }}</option>
+          <option value="setnull">{{ $T.polNul }}</option>
         </select></label>
-      <label class="bd-f">Atributo cod_grupo
-        <select data-i="nn"><option value="null">Opcional (admite nulos)</option><option value="nn">Obligatorio (no admite nulos)</option></select></label>
-      <button type="button" class="ghost" data-i="reset">Reiniciar datos</button>
+      <label class="bd-f">{{ $T.attr }}
+        <select data-i="nn"><option value="null">{{ $T.optNull }}</option><option value="nn">{{ $T.optNN }}</option></select></label>
+      <button type="button" class="ghost" data-i="reset">{{ $T.reset }}</button>
     </div>
     <pre data-i="ddl"></pre>
-    <div class="bd-w-cols">
-      <div><strong>GRUPO</strong> (tabla padre)<table data-i="tg"></table></div>
-      <div><strong>ALUMNO</strong> (tabla hija)<table data-i="ta"></table></div>
+    <div class="bd-w-cols"{{ if eq $lang "ar" }} dir="ltr"{{ end }}>
+      <div><strong>{{ $T.tG }}</strong> {{ $T.parent }}<table data-i="tg"></table></div>
+      <div><strong>{{ $T.tA }}</strong> {{ $T.child }}<table data-i="ta"></table></div>
     </div>
     <div class="bd-w-row">
-      <label class="bd-f">Borrar la fila del grupo <select data-i="delg"></select></label>
-      <button type="button" data-i="bdel">Borrar</button>
-      <label class="bd-f">Cambiar la clave del grupo <select data-i="updg"></select></label>
-      <button type="button" data-i="bupd">Cambiar</button>
+      <label class="bd-f">{{ $T.delL }} <select data-i="delg"></select></label>
+      <button type="button" data-i="bdel">{{ $T.delB }}</button>
+      <label class="bd-f">{{ $T.updL }} <select data-i="updg"></select></label>
+      <button type="button" data-i="bupd">{{ $T.updB }}</button>
     </div>
     <div class="bd-w-row">
-      <label class="bd-f">Añadir un alumno al grupo <select data-i="insg"></select></label>
-      <button type="button" data-i="bins">Añadir</button>
+      <label class="bd-f">{{ $T.insL }} <select data-i="insg"></select></label>
+      <button type="button" data-i="bins">{{ $T.insB }}</button>
     </div>
-    <div class="bd-w-out bd-w-log" data-i="log" aria-live="polite"><div>Resultado de las operaciones…</div></div>
+    <div class="bd-w-out bd-w-log" data-i="log" aria-live="polite"><div>{{ $T.log0 }}</div></div>
   </div>
 </div>
 <script>
 (function () {
   var root = document.getElementById({{ $id }});
+  var T = {{ $T | jsonify | safeJS }};
+  var f = function (s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); };
   var q = function (n) { return root.querySelector('[data-i="' + n + '"]'); };
   var G0 = ['1DAM', '2DAM', '1DAW'];
   var A0 = [[1, 'Adrián', '1DAM'], [2, 'Rubén', '1DAM'], [8, 'Iván', '2DAM'], [9, 'Martina', '2DAM'], [14, 'Carla', '1DAW']];
   var G, A, nextId, changed = {};
   function reset() { G = G0.slice(); A = A0.map(function (r) { return r.slice(); }); nextId = 1001; changed = {}; log(null); draw(); fill(); }
-  function log(msg, cls) { var l = q('log'); if (msg === null) { l.textContent = ''; var d = document.createElement('div'); d.textContent = 'Datos reiniciados.'; l.appendChild(d); return; }
+  function log(msg, cls) { var l = q('log'); if (msg === null) { l.textContent = ''; var d = document.createElement('div'); d.textContent = T.logR; l.appendChild(d); return; }
     var d = document.createElement('div'); if (cls) d.className = cls; d.textContent = msg; l.insertBefore(d, l.firstChild); }
   function ddl() {
     var pol = q('pol').value, nn = q('nn').value === 'nn';
-    q('ddl').textContent = 'Regla declarada: cod_grupo de ALUMNO es clave ajena hacia GRUPO\n· ' + (nn ? 'Obligatorio: todo alumno debe tener grupo.' : 'Opcional: un alumno puede quedar sin grupo.') + '\n· Política de borrado: ' + (pol === 'cascade' ? 'en cascada.' : pol === 'setnull' ? 'puesta a nulos.' : 'restringido.');
+    q('ddl').textContent = T.ddl + '\n· ' + (nn ? T.ddlNN : T.ddlNull) + '\n· ' + T.ddlPol + (pol === 'cascade' ? T.pC : pol === 'setnull' ? T.pN : T.pR);
   }
   function tbl(t, head, rows, hl) {
     while (t.firstChild) t.removeChild(t.firstChild);
@@ -52,34 +62,34 @@
     rows.forEach(function (r, n) { var x = document.createElement('tr'); if (hl && hl[n]) x.className = hl[n];
       r.forEach(function (v) { var td = document.createElement('td'); if (v === null) { td.textContent = 'NULL'; td.className = 'null'; } else td.textContent = v; x.appendChild(td); }); t.appendChild(x); });
   }
-  function draw() { tbl(q('tg'), ['cod_grupo (PK)'], G.map(function (g) { return [g]; }), changed.g); tbl(q('ta'), ['id_alumno', 'nombre', 'cod_grupo (FK)'], A, changed.a); ddl(); }
+  function draw() { tbl(q('tg'), [T.hG], G.map(function (g) { return [g]; }), changed.g); tbl(q('ta'), T.hA, A, changed.a); ddl(); }
   function opts(sel, vals) { while (sel.firstChild) sel.removeChild(sel.firstChild); vals.forEach(function (v) { var o = document.createElement('option'); o.value = v === null ? '' : v; o.textContent = v === null ? 'NULL' : v; sel.appendChild(o); }); }
   function fill() { opts(q('delg'), G); opts(q('updg'), G); opts(q('insg'), G.concat(['3XYZ', null])); }
   q('bdel').addEventListener('click', function () {
     var g = q('delg').value, pol = q('pol').value, nn = q('nn').value === 'nn', kids = A.filter(function (a) { return a[2] === g; });
-    var sql = "Borrar el grupo " + g; changed = {};
-    if (kids.length && pol === 'none') { log(sql + '\n→ RECHAZADO: hay ' + kids.length + ' alumnos que usan este grupo (la clave ajena quedaría apuntando a una fila inexistente)', 'ko'); draw(); return; }
-    if (kids.length && pol === 'setnull' && nn) { log(sql + '\n→ RECHAZADO: la puesta a nulos contradice el atributo obligatorio; no pueden cumplirse las dos reglas a la vez', 'ko'); draw(); return; }
+    var sql = f(T.del_, { g: g }); changed = {};
+    if (kids.length && pol === 'none') { log(sql + f(T.delKo, { n: kids.length }), 'ko'); draw(); return; }
+    if (kids.length && pol === 'setnull' && nn) { log(sql + T.delNN, 'ko'); draw(); return; }
     var ca = {};
     if (kids.length && pol === 'cascade') { var keep = []; A.forEach(function (a) { if (a[2] !== g) keep.push(a); }); A = keep; }
     if (kids.length && pol === 'setnull') { A.forEach(function (a, n) { if (a[2] === g) { a[2] = null; ca[n] = 'chg'; } }); }
     G = G.filter(function (x) { return x !== g; }); changed.a = ca; fill(); draw();
-    log(sql + '\n→ Fila borrada' + (kids.length ? (pol === 'cascade' ? ' · y ' + kids.length + ' alumno(s) borrados en cascada' : ' · ' + kids.length + ' alumno(s) con cod_grupo = NULL') : ''), 'ok');
+    log(sql + T.delOk + (kids.length ? f(pol === 'cascade' ? T.delCas : T.delNul, { n: kids.length }) : ''), 'ok');
   });
   q('bupd').addEventListener('click', function () {
     var g = q('updg').value, kids = A.filter(function (a) { return a[2] === g; }); changed = {};
-    var sql = "Cambiar la clave de " + g + " por " + g + "_B";
-    if (kids.length) log(sql + '\n→ RECHAZADO: el grupo tiene alumnos y el cambio de clave no se propaga. Por eso las claves primarias deben ser estables.', 'ko');
-    else { G = G.map(function (x) { return x === g ? g + '_B' : x; }); changed.g = {}; changed.g[G.indexOf(g + '_B')] = 'chg'; fill(); log(sql + '\n→ Clave cambiada (el grupo no tenía alumnos)', 'ok'); }
+    var sql = f(T.upd, { g: g, h: g + '_B' });
+    if (kids.length) log(sql + T.updKo, 'ko');
+    else { G = G.map(function (x) { return x === g ? g + '_B' : x; }); changed.g = {}; changed.g[G.indexOf(g + '_B')] = 'chg'; fill(); log(sql + T.updOk, 'ok'); }
     draw();
   });
   q('bins').addEventListener('click', function () {
     var g = q('insg').value, nn = q('nn').value === 'nn'; changed = {};
-    var shown = g === '' ? 'sin grupo (nulo)' : g, sql = 'Añadir el alumno ' + nextId + ' al grupo: ' + shown;
-    if (g === '' && nn) { log(sql + '\n→ RECHAZADO: el grupo es obligatorio y no puede quedar vacío', 'ko'); draw(); return; }
-    if (g !== '' && G.indexOf(g) < 0) { log(sql + '\n→ RECHAZADO: el grupo indicado no existe (integridad referencial)', 'ko'); draw(); return; }
-    A.push([nextId++, 'Nuevo', g === '' ? null : g]); changed.a = {}; changed.a[A.length - 1] = 'chg'; draw();
-    log(sql + '\n→ Alumno añadido' + (g === '' ? ' (una clave ajena nula no se comprueba)' : ''), 'ok');
+    var shown = g === '' ? T.noGroup : g, sql = f(T.ins, { id: nextId, g: shown });
+    if (g === '' && nn) { log(sql + T.insNN, 'ko'); draw(); return; }
+    if (g !== '' && G.indexOf(g) < 0) { log(sql + T.insFk, 'ko'); draw(); return; }
+    A.push([nextId++, T.newName, g === '' ? null : g]); changed.a = {}; changed.a[A.length - 1] = 'chg'; draw();
+    log(sql + T.insOk + (g === '' ? T.insNul : ''), 'ok');
   });
   q('pol').addEventListener('change', function () { reset(); }); q('nn').addEventListener('change', function () { reset(); });
   q('reset').addEventListener('click', reset);

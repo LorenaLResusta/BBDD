@@ -94,7 +94,7 @@ Insertar, modificar y borrar datos con SQL y con la herramienta gráfica, compro
 #### Comprobación
 
 {{% comprobacion %}}
-- [ ] El paso 4 produce ORA-00001 (`UQ_MATRICULA`), ORA-02290 (`CK_MATRICULA_CURSO`) y ORA-02290 (`CK_MATRICULA_NOTA`).
+- [ ] El paso 4 produce ORA-00001 (`UK_MATRICULA`), ORA-02290 (`CK_MATRICULA_CURSO`) y ORA-02290 (`CK_MATRICULA_NOTA`).
 - [ ] La matrícula del paso 3 tiene `convocatoria = 1` (valor por defecto) y `nota_final` a `NULL`.
 - [ ] Tras el paso 7, `SELECT COUNT(*) FROM alumno;` devuelve 32.
 {{% /comprobacion %}}

@@ -5,10 +5,18 @@
   src: ruta dentro de assets/images
 */ -}}
 {{- $src := .Get "src" -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $S := dict
+  "es" "Pasa el ratón o pulsa sobre un elemento del diagrama para ver su explicación."
+  "val" "Passa el ratolí o polsa sobre un element del diagrama per a veure'n l'explicació."
+  "en" "Hover over or tap an element of the diagram to see its explanation."
+  "ar" "مرّر الفأرة فوق عنصر من المخطط أو اضغط عليه لرؤية شرحه."
+-}}
+{{- $tip := index $S $lang | default (index $S "es") -}}
 {{- with resources.Get (printf "images/%s" $src) -}}
 <figure class="bd-diagrama">
   <div class="bd-diagrama-svg">{{ .Content | safeHTML }}</div>
-  <output class="bd-diagrama-tip" aria-live="polite">Pasa el ratón o pulsa sobre un elemento del diagrama para ver su explicación.</output>
+  <output class="bd-diagrama-tip" aria-live="polite">{{ $tip }}</output>
   {{- with $.Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
 </figure>
 {{- else -}}

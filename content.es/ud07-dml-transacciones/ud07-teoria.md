@@ -339,7 +339,7 @@ La alternativa artesanal (`SELECT MAX(id_alumno) FROM alumno`) **es incorrecta**
 
 | Error de Oracle | Significado | Causa típica en EduGest |
 |---|---|---|
-| `ORA-00001: unique constraint (EDUGEST.UQ_MATRICULA) violated` | Clave primaria o única repetida | Matricular dos veces al mismo alumno en el mismo módulo y curso |
+| `ORA-00001: unique constraint (EDUGEST.UK_MATRICULA) violated` | Clave primaria o única repetida | Matricular dos veces al mismo alumno en el mismo módulo y curso |
 | `ORA-01400: cannot insert NULL into (...)` | Falta un valor obligatorio | Olvidar `nia`, `fecha_nacimiento` o escribir `''` |
 | `ORA-02291: integrity constraint (EDUGEST.FK_MATRICULA_MODULO) violated - parent key not found` | La fila padre no existe | `id_modulo = 99`, o insertar la matrícula antes que el alumno |
 | `ORA-02290: check constraint (EDUGEST.CK_MATRICULA_CURSO) violated` | Incumple un `CHECK` | `curso_academico = '2026/27'` en lugar de `'2026-27'` |
@@ -1609,7 +1609,7 @@ COMMIT;
 
 | Medida | Dónde se implanta | Ejemplo en EduGest |
 |---|---|---|
-| Restricciones declarativas | En el esquema (UD05) | `UQ_MATRICULA`, `CK_MATRICULA_NOTA`, claves ajenas |
+| Restricciones declarativas | En el esquema (UD05) | `UK_MATRICULA`, `CK_MATRICULA_NOTA`, claves ajenas |
 | Transacciones | En el guion o la aplicación | Matrícula + ajuste de plazas |
 | Reglas que un `CHECK` no puede expresar | Disparadores (UD08) | «Un profesor no puede tener más de 20 horas semanales» |
 | Validación de entrada | En la aplicación | Formato del NIA antes de llegar a la base de datos |

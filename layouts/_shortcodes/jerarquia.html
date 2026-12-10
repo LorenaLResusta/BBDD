@@ -1,15 +1,87 @@
-{{- /* Widget UD02: clasificar una jerarquía de generalización/especialización. */ -}}
+{{- /* Widget UD02: clasificar una jerarquía de generalización/especialización. Textos por idioma (es, val, en, ar) en $S; en/ar usan identificadores en inglés. */ -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $S := `{
+"es": {
+  "tag": "Interactivo", "title": "¿Qué jerarquía es?", "sub": "Define las reglas y comprueba si los datos las cumplen",
+  "cob": "Cobertura", "cobT": "Total (todo supertipo está en algún subtipo)", "cobP": "Parcial (puede no estar en ninguno)",
+  "sol": "Solapamiento", "solD": "Disjunta (como máximo un subtipo)", "solS": "Solapada (varios a la vez)",
+  "intro": "Supertipo <strong>EMPLEADO</strong>, subtipos <strong>PROGRAMADOR</strong> y <strong>DIRECTOR</strong>. Marca a qué subtipos pertenece cada empleado y mira qué reglas se incumplen.",
+  "cols": ["Empleado", "PROGRAMADOR", "DIRECTOR", "Comprobación"],
+  "aria": "{e} es {s}", "sub1": "programador", "sub2": "director",
+  "missing": "Falta: la cobertura es total", "extra": "Sobra: la jerarquía es disjunta", "sep": ". ", "correct": "Correcto",
+  "names": { "T,D": "Total y disjunta: todo supertipo pertenece a un único subtipo", "P,D": "Parcial y disjunta: como máximo un subtipo, y puede no haber ninguno", "P,S": "Parcial y solapada: ninguno, uno o varios subtipos", "T,S": "Total y solapada: al menos un subtipo, posiblemente varios" },
+  "clasif": "<strong>Clasificación:</strong> ",
+  "bad": "{n} empleado(s) incumplen las reglas de esta jerarquía.", "good": "Los datos cumplen las reglas de la jerarquía.",
+  "est": "<strong>Estrategias de transformación válidas (UD03, 4.9):</strong>",
+  "sB": "B · Tabla del supertipo y una tabla por subtipo", "sBok": "Siempre válida y la más flexible.",
+  "sA": "A · Tabla única con columna discriminadora", "sAok": "Válida porque es disjunta: una sola columna «tipo» basta.", "sAko": "Con solapamiento una sola columna «tipo» no puede expresar varios subtipos (haría falta una marca por subtipo).",
+  "sC": "C · Solo tablas de los subtipos", "sCok": "Válida porque es total y disjunta: ninguna instancia queda sin tabla.", "sCko": "No válida: habría instancias del supertipo sin tabla donde guardarse (parcial) o duplicadas (solapada).",
+  "yes": "Sí ", "no": "No "
+},
+"val": {
+  "tag": "Interactiu", "title": "Quina jerarquia és?", "sub": "Definix les regles i comprova si les dades les complixen",
+  "cob": "Cobertura", "cobT": "Total (tot supertipus està en algun subtipus)", "cobP": "Parcial (pot no estar en cap)",
+  "sol": "Solapament", "solD": "Disjunta (com a màxim un subtipus)", "solS": "Solapada (diversos alhora)",
+  "intro": "Supertipus <strong>EMPLEADO</strong>, subtipus <strong>PROGRAMADOR</strong> i <strong>DIRECTOR</strong>. Marca a quins subtipus pertany cada empleat i mira quines regles s'incomplixen.",
+  "cols": ["Empleat", "PROGRAMADOR", "DIRECTOR", "Comprovació"],
+  "aria": "{e} és {s}", "sub1": "programador", "sub2": "director",
+  "missing": "Falta: la cobertura és total", "extra": "Sobra: la jerarquia és disjunta", "sep": ". ", "correct": "Correcte",
+  "names": { "T,D": "Total i disjunta: tot supertipus pertany a un únic subtipus", "P,D": "Parcial i disjunta: com a màxim un subtipus, i pot no haver-hi cap", "P,S": "Parcial i solapada: cap, un o diversos subtipus", "T,S": "Total i solapada: almenys un subtipus, possiblement diversos" },
+  "clasif": "<strong>Classificació:</strong> ",
+  "bad": "{n} empleat(s) incomplixen les regles d'esta jerarquia.", "good": "Les dades complixen les regles de la jerarquia.",
+  "est": "<strong>Estratègies de transformació vàlides (UD03, 4.9):</strong>",
+  "sB": "B · Taula del supertipus i una taula per subtipus", "sBok": "Sempre vàlida i la més flexible.",
+  "sA": "A · Taula única amb columna discriminadora", "sAok": "Vàlida perquè és disjunta: n'hi ha prou amb una sola columna «tipus».", "sAko": "Amb solapament una sola columna «tipus» no pot expressar diversos subtipus (caldria una marca per subtipus).",
+  "sC": "C · Només taules dels subtipus", "sCok": "Vàlida perquè és total i disjunta: cap instància queda sense taula.", "sCko": "No vàlida: hi hauria instàncies del supertipus sense taula on guardar-se (parcial) o duplicades (solapada).",
+  "yes": "Sí ", "no": "No "
+},
+"en": {
+  "tag": "Interactive", "title": "Which hierarchy is it?", "sub": "Define the rules and check whether the data meets them",
+  "cob": "Coverage", "cobT": "Total (every supertype instance is in some subtype)", "cobP": "Partial (it may be in none)",
+  "sol": "Overlap", "solD": "Disjoint (at most one subtype)", "solS": "Overlapping (several at once)",
+  "intro": "Supertype <strong>EMPLOYEE</strong>, subtypes <strong>PROGRAMMER</strong> and <strong>MANAGER</strong>. Tick which subtypes each employee belongs to and see which rules are broken.",
+  "cols": ["Employee", "PROGRAMMER", "MANAGER", "Check"],
+  "aria": "{e} is a {s}", "sub1": "programmer", "sub2": "manager",
+  "missing": "Missing: coverage is total", "extra": "Too many: the hierarchy is disjoint", "sep": ". ", "correct": "Correct",
+  "names": { "T,D": "Total and disjoint: every supertype instance belongs to exactly one subtype", "P,D": "Partial and disjoint: at most one subtype, and there may be none", "P,S": "Partial and overlapping: none, one or several subtypes", "T,S": "Total and overlapping: at least one subtype, possibly several" },
+  "clasif": "<strong>Classification:</strong> ",
+  "bad": "{n} employee(s) break the rules of this hierarchy.", "good": "The data meets the rules of the hierarchy.",
+  "est": "<strong>Valid transformation strategies (UD03, 4.9):</strong>",
+  "sB": "B · Supertype table and one table per subtype", "sBok": "Always valid and the most flexible.",
+  "sA": "A · Single table with a discriminator column", "sAok": "Valid because it is disjoint: a single \"subtype\" column is enough.", "sAko": "With overlap a single \"subtype\" column cannot express several subtypes (one flag per subtype would be needed).",
+  "sC": "C · Subtype tables only", "sCok": "Valid because it is total and disjoint: no instance is left without a table.", "sCko": "Not valid: there would be supertype instances with no table to be stored in (partial) or duplicated ones (overlapping).",
+  "yes": "Yes ", "no": "No "
+},
+"ar": {
+  "tag": "تفاعلي", "title": "أيّ تسلسل هرمي هو؟", "sub": "حدّد القواعد وتحقّق ممّا إذا كانت البيانات تلتزم بها",
+  "cob": "التغطية", "cobT": "كلي (كل نسخة من النوع الأعلى في نوع فرعي ما)", "cobP": "جزئي (قد لا تكون في أيّ منها)",
+  "sol": "التداخل", "solD": "منفصل (نوع فرعي واحد على الأكثر)", "solS": "متداخل (عدّة أنواع في آن واحد)",
+  "intro": "النوع الأعلى <strong dir=\"ltr\">EMPLOYEE</strong>، والنوعان الفرعيان <strong dir=\"ltr\">PROGRAMMER</strong> و<strong dir=\"ltr\">MANAGER</strong>. أشِّر إلى الأنواع الفرعية التي ينتمي إليها كل موظف وانظر أيّ القواعد تُخرق.",
+  "cols": ["الموظف", "PROGRAMMER", "MANAGER", "التحقّق"],
+  "aria": "{e} {s}", "sub1": "مبرمج", "sub2": "مدير",
+  "missing": "ناقص: التغطية كلية", "extra": "زائد: التسلسل الهرمي منفصل", "sep": ". ", "correct": "صحيح",
+  "names": { "T,D": "كلي ومنفصل: كل نسخة من النوع الأعلى تنتمي إلى نوع فرعي واحد فقط", "P,D": "جزئي ومنفصل: نوع فرعي واحد على الأكثر، وقد لا يوجد أيّ منها", "P,S": "جزئي ومتداخل: لا شيء أو نوع فرعي واحد أو عدّة أنواع", "T,S": "كلي ومتداخل: نوع فرعي واحد على الأقل، وربما عدّة أنواع" },
+  "clasif": "<strong>التصنيف:</strong> ",
+  "bad": "عدد الموظفين الذين يخرقون قواعد هذا التسلسل الهرمي: {n}.", "good": "البيانات تلتزم بقواعد التسلسل الهرمي.",
+  "est": "<strong>استراتيجيات التحويل الصالحة (UD03، 4.9):</strong>",
+  "sB": "B · جدول للنوع الأعلى وجدول لكل نوع فرعي", "sBok": "صالحة دائمًا وهي الأكثر مرونة.",
+  "sA": "A · جدول واحد مع عمود مميِّز", "sAok": "صالحة لأنه منفصل: يكفي عمود «نوع» واحد.", "sAko": "مع التداخل لا يستطيع عمود «نوع» واحد التعبير عن عدّة أنواع فرعية (يلزم مؤشّر لكل نوع فرعي).",
+  "sC": "C · جداول الأنواع الفرعية فقط", "sCok": "صالحة لأنه كلي ومنفصل: لا تبقى أيّ نسخة بلا جدول.", "sCko": "غير صالحة: ستوجد نُسخ من النوع الأعلى بلا جدول تُخزَّن فيه (جزئي) أو مكرّرة (متداخل).",
+  "yes": "نعم ", "no": "لا "
+}
+}` | transform.Unmarshal -}}
+{{- $t := index $S $lang | default (index $S "es") -}}
 {{- $id := printf "jer-%d" .Ordinal -}}
 <div class="bd-w" id="{{ $id }}" style="--c: var(--color-accent-important)">
-  <div class="bd-w-head"><span class="bd-w-tag">Interactivo</span> ¿Qué jerarquía es? <span class="bd-w-sub">Define las reglas y comprueba si los datos las cumplen</span></div>
+  <div class="bd-w-head"><span class="bd-w-tag">{{ $t.tag }}</span> {{ $t.title }} <span class="bd-w-sub">{{ $t.sub }}</span></div>
   <div class="bd-w-body">
     <div class="bd-w-row">
-      <label class="bd-f">Cobertura
-        <select data-j="cob"><option value="T">Total (todo supertipo está en algún subtipo)</option><option value="P">Parcial (puede no estar en ninguno)</option></select></label>
-      <label class="bd-f">Solapamiento
-        <select data-j="sol"><option value="D">Disjunta (como máximo un subtipo)</option><option value="S">Solapada (varios a la vez)</option></select></label>
+      <label class="bd-f">{{ $t.cob }}
+        <select data-j="cob"><option value="T">{{ $t.cobT }}</option><option value="P">{{ $t.cobP }}</option></select></label>
+      <label class="bd-f">{{ $t.sol }}
+        <select data-j="sol"><option value="D">{{ $t.solD }}</option><option value="S">{{ $t.solS }}</option></select></label>
     </div>
-    <p class="bd-w-note" style="margin-top:0">Supertipo <strong>EMPLEADO</strong>, subtipos <strong>PROGRAMADOR</strong> y <strong>DIRECTOR</strong>. Marca a qué subtipos pertenece cada empleado y mira qué reglas se incumplen.</p>
+    <p class="bd-w-note" style="margin-top:0">{{ $t.intro | safeHTML }}</p>
     <table data-j="tab"></table>
     <div class="bd-w-out" data-j="out" aria-live="polite"></div>
   </div>
@@ -17,11 +89,13 @@
 <script>
 (function () {
   var root = document.getElementById({{ $id }});
+  var T = {{ $t | jsonify | safeJS }};
   var q = function (n) { return root.querySelector('[data-j="' + n + '"]'); };
+  function f(s, v) { return s.replace(/\{(\w+)\}/g, function (m, n) { return n in v ? v[n] : m; }); }
   var emp = [['Ana', 1, 0], ['Berto', 0, 1], ['Carla', 1, 1], ['Dídac', 0, 0], ['Eva', 1, 0]];
   var tab = q('tab');
   var thead = document.createElement('thead'), hr = document.createElement('tr');
-  ['Empleado', 'PROGRAMADOR', 'DIRECTOR', 'Comprobación'].forEach(function (t) { var th = document.createElement('th'); th.textContent = t; hr.appendChild(th); });
+  T.cols.forEach(function (t) { var th = document.createElement('th'); th.textContent = t; hr.appendChild(th); });
   thead.appendChild(hr); tab.appendChild(thead);
   var tb = document.createElement('tbody'); tab.appendChild(tb);
   var rows = emp.map(function (e) {
@@ -29,7 +103,7 @@
     var td0 = document.createElement('td'); td0.textContent = e[0]; tr.appendChild(td0);
     [1, 2].forEach(function (i) {
       var td = document.createElement('td'), cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!e[i];
-      cb.setAttribute('aria-label', e[0] + ' es ' + (i === 1 ? 'programador' : 'director'));
+      cb.setAttribute('aria-label', f(T.aria, { e: e[0], s: (i === 1 ? T.sub1 : T.sub2) }));
       cb.addEventListener('change', render); td.appendChild(cb); tr.appendChild(td); c.push(cb);
     });
     var tdm = document.createElement('td'); tr.appendChild(tdm); tb.appendChild(tr);
@@ -39,23 +113,23 @@
     var cob = q('cob').value, sol = q('sol').value, bad = 0;
     rows.forEach(function (r) {
       var n = r.c.filter(function (x) { return x.checked; }).length, m = [];
-      if (cob === 'T' && n === 0) m.push('Falta: la cobertura es total');
-      if (sol === 'D' && n > 1) m.push('Sobra: la jerarquía es disjunta');
-      r.msg.textContent = m.length ? m.join('. ') : 'Correcto'; r.msg.className = m.length ? 'ko' : 'ok';
+      if (cob === 'T' && n === 0) m.push(T.missing);
+      if (sol === 'D' && n > 1) m.push(T.extra);
+      r.msg.textContent = m.length ? m.join(T.sep) : T.correct; r.msg.className = m.length ? 'ko' : 'ok';
       r.tr.className = m.length ? 'dup' : ''; if (m.length) bad++;
     });
     var out = q('out'); while (out.firstChild) out.removeChild(out.firstChild);
     var code = '(' + cob + ', ' + sol + ')';
-    var names = { 'T,D': 'Total y disjunta: todo supertipo pertenece a un único subtipo', 'P,D': 'Parcial y disjunta: como máximo un subtipo, y puede no haber ninguno', 'P,S': 'Parcial y solapada: ninguno, uno o varios subtipos', 'T,S': 'Total y solapada: al menos un subtipo, posiblemente varios' };
-    var p1 = document.createElement('p'); p1.innerHTML = '<strong>Clasificación:</strong> '; p1.appendChild(document.createTextNode(code + ' · ' + names[cob + ',' + sol])); out.appendChild(p1);
+    var names = T.names;
+    var p1 = document.createElement('p'); p1.innerHTML = T.clasif; p1.appendChild(document.createTextNode(code + ' · ' + names[cob + ',' + sol])); out.appendChild(p1);
     var p2 = document.createElement('p');
-    p2.className = bad ? 'ko' : 'ok'; p2.textContent = bad ? bad + ' empleado(s) incumplen las reglas de esta jerarquía.' : 'Los datos cumplen las reglas de la jerarquía.'; out.appendChild(p2);
-    var est = document.createElement('p'); est.innerHTML = '<strong>Estrategias de transformación válidas (UD03, 4.9):</strong>'; out.appendChild(est);
+    p2.className = bad ? 'ko' : 'ok'; p2.textContent = bad ? f(T.bad, { n: bad }) : T.good; out.appendChild(p2);
+    var est = document.createElement('p'); est.innerHTML = T.est; out.appendChild(est);
     var ul = document.createElement('ul');
-    [['B · Tabla del supertipo y una tabla por subtipo', true, 'Siempre válida y la más flexible.'],
-     ['A · Tabla única con columna discriminadora', sol === 'D', sol === 'D' ? 'Válida porque es disjunta: una sola columna «tipo» basta.' : 'Con solapamiento una sola columna «tipo» no puede expresar varios subtipos (haría falta una marca por subtipo).'],
-     ['C · Solo tablas de los subtipos', cob === 'T' && sol === 'D', cob === 'T' && sol === 'D' ? 'Válida porque es total y disjunta: ninguna instancia queda sin tabla.' : 'No válida: habría instancias del supertipo sin tabla donde guardarse (parcial) o duplicadas (solapada).']
-    ].forEach(function (e) { var li = document.createElement('li'); var sp = document.createElement('span'); sp.className = e[1] ? 'ok' : 'ko'; sp.textContent = e[1] ? 'Sí ' : 'No '; li.appendChild(sp); li.appendChild(document.createTextNode(e[0] + '. ' + e[2])); ul.appendChild(li); });
+    [[T.sB, true, T.sBok],
+     [T.sA, sol === 'D', sol === 'D' ? T.sAok : T.sAko],
+     [T.sC, cob === 'T' && sol === 'D', cob === 'T' && sol === 'D' ? T.sCok : T.sCko]
+    ].forEach(function (e) { var li = document.createElement('li'); var sp = document.createElement('span'); sp.className = e[1] ? 'ok' : 'ko'; sp.textContent = e[1] ? T.yes : T.no; li.appendChild(sp); li.appendChild(document.createTextNode(e[0] + '. ' + e[2])); ul.appendChild(li); });
     out.appendChild(ul);
   }
   q('cob').addEventListener('change', render); q('sol').addEventListener('change', render); render();

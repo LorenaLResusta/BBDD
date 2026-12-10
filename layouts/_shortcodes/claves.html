@@ -1,19 +1,29 @@
 {{- /* Widget UD03: probar qué conjuntos de columnas son claves (con datos reales de EduGest). */ -}}
 {{- $id := printf "clv-%d" .Ordinal -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $S := dict
+  "es" (dict "tag" "Interactivo" "title" "¿Es una clave?" "sub" "Datos reales de la tabla ALUMNO de EduGest (muestra de 14 filas)" "note" "Pulsa una o varias columnas para formar un conjunto y comprueba si identifica a cada fila. Las filas repetidas se marcan en rojo." "aria" "Columnas" "pick" "Selecciona al menos una columna." "ko" "{s} NO identifica las filas: {n} filas comparten valores. No puede ser clave." "nul" "{s} no repite valores en esta muestra, pero contiene NULL: no puede ser clave primaria (sí podría ser UNIQUE)." "sup" "{s} identifica las filas, pero NO es mínima: ya basta con {m}. Es una superclave." "ok" "{s} identifica todas las filas, sin NULL y sin columnas sobrantes: cumple lo que se exige a una clave candidata." "warn" "Atención: esto solo comprueba los datos de hoy. Una clave es una propiedad del significado del problema, no de la muestra: «nombre» no se repite aquí y, aun así, jamás será una clave válida. Antes de elegir la clave primaria pregúntate si el valor puede repetirse, cambiar o faltar en el futuro." "cols" (slice "id_alumno" "nia" "dni" "nombre" "apellidos" "localidad" "cod_grupo"))
+  "val" (dict "tag" "Interactiu" "title" "És una clau?" "sub" "Dades reals de la taula ALUMNO d'EduGest (mostra de 14 files)" "note" "Prem una o diverses columnes per a formar un conjunt i comprova si identifica cada fila. Les files repetides es marquen en roig." "aria" "Columnes" "pick" "Selecciona almenys una columna." "ko" "{s} NO identifica les files: {n} files compartixen valors. No pot ser clau." "nul" "{s} no repetix valors en esta mostra, però conté NULL: no pot ser clau primària (sí que podria ser UNIQUE)." "sup" "{s} identifica les files, però NO és mínima: ja n'hi ha prou amb {m}. És una superclau." "ok" "{s} identifica totes les files, sense NULL i sense columnes sobrants: complix el que s'exigix a una clau candidata." "warn" "Atenció: això només comprova les dades d'hui. Una clau és una propietat del significat del problema, no de la mostra: «nombre» no es repetix ací i, tot i això, mai no serà una clau vàlida. Abans de triar la clau primària pregunta't si el valor pot repetir-se, canviar o faltar en el futur." "cols" (slice "id_alumno" "nia" "dni" "nombre" "apellidos" "localidad" "cod_grupo"))
+  "en" (dict "tag" "Interactive" "title" "Is it a key?" "sub" "Real data from the EduGest STUDENT table (sample of 14 rows)" "note" "Click one or more columns to form a set and check whether it identifies each row. Repeated rows are marked in red." "aria" "Columns" "pick" "Select at least one column." "ko" "{s} does NOT identify the rows: {n} rows share values. It cannot be a key." "nul" "{s} does not repeat values in this sample, but it contains NULL: it cannot be the primary key (it could be UNIQUE)." "sup" "{s} identifies the rows, but it is NOT minimal: {m} is already enough. It is a superkey." "ok" "{s} identifies every row, with no NULL and no surplus columns: it meets the requirements of a candidate key." "warn" "Note: this only checks today's data. A key is a property of the meaning of the problem, not of the sample: “name” is not repeated here and, even so, it will never be a valid key. Before choosing the primary key, ask yourself whether the value could be repeated, change or be missing in the future." "cols" (slice "student_id" "student_number" "id_card" "name" "surnames" "town" "group_code"))
+  "ar" (dict "tag" "تفاعلي" "title" "هل هو مفتاح؟" "sub" "بيانات حقيقية من جدول STUDENT في EduGest (عيّنة من 14 صفًّا)" "note" "انقر عمودًا واحدًا أو أكثر لتكوين مجموعة، وتحقّق ممّا إذا كانت تحدّد كل صف. تُعلَّم الصفوف المتكرّرة باللون الأحمر." "aria" "الأعمدة" "pick" "اختر عمودًا واحدًا على الأقل." "ko" "{s} لا يحدّد الصفوف: {n} صفوف تتشارك القيم. لا يمكن أن يكون مفتاحًا." "nul" "{s} لا يكرّر القيم في هذه العيّنة، لكنه يحتوي على NULL: لا يمكن أن يكون مفتاحًا أساسيًا (يمكن أن يكون UNIQUE)." "sup" "{s} يحدّد الصفوف، لكنه ليس أدنى: يكفي {m}. إنه مفتاح فائق." "ok" "{s} يحدّد كل الصفوف، دون NULL ودون أعمدة زائدة: يستوفي ما يُشترط في المفتاح المرشّح." "warn" "تنبيه: هذا يتحقّق من بيانات اليوم فقط. المفتاح خاصية لمعنى المشكلة لا للعيّنة: «name» لا يتكرّر هنا، ومع ذلك لن يكون أبدًا مفتاحًا صالحًا. قبل اختيار المفتاح الأساسي اسأل نفسك: هل يمكن أن تتكرّر القيمة أو تتغيّر أو تُفقَد في المستقبل؟" "cols" (slice "student_id" "student_number" "id_card" "name" "surnames" "town" "group_code"))
+-}}
+{{- $T := index $S $lang | default (index $S "es") -}}
 <div class="bd-w" id="{{ $id }}" style="--c: var(--color-accent-tip)">
-  <div class="bd-w-head"><span class="bd-w-tag">Interactivo</span> ¿Es una clave? <span class="bd-w-sub">Datos reales de la tabla ALUMNO de EduGest (muestra de 14 filas)</span></div>
+  <div class="bd-w-head"><span class="bd-w-tag">{{ $T.tag }}</span> {{ $T.title }} <span class="bd-w-sub">{{ $T.sub }}</span></div>
   <div class="bd-w-body">
-    <p class="bd-w-note" style="margin-top:0">Pulsa una o varias columnas para formar un conjunto y comprueba si identifica a cada fila. Las filas repetidas se marcan en rojo.</p>
-    <div class="bd-chips" data-k="chips" role="group" aria-label="Columnas"></div>
-    <div style="overflow-x:auto"><table data-k="tab"></table></div>
+    <p class="bd-w-note" style="margin-top:0">{{ $T.note }}</p>
+    <div class="bd-chips" data-k="chips" role="group" aria-label="{{ $T.aria }}"{{ if eq $lang "ar" }} dir="ltr"{{ end }}></div>
+    <div style="overflow-x:auto"{{ if eq $lang "ar" }} dir="ltr"{{ end }}><table data-k="tab"></table></div>
     <div class="bd-w-out" data-k="out" aria-live="polite"></div>
   </div>
 </div>
 <script>
 (function () {
   var root = document.getElementById({{ $id }});
+  var T = {{ $T | jsonify | safeJS }};
+  var f = function (s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); };
   var q = function (n) { return root.querySelector('[data-k="' + n + '"]'); };
-  var cols = ['id_alumno', 'nia', 'dni', 'nombre', 'apellidos', 'localidad', 'cod_grupo'];
+  var cols = T.cols;
   var data = [
     [1, '10450037', '55568986C', 'Adrián', 'Ferri Baeza', 'Alicante', '1DAM'],
     [2, '10450074', '44154098D', 'Rubén', 'Iborra Ferri', 'Elche', '1DAM'],
@@ -59,19 +69,19 @@
     });
     var out = q('out'); while (out.firstChild) out.removeChild(out.firstChild);
     function P(cls, t) { var p = document.createElement('p'); if (cls) p.className = cls; p.textContent = t; out.appendChild(p); return p; }
-    if (!idx.length) { P('', 'Selecciona al menos una columna.'); return; }
+    if (!idx.length) { P('', T.pick); return; }
     var hasNull = data.some(function (r) { return idx.some(function (i) { return r[i] === null; }); });
     var nd = Object.keys(dup).length;
     if (nd) {
-      P('ko', nm(idx) + ' NO identifica las filas: ' + nd + ' filas comparten valores. No puede ser clave.');
+      P('ko', f(T.ko, { s: nm(idx), n: nd }));
     } else {
       var smaller = subsets(idx).filter(function (s) { return !Object.keys(dupRows(s)).length; });
-      if (hasNull) P('warn', nm(idx) + ' no repite valores en esta muestra, pero contiene NULL: no puede ser clave primaria (sí podría ser UNIQUE).');
-      else if (smaller.length) P('warn', nm(idx) + ' identifica las filas, pero NO es mínima: ya basta con ' + nm(smaller[0]) + '. Es una superclave.');
-      else P('ok', nm(idx) + ' identifica todas las filas, sin NULL y sin columnas sobrantes: cumple lo que se exige a una clave candidata.');
+      if (hasNull) P('warn', f(T.nul, { s: nm(idx) }));
+      else if (smaller.length) P('warn', f(T.sup, { s: nm(idx), m: nm(smaller[0]) }));
+      else P('ok', f(T.ok, { s: nm(idx) }));
     }
     var p = P('', ''); p.className = 'bd-w-note';
-    p.textContent = 'Atención: esto solo comprueba los datos de hoy. Una clave es una propiedad del significado del problema, no de la muestra: «nombre» no se repite aquí y, aun así, jamás será una clave válida. Antes de elegir la clave primaria pregúntate si el valor puede repetirse, cambiar o faltar en el futuro.';
+    p.textContent = T.warn;
   }
   render();
 })();

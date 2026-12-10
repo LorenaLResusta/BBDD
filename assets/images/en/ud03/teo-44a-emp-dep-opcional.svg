@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-974 1615 585 286" width="585" height="286" role="img" aria-labelledby="t d" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<title id="t">EMPLOYEE works in DEPARTMENT (0,1)</title><desc id="d">1:N relationship with optional participation</desc>
+<rect x="-974" y="1615" width="585" height="286" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<g stroke="#1f2937" stroke-width="1.4" fill="none"><line x1="-487.0" y1="1723.7" x2="-470.3" y2="1743.7"/><line x1="-479.6" y1="1681.7" x2="-459.7" y2="1665.0"/><line x1="-839.4" y1="1793.1" x2="-865.4" y2="1793.1"/><line x1="-773.4" y1="1772.1" x2="-773.4" y2="1746.1"/><line x1="-618.2" y1="1818.5" x2="-618.2" y2="1848.5"/><line x1="-584.2" y1="1797.5" x2="-522.3" y2="1723.7"/><line x1="-652.2" y1="1797.5" x2="-707.4" y2="1795.5"/></g>
+
+<rect x="-560.1" y="1681.7" width="110.9" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+
+<rect x="-839.4" y="1772.1" width="132.0" height="42.0" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+
+
+<polygon points="-584.2,1797.5 -618.2,1776.5 -618.2,1818.5" fill="#111111" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="-652.2,1797.5 -618.2,1776.5 -618.2,1818.5" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="-584.2,1797.5 -618.2,1776.5 -652.2,1797.5 -618.2,1818.5" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+
+<ellipse cx="-459.5" cy="1756.6" rx="28.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="-444.8" cy="1652.6" rx="32.6" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="-907.5" cy="1793.1" rx="42.1" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="-773.4" cy="1732.1" rx="28.0" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="-618.2" cy="1862.5" rx="41.5" ry="14.0" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+<g pointer-events="none">
+<rect x="-559.2" y="1736.2" width="37.8" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="-540.3" y="1749.7" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,N)</text>
+<rect x="-702.5" y="1787.3" width="36.5" height="17" rx="3" fill="#ffffff" opacity="0.94"/><text x="-684.2" y="1800.8" font-size="12" fill="#111111" text-anchor="middle" font-weight="700">(0,1)</text>
+<text x="-504.6" y="1707.7" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">EMPLOYEE</text>
+<text x="-773.4" y="1798.1" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">DEPARTMENT</text>
+<text x="-618.2" y="1768.0" font-size="12.5" font-weight="700" font-style="italic" text-anchor="middle" fill="#111111">works_in</text>
+<text x="-459.5" y="1760.6" font-size="12" text-anchor="middle" fill="#111111">name</text>
+<text x="-444.8" y="1656.6" font-size="12" text-anchor="middle" fill="#111111">id_card</text>
+<line x1="-466.5" y1="1660.6" x2="-423.2" y2="1660.6" stroke="#111111" stroke-width="1.3"/>
+<text x="-907.5" y="1797.1" font-size="12" text-anchor="middle" fill="#111111">dept_code</text>
+<line x1="-938.7" y1="1801.1" x2="-876.4" y2="1801.1" stroke="#111111" stroke-width="1.3"/>
+<text x="-773.4" y="1736.1" font-size="12" text-anchor="middle" fill="#111111">name</text>
+<text x="-618.2" y="1866.5" font-size="12" text-anchor="middle" fill="#111111">start_date</text>
+</g>
+</svg>

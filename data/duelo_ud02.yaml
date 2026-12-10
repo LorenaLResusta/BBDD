@@ -307,3 +307,311 @@ val:
     explain: ''
     ref: 4.4 Relacions ternàries
     ref_url: /ud02-modelo-er/ud02-teoria/#44-relacions-ternàries-i-anàlisi-formal-de-cardinalitat
+en:
+  title: EER duel · UniArena League
+  time: 90
+  intro: 'Two teams, one complete case and twelve rounds of increasing difficulty. Read the specification carefully before you start: every question comes from it.'
+  case:
+  - The **UniArena** university eSports league wants a database. For each **member** it stores the ID card number, the name, the date of birth and one or more email addresses; the age is shown on the website, but it is calculated. Every member is a **player**, a **coach** or both (some veteran players also coach). For players we need their *nick*, which is never repeated, and their rank; for coaches, their licence number.
+  - Each **team** has a code, a name and a city. Each coach coaches exactly one team, and each team has one or two coaches. Each team has exactly one captain, who is one of the players; a player can be captain of one team at most.
+  - The league is organised in **seasons**, identified by their year. In each season, a player signs for a single team, where they play with a role (for example, *support*); a team has many players in each season, and a player can stay with the same team over several seasons.
+  - 'Each **match** has an identifier, a date and a result, and is played by two teams: one at home and the other away. Matches are played in **rounds** numbered 1, 2, 3… within each match; the map is stored for each round.'
+  - The system records which players take part in each match and their statistics (*kills* and deaths). A **referee** (licence number and name) can penalise a specific participation, stating the reason; each participation receives one penalty at most.
+  - '**Sponsors** (tax ID and name) sponsor teams, and the amount of each sponsorship is stored.'
+  solution_img: duelo-eer-en
+  solution_txt: This is the EER diagram of the UniArena league. In UD03 you will map it to tables in the unit duel.
+  rounds:
+  - pts: 100
+    type: choice
+    q: What type of attribute is the member's **age**?
+    options:
+    - Simple
+    - Derived
+    - Multivalued
+    - Alternative identifier
+    answer: 1
+    explain: 'It is calculated from the date of birth: **derived** (dashed ellipse).'
+    hint: Look at the words «it is calculated».
+    ref: 2.2 Attributes
+    ref_url: /ud02-modelo-er/ud02-teoria/#22-attributes-classification-structure-and-domain
+  - pts: 100
+    type: choice
+    q: And the member's **email addresses**?
+    options:
+    - Composite
+    - Multivalued
+    - Derived
+    - A weak entity EMAIL by identification
+    answer: 1
+    explain: 'One or more values for the same member: **multivalued** (double ellipse). An entity would only be needed if we stored data about each email address.'
+    hint: How many values can the same member have?
+    ref: 2.2 Attributes
+    ref_url: /ud02-modelo-er/ud02-teoria/#22-attributes-classification-structure-and-domain
+  - pts: 100
+    type: choice
+    q: What role does the *nick* play in PLAYER?
+    options:
+    - Primary identifier of PLAYER
+    - 'Alternative identifier: the primary identifier (ID card number) is inherited from MEMBER'
+    - Multivalued attribute
+    - Attribute derived from the name
+    answer: 1
+    explain: Subtypes inherit the identifier of the supertype. The *nick* is never repeated, so it is an **alternative identifier**.
+    ref: 4.1 Generalisation
+    ref_url: /ud02-modelo-er/ud02-teoria/#41-generalisation-and-specialisation-inheritance-mechanism
+  - pts: 200
+    type: choice
+    q: What kind of hierarchy do MEMBER, PLAYER and COACH form?
+    options:
+    - (T, D)
+    - (T, S)
+    - (P, D)
+    - (P, S)
+    answer: 1
+    explain: '«Every member is a player, a coach or both»: **total** and **overlapping**.'
+    hint: 'There are two questions: can there be members who are neither? Can someone be both?'
+    ref: 4.2 Classification of hierarchies
+    ref_url: /ud02-modelo-er/ud02-teoria/#42-classification-of-hierarchies-totalpartial-disjointoverlapping
+  - pts: 200
+    type: choice
+    q: What are the cardinalities of COACHES? Next to each entity is the number of its instances associated with one instance of the other.
+    options:
+    - COACH (1,2) — COACHES — (1,1) TEAM
+    - COACH (1,1) — COACHES — (1,2) TEAM
+    - COACH (0,n) — COACHES — (1,1) TEAM
+    - COACH (1,2) — COACHES — (0,n) TEAM
+    answer: 0
+    explain: A team has **one or two** coaches (1,2 next to COACH) and each coach coaches **exactly one** (1,1 next to TEAM).
+    hint: First ask «how many coaches does a team have?».
+    ref: 2.4 Cardinalities
+    ref_url: /ud02-modelo-er/ud02-teoria/#24-cardinality-constraints-minimum-and-maximum
+  - pts: 200
+    type: choice
+    q: What is the CAPTAINS relationship like?
+    options:
+    - 1:1, with (1,1) next to PLAYER and (0,1) next to TEAM
+    - 1:1, with (0,1) on both sides
+    - 1:N, with N next to PLAYER
+    - N:M
+    answer: 0
+    explain: 'Each team has **exactly one** captain and a player is captain of **one team at most**: 1:1 (1,1)–(0,1).'
+    ref: 2.4 Cardinalities
+    ref_url: /ud02-modelo-er/ud02-teoria/#24-cardinality-constraints-minimum-and-maximum
+  - pts: 300
+    type: choice
+    q: What is ROUND in the model?
+    options:
+    - A weak entity by identification of MATCH
+    - A weak entity by existence of MATCH
+    - A strong entity identified by `round_number`
+    - A multivalued attribute of MATCH
+    answer: 0
+    explain: 'The round number is repeated in each match: its identifier is (match, `round_number`). It is **weak by identification**, and it also stores the map, so an attribute is not enough.'
+    hint: Is the round number enough to tell round 2 of one match from round 2 of another?
+    ref: 2.1 Weak entities
+    ref_url: /ud02-modelo-er/ud02-teoria/#21-entities-strong-weak-and-instances
+  - pts: 300
+    type: choice
+    q: How do you model that each match is played by a home team and an away team?
+    options:
+    - 'Entity MATCH with two 1:N relationships with TEAM: HOME and AWAY'
+    - Reflexive N:M relationship on TEAM, without roles
+    - Ternary TEAM–TEAM–MATCH
+    - Text attributes `home` and `away` in MATCH
+    answer: 0
+    explain: 'They are two different roles of the same team in a match: two 1:N relationships (each match has exactly one home team and one away team).'
+    ref: 2.3 Relationships and roles
+    ref_url: /ud02-modelo-er/ud02-teoria/#23-relationships-degree-semantics-and-role-names
+  - pts: 300
+    type: choice
+    q: What is the connectivity of the ternary relationship SIGNS (PLAYER, TEAM, SEASON)?
+    options:
+    - 1:N:N, with TEAM on the 1 side
+    - 1:N:N, with SEASON on the 1 side
+    - N:N:N
+    - 1:1:N, with PLAYER on the N side
+    answer: 0
+    explain: Given (player, season) there is **one** team; given (team, season), many players; given (player, team), many seasons.
+    hint: 'Fix one player and one season: how many teams can there be?'
+    ref: 4.4 Ternary relationships
+    ref_url: /ud02-modelo-er/ud02-teoria/#44-ternary-relationships-and-formal-cardinality-analysis
+  - pts: 400
+    type: choice
+    q: How do you model that a referee penalises a specific **participation**?
+    options:
+    - Aggregation of PLAYS_IN (PLAYER–MATCH) related to REFEREE through PENALISES, with (0,1) next to REFEREE
+    - Ternary PLAYER–MATCH–REFEREE
+    - Binary relationship REFEREE–PLAYER
+    - Attribute `referee` in MATCH
+    answer: 0
+    explain: 'The penalty affects a participation that exists even if there is no penalty: PLAYS_IN must be treated as an entity (**aggregation**). A ternary relationship would force every participation to have a referee.'
+    ref: 4.3 Aggregation
+    ref_url: /ud02-modelo-er/ud02-teoria/#43-aggregation-modelling-associations-as-entities
+  - pts: 400
+    type: open
+    q: Which rules in the specification can **not** be seen in the diagram and would have to be documented separately? Give at least two.
+    model: 'For example: a team cannot play against itself (home team different from away team); a team''s captain should be signed to that team in the current season; a player who takes part in a match should be signed to one of the two teams.'
+    explain: They are semantic constraints that are documented alongside the diagram.
+    ref: 9. Common mistakes
+    ref_url: /ud02-modelo-er/ud02-teoria/
+  - pts: 500
+    type: open
+    q: 'Draw the SIGNS fragment on the board: the three entities, the diamond, the attribute `player_role` and the connectivity.'
+    model: PLAYER, TEAM and SEASON linked to the SIGNS diamond; **N** next to PLAYER, **1** next to TEAM and **N** next to SEASON. `player_role` is an attribute of SIGNS, because it depends on the player-season combination.
+    explain: ''
+    ref: 4.4 Ternary relationships
+    ref_url: /ud02-modelo-er/ud02-teoria/#44-ternary-relationships-and-formal-cardinality-analysis
+ar:
+  title: مبارزة EER · دوري UniArena
+  time: 90
+  intro: 'فريقان، وحالة كاملة واحدة، واثنتا عشرة جولة متزايدة الصعوبة. اقرأ المواصفات بعناية قبل أن تبدأ: كل الأسئلة مأخوذة منها.'
+  case:
+  - يريد دوري **UniArena** الجامعي للرياضات الإلكترونية قاعدة بيانات. لكل **عضو** يخزّن رقم بطاقة الهوية والاسم وتاريخ الميلاد وعنوان بريد إلكتروني واحدًا أو أكثر؛ ويُعرض العمر على الموقع الإلكتروني، لكنه يُحسب حسابًا. كل عضو إمّا **لاعب** أو **مدرّب** أو كلاهما (بعض اللاعبين القدامى يدرّبون أيضًا). للاعبين نحتاج إلى *الاسم المستعار (nick)* الذي لا يتكرّر أبدًا، وإلى رتبتهم؛ وللمدرّبين نحتاج إلى رقم الرخصة.
+  - لكل **فريق** رمز واسم ومدينة. كل مدرّب يدرّب فريقًا واحدًا بالضبط، ولكل فريق مدرّب واحد أو اثنان. لكل فريق قائد واحد بالضبط، وهو أحد اللاعبين؛ ويمكن للاعب أن يكون قائدًا لفريق واحد على الأكثر.
+  - ينتظم الدوري في **مواسم** تُعرَّف بسنتها. في كل موسم يوقّع اللاعب مع فريق واحد فقط، يلعب فيه بدور معيّن (مثل *support*)؛ وللفريق لاعبون كثيرون في كل موسم، ويمكن للاعب أن يبقى مع الفريق نفسه عدة مواسم.
+  - 'لكل **مباراة** معرّف وتاريخ ونتيجة، ويلعبها فريقان: أحدهما على أرضه والآخر ضيف. تُلعب المباريات في **جولات** مرقّمة 1، 2، 3… داخل كل مباراة؛ وتُخزَّن الخريطة لكل جولة.'
+  - يسجّل النظام اللاعبين الذين يشاركون في كل مباراة وإحصاءاتهم (*kills* والوفيات). ويمكن لـ **حَكَم** (رقم الرخصة والاسم) أن يعاقب مشاركة معيّنة مع ذكر السبب؛ وكل مشاركة تتلقى عقوبة واحدة على الأكثر.
+  - 'يرعى **الرعاة** (الرقم الضريبي والاسم) الفرقَ، ويُخزَّن مبلغ كل رعاية.'
+  solution_img: duelo-eer-en
+  solution_txt: هذا هو مخطط EER لدوري UniArena. في الوحدة UD03 ستحوّله إلى جداول في مبارزة الوحدة.
+  rounds:
+  - pts: 100
+    type: choice
+    q: ما نوع الخاصية **العمر** (age) للعضو؟
+    options:
+    - بسيطة
+    - مشتقة
+    - متعددة القيم
+    - معرّف بديل
+    answer: 1
+    explain: 'تُحسب من تاريخ الميلاد: **مشتقة** (قطع ناقص متقطّع).'
+    hint: انتبه إلى عبارة «يُحسب حسابًا».
+    ref: 2.2 الخصائص
+    ref_url: /ud02-modelo-er/ud02-teoria/
+  - pts: 100
+    type: choice
+    q: وماذا عن **عناوين البريد الإلكتروني** للعضو؟
+    options:
+    - مركّبة
+    - متعددة القيم
+    - مشتقة
+    - كيان ضعيف EMAIL بالتعريف
+    answer: 1
+    explain: 'قيمة واحدة أو أكثر للعضو نفسه: **متعددة القيم** (قطع ناقص مزدوج). لن نحتاج إلى كيان إلا إذا خزّنّا بيانات عن كل عنوان بريد.'
+    hint: كم قيمة يمكن أن تكون للعضو نفسه؟
+    ref: 2.2 الخصائص
+    ref_url: /ud02-modelo-er/ud02-teoria/
+  - pts: 100
+    type: choice
+    q: ما الدور الذي يؤديه *nick* في PLAYER؟
+    options:
+    - المعرّف الرئيسي لـ PLAYER
+    - 'معرّف بديل: المعرّف الرئيسي (رقم بطاقة الهوية) موروث من MEMBER'
+    - خاصية متعددة القيم
+    - خاصية مشتقة من الاسم
+    answer: 1
+    explain: الأنواع الفرعية ترث معرّف النوع الأعلى. و *nick* لا يتكرّر أبدًا، لذا فهو **معرّف بديل**.
+    ref: 4.1 التعميم
+    ref_url: /ud02-modelo-er/ud02-teoria/
+  - pts: 200
+    type: choice
+    q: ما نوع التسلسل الهرمي الذي تشكّله MEMBER و PLAYER و COACH؟
+    options:
+    - (T, D)
+    - (T, S)
+    - (P, D)
+    - (P, S)
+    answer: 1
+    explain: '«كل عضو إمّا لاعب أو مدرّب أو كلاهما»: **كلّي (total)** و **متداخل (overlapping)**.'
+    hint: 'هناك سؤالان: هل يمكن أن يوجد أعضاء ليسوا هذا ولا ذاك؟ وهل يمكن لشخص أن يكون الاثنين معًا؟'
+    ref: 4.2 تصنيف التسلسلات الهرمية
+    ref_url: /ud02-modelo-er/ud02-teoria/
+  - pts: 200
+    type: choice
+    q: ما هي تعدديات COACHES؟ بجانب كل كيان يوضع عدد نسخه المرتبطة بنسخة واحدة من الكيان الآخر.
+    options:
+    - COACH (1,2) — COACHES — (1,1) TEAM
+    - COACH (1,1) — COACHES — (1,2) TEAM
+    - COACH (0,n) — COACHES — (1,1) TEAM
+    - COACH (1,2) — COACHES — (0,n) TEAM
+    answer: 0
+    explain: للفريق مدرّب **واحد أو اثنان** (1,2 بجانب COACH) وكل مدرّب يدرّب فريقًا **واحدًا بالضبط** (1,1 بجانب TEAM).
+    hint: اسأل أولًا «كم مدرّبًا للفريق الواحد؟».
+    ref: 2.4 التعدديات
+    ref_url: /ud02-modelo-er/ud02-teoria/
+  - pts: 200
+    type: choice
+    q: كيف تبدو العلاقة CAPTAINS؟
+    options:
+    - 1:1، مع (1,1) بجانب PLAYER و (0,1) بجانب TEAM
+    - 1:1، مع (0,1) في الطرفين
+    - 1:N، مع N بجانب PLAYER
+    - N:M
+    answer: 0
+    explain: 'لكل فريق قائد **واحد بالضبط**، واللاعب قائد لـ **فريق واحد على الأكثر**: 1:1 (1,1)–(0,1).'
+    ref: 2.4 التعدديات
+    ref_url: /ud02-modelo-er/ud02-teoria/
+  - pts: 300
+    type: choice
+    q: ما هو ROUND في النموذج؟
+    options:
+    - كيان ضعيف بالتعريف تابع لـ MATCH
+    - كيان ضعيف بالوجود تابع لـ MATCH
+    - كيان قوي يُعرَّف بـ `round_number`
+    - خاصية متعددة القيم لـ MATCH
+    answer: 0
+    explain: 'رقم الجولة يتكرّر في كل مباراة: معرّفها هو (المباراة، `round_number`). إنها **ضعيفة بالتعريف**، كما أنها تخزّن الخريطة، لذا لا تكفي خاصية.'
+    hint: هل يكفي رقم الجولة لتمييز الجولة 2 من مباراة عن الجولة 2 من مباراة أخرى؟
+    ref: 2.1 الكيانات الضعيفة
+    ref_url: /ud02-modelo-er/ud02-teoria/
+  - pts: 300
+    type: choice
+    q: كيف تنمذج أن كل مباراة يلعبها فريق مضيف وفريق ضيف؟
+    options:
+    - 'كيان MATCH مع علاقتين 1:N مع TEAM: HOME و AWAY'
+    - علاقة انعكاسية N:M على TEAM، بلا أدوار
+    - علاقة ثلاثية TEAM–TEAM–MATCH
+    - خاصيتان نصيتان `home` و `away` في MATCH
+    answer: 0
+    explain: 'هما دوران مختلفان للفريق نفسه في المباراة: علاقتان 1:N (لكل مباراة فريق مضيف واحد بالضبط وفريق ضيف واحد بالضبط).'
+    ref: 2.3 العلاقات والأدوار
+    ref_url: /ud02-modelo-er/ud02-teoria/
+  - pts: 300
+    type: choice
+    q: ما هي اتصالية (connectivity) العلاقة الثلاثية SIGNS (PLAYER, TEAM, SEASON)؟
+    options:
+    - 1:N:N، مع TEAM في الطرف 1
+    - 1:N:N، مع SEASON في الطرف 1
+    - N:N:N
+    - 1:1:N، مع PLAYER في الطرف N
+    answer: 0
+    explain: بمعلومية (اللاعب، الموسم) يوجد فريق **واحد**؛ وبمعلومية (الفريق، الموسم) لاعبون كثيرون؛ وبمعلومية (اللاعب، الفريق) مواسم كثيرة.
+    hint: 'ثبّت لاعبًا واحدًا وموسمًا واحدًا: كم فريقًا يمكن أن يوجد؟'
+    ref: 4.4 العلاقات الثلاثية
+    ref_url: /ud02-modelo-er/ud02-teoria/
+  - pts: 400
+    type: choice
+    q: كيف تنمذج أن الحَكَم يعاقب **مشاركة** معيّنة؟
+    options:
+    - تجميع (aggregation) للعلاقة PLAYS_IN (PLAYER–MATCH) مرتبط بـ REFEREE عبر PENALISES، مع (0,1) بجانب REFEREE
+    - علاقة ثلاثية PLAYER–MATCH–REFEREE
+    - علاقة ثنائية REFEREE–PLAYER
+    - خاصية `referee` في MATCH
+    answer: 0
+    explain: 'العقوبة تخصّ مشاركةً موجودة حتى لو لم تكن هناك عقوبة: يجب معاملة PLAYS_IN ككيان (**تجميع**). أمّا العلاقة الثلاثية فستُلزم كل مشاركة بأن يكون لها حَكَم.'
+    ref: 4.3 التجميع
+    ref_url: /ud02-modelo-er/ud02-teoria/
+  - pts: 400
+    type: open
+    q: ما القواعد الواردة في المواصفات التي **لا** تظهر في المخطط ويجب توثيقها بشكل منفصل؟ اذكر اثنتين على الأقل.
+    model: 'مثلًا: لا يمكن للفريق أن يلعب ضد نفسه (الفريق المضيف مختلف عن الفريق الضيف)؛ يجب أن يكون قائد الفريق موقّعًا مع ذلك الفريق في الموسم الحالي؛ يجب أن يكون اللاعب المشارك في مباراة موقّعًا مع أحد الفريقين.'
+    explain: إنها قيود دلالية (semantic constraints) تُوثَّق إلى جانب المخطط.
+    ref: 9. الأخطاء الشائعة
+    ref_url: /ud02-modelo-er/ud02-teoria/
+  - pts: 500
+    type: open
+    q: 'ارسم على السبورة جزء SIGNS: الكيانات الثلاثة، والمعيّن، والخاصية `player_role`، والاتصالية.'
+    model: PLAYER و TEAM و SEASON مرتبطة بمعيّن SIGNS؛ **N** بجانب PLAYER، و **1** بجانب TEAM، و **N** بجانب SEASON. و `player_role` خاصية لـ SIGNS لأنها تعتمد على تركيبة اللاعب-الموسم.
+    explain: ''
+    ref: 4.4 العلاقات الثلاثية
+    ref_url: /ud02-modelo-er/ud02-teoria/

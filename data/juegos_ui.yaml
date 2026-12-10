@@ -209,3 +209,213 @@ val:
     draw: Empat!
     review: 'Repàs de totes les rondes:'
     again: Nou duel
+en:
+  rosco:
+    tag: Word wheel
+    rules:
+    - 'There are **{n} letters**. For each one you will see a definition: the answer **starts** with that letter or **contains** it.'
+    - Type the answer and press *Enter*. If you don't know it, press **Pass** (or *Enter* with the box empty) and it will come back at the end.
+    - You have **{t} seconds**. Accents and capital letters don't matter.
+    best: 'Your best score in this browser: {ok} out of {n} correct.'
+    start: Start
+    answer: Your answer
+    check: Answer
+    pass: Pass
+    stop: Stop here
+    starts: Starts with {l}
+    contains: Contains {l}
+    right: Correct!
+    wrong: No. It was «{a}».
+    passed: Passed.
+    end: End of the word wheel
+    perfect: Word wheel complete! 🎉
+    hits: correct
+    misses: wrong
+    pending: unanswered
+    again: Play again
+    c_letter: Letter
+    c_clue: Definition
+    c_answer: Answer
+    c_yours: Your answer
+  caza:
+    tag: Error hunt
+    goal: Click on the parts of the diagram that are **wrong**. There are **{n} errors** hidden. If you click something that is correct, it will tell you why (and it will count as a mistake).
+    counter: Found {f}/{n} · Mistakes {m}
+    found: Error found!
+    fine: 'This is correct:'
+    already: You had already found that error.
+    nothing: There is nothing to check there. Try another element of the diagram.
+    hint: Hint
+    hint_said: Look at the flashing area.
+    solve: Show solutions
+    restart: Start again
+    win: You have found all the errors!
+    win_detail: 'Mistakes: {m} · Hints: {h}.'
+    lose: You found {f} out of {n}. The ones you missed are marked in red.
+    keyboard: Review the elements without a mouse
+    list_title: Errors
+  memory:
+    tag: Memory
+    rules:
+    - 'There are **{n} pairs**: each **{a}** card has its exact **{b}** partner. Many look alike on purpose: pay attention to the details.'
+    - Turn over two cards. If they are a pair, they stay face up; if not, they are turned back over when you click another card.
+    - 'You can play **solo** (moves and time are counted) or **in teams**: each pair is one point and, if you miss, the turn passes to the other team.'
+    solo: Play solo
+    teams: Team duel
+    team_a: Team A
+    team_b: Team B
+    pairs: Pairs {f}/{n}
+    moves: Moves {m}
+    card: Card {n}
+    go: Choose two cards.
+    turn: '{t} starts.'
+    match: Pair!
+    point: Pair for {t}!
+    miss: Not a pair.
+    miss_team: Not a pair. {t}'s turn.
+    restart: Start again
+    done: Completed in {m} moves and {t}! (the minimum possible is {min})
+    winner: '{t} wins!'
+    draw: It's a draw!
+    summary: 'The pairs, explained:'
+  duelo:
+    tag: Team duel
+    rules:
+    - Two teams compete over **{n} rounds** on the same case. Points increase with difficulty.
+    - 'Each round belongs to one team. If it gets it wrong or time runs out, there is a **rebound**: the other team can answer for half the points.'
+    - 'Each team has two jokers for the whole game: **✂️ 50 %** (removes two wrong options) and **💡 hint** (the points for that round are halved).'
+    - For open questions, the team answers aloud or on the board, and the teacher decides whether it is correct after seeing the model answer.
+    case: Case description
+    team_a: Team A
+    team_b: Team B
+    time: Time per round
+    secs: '{s} s per round'
+    start: Start the duel
+    hint: hint
+    use_half: 50 %
+    use_hint: Hint (half points)
+    round: Round {i} of {n} · {p} points
+    turn: '{t}''s turn'
+    answer: Answer
+    check: Answer
+    show_model: Show model answer
+    model: 'Model answer:'
+    right: Correct
+    wrong: Wrong
+    won: '{p} points for {t}!'
+    fail: Wrong!
+    timeout: Time's up!
+    rebound: Rebound for {t}, for {p} points.
+    rebound_tag: rebound
+    was: The answer was {a}.
+    next: Next round
+    finish: See the result
+    winner: '{t} wins!'
+    draw: It's a draw!
+    review: 'Review of all the rounds:'
+    again: New duel
+ar:
+  rosco:
+    tag: عجلة الكلمات
+    rules:
+    - 'هناك **{n} حرفًا**. لكل حرف سترى تعريفًا: الإجابة **تبدأ** بذلك الحرف أو **تحتوي** عليه.'
+    - اكتب الإجابة واضغط *Enter*. إذا لم تكن تعرفها، فاضغط **تمرير** (أو *Enter* والمربع فارغ) وستعود إليها في النهاية.
+    - لديك **{t} ثانية**. لا تهمّ علامات التشكيل ولا الأحرف الكبيرة.
+    best: 'أفضل نتيجة لك في هذا المتصفح: {ok} إجابة صحيحة من أصل {n}.'
+    start: ابدأ
+    answer: Your answer
+    check: أجب
+    pass: تمرير
+    stop: توقّف هنا
+    starts: تبدأ بالحرف {l}
+    contains: تحتوي على الحرف {l}
+    right: صحيح!
+    wrong: لا. كانت الإجابة «{a}».
+    passed: تم التمرير.
+    end: نهاية عجلة الكلمات
+    perfect: اكتملت عجلة الكلمات! 🎉
+    hits: صحيحة
+    misses: خاطئة
+    pending: بلا إجابة
+    again: العب مرة أخرى
+    c_letter: الحرف
+    c_clue: التعريف
+    c_answer: الإجابة
+    c_yours: إجابتك
+  caza:
+    tag: صيد الأخطاء
+    goal: انقر على أجزاء المخطط **الخاطئة**. هناك **{n} أخطاء** مخفية. إذا نقرت على شيء صحيح، فسيُوضَّح لك السبب (وسيُحتسب خطأً).
+    counter: تم العثور على {f}/{n} · الأخطاء {m}
+    found: وجدت خطأً!
+    fine: 'هذا صحيح:'
+    already: لقد وجدت هذا الخطأ من قبل.
+    nothing: لا يوجد ما يُتحقَّق منه هنا. جرّب عنصرًا آخر من المخطط.
+    hint: تلميح
+    hint_said: انظر إلى المنطقة الوامضة.
+    solve: اعرض الحلول
+    restart: ابدأ من جديد
+    win: لقد وجدت جميع الأخطاء!
+    win_detail: 'الأخطاء: {m} · التلميحات: {h}.'
+    lose: وجدت {f} من أصل {n}. الأخطاء التي فاتتك مُعلَّمة باللون الأحمر.
+    keyboard: راجع العناصر دون استخدام الفأرة
+    list_title: الأخطاء
+  memory:
+    tag: لعبة الذاكرة
+    rules:
+    - 'هناك **{n} أزواج**: لكل بطاقة **{a}** شريكتها **{b}** المطابقة تمامًا. كثير منها متشابه عمدًا: انتبه إلى التفاصيل.'
+    - اقلب بطاقتين. إذا كانتا زوجًا، تبقيان مكشوفتين؛ وإلا فستُقلبان من جديد عندما تنقر على بطاقة أخرى.
+    - 'يمكنك اللعب **منفردًا** (تُحتسب الحركات والوقت) أو **في فرق**: كل زوج نقطة، وإذا أخطأت ينتقل الدور إلى الفريق الآخر.'
+    solo: العب منفردًا
+    teams: مبارزة بين فريقين
+    team_a: الفريق أ
+    team_b: الفريق ب
+    pairs: الأزواج {f}/{n}
+    moves: الحركات {m}
+    card: البطاقة {n}
+    go: اختر بطاقتين.
+    turn: يبدأ {t}.
+    match: زوج!
+    point: زوج لصالح {t}!
+    miss: ليستا زوجًا.
+    miss_team: ليستا زوجًا. الدور على {t}.
+    restart: ابدأ من جديد
+    done: اكتملت في {m} حركة و{t}! (الحد الأدنى الممكن هو {min})
+    winner: فاز {t}!
+    draw: تعادل!
+    summary: 'الأزواج مع الشرح:'
+  duelo:
+    tag: مبارزة بين فريقين
+    rules:
+    - يتنافس فريقان على مدى **{n} جولات** حول الحالة نفسها. تزداد النقاط بازدياد الصعوبة.
+    - 'كل جولة تخص فريقًا واحدًا. إذا أخطأ أو انتهى الوقت، تكون هناك **فرصة ارتداد**: يمكن للفريق الآخر أن يجيب مقابل نصف النقاط.'
+    - 'لكل فريق وسيلتا مساعدة طوال اللعبة: **✂️ 50 %** (تحذف خيارين خاطئين) و**💡 تلميح** (تُخفَّض نقاط تلك الجولة إلى النصف).'
+    - في الأسئلة المفتوحة، يجيب الفريق شفهيًا أو على السبورة، ويقرّر المعلم ما إذا كانت الإجابة صحيحة بعد الاطلاع على الإجابة النموذجية.
+    case: وصف الحالة
+    team_a: الفريق أ
+    team_b: الفريق ب
+    time: الوقت لكل جولة
+    secs: '{s} ث لكل جولة'
+    start: ابدأ المبارزة
+    hint: تلميح
+    use_half: 50 %
+    use_hint: تلميح (نصف النقاط)
+    round: الجولة {i} من {n} · {p} نقاط
+    turn: دور {t}
+    answer: Answer
+    check: أجب
+    show_model: اعرض الإجابة النموذجية
+    model: 'الإجابة النموذجية:'
+    right: صحيح
+    wrong: خطأ
+    won: '{p} نقاط لصالح {t}!'
+    fail: خطأ!
+    timeout: انتهى الوقت!
+    rebound: فرصة ارتداد لصالح {t}، مقابل {p} نقاط.
+    rebound_tag: ارتداد
+    was: كانت الإجابة {a}.
+    next: الجولة التالية
+    finish: اعرض النتيجة
+    winner: فاز {t}!
+    draw: تعادل!
+    review: 'مراجعة جميع الجولات:'
+    again: مبارزة جديدة

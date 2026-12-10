@@ -635,23 +635,10 @@ La **nota** no es del alumno (tiene muchas) ni del módulo (lo cursan muchos): d
 - ¿Hay ciclos? Si un alumno pertenece a un grupo y el grupo a un ciclo, **no** hace falta una relación directa ALUMNO-CICLO: sería **redundante** (se deduce).
 - ¿Hay restricciones que el diagrama no recoge? Sí: un alumno solo debería matricularse en módulos del ciclo de su grupo. Se anota como **restricción textual** (RA6.h).
 
-```mermaid
-erDiagram
-    CICLO ||--o{ MODULO : "se compone de"
-    CICLO ||--o{ GRUPO : "organiza"
-    GRUPO |o--o{ ALUMNO : "pertenece"
-    ALUMNO ||--o{ MATRICULA : "realiza"
-    MODULO ||--o{ MATRICULA : "es objeto de"
-    MATRICULA {
-        string curso_academico
-        date fecha_matricula
-        int convocatoria
-        decimal nota_final
-    }
-```
+{{< diagrama src="edugest-caso-guiado.svg" caption="EduGest (parte): diagrama E/R en la notación de los apuntes" >}}
 
 > [!NOTE]
-> La notación de pata de gallo no tiene rombos, así que la relación N:M *se matricula*, que tiene atributos, se dibuja como una entidad intermedia `MATRICULA`. En notación de Chen sería un rombo con los cuatro atributos. Las dos representan lo mismo.
+> La relación N:M *se matricula* lleva sus cuatro atributos en el propio rombo, negro porque es N:M. En la UD03 se convertirá en la tabla `MATRICULA`.
 
 ---
 

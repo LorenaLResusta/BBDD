@@ -8,15 +8,15 @@ bookToc: true
 
 ## Unit summary
 
-Querying is the most frequent operation in any database. In this unit you will learn the `SELECT` statement applied to **a single table**: choosing columns (projection), filtering rows (selection), sorting, removing duplicates, handling null values and transforming data with the **functions** Oracle provides. In UD06 we will combine several tables and group results.
+Querying is the most frequent operation in any database. In this unit you will learn the `SELECT` statement applied to **a single table**: choosing columns (projection), filtering rows (selection), sorting, removing duplicates, handling null values and transforming data with the **functions** that Oracle provides. In UD06 we will combine several tables and group results.
 
-All the examples run on the **EDUGEST** reference schema loaded with the [project scripts](/guia/proyecto-edugest#4-downloadable-scripts), and show the result you should get.
+All the examples run on the **EDUGEST** reference schema loaded with the [project scripts](/guia/proyecto-edugest#4-downloadable-scripts), and they show the result you should get.
 
 {{< ra "RA3:a,b" "RA5:e" >}}
 
-### Schedule
+### Timing
 
-The unit takes **40 classroom hours** (18 of theory and 22 of practice, including the second-term test). It is the **queries (DML)** block, the heaviest in the module, and it is studied in two parts: **Part I** (single-table queries and functions, 19 h) and **Part II** (advanced queries, 21 h; [theory](/ud06-consultas/ud06-teoria-avanzada)). This is where you acquire the skill with `SELECT` that you will use until the end.
+The unit takes **40 classroom hours** (18 of theory and 22 of practice, including the 2nd term test). It is the **queries (DML)** block, the one with the most weight in the module, and it is studied in two parts: **Part I** (single-table queries and functions, 19 h) and **Part II** (advanced queries, 21 h; [theory](/ud06-consultas/ud06-teoria-avanzada)). This is where you gain the skill with `SELECT` that you will use until the end of the course.
 
 {{< sesiones unidad="UD06" horas="40" >}}
 items:
@@ -34,7 +34,7 @@ items:
   - {h: 1, tipo: P, t: "Summary queries", ref: "Practical 6.6"}
   - {h: 2, tipo: T, t: "Inner joins: INNER JOIN and several tables", ref: "§3 · joins lab"}
   - {h: 2, tipo: P, t: "Joins step by step", ref: "Practical 6.7"}
-  - {h: 2, tipo: T, t: "Outer joins and self-joins", ref: "§4 and §5"}
+  - {h: 2, tipo: T, t: "Outer joins and self-join", ref: "§4 and §5"}
   - {h: 1, tipo: P, t: "Reports for the head of studies", ref: "Practical 6.8"}
   - {h: 2, tipo: T, t: "Subqueries, EXISTS and WITH", ref: "§6"}
   - {h: 2, tipo: P, t: "Subqueries", ref: "Practical 6.9"}
@@ -42,21 +42,21 @@ items:
   - {h: 1, tipo: T, t: "Analytic functions and query optimisation", ref: "§9 and §10"}
   - {h: 1, tipo: P, t: "Optimisation: measure before and after", ref: "Practical 6.11"}
   - {h: 1, tipo: P, t: "Multiple selections and views", ref: "Practical 6.10"}
-  - {h: 3, tipo: E, t: "Second-term test and review", ref: ""}
+  - {h: 3, tipo: E, t: "2nd term test and review", ref: ""}
 autonomo:
   - "EduGest project · UD06 (everyday queries)"
   - "Extensions of practicals 6.2 to 6.5"
   - "Practical 6.12 (challenge: the dashboard)"
   - "EduGest project · UD06 (reports for the school office and head of studies)"
-  - "Extension on analytic functions"
+  - "Analytic functions extension"
 {{< /sesiones >}}
 
 > [!IMPORTANT]
-> Queries **are learnt by writing them**. Before running each one, predict how many rows it will return and why; then check. The interactive labs simulate Oracle's behaviour on the real EduGest data, but they do not replace a DBMS.
+> Queries **are learnt by writing them**. Before running each one, predict how many rows it will return and why; then check it. The interactive labs simulate Oracle's behaviour on the real EduGest data, but they do not replace a DBMS.
 
 ### Learning objectives
 
-When you finish this unit you will be able to:
+By the end of this unit you will be able to:
 
 - Identify the tools and the clauses of the `SELECT` statement.
 - Select columns, calculate expressions and use aliases.
@@ -66,7 +66,7 @@ When you finish this unit you will be able to:
 - Use Oracle's text, numeric, date, conversion and conditional functions.
 
 > [!TIP]
-> **Prepare your session** so that dates and numbers look as they do in these notes. Run this when you connect:
+> **Prepare your session** so that dates and numbers look the same as in these notes. Run this when you connect:
 >
 > ```sql
 > ALTER SESSION SET NLS_DATE_FORMAT = 'DD/MM/YYYY';
@@ -79,22 +79,22 @@ When you finish this unit you will be able to:
 
 {{< sesion n="1" h="2" tipo="t" >}}Tools, SELECT and projection{{< /sesion >}}
 
-## 1. Tools and Statements for Querying
+## 1. Tools and statements for querying
 
 To query an Oracle database you can use:
 
 | Tool | Use |
 |---|---|
-| **SQL worksheet** in SQL Developer or VS Code | Writing and running queries (`Ctrl+Enter`); the result appears in a grid |
-| **Query Builder** in SQL Developer | Building the query by dragging tables and ticking columns; it generates the SQL |
+| **SQL Worksheet** in SQL Developer or VS Code | Write and run queries (`Ctrl+Enter`); the result appears in a grid |
+| **Query Builder** in SQL Developer | Build the query by dragging tables and ticking columns; it generates the SQL |
 | **SQLcl / SQL\*Plus** | Command line; ideal for scripts and for saving evidence with `SPOOL` |
-| ***Data* tab** of a table in SQL Developer | Viewing and filtering the contents without writing SQL |
+| **Data tab** of a table in SQL Developer | View and filter the content without writing SQL |
 
 The statement for querying is `SELECT`. Its general form, with all the clauses you will see in this unit and the next, is:
 
 ```sql
 SELECT    [DISTINCT] columns or expressions      -- 5. which columns
-FROM      table(s)                               -- 1. from where
+FROM      table(s)                               -- 1. where from
 WHERE     condition on the rows                  -- 2. which rows
 GROUP BY  grouping columns                       -- 3. how to group        (UD06)
 HAVING    condition on the groups                -- 4. which groups        (UD06)
@@ -103,13 +103,13 @@ FETCH FIRST n ROWS ONLY;                         -- 7. how many rows
 ```
 
 > [!IMPORTANT]
-> The **order in which** a query **is written** is not the **order in which it is evaluated**. The DBMS processes `FROM` first, then `WHERE`, `GROUP BY`, `HAVING`, `SELECT` and finally `ORDER BY`. That is why an alias defined in the `SELECT` **can be used in `ORDER BY`** but **not in `WHERE`**.
+> The **order in which a query is written** is not the **order in which it is evaluated**. The DBMS first processes `FROM`, then `WHERE`, `GROUP BY`, `HAVING`, `SELECT` and finally `ORDER BY`. That is why an alias defined in the `SELECT` **can be used in `ORDER BY`** but **not in `WHERE`**.
 
 ---
 
-## 2. Projection: Choosing Columns
+## 2. Projection: choosing columns
 
-### 2.1 All columns or just some
+### 2.1 All columns or only some
 
 ```sql
 SELECT * FROM programme;
@@ -136,20 +136,20 @@ WHERE  programme_code = 'DAM';
 
 ### 2.2 Expressions and aliases
 
-**Expressions** can be calculated in the `SELECT`. An **alias** names the resulting column; if it contains spaces or mixed case, it goes in double quotes.
+**Expressions** can be calculated in the `SELECT`. An **alias** gives a name to the resulting column; if it contains spaces or capital letters, it goes in double quotes.
 
 ```sql
 SELECT code,
        name,
        hours,
-       hours / 32            AS hours_week,
+       hours / 32            AS hours_per_week,
        ROUND(hours / 32, 1)  AS "Hours/week"
 FROM   module
 WHERE  programme_code = 'DAW' AND course_year = 2;
 ```
 
 
-| CODE | NAME | HOURS | HOURS_WEEK | Hours/week |
+| CODE | NAME | HOURS | HOURS_PER_WEEK | Hours/week |
 |---|---|---|---|---|
 | 0612 | Desarrollo web en entorno cliente | 140 | 4.375 | 4.4 |
 | 0613 | Desarrollo web en entorno servidor | 160 | 5 | 5 |
@@ -212,7 +212,7 @@ According to its creator, Chuck Weiss, `DUAL` was originally designed with **two
 `DUAL` is a special Oracle table with a single row. It is used to evaluate expressions that do not depend on any table:
 
 ```sql
-SELECT SYSDATE, 7 * 24 AS hours_week, UPPER('edugest') FROM dual;
+SELECT SYSDATE, 7 * 24 AS hours_per_week, UPPER('edugest') FROM dual;
 ```
 
 > [!NOTE]
@@ -222,13 +222,13 @@ SELECT SYSDATE, 7 * 24 AS hours_week, UPPER('edugest') FROM dual;
 
 {{< quiz >}}
 - q: "What does `SELECT DISTINCT town FROM student` return?"
-  options: ["One row per student", "Each town once (`NULL` counts as one more value)", "Only the towns without students", "An error: `GROUP BY` is missing"]
+  options: ["One row per student", "Each town only once (`NULL` counts as one more value)", "Only the towns with no students", "An error: `GROUP BY` is missing"]
   answer: 1
   explain: "`DISTINCT` removes duplicate rows from the result. It considers two `NULL`s equal, so at most one null row appears."
 - q: "In Oracle 26ai, how do you evaluate an expression such as `1+1` without querying any table?"
-  options: ["It is only possible with `FROM dual`", "With `FROM dual` (valid in all versions) or, since 23ai, without `FROM`", "It is not possible: every query needs a real table", "With `VALUES (1+1)`"]
+  options: ["It is only possible with `FROM dual`", "With `FROM dual` (valid in every version) or, since 23ai, without `FROM`", "It is not possible: every query needs a real table", "With `VALUES (1+1)`"]
   answer: 1
-  explain: "`DUAL` is a table with one row and one column. Oracle required `FROM` up to 21c; since 23ai it can be omitted, but `DUAL` is used for code portable to earlier versions."
+  explain: "`DUAL` is a table with one row and one column. Oracle required `FROM` up to 21c; since 23ai it can be omitted, but for code that must be portable to earlier versions `DUAL` is used."
 {{< /quiz >}}
 
 ---
@@ -261,15 +261,15 @@ ORDER  BY hours DESC, code;
 *10 rows*
 
 
-- `ASC` (the default) sorts from smallest to largest and `DESC` from largest to smallest.
-- With several columns, the second only decides when there is a tie in the first.
+- `ASC` (the default) sorts from lowest to highest and `DESC` from highest to lowest.
+- With several columns, the second one only decides when there is a tie in the first.
 - You can sort by an **alias** or by an expression.
 - In Oracle, `NULL`s go **last** in ascending order and **first** in descending order. You can change this with `NULLS FIRST` or `NULLS LAST`.
 
 > [!WARNING]
-> **Without `ORDER BY`, the order of the rows is not guaranteed.** Even if today they come out sorted by the primary key, tomorrow they may come out in another order.
+> **Without `ORDER BY`, the order of the rows is not guaranteed.** Even if today they come out sorted by the primary key, tomorrow they may come out in a different order.
 >
-> Also, sorting text with accents depends on the session parameter `NLS_SORT`. With the default value (`BINARY`), "Álex" sorts **after** "Zoe". With `ALTER SESSION SET NLS_SORT = SPANISH;` it sorts as in a dictionary. If your results appear in a different order from the notes, check this parameter.
+> In addition, sorting text with accents depends on the `NLS_SORT` session parameter. With the default value (`BINARY`), "Álex" is sorted **after** "Zoe". With `ALTER SESSION SET NLS_SORT = SPANISH;` it is sorted as in a dictionary. If your results appear in a different order from the notes, check this parameter.
 
 ---
 
@@ -281,17 +281,17 @@ First it decides **where** the rows come from: `FROM student`. That is why a col
 It discards the rows that do not meet the condition: `WHERE mark >= 5`. Only the table's columns exist here.
 {{% /etapa %}}
 {{% etapa titulo="3. SELECT" %}}
-It calculates the expressions and aliases of the columns shown: `SELECT name, mark * 10 AS out_of_100`.
+It calculates the expressions and the aliases of the columns that are shown: `SELECT name, mark * 10 AS out_of_100`.
 {{% /etapa %}}
 {{% etapa titulo="4. ORDER BY" %}}
-It sorts the result. It is the **only** clause that can use the SELECT's aliases.
+It sorts the result. It is the **only** clause that can use the aliases from the SELECT.
 {{% /etapa %}}
 {{% etapa titulo="5. Row limit" %}}
-Finally it is cut down with `FETCH FIRST n ROWS ONLY`. In UD06 `GROUP BY` and `HAVING` will be added between the WHERE and the SELECT.
+Finally the result is trimmed with `FETCH FIRST n ROWS ONLY`. In UD06 `GROUP BY` and `HAVING` will be added between WHERE and SELECT.
 {{% /etapa %}}
 {{% /paso-a-paso %}}
 
-## 4. Selection: Filtering Rows with WHERE
+## 4. Selection: filtering rows with WHERE
 
 ### 4.1 Comparison operators
 
@@ -301,7 +301,7 @@ Finally it is cut down with `FETCH FIRST n ROWS ONLY`. In UD06 `GROUP BY` and `H
 | `<>` or `!=` | Not equal | `shift <> 'M'` |
 | `<`, `>`, `<=`, `>=` | Less than, greater than... | `final_mark >= 5` |
 | `BETWEEN a AND b` | Between a and b, **both included** | `hours BETWEEN 100 AND 160` |
-| `IN (list)` | Equal to one in the list | `programme_code IN ('DAM', 'DAW')` |
+| `IN (list)` | Equal to one of the list | `programme_code IN ('DAM', 'DAW')` |
 | `LIKE pattern` | Matches a pattern | `surnames LIKE 'B%'` |
 | `IS NULL` / `IS NOT NULL` | Is (or is not) null | `group_code IS NULL` |
 
@@ -326,7 +326,7 @@ ORDER  BY surnames;
 
 
 > [!WARNING]
-> Text comparisons **are case-sensitive**: `town = 'mutxamel'` returns nothing. To compare without case sensitivity use `UPPER(town) = 'MUTXAMEL'`.
+> Text comparisons **are case-sensitive**: `town = 'mutxamel'` returns nothing. To compare without distinguishing case use `UPPER(town) = 'MUTXAMEL'`.
 
 ### 4.2 Patterns with LIKE
 
@@ -353,7 +353,7 @@ ORDER  BY surnames;
 *4 rows*
 
 
-To search for a literal `%` or `_`, use `ESCAPE`: `email LIKE '%\_%' ESCAPE '\'` finds emails containing an underscore.
+To search for a literal `%` or `_` use `ESCAPE`: `email LIKE '%\_%' ESCAPE '\'` finds emails that contain an underscore.
 
 ### 4.3 Logical operators and precedence
 
@@ -384,7 +384,7 @@ Because of precedence, it is evaluated as `(final_mark < 5 AND module_id = 2) OR
 
 #### `SELECT` lab
 
-Build a query on the `ALUMNO` (student) table by choosing columns, conditions and order. Compare the result with the one you predicted.
+Build a query on the `STUDENT` table by choosing columns, conditions and order. Compare the result with the one you predicted.
 
 {{< select-lab >}}
 
@@ -399,7 +399,7 @@ Build a query on the `ALUMNO` (student) table by choosing columns, conditions an
 - q: "What is the correct way to find enrolments without a mark?"
   options: ["`WHERE final_mark = NULL`", "`WHERE final_mark IS NULL`", "`WHERE final_mark == NULL`", "`WHERE NOT final_mark`"]
   answer: 1
-  explain: "Any comparison with `NULL` using `=` gives `UNKNOWN`, and `WHERE` only keeps `TRUE` rows. You must use `IS NULL`."
+  explain: "Any comparison with `NULL` using `=` gives `UNKNOWN`, and `WHERE` only keeps the `TRUE` rows. You must use `IS NULL`."
 {{< /quiz >}}
 
 ---
@@ -407,10 +407,10 @@ Build a query on the `ALUMNO` (student) table by choosing columns, conditions an
 {{< sesion n="5" h="2" tipo="t" >}}The NULL value{{< /sesion >}}
 
 {{% curiosidad titulo="NULL is not zero or \"empty\"" %}}
-`NULL` means "unknown value". That is why `NULL = NULL` is not true but unknown, and that is why SQL uses **three-valued** logic: true, false and unknown.
+`NULL` means "unknown value". That is why `NULL = NULL` is not true but unknown, and that is why SQL uses a **three-valued** logic: true, false and unknown.
 {{% /curiosidad %}}
 
-## 5. The NULL Value
+## 5. The NULL value
 
 `NULL` means **"unknown or not applicable value"**. It is not a zero or an empty string: it is the absence of a value.
 
@@ -460,24 +460,25 @@ Combine `TRUE`, `FALSE` and `UNKNOWN` with `AND`, `OR` and `NOT`, and check whic
 - q: "`TRUE AND UNKNOWN` is…"
   options: ["`TRUE`", "`FALSE`", "`UNKNOWN`", "Error"]
   answer: 2
-  explain: "If one operand is `UNKNOWN` and the other does not decide the result, the result is `UNKNOWN`. By contrast, `FALSE AND UNKNOWN` is `FALSE`."
+  explain: "If one operand is `UNKNOWN` and the other does not decide the result, the result is `UNKNOWN`. On the other hand, `FALSE AND UNKNOWN` is `FALSE`."
 - q: "What does `WHERE final_mark NOT IN (5, NULL)` return?"
   options: ["The marks other than 5", "No rows", "Only the rows with a null mark", "Syntax error"]
   answer: 1
   explain: "`x NOT IN (5, NULL)` is equivalent to `x <> 5 AND x <> NULL`; the second part is `UNKNOWN` and the conjunction never reaches `TRUE`. It is a classic trap."
 {{< /quiz >}}
 
+
 ### 5.2 Functions for handling nulls
 
 | Function | Returns | Example |
 |---|---|---|
-| `NVL(expr, value)` | `value` if `expr` is null; otherwise `expr` | `NVL(email, '(no email)')` |
+| `NVL(expr, value)` | `value` if `expr` is null; otherwise, `expr` | `NVL(email, '(no email)')` |
 | `NVL2(expr, if_not_null, if_null)` | One value or another depending on whether `expr` is null | `NVL2(tutor_id, 'Has tutor', 'No tutor')` |
 | `COALESCE(e1, e2, ...)` | The first non-null value (standard SQL) | `COALESCE(email, phone, 'no contact')` |
-| `NULLIF(a, b)` | `NULL` if a = b; otherwise a | `NULLIF(hours, 0)` avoids dividing by zero |
+| `NULLIF(a, b)` | `NULL` if a = b; otherwise, a | `NULLIF(hours, 0)` avoids dividing by zero |
 
 ```sql
-SELECT student_id, name, NVL(email, '(no email)') AS email
+SELECT student_id, name, NVL(email, '(sin correo)') AS email
 FROM   student
 WHERE  email IS NULL OR phone IS NULL
 ORDER  BY student_id;
@@ -487,13 +488,13 @@ ORDER  BY student_id;
 | STUDENT_ID | NAME | EMAIL |
 |---|---|---|
 | 4 | Paula | paulaferri4@alu.edugest.es |
-| 8 | Iván | (no email) |
+| 8 | Iván | (sin correo) |
 | 10 | Nerea | nereacerda10@alu.edugest.es |
 | 16 | Julia | juliaespi16@alu.edugest.es |
-| 19 | Alba | (no email) |
+| 19 | Alba | (sin correo) |
 | 22 | Sofía | sofiaplanelles22@alu.edugest.es |
 | 28 | Pablo | pabloamoros28@alu.edugest.es |
-| 30 | Zoe | (no email) |
+| 30 | Zoe | (sin correo) |
 
 *8 rows*
 
@@ -505,10 +506,10 @@ ORDER  BY student_id;
 
 {{< sesion n="7" h="1" tipo="t" >}}Limiting the number of rows{{< /sesion >}}
 
-## 6. Limiting the Number of Rows
+## 6. Limiting the number of rows
 
 ```sql
--- The five best marks (tie broken by enrolment_id)
+-- The five best marks (ties broken by enrolment_id)
 SELECT enrolment_id, student_id, module_id, final_mark
 FROM   enrolment
 WHERE  final_mark IS NOT NULL
@@ -531,20 +532,20 @@ FETCH FIRST 5 ROWS ONLY;
 | Variant | Effect |
 |---|---|
 | `FETCH FIRST 5 ROWS ONLY` | The first 5 rows |
-| `FETCH FIRST 5 ROWS WITH TIES` | The first 5 and those tied with the fifth |
+| `FETCH FIRST 5 ROWS WITH TIES` | The first 5 and any tied with the fifth |
 | `OFFSET 10 ROWS FETCH NEXT 10 ROWS ONLY` | Rows 11 to 20 (pagination) |
-| `FETCH FIRST 10 PERCENT ROWS ONLY` | 10% of the rows |
+| `FETCH FIRST 10 PERCENT ROWS ONLY` | 10 % of the rows |
 
 > [!NOTE]
-> `FETCH FIRST` is standard SQL and has been in Oracle since version 12c. In old code you will see the pseudocolumn `ROWNUM` (`WHERE ROWNUM <= 5`), which is evaluated **before** the `ORDER BY` and causes errors if it is not used with a subquery. MySQL and PostgreSQL use `LIMIT 5`.
+> `FETCH FIRST` is standard SQL and has been in Oracle since version 12c. In old code you will see the `ROWNUM` pseudocolumn (`WHERE ROWNUM <= 5`), which is evaluated **before** `ORDER BY` and produces errors if it is not used with a subquery. MySQL and PostgreSQL use `LIMIT 5`.
 
 ---
 
 {{< sesion n="8" h="3" tipo="t" >}}Row functions: text, numeric and date{{< /sesion >}}
 
-## 7. Row Functions
+## 7. Row functions
 
-**Row functions** are applied to each row and return one value per row. They are part of the functions the DBMS provides (RA5.e). **Group functions** (`COUNT`, `SUM`, `AVG`...), which summarise several rows, are studied in UD06.
+**Row functions** are applied to each row and return one value per row. They are part of the functions provided by the database management system (RA5.e). **Group functions** (`COUNT`, `SUM`, `AVG`...), which summarise several rows, are studied in UD06.
 
 ### 7.1 Text functions
 
@@ -555,13 +556,13 @@ FETCH FIRST 5 ROWS ONLY;
 | `LENGTH('Oracle')` | `6` |
 | `SUBSTR('10450037', 1, 4)` | `1045` (from position 1, 4 characters) |
 | `INSTR('msoler@edugest.es', '@')` | `7` (position of the first @) |
-| `TRIM('  hello  ')`, `LTRIM`, `RTRIM` | `hello` |
+| `TRIM('  hola  ')`, `LTRIM`, `RTRIM` | `hola` |
 | `LPAD('7', 3, '0')` / `RPAD('7', 3, '*')` | `007` / `7**` |
 | `REPLACE('1DAM', 'DAM', 'DAW')` | `1DAW` |
 | `CONCAT('a', 'b')` | `ab` (only two arguments; `\|\|` is better) |
 
 ```sql
--- Username part of the teachers' email (what comes before the @)
+-- Username of the teachers' email (what comes before the @)
 SELECT name, email, SUBSTR(email, 1, INSTR(email, '@') - 1) AS username
 FROM   teacher
 WHERE  department_id = 2;
@@ -614,7 +615,7 @@ ORDER  BY enrolment_id;
 | 10005 | 6.75 | 7 | 6 |
 
 > [!WARNING]
-> Look at enrolment 10002: with `ROUND`, a 4.75 appears as **5** on the report card, but the module is **failed**. Decisions (pass or not) are always made on the **real value**, never on the formatted value.
+> Look at enrolment 10002: with `ROUND`, a 4.75 appears as **5** on the report card, but the module is **failed**. Decisions (pass or fail) are always taken on the **real value**, never on the formatted value.
 
 ### 7.3 Date functions
 
@@ -622,16 +623,16 @@ In Oracle, subtracting two dates gives the number of **days** between them, and 
 
 | Function | Result |
 |---|---|
-| `SYSDATE` / `SYSTIMESTAMP` | The server's current date and time |
+| `SYSDATE` / `SYSTIMESTAMP` | Current date and time of the server |
 | `ADD_MONTHS(DATE '2026-01-31', 1)` | `28/02/2026` |
 | `MONTHS_BETWEEN(date1, date2)` | Months between two dates (with decimals) |
-| `EXTRACT(YEAR FROM date)` | The year (also `MONTH`, `DAY`) |
+| `EXTRACT(YEAR FROM date_expr)` | The year (also `MONTH`, `DAY`) |
 | `TRUNC(SYSDATE)` | Today's date at 00:00:00 |
 | `LAST_DAY(DATE '2026-02-10')` | `28/02/2026` |
-| `NEXT_DAY(DATE '2026-10-06', 'MONDAY')` | The following Monday (the name depends on the session language) |
+| `NEXT_DAY(DATE '2026-10-06', 'LUNES')` | The following Monday (the name depends on the session language; `'MONDAY'` in an English session) |
 
 ```sql
--- Age of the 2DAW students as of 6 October 2026
+-- Age of the 2DAW students on 6 October 2026
 SELECT student_id, name, birth_date,
        TRUNC(MONTHS_BETWEEN(DATE '2026-10-06', birth_date) / 12) AS age
 FROM   student
@@ -650,7 +651,7 @@ ORDER  BY birth_date;
 > [!TIP]
 > In a real application `SYSDATE` would be used instead of `DATE '2026-10-06'`. Here the date is fixed so the result does not change depending on the day you run the query. **Date literals** `DATE 'YYYY-MM-DD'` are standard SQL and do not depend on the session settings: always use them instead of strings such as `'15/09/2025'`.
 
-**Comparing dates that have a time.** Since `DATE` stores the time, to find "what happened on the 15th" compare with a half-open interval:
+**Comparing dates that have a time.** As `DATE` stores the time, to find "what happened on the 15th" compare with a half-open interval:
 
 ```sql
 SELECT * FROM enrolment
@@ -665,12 +666,12 @@ AND    enrolment_date <  DATE '2025-09-16';
 | Function | Use | Example | Result |
 |---|---|---|---|
 | `TO_CHAR(date, format)` | Date → text | `TO_CHAR(DATE '2026-10-06', 'DD/MM/YYYY')` | `06/10/2026` |
-| | | `TO_CHAR(DATE '2026-10-06', 'fmDay, DD Month', 'NLS_DATE_LANGUAGE=ENGLISH')` | `Tuesday, 6 October` |
+| | | `TO_CHAR(DATE '2026-10-06', 'fmDay, DD "de" Month', 'NLS_DATE_LANGUAGE=SPANISH')` | `Martes, 6 de Octubre` |
 | `TO_CHAR(number, format)` | Number → text | `TO_CHAR(1520.5, '9G990D00')` | `1,520.50` (depending on NLS) |
 | `TO_DATE(text, format)` | Text → date | `TO_DATE('15/09/2025', 'DD/MM/YYYY')` | date |
 | `TO_NUMBER(text)` | Text → number | `TO_NUMBER('42')` | `42` |
 
-Most used date format elements: `DD` (day), `MM` (month), `MON`/`MONTH` (month name), `YYYY` (year), `HH24` (hour), `MI` (minutes), `SS` (seconds), `D` (day of the week), `Q` (quarter).
+Most common date format elements: `DD` (day), `MM` (month), `MON`/`MONTH` (month name), `YYYY` (year), `HH24` (hour), `MI` (minutes), `SS` (seconds), `D` (day of the week), `Q` (quarter).
 
 ```sql
 SELECT name, surnames,
@@ -688,21 +689,21 @@ ORDER  BY start_date;
 | Javier | Pastor Gil | 01/09/2012 | 14 |
 
 > [!WARNING]
-> Avoid **implicit conversions**: `WHERE start_date < '01/01/2015'` works or fails depending on each session's `NLS_DATE_FORMAT`, and `WHERE student_number = 10450037` (without quotes) forces Oracle to convert **every** row of the column, which prevents its index from being used.
+> Avoid **implicit conversions**: `WHERE start_date < '01/01/2015'` works or fails depending on each session's `NLS_DATE_FORMAT`, and `WHERE student_number = 10450037` (without quotes) forces Oracle to convert **every** row of the column, which prevents it from using its index.
 
 ### 7.5 Conditional functions: CASE and DECODE
 
-`CASE` is standard SQL and lets you choose a value according to conditions.
+`CASE` is standard SQL and lets you choose a value depending on conditions.
 
 ```sql
 SELECT enrolment_id, module_id, final_mark,
-       CASE
-           WHEN final_mark IS NULL THEN 'Not marked'
-           WHEN final_mark < 5     THEN 'Fail'
-           WHEN final_mark < 6     THEN 'Pass'
-           WHEN final_mark < 7     THEN 'Good'
-           WHEN final_mark < 9     THEN 'Very good'
-           ELSE                         'Outstanding'
+       CASE                                                -- Spanish grading scale
+           WHEN final_mark IS NULL THEN 'Sin calificar'    -- not yet marked
+           WHEN final_mark < 5     THEN 'Insuficiente'     -- fail
+           WHEN final_mark < 6     THEN 'Suficiente'       -- pass
+           WHEN final_mark < 7     THEN 'Bien'             -- good
+           WHEN final_mark < 9     THEN 'Notable'          -- very good
+           ELSE                         'Sobresaliente'    -- excellent
        END AS grade
 FROM   enrolment
 WHERE  student_id = 1
@@ -712,11 +713,11 @@ ORDER  BY module_id;
 
 | ENROLMENT_ID | MODULE_ID | FINAL_MARK | GRADE |
 |---|---|---|---|
-| 10001 | 1 | 8.75 | Very good |
-| 10002 | 2 | 4.75 | Fail |
-| 10003 | 3 | 7.25 | Very good |
-| 10004 | 4 | 4.75 | Fail |
-| 10005 | 5 | 6.75 | Good |
+| 10001 | 1 | 8.75 | Notable |
+| 10002 | 2 | 4.75 | Insuficiente |
+| 10003 | 3 | 7.25 | Notable |
+| 10004 | 4 | 4.75 | Insuficiente |
+| 10005 | 5 | 6.75 | Bien |
 
 *5 rows*
 
@@ -727,8 +728,8 @@ The conditions are evaluated **in order** and the first one that is met is used.
 
 ```sql
 SELECT group_code,
-       CASE shift WHEN 'M' THEN 'Morning' WHEN 'T' THEN 'Afternoon' END AS shift,
-       DECODE(shift, 'M', 'Morning', 'T', 'Afternoon', 'Unknown') AS shift_decode
+       CASE shift WHEN 'M' THEN 'Mañana' WHEN 'T' THEN 'Tarde' END AS shift,   -- morning / afternoon
+       DECODE(shift, 'M', 'Mañana', 'T', 'Tarde', 'Desconocido') AS shift_decode
 FROM   student_group
 ORDER  BY group_code;
 ```
@@ -736,12 +737,12 @@ ORDER  BY group_code;
 
 | GROUP_CODE | SHIFT | SHIFT_DECODE |
 |---|---|---|
-| 1ASIR | Morning | Morning |
-| 1DAM | Morning | Morning |
-| 1DAW | Afternoon | Afternoon |
-| 2ASIR | Morning | Morning |
-| 2DAM | Morning | Morning |
-| 2DAW | Afternoon | Afternoon |
+| 1ASIR | Mañana | Mañana |
+| 1DAM | Mañana | Mañana |
+| 1DAW | Tarde | Tarde |
+| 2ASIR | Mañana | Mañana |
+| 2DAM | Mañana | Mañana |
+| 2DAW | Tarde | Tarde |
 
 *6 rows*
 
@@ -762,7 +763,7 @@ SELECT name, id_card FROM teacher WHERE REGEXP_LIKE(id_card, '^2[0-9]{7}[CE]$') 
 
 ---
 
-## 8. Common Mistakes
+## 8. Common mistakes
 
 | Mistake | Example | Correction |
 |---|---|---|
@@ -770,21 +771,21 @@ SELECT name, id_card FROM teacher WHERE REGEXP_LIKE(id_card, '^2[0-9]{7}[CE]$') 
 | Using a `SELECT` alias in the `WHERE` | `WHERE age > 20` | Repeat the expression or use a subquery (UD06) |
 | Double quotes for text | `WHERE shift = "M"` | Text goes in **single** quotes; double quotes are for identifiers (ORA-00904) |
 | Forgetting brackets when mixing `AND` and `OR` | `a AND b OR c` | `a AND (b OR c)` |
-| Relying on order without `ORDER BY` | — | Always sort when order matters |
+| Relying on the order without `ORDER BY` | — | Always sort when the order matters |
 | Comparing dates with text | `date_col > '01/09/2025'` | `date_col > DATE '2025-09-01'` |
 | `BETWEEN` with dates that have a time | `BETWEEN DATE '2025-09-15' AND DATE '2025-09-15'` | Half-open interval `>=` and `<` |
 
-## 9. Good Practice
+## 9. Good practice
 
-- Write reserved words in upper case and align the clauses: the query reads better.
+- Write reserved words in capitals and align the clauses: the query is easier to read.
 - Name the columns explicitly; use `*` only for exploring.
 - Use clear aliases for calculated expressions.
 - Use `DATE 'YYYY-MM-DD'` literals and avoid implicit conversions.
-- Comment the queries you hand in: what question they answer and what decisions you made.
+- Comment the queries you hand in: what question they answer and what decisions you have taken.
 
 ---
 
-{{< tarjetas titulo="Review the UD06 terms" >}}
+{{< tarjetas titulo="Revise the UD06 terms" >}}
 - t: "Projection"
   d: "Choosing columns: the SELECT list."
 - t: "Selection"
@@ -803,19 +804,19 @@ SELECT name, id_card FROM teacher WHERE REGEXP_LIKE(id_card, '^2[0-9]{7}[CE]$') 
 
 - `SELECT` chooses columns (**projection**), `WHERE` filters rows (**selection**) and `ORDER BY` sorts.
 - The DBMS evaluates `FROM` → `WHERE` → `SELECT` → `ORDER BY`.
-- `NULL` introduces three-valued logic: it is compared with `IS NULL` and handled with `NVL`, `COALESCE` or `NVL2`.
+- `NULL` introduces a three-valued logic: it is compared with `IS NULL` and handled with `NVL`, `COALESCE` or `NVL2`.
 - `FETCH FIRST n ROWS ONLY` limits the number of rows.
 - Oracle provides text, numeric, date, conversion and conditional functions (`CASE`, `DECODE`).
 
 ---
 
-## 11. Self-Assessment
+## 11. Self-assessment
 
 {{< quiz >}}
 - q: "Which clause removes duplicate rows from the result?"
   options: ["UNIQUE", "DISTINCT", "GROUP BY", "ORDER BY"]
   answer: 1
-  explain: "`SELECT DISTINCT` removes repeated rows from the result, taking all the selected columns into account."
+  explain: "`SELECT DISTINCT` removes repeated rows from the result, taking into account all the selected columns."
 - q: "The STUDENT table has 32 rows; 3 have `group_code` set to NULL and 7 are in 1DAM. How many rows does `WHERE group_code <> '1DAM'` return?"
   options: ["25", "22", "32", "29"]
   answer: 1
@@ -825,7 +826,7 @@ SELECT name, id_card FROM teacher WHERE REGEXP_LIKE(id_card, '^2[0-9]{7}[CE]$') 
   answer: 2
   explain: "`'1%'`: starts with 1 followed by any sequence. `'1_'` would only match two-character codes."
 - q: "Why does `SELECT hours*2 AS double_hours FROM module WHERE double_hours > 300` fail?"
-  options: ["Because you cannot multiply in the SELECT", "Because WHERE is evaluated before SELECT and the alias does not exist yet", "Because ORDER BY is missing", "Because aliases must be in quotes"]
+  options: ["Because you cannot multiply in the SELECT", "Because WHERE is evaluated before SELECT and the alias does not exist yet", "Because ORDER BY is missing", "Because aliases must go in quotes"]
   answer: 1
   explain: "The logical order is FROM → WHERE → SELECT. In WHERE you have to repeat the expression: `WHERE hours*2 > 300`."
 - q: "What does `NVL2(email, 'Yes', 'No')` return for a student without an email?"
@@ -848,7 +849,7 @@ SELECT name, id_card FROM teacher WHERE REGEXP_LIKE(id_card, '^2[0-9]{7}[CE]$') 
 
 ### Extended self-assessment
 
-Two more tests to consolidate the unit. Check your answers at the end: each question explains why the answer is correct, and you can reset and repeat them as often as you like.
+Two more tests to consolidate the unit. Check your answers at the end: each question explains why the answer is correct, and you can reset and repeat them as many times as you like.
 
 #### Test A · SELECT, WHERE and ORDER BY
 
@@ -857,10 +858,10 @@ Two more tests to consolidate the unit. Check your answers at the end: each ques
   options: ["All the columns of `student`", "Only the `name` and `surnames` columns of all the rows", "Only the first row", "An error: `WHERE` is missing"]
   answer: 1
   explain: "Choosing columns is **projection**; `WHERE` is optional and is used to **select** rows."
-- q: "Which query returns the students born from 2005 inclusive?"
+- q: "Which query returns the students born from 2005 onwards (inclusive)?"
   options: ["`WHERE birth_date >= DATE '2005-01-01'`", "`WHERE birth_date = 2005`", "`WHERE birth_date LIKE 2005`", "`HAVING birth_date > 2005`"]
   answer: 0
-  explain: "In Oracle dates should be compared with `DATE 'YYYY-MM-DD'` or `TO_DATE`, not with numbers or ambiguous strings."
+  explain: "In Oracle it is best to compare dates with `DATE 'YYYY-MM-DD'` or `TO_DATE`, not with numbers or ambiguous strings."
 - q: "What does `WHERE name LIKE 'A%'` do?"
   options: ["Filters names that start with A", "Filters names that end in A", "Filters one-letter names", "Gives an error"]
   answer: 0
@@ -872,24 +873,24 @@ Two more tests to consolidate the unit. Check your answers at the end: each ques
 - q: "`SELECT * FROM student WHERE phone = NULL;` returns…"
   options: ["The students without a phone", "No rows, because nothing is equal to NULL", "All the students", "Syntax error"]
   answer: 1
-  explain: "To check for nulls you have to use `IS NULL` or `IS NOT NULL`: comparing with `=` gives *unknown*."
-- q: "How do you limit to 5 rows in Oracle 12c or later?"
+  explain: "To check for nulls you must use `IS NULL` or `IS NOT NULL`: comparison with `=` gives *unknown*."
+- q: "How do you limit the result to 5 rows in Oracle 12c or later?"
   options: ["`LIMIT 5`", "`FETCH FIRST 5 ROWS ONLY`", "`TOP 5`", "`SHOW 5`"]
   answer: 1
-  explain: "`LIMIT` is MySQL/PostgreSQL and `TOP` is SQL Server. In Oracle `ROWNUM` was also used."
+  explain: "`LIMIT` belongs to MySQL/PostgreSQL and `TOP` to SQL Server. In Oracle `ROWNUM` was also used."
 {{< /quiz >}}
 
 #### Test B · Functions, nulls and common mistakes
 
 {{< quiz >}}
-- q: "What does `SELECT UPPER('hello') FROM dual;` return?"
-  options: ["hello", "HELLO", "Hello", "An error"]
+- q: "What does `SELECT UPPER('hola') FROM dual;` return?"
+  options: ["hola", "HOLA", "Hola", "An error"]
   answer: 1
   explain: "`DUAL` is a one-row table used to evaluate expressions in Oracle."
 - q: "Which function replaces a null with a default value?"
   options: ["`NVL(column, 0)`", "`ISNULL(column)`", "`IFNULL`", "`DEFAULT(column)`"]
   answer: 0
-  explain: "`NVL` is Oracle's; `COALESCE(a, b, c)` is standard and accepts more than two arguments."
+  explain: "`NVL` is Oracle-specific; `COALESCE(a, b, c)` is standard and accepts more than two arguments."
 - q: "What does `SELECT 10 + NULL FROM dual;` return?"
   options: ["10", "0", "NULL", "Error"]
   answer: 2
@@ -901,11 +902,11 @@ Two more tests to consolidate the unit. Check your answers at the end: each ques
 - q: "Why is using `SELECT *` in an application usually bad practice?"
   options: ["Because it does not work", "Because it brings unnecessary columns and the result changes if the table changes", "Because it is faster", "Because Oracle forbids it"]
   answer: 1
-  explain: "Listing columns makes the code clearer, more stable and more efficient."
-- q: "`WHERE mark > 5 OR mark < 3 AND repeater = 'Y'` is evaluated as…"
-  options: ["`(mark > 5 OR mark < 3) AND repeater = 'Y'`", "`mark > 5 OR (mark < 3 AND repeater = 'Y')`", "From left to right with no priority", "It gives an error"]
+  explain: "Listing the columns makes the code clearer, more stable and more efficient."
+- q: "`WHERE mark > 5 OR mark < 3 AND repeater = 'S'` is evaluated as…"
+  options: ["`(mark > 5 OR mark < 3) AND repeater = 'S'`", "`mark > 5 OR (mark < 3 AND repeater = 'S')`", "From left to right with no priority", "Gives an error"]
   answer: 1
-  explain: "`AND` has higher priority than `OR`. When in doubt, use brackets."
+  explain: "`AND` has higher priority than `OR`. If in doubt, use brackets."
 {{< /quiz >}}
 
 ## References

@@ -1804,5 +1804,1811 @@
    "text": "Óscar Tablas confessa: va esborrar el model perquè no entenia per què les seues taules úniques «no valien». L'equip recuperarà els diagrames i la base de dades es llançarà demà a la seua hora. Tu has eixit de l'edifici just a l'alba.",
    "next": "Si t'han quedat dubtes, repassa la teoria de la [UD02](/ud02-modelo-er/ud02-teoria/) i de la [UD03](/ud03-modelo-relacional/ud03-teoria/), o prova les [pràctiques de la UD03](/ud03-modelo-relacional/ud03-practicas/)."
   }
+ },
+ "en": {
+  "ui": {
+   "title": "The case of the missing schema",
+   "tag": "Escape room",
+   "sub": "UD02 · E/R model  +  UD03 · Relational model",
+   "start": "Enter the building",
+   "check": "Check",
+   "hint": "Ask for a hint",
+   "hint_n": "Hint {n} of {m}",
+   "no_hint": "No hints left",
+   "next": "Next room",
+   "restart": "Start again",
+   "resume": "Continue the game",
+   "ok": "Lock opened!",
+   "ko": "The lock won't budge. Check your answer and try again.",
+   "ko2": "Two mistakes in a row: you might want to ask for a hint (it costs points).",
+   "notebook": "Inspector's notebook",
+   "empty_nb": "You haven't found any clues yet.",
+   "key_clue": "Key clue",
+   "rooms": "Rooms",
+   "score": "Points",
+   "hints_used": "Hints used",
+   "theory": "Review the theory",
+   "pick_one": "Choose one option",
+   "pick_many": "Tick all that apply",
+   "your_answer": "Your answer",
+   "order_help": "Use the arrows to put the items in a valid order, from top (first) to bottom (last).",
+   "up": "Move up",
+   "down": "Move down",
+   "dossier": "Suspects' file",
+   "accuse": "Accuse",
+   "accuse_pick": "Choose the culprit",
+   "ending": "Case closed",
+   "final_score": "Final score",
+   "rank": "Rank",
+   "act_done": "You have completed the act",
+   "key_got": "Key obtained",
+   "reveal": "Show the full notebook",
+   "locked": "Locked",
+   "solved": "Solved",
+   "current": "Current",
+   "stars": "Difficulty",
+   "ranks": [
+    [
+     90,
+     "Inspector Codd himself"
+    ],
+    [
+     70,
+     "Inspector"
+    ],
+    [
+     45,
+     "Detective constable"
+    ],
+    [
+     0,
+     "Apprentice detective"
+    ]
+   ],
+   "save_note": "Your progress is saved in this browser.",
+   "stamp": "CASE CLOSED",
+   "arrested": "ARRESTED"
+  },
+  "intro": {
+   "title": "The early hours before the launch",
+   "text": [
+    "It is **4:12** in the morning, and tomorrow the airline launches its new database. An hour ago someone **deleted the model**, left only a few loose notes and locked the design floor. You are **Inspector Codd**, and you are locked inside.",
+    "To get out you have to open **ten locks**: five on the design floor (**UD02**, entity/relationship model) and five in the vault (**UD03**, relational model). Each lock is a problem from the units, and each one you open will leave a **clue** in your notebook.",
+    "With the clues you must **work out who did it**. There are three suspects, and only one fits everything you find."
+   ],
+   "rules": [
+    "Each room starts at 100 points. A hint costs 20 and each mistake costs 10.",
+    "You can reread the rooms you have already solved and the notebook at any time.",
+    "You cannot skip a room: the door to the next one only opens with the previous lock."
+   ]
+  },
+  "dossier": [
+   {
+    "id": "vega",
+    "name": "Dr Lucía Vega",
+    "role": "Head of design",
+    "habit": "She always works out the cardinalities of a ternary relationship by fixing two of the three entities and counting the third.",
+    "avatar": "👩‍🔬",
+    "color": "#7a5cff"
+   },
+   {
+    "id": "tablas",
+    "name": "Óscar Tablas",
+    "role": "Data intern",
+    "habit": "He puts several values in a single cell: for example, phone numbers separated by commas.",
+    "avatar": "🧑‍💻",
+    "color": "#e08a1e"
+   },
+   {
+    "id": "nulos",
+    "name": "Marga Nulos",
+    "role": "Database administrator",
+    "habit": "She never uses composite keys: she gives everything an auto-numbered id.",
+    "avatar": "👩‍💼",
+    "color": "#2e9e5b"
+   }
+  ],
+  "acts": [
+   {
+    "id": 1,
+    "title": "Act I · The design floor",
+    "unit": "UD02",
+    "intro": "The cupboards on the design floor hold the E/R diagrams that someone has tampered with. Each lock opens with a correct modelling decision.",
+    "key": "E/R model key"
+   },
+   {
+    "id": 2,
+    "title": "Act II · The vault",
+    "unit": "UD03",
+    "intro": "Below the design floor is the vault where the relational schemas are kept. Here the locks ask about keys, integrity and mapping.",
+    "key": "Relational model key"
+   },
+   {
+    "id": 3,
+    "title": "Act III · The exit door",
+    "unit": "UD02 + UD03",
+    "intro": "You have both keys. The exit door only opens with a question that combines everything so far, and then with an accusation.",
+    "key": ""
+   }
+  ],
+  "puzzles": [
+   {
+    "id": "p1",
+    "act": 1,
+    "room": "Check-in desk",
+    "stars": 2,
+    "type": "match",
+    "ref": "2.4 and 4.4 · Cardinalities and ternary relationships",
+    "ref_url": "/ud02-modelo-er/ud02-teoria/",
+    "story": "At the desk there is a list of bookings and a lock with three dials. Each dial asks for the maximum cardinality of one leg of the ternary relationship **booking** (passenger, flight, fare).",
+    "prompt": "Rule from the specification: *on a given flight a passenger travels with a single fare*. Fixing two of the three entities, what is the maximum number of instances of the third that can appear? (The table is only a sample.)",
+    "table": {
+     "head": [
+      "passport",
+      "flight",
+      "fare"
+     ],
+     "rows": [
+      [
+       "ES-10",
+       "IB6250 · 01/10",
+       "Basic"
+      ],
+      [
+       "ES-10",
+       "IB6250 · 02/10",
+       "Plus"
+      ],
+      [
+       "ES-22",
+       "IB6250 · 01/10",
+       "Basic"
+      ],
+      [
+       "ES-31",
+       "IB6250 · 01/10",
+       "Plus"
+      ]
+     ]
+    },
+    "items": [
+     "Given a PASSENGER and a FLIGHT → how many FARES?",
+     "Given a FLIGHT and a FARE → how many PASSENGERS?",
+     "Given a PASSENGER and a FARE → how many FLIGHTS?"
+    ],
+    "choices": [
+     "1",
+     "N"
+    ],
+    "answer": [
+     0,
+     1,
+     1
+    ],
+    "hints": [
+     "For each question, fix the two entities you are given and ask yourself how many of the third «fit».",
+     "The table is only a data sample: the cardinality is set by the **rule** in the specification, not by the few examples you can see.",
+     "The rule restricts only one leg: the fare. The other two have no limit."
+    ],
+    "explain": "It is worked out by fixing two legs and counting the third. Only `FARE` has a maximum of **1** (the rule in the specification); a flight is taken by many passengers, and a passenger with one fare can fly many times.",
+    "clue": {
+     "title": "Handwritten note",
+     "text": "On the desk there is a torn-out sheet: «booking = passenger + flight + fare, all together in the key». Whoever wrote it **did not work out the cardinalities by fixing two legs**: they gave the fare a maximum of N.",
+     "key": true
+    },
+    "scene": {
+     "tone": "hall",
+     "icon": "🧳",
+     "props": [
+      [
+       "🧳",
+       250,
+       162,
+       58
+      ],
+      [
+       "🛄",
+       330,
+       162,
+       50
+      ],
+      [
+       "🎫",
+       420,
+       120,
+       40
+      ],
+      [
+       "🖥️",
+       520,
+       140,
+       60
+      ],
+      [
+       "🛃",
+       590,
+       100,
+       34
+      ]
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "act": 1,
+    "room": "Maintenance hangar",
+    "stars": 2,
+    "type": "choice",
+    "ref": "2.1 · Weak entities",
+    "ref_url": "/ud02-modelo-er/ud02-teoria/",
+    "story": "In the hangar there is a safe with a keypad. A label says: «Full identifier of a flight **LEG**».",
+    "prompt": "A flight is identified by the airline, the flight number and the date. A leg is numbered within its flight (1, 2, 3…). What is the full identifier of `LEG`?",
+    "options": [
+     "`leg_no`",
+     "`flight_no`, `flight_date`, `leg_no`",
+     "`airline_code`, `flight_no`, `flight_date`, `leg_no`",
+     "`airline_code`, `flight_no`, `leg_no`"
+    ],
+    "answer": 2,
+    "hints": [
+     "`LEG` is a weak entity: it cannot be identified on its own.",
+     "Its owner is `FLIGHT`, which in turn is weak with respect to `AIRLINE`. Weakness accumulates.",
+     "Add up all the attributes that identify `FLIGHT` and add the discriminator of `LEG`."
+    ],
+    "explain": "Weak entities **inherit** the identification of their owner. `FLIGHT` = (airline, number, date) and `LEG` = identifier of `FLIGHT` + `leg_no`. Without the date, leg 1 of today's IB6250 flight would be confused with yesterday's.",
+    "clue": {
+     "title": "Sticky note in the hangar",
+     "text": "A yellow sticky note: «the identifiers in the diagrams have several attributes; **I have not replaced them with any auto-numbered id**». Someone respected the composite keys.",
+     "key": true
+    },
+    "scene": {
+     "tone": "hangar",
+     "icon": "✈️",
+     "props": [
+      [
+       "✈️",
+       340,
+       140,
+       130
+      ],
+      [
+       "🔧",
+       500,
+       165,
+       44
+      ],
+      [
+       "🛠️",
+       210,
+       165,
+       40
+      ],
+      [
+       "⛽",
+       570,
+       165,
+       44
+      ]
+     ]
+    }
+   },
+   {
+    "id": "p3",
+    "act": 1,
+    "room": "Rota room",
+    "stars": 2,
+    "type": "multi",
+    "ref": "4.2 · Partial and overlapping hierarchies",
+    "ref_url": "/ud02-modelo-er/ud02-teoria/",
+    "story": "The staff rota book has the hierarchy page underlined. The lock asks for two sentences.",
+    "prompt": "The staff hierarchy has three subtypes: pilots, cabin crew and instructors. Tick the **two** sentences in the specification that show it is **partial** and **overlapping**.",
+    "options": [
+     "Pilots have a licence and flying hours.",
+     "Some employees are none of the above, such as ground staff.",
+     "Staff have an ID card number, a name and a start date, and their length of service is calculated.",
+     "A veteran pilot can also be an instructor."
+    ],
+    "answer": [
+     1,
+     3
+    ],
+    "hints": [
+     "Partial/total is about whether **every** supertype instance must be in some subtype. Disjoint/overlapping is about whether it can be in **several**.",
+     "Look for one sentence about employees who belong to no subtype and another about employees who belong to two.",
+     "The attributes of the subtypes or of the supertype say nothing about the properties of the hierarchy."
+    ],
+    "explain": "«Some employees are none of the above» → **partial** (there are staff with no subtype). «A pilot can also be an instructor» → **overlapping** (one employee in two subtypes).",
+    "clue": {
+     "title": "Rota book",
+     "text": "That night there were only **ground staff** in the building: no pilots, cabin crew or instructors. Any of the three suspects could have got in.",
+     "key": false
+    },
+    "scene": {
+     "tone": "warm",
+     "icon": "📋",
+     "props": [
+      [
+       "📋",
+       250,
+       150,
+       56
+      ],
+      [
+       "🕒",
+       350,
+       92,
+       54
+      ],
+      [
+       "🧑‍✈️",
+       450,
+       165,
+       62
+      ],
+      [
+       "👷",
+       540,
+       165,
+       58
+      ]
+     ]
+    }
+   },
+   {
+    "id": "p4",
+    "act": 1,
+    "room": "Server room",
+    "stars": 2,
+    "type": "match",
+    "ref": "2.2 · Attributes",
+    "ref_url": "/ud02-modelo-er/ud02-teoria/",
+    "story": "The servers have a screen with four muddled attributes. You have to classify each one before it locks.",
+    "prompt": "Classify each attribute by its type.",
+    "items": [
+     "`coordinates` of an airport (latitude and longitude, always handled together)",
+     "`phones` of a passenger (they may have several)",
+     "`seniority` of an employee (calculated from the start date)",
+     "`registration` of an aircraft (it identifies it)"
+    ],
+    "choices": [
+     "Simple",
+     "Composite",
+     "Multivalued",
+     "Derived"
+    ],
+    "answer": [
+     1,
+     2,
+     3,
+     0
+    ],
+    "hints": [
+     "Composite = it breaks down into parts. Multivalued = several values at once. Derived = it can be calculated.",
+     "If an attribute can be calculated from another, you do not need to store it: it is derived.",
+     "The registration is a single value, with no parts and no calculation."
+    ],
+    "explain": "`coordinates` is **composite** (latitude + longitude); `phones` is **multivalued** (in UD03 it will become a separate table); `seniority` is **derived** (calculated from the start date); `registration` is **simple** and an identifier.",
+    "clue": {
+     "title": "Copy of the spreadsheet",
+     "text": "In the spreadsheet the saboteur left open there is a cell with **three phone numbers separated by commas** for the same passenger. A multivalued attribute forced into a single cell.",
+     "key": true
+    },
+    "scene": {
+     "tone": "server",
+     "icon": "🖥️",
+     "props": [
+      [
+       "🗄️",
+       250,
+       160,
+       66
+      ],
+      [
+       "💾",
+       340,
+       160,
+       46
+      ],
+      [
+       "📡",
+       430,
+       160,
+       56
+      ],
+      [
+       "🔌",
+       520,
+       165,
+       40
+      ]
+     ],
+     "leds": true
+    }
+   },
+   {
+    "id": "p5",
+    "act": 1,
+    "room": "Route map",
+    "stars": 3,
+    "type": "choice",
+    "ref": "2.3 · Relationships and roles",
+    "ref_url": "/ud02-modelo-er/ud02-teoria/",
+    "story": "On the wall there is a route map with a sticker: «Valencia–Madrid and Madrid–Valencia are **two** different routes». The last lock of the act asks how a route is modelled.",
+    "prompt": "A route links an origin airport with a destination airport and stores the distance. It is a shared catalogue: it does not depend on any airline. How is it modelled?",
+    "options": [
+     "As an attribute `route` inside `FLIGHT`.",
+     "As a 1:N relationship between `AIRLINE` and `AIRPORT`.",
+     "As a reflexive N:M relationship on `AIRPORT`, with the roles origin and destination and the attribute `distance`.",
+     "As a weak entity of `AIRLINE`."
+    ],
+    "answer": 2,
+    "hints": [
+     "A route relates two instances of the **same** entity.",
+     "The role names (origin, destination) tell one direction from the other: Valencia→Madrid is not Madrid→Valencia.",
+     "An airport is the origin of many routes and the destination of many routes: what maximum does each leg have?"
+    ],
+    "explain": "It is a **reflexive N:M** relationship with roles. An airport is the origin of many routes and the destination of many routes, and the direction matters. `distance` is an attribute of the relationship. It does not depend on the airline.",
+    "clue": {
+     "title": "Route map",
+     "text": "In the route catalogue **Madrid→Valencia is missing**, but Valencia→Madrid is still there: someone deleted only one direction. Whoever did it knew they are two different rows.",
+     "key": false
+    },
+    "scene": {
+     "tone": "map",
+     "icon": "🗺️",
+     "props": [
+      [
+       "🗺️",
+       360,
+       125,
+       120
+      ],
+      [
+       "📍",
+       262,
+       160,
+       44
+      ],
+      [
+       "📍",
+       478,
+       160,
+       44
+      ],
+      [
+       "🧭",
+       570,
+       160,
+       44
+      ]
+     ],
+     "route": true
+    }
+   },
+   {
+    "id": "p6",
+    "act": 2,
+    "room": "Staff archive",
+    "stars": 2,
+    "type": "match",
+    "ref": "3.3 · Referential integrity",
+    "ref_url": "/ud03-modelo-relacional/ud03-teoria/",
+    "story": "The vault opens with a deletion test. If you choose the wrong policy, the door locks.",
+    "prompt": "In `STAFF`, the foreign key `supervisor` points to the same table. Employee **10** is deleted. What happens under each foreign key policy?",
+    "table": {
+     "head": [
+      "code",
+      "name",
+      "supervisor"
+     ],
+     "rows": [
+      [
+       "10",
+       "Dr. Salas",
+       "NULL"
+      ],
+      [
+       "11",
+       "Ana Ríos",
+       "10"
+      ],
+      [
+       "12",
+       "Pablo Mora",
+       "10"
+      ],
+      [
+       "13",
+       "Eva Lara",
+       "11"
+      ]
+     ]
+    },
+    "items": [
+     "**Restricted** policy (`RESTRICT`)",
+     "**Cascade** policy (`CASCADE`)",
+     "**Set null** policy (`SET NULL`)"
+    ],
+    "choices": [
+     "The deletion is rejected and nothing changes.",
+     "3 rows are deleted: 10, 11 and 12.",
+     "4 rows are deleted: 10 and, in a chain, 11, 12 and 13.",
+     "Only row 10 is deleted; rows 11 and 12 are left with supervisor `NULL`."
+    ],
+    "answer": [
+     0,
+     2,
+     3
+    ],
+    "hints": [
+     "Restricted: the database protects the rows that depend on the deleted one.",
+     "With cascade the deletion spreads: each deleted row may in turn have people it supervises.",
+     "Set null only affects the rows that pointed directly to 10."
+    ],
+    "explain": "`RESTRICT` rejects it. `CASCADE` spreads **in a chain**: deleting 11 deletes 13. `SET NULL` leaves 11 and 12 without a supervisor and does not touch 13, which hangs from 11. Remember: `SET NULL` requires the foreign key to allow nulls.",
+    "clue": {
+     "title": "Archive log",
+     "text": "Deleting the supervisor left the two people they supervised with an empty field: the foreign key was set to **`SET NULL`**, not cascade. Whoever set it up did not want to lose more data than necessary.",
+     "key": false
+    },
+    "scene": {
+     "tone": "vault",
+     "icon": "🗄️",
+     "props": [
+      [
+       "🗄️",
+       250,
+       162,
+       66
+      ],
+      [
+       "🗃️",
+       340,
+       162,
+       60
+      ],
+      [
+       "📁",
+       430,
+       162,
+       50
+      ],
+      [
+       "🧑‍⚕️",
+       530,
+       165,
+       58
+      ]
+     ]
+    }
+   },
+   {
+    "id": "p7",
+    "act": 2,
+    "room": "Bed register",
+    "stars": 3,
+    "type": "choice",
+    "ref": "4.5 · Mapping N:M",
+    "ref_url": "/ud03-modelo-relacional/ud03-teoria/",
+    "story": "A keypad asks for the primary key of the bed occupancy table. The keypad only accepts one option.",
+    "prompt": "You have `ADMISSION(mrn, admission_no)` and `BED(floor, room_no, bed_letter)`. An admission can **return to the same bed on different dates**; an ongoing occupancy has an empty `end_date`. The table is `OCCUPIES(…, start_date, end_date)`. What is its primary key?",
+    "options": [
+     "`mrn`, `admission_no`, `floor`, `room_no`, `bed_letter`",
+     "`mrn`, `admission_no`, `floor`, `room_no`, `bed_letter`, `start_date`",
+     "`mrn`, `admission_no`, `floor`, `room_no`, `bed_letter`, `start_date`, `end_date`",
+     "No primary key is needed: the two foreign keys are enough."
+    ],
+    "answer": 1,
+    "hints": [
+     "An N:M becomes a table whose key contains the keys of the two entities it links.",
+     "If you add nothing else, the same admission–bed pair could not be repeated: but the specification says it can.",
+     "A primary key never allows `NULL`, and `end_date` is empty while the occupancy continues."
+    ],
+    "explain": "The key is **admission + bed + `start_date`**: `start_date` is the discriminator of the relationship and allows the same bed to be repeated on different dates. `end_date` cannot be in the key because it allows `NULL`.",
+    "clue": {
+     "title": "Bed register",
+     "text": "In the register, the same bed appears occupied **twice by the same admission on different dates**, and both rows have been kept. The original design allowed the bed to be repeated.",
+     "key": false
+    },
+    "scene": {
+     "tone": "clinic",
+     "icon": "🛏️",
+     "props": [
+      [
+       "🛏️",
+       250,
+       165,
+       64
+      ],
+      [
+       "🛏️",
+       360,
+       165,
+       64
+      ],
+      [
+       "🛏️",
+       470,
+       165,
+       64
+      ],
+      [
+       "🩺",
+       565,
+       130,
+       44
+      ]
+     ]
+    }
+   },
+   {
+    "id": "p8",
+    "act": 2,
+    "room": "Script room",
+    "stars": 3,
+    "type": "order",
+    "ref": "4 · Mapping rules",
+    "ref_url": "/ud03-modelo-relacional/ud03-teoria/",
+    "story": "Six table templates are mixed up on the desk. Each foreign key requires the table it points to to exist already. You have to stack them in an order that can be run.",
+    "prompt": "Order the tables from top (created first) to bottom (created last), so that no foreign key points to a table that does not exist yet.",
+    "items": [
+     "`ATTENDS`(mrn, admission_no, doctor_code, first_visit_date)",
+     "`MEDICINE`(medicine_code, name)",
+     "`ADMISSION`(mrn, admission_no, admission_date)",
+     "`PRESCRIBES`(mrn, admission_no, doctor_code, medicine_code, prescription_date, dose)",
+     "`PATIENT`(mrn, name)",
+     "`DOCTOR`(doctor_code, name)"
+    ],
+    "before": [
+     [
+      4,
+      2
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "hints": [
+     "Draw an arrow from each foreign key to the table it points to.",
+     "`ADMISSION` is weak with respect to `PATIENT`; `ATTENDS` links an admission with a doctor.",
+     "`PRESCRIBES` points to `ATTENDS` (the care episode) and to `MEDICINE`, so it goes last."
+    ],
+    "explain": "There are several valid orders. The conditions are: `PATIENT` before `ADMISSION`; `ADMISSION` and `DOCTOR` before `ATTENDS`; `ATTENDS` and `MEDICINE` before `PRESCRIBES`. This is the order in which you will write the `CREATE TABLE` statements in UD05.",
+    "clue": {
+     "title": "Sticky note with steps",
+     "text": "A sticky note with the tables stacked in **creation order**; the last step is crossed out. Whoever wrote it knew very well how the tables are linked.",
+     "key": false
+    },
+    "scene": {
+     "tone": "code",
+     "icon": "💻",
+     "props": [
+      [
+       "📜",
+       250,
+       160,
+       50
+      ],
+      [
+       "💻",
+       360,
+       150,
+       76
+      ],
+      [
+       "🧩",
+       470,
+       160,
+       50
+      ],
+      [
+       "⌨️",
+       555,
+       165,
+       40
+      ]
+     ],
+     "leds": true
+    }
+   },
+   {
+    "id": "p9",
+    "act": 2,
+    "room": "Counting room",
+    "stars": 3,
+    "type": "number",
+    "ref": "4.2 and 4.3 · Weak entities and multivalued attributes",
+    "ref_url": "/ud03-modelo-relacional/ud03-teoria/",
+    "story": "A mechanical counter with four wheels is waiting for the number of tables in the mini-clinic schema.",
+    "prompt": "An EER diagram has: `PATIENT` (multivalued attribute `allergies`), `ADMISSION` (weak with respect to `PATIENT`), `DOCTOR` and `MEDICINE` (multivalued attribute `active_ingredients`). There are also two N:M relationships: *attends* (`DOCTOR`–`ADMISSION`) and *prescribes* (the care episode with `MEDICINE`). How many tables does the relational schema have?",
+    "answer": 8,
+    "min": 0,
+    "max": 20,
+    "hints": [
+     "Each entity is a table.",
+     "Each multivalued attribute needs its own table.",
+     "Each N:M relationship needs its own table. Add up: entities + multivalued attributes + N:M relationships."
+    ],
+    "explain": "4 entities (`PATIENT`, `ADMISSION`, `DOCTOR`, `MEDICINE`) + 2 for the multivalued attributes (`ALLERGY`, `ACTIVE_INGREDIENT`) + 2 for the N:M relationships (`ATTENDS`, `PRESCRIBES`) = **8** tables.",
+    "clue": {
+     "title": "Schema count",
+     "text": "The full schema has **eight** tables. The saboteur's folder only contains those for the entities and the two relationships: exactly the tables for the multivalued attributes were lost.",
+     "key": false
+    },
+    "scene": {
+     "tone": "vault",
+     "icon": "🧮",
+     "props": [
+      [
+       "🔢",
+       250,
+       160,
+       50
+      ],
+      [
+       "🧮",
+       360,
+       150,
+       90
+      ],
+      [
+       "📊",
+       475,
+       160,
+       56
+      ]
+     ]
+    }
+   },
+   {
+    "id": "p10",
+    "act": 2,
+    "room": "Trigger log",
+    "stars": 3,
+    "type": "multi",
+    "ref": "6 · Constraints the logical model cannot express",
+    "ref_url": "/ud03-modelo-relacional/ud03-teoria/",
+    "story": "The vault's trigger log is empty. To open the hatch you have to tick which rules the schema itself could **not** have enforced.",
+    "prompt": "Tick the **three** rules that **cannot** be declared with keys, `NOT NULL`, foreign keys or row rules, and that would need a trigger or a procedure.",
+    "options": [
+     "The arrival time of a leg is later than the departure time.",
+     "Each leg can only have one captain.",
+     "The passport identifies each passenger.",
+     "An aircraft cannot fly two legs that overlap in time.",
+     "The origin airport of a leg must exist in `AIRPORT`.",
+     "The distance between the origin and the destination of a leg does not exceed the range of its aircraft's model."
+    ],
+    "answer": [
+     1,
+     3,
+     5
+    ],
+    "hints": [
+     "A rule about **one row** or a **key** can be declared. One that compares **several rows or several tables** cannot.",
+     "Ask yourself for each rule: is looking at a single row enough? Is it a key or a foreign key?",
+     "Two of the «easy» rules are a row rule (arrival time) and a foreign key (origin airport); another is a key (passport)."
+    ],
+    "explain": "The three correct ones involve **several rows or tables**: counting captains per leg, comparing legs of the same aircraft and cross-checking `LEG`, `ROUTE`, `AIRCRAFT` and `MODEL`. The arrival time is a row rule, the passport is a key and the airport is a foreign key: they are declared in the schema.",
+    "clue": {
+     "title": "Trigger log",
+     "text": "The trigger log is **empty**: no multi-row rule was protected by the database. That is why the sabotage did not set off any alarm.",
+     "key": false
+    },
+    "scene": {
+     "tone": "alarm",
+     "icon": "⚡",
+     "props": [
+      [
+       "⚡",
+       250,
+       150,
+       60
+      ],
+      [
+       "🚨",
+       350,
+       150,
+       60
+      ],
+      [
+       "📟",
+       450,
+       160,
+       56
+      ],
+      [
+       "🔒",
+       540,
+       160,
+       50
+      ]
+     ]
+    }
+   },
+   {
+    "id": "p11",
+    "act": 3,
+    "room": "Exit door",
+    "stars": 3,
+    "type": "choice",
+    "ref": "UD02 + UD03 · From the ternary relationship to the table",
+    "ref_url": "/ud03-modelo-relacional/ud03-teoria/",
+    "story": "The exit door shows an E/R diagram with the ternary relationship **booking** (passenger, flight, fare) and asks for the resulting table. You have the E/R model key and the relational one: it is time to use both.",
+    "prompt": "Remember: a passenger travels with **a single fare** on a flight (`FARE` has a maximum of 1). `FLIGHT` is identified by (`airline_code`, `flight_no`, `flight_date`). What is the primary key of `BOOKING(passport, airline_code, flight_no, flight_date, fare_code, seat, price)`?",
+    "options": [
+     "`passport`, `airline_code`, `flight_no`, `flight_date`, `fare_code`",
+     "`passport`, `fare_code`",
+     "`passport`, `airline_code`, `flight_no`, `flight_date`",
+     "`airline_code`, `flight_no`, `flight_date`"
+    ],
+    "answer": 2,
+    "hints": [
+     "The key of a ternary relationship with one leg of maximum 1 does **not** include that leg.",
+     "Think about what identifies a booking: one passenger on a specific flight.",
+     "`fare_code` will be a mandatory foreign key, but it is not part of the primary key."
+    ],
+    "explain": "As `FARE` has a maximum of 1, once the passenger and the flight are fixed there is only one fare: the key is **passenger + full flight**, and `fare_code` is just a foreign key (`NOT NULL`). If you include it in the key, you would allow two fares for the same passenger and flight, breaking the rule.",
+    "clue": {
+     "title": "The last piece",
+     "text": "The door opens. On the floor there is a sheet with the details of passenger ES-10: **two fares on the same flight**. Someone changed the booking key to allow it.",
+     "key": false
+    },
+    "scene": {
+     "tone": "dawn",
+     "icon": "🚪",
+     "props": [
+      [
+       "🚪",
+       360,
+       165,
+       120
+      ],
+      [
+       "🗝️",
+       250,
+       150,
+       50
+      ],
+      [
+       "🌅",
+       520,
+       110,
+       56
+      ]
+     ]
+    }
+   }
+  ],
+  "accusation": {
+   "title": "Final accusation",
+   "text": "The door is open, but before you leave you have to say who you accuse. Go over the notebook: the **key clues** rule out two suspects.",
+   "answer": "tablas",
+   "right": "**Óscar Tablas.** The key clues make it clear: the handwritten note shows that whoever tampered with the file does not work out cardinalities by fixing two legs, so **it is not Dr Vega**; the composite identifiers are still intact, so **it is not Marga Nulos** (she would have replaced them with an id); and the cell with three phone numbers separated by commas is the intern's trademark.",
+   "wrong": {
+    "vega": "It is not Dr Vega: she always works out the cardinalities of a ternary relationship by fixing two legs, and the handwritten note proves that whoever tampered with the file did not do so.",
+    "nulos": "It is not Marga Nulos: she never uses composite keys, and those in the file are still composite. Check the sticky note in the hangar."
+   }
+  },
+  "ending": {
+   "title": "Case closed",
+   "text": "Óscar Tablas confesses: he deleted the model because he did not understand why his single tables «weren't good enough». The team will recover the diagrams and the database will launch tomorrow on time. You have left the building just as dawn breaks.",
+   "next": "If you still have doubts, review the theory for [UD02](/ud02-modelo-er/ud02-teoria/) and [UD03](/ud03-modelo-relacional/ud03-teoria/), or try the [UD03 practicals](/ud03-modelo-relacional/ud03-practicas/)."
+  }
+ },
+ "ar": {
+  "ui": {
+   "title": "قضية المخطط المفقود",
+   "tag": "غرفة الهروب",
+   "sub": "UD02 · نموذج الكيان/العلاقة  +  UD03 · النموذج العلائقي",
+   "start": "ادخل المبنى",
+   "check": "تحقّق",
+   "hint": "اطلب تلميحًا",
+   "hint_n": "التلميح {n} من {m}",
+   "no_hint": "لم تتبقَّ تلميحات",
+   "next": "الغرفة التالية",
+   "restart": "ابدأ من جديد",
+   "resume": "تابع اللعبة",
+   "ok": "فُتح القفل!",
+   "ko": "القفل لا يتحرّك. راجع إجابتك وحاول مرة أخرى.",
+   "ko2": "خطآن متتاليان: ربما يحسن أن تطلب تلميحًا (يكلّف نقاطًا).",
+   "notebook": "دفتر المفتّش",
+   "empty_nb": "لم تعثر على أي دليل بعد.",
+   "key_clue": "دليل حاسم",
+   "rooms": "الغرف",
+   "score": "النقاط",
+   "hints_used": "التلميحات المستخدمة",
+   "theory": "راجع الدرس النظري",
+   "pick_one": "اختر خيارًا واحدًا",
+   "pick_many": "حدّد كل ما ينطبق",
+   "your_answer": "إجابتك",
+   "order_help": "استخدم الأسهم لترتيب العناصر ترتيبًا صحيحًا، من الأعلى (الأول) إلى الأسفل (الأخير).",
+   "up": "تحريك للأعلى",
+   "down": "تحريك للأسفل",
+   "dossier": "ملف المشتبه بهم",
+   "accuse": "اتّهِم",
+   "accuse_pick": "اختر الجاني",
+   "ending": "أُغلقت القضية",
+   "final_score": "النتيجة النهائية",
+   "rank": "الرتبة",
+   "act_done": "لقد أكملت الفصل",
+   "key_got": "حصلت على المفتاح",
+   "reveal": "اعرض الدفتر كاملًا",
+   "locked": "مقفل",
+   "solved": "محلول",
+   "current": "الحالي",
+   "stars": "Difficulty",
+   "ranks": [
+    [
+     90,
+     "المفتّش Codd بنفسه"
+    ],
+    [
+     70,
+     "مفتّش"
+    ],
+    [
+     45,
+     "محقّق"
+    ],
+    [
+     0,
+     "محقّق متدرّب"
+    ]
+   ],
+   "save_note": "يُحفظ تقدّمك في هذا المتصفح.",
+   "stamp": "أُغلقت القضية",
+   "arrested": "مقبوض عليه"
+  },
+  "intro": {
+   "title": "الساعات الأولى قبل الإطلاق",
+   "text": [
+    "الساعة **4:12** فجرًا، وغدًا تطلق شركة الطيران قاعدة بياناتها الجديدة. قبل ساعة **حذف** أحدهم **النموذج**، ولم يترك سوى بعض الملاحظات المتفرّقة، وأقفل طابق التصميم. أنت **المفتّش Codd**، وأنت محبوس في الداخل.",
+    "للخروج عليك أن تفتح **عشرة أقفال**: خمسة في طابق التصميم (**UD02**، نموذج الكيان/العلاقة) وخمسة في القبو (**UD03**، النموذج العلائقي). كل قفل مسألة من الوحدتين، وكل قفل تفتحه سيترك **دليلًا** في دفترك.",
+    "بالأدلة يجب أن **تكتشف الفاعل**. هناك ثلاثة مشتبه بهم، وواحد فقط ينطبق عليه كل ما تجده."
+   ],
+   "rules": [
+    "تبدأ كل غرفة بـ 100 نقطة. التلميح يكلّف 20 وكل خطأ يكلّف 10.",
+    "يمكنك إعادة قراءة الغرف التي حللتها والدفتر في أي وقت.",
+    "لا يمكنك تخطّي غرفة: باب الغرفة التالية لا يُفتح إلا بالقفل السابق."
+   ]
+  },
+  "dossier": [
+   {
+    "id": "vega",
+    "name": "Dr Lucía Vega",
+    "role": "رئيسة التصميم",
+    "habit": "تحسب دائمًا تعدديات العلاقة الثلاثية بتثبيت كيانين من الثلاثة وعدّ الثالث.",
+    "avatar": "👩‍🔬",
+    "color": "#7a5cff"
+   },
+   {
+    "id": "tablas",
+    "name": "Óscar Tablas",
+    "role": "متدرّب البيانات",
+    "habit": "يضع عدة قيم في خلية واحدة: مثلًا، أرقام هاتف مفصولة بفواصل.",
+    "avatar": "🧑‍💻",
+    "color": "#e08a1e"
+   },
+   {
+    "id": "nulos",
+    "name": "Marga Nulos",
+    "role": "مديرة قاعدة البيانات",
+    "habit": "لا تستخدم أبدًا المفاتيح المركّبة: تعطي كل شيء معرّفًا ذاتي الترقيم.",
+    "avatar": "👩‍💼",
+    "color": "#2e9e5b"
+   }
+  ],
+  "acts": [
+   {
+    "id": 1,
+    "title": "الفصل الأول · طابق التصميم",
+    "unit": "UD02",
+    "intro": "تحتوي خزائن طابق التصميم على مخططات الكيان/العلاقة التي عبث بها أحدهم. كل قفل يُفتح بقرار نمذجة صحيح.",
+    "key": "مفتاح نموذج الكيان/العلاقة"
+   },
+   {
+    "id": 2,
+    "title": "الفصل الثاني · القبو",
+    "unit": "UD03",
+    "intro": "تحت طابق التصميم يقع القبو حيث تُحفظ المخططات العلائقية. هنا تسأل الأقفال عن المفاتيح والتكامل والتحويل.",
+    "key": "مفتاح النموذج العلائقي"
+   },
+   {
+    "id": 3,
+    "title": "الفصل الثالث · باب الخروج",
+    "unit": "UD02 + UD03",
+    "intro": "لديك المفتاحان. باب الخروج لا يُفتح إلا بسؤال يجمع كل ما سبق، ثم باتّهام.",
+    "key": ""
+   }
+  ],
+  "puzzles": [
+   {
+    "id": "p1",
+    "act": 1,
+    "room": "مكتب تسجيل الوصول",
+    "stars": 2,
+    "type": "match",
+    "ref": "2.4 و 4.4 · التعدديات والعلاقات الثلاثية",
+    "ref_url": "/ud02-modelo-er/ud02-teoria/",
+    "story": "على المكتب قائمة حجوزات وقفل بثلاثة أقراص. كل قرص يطلب الحد الأقصى للتعددية لأحد أطراف العلاقة الثلاثية **booking** (passenger, flight, fare).",
+    "prompt": "قاعدة من المواصفات: *في رحلة معيّنة يسافر الراكب بسعر (fare) واحد فقط*. بتثبيت كيانين من الثلاثة، ما الحد الأقصى لعدد نسخ الكيان الثالث الذي يمكن أن يظهر؟ (الجدول مجرد عيّنة.)",
+    "table": {
+     "head": [
+      "passport",
+      "flight",
+      "fare"
+     ],
+     "rows": [
+      [
+       "ES-10",
+       "IB6250 · 01/10",
+       "Basic"
+      ],
+      [
+       "ES-10",
+       "IB6250 · 02/10",
+       "Plus"
+      ],
+      [
+       "ES-22",
+       "IB6250 · 01/10",
+       "Basic"
+      ],
+      [
+       "ES-31",
+       "IB6250 · 01/10",
+       "Plus"
+      ]
+     ]
+    },
+    "items": [
+     "بمعلومية PASSENGER و FLIGHT ← كم FARE؟",
+     "بمعلومية FLIGHT و FARE ← كم PASSENGER؟",
+     "بمعلومية PASSENGER و FARE ← كم FLIGHT؟"
+    ],
+    "choices": [
+     "1",
+     "N"
+    ],
+    "answer": [
+     0,
+     1,
+     1
+    ],
+    "hints": [
+     "لكل سؤال، ثبّت الكيانين المعطيين واسأل نفسك كم نسخة من الثالث «تناسب».",
+     "الجدول مجرد عيّنة من البيانات: التعددية تحدّدها **القاعدة** في المواصفات، لا الأمثلة القليلة التي تراها.",
+     "القاعدة تقيّد طرفًا واحدًا فقط: السعر. الطرفان الآخران بلا حدّ."
+    ],
+    "explain": "تُحسب بتثبيت طرفين وعدّ الثالث. وحده `FARE` حدّه الأقصى **1** (قاعدة المواصفات)؛ فالرحلة يأخذها ركاب كثيرون، والراكب بسعر واحد يمكنه أن يطير مرات كثيرة.",
+    "clue": {
+     "title": "ملاحظة بخط اليد",
+     "text": "على المكتب ورقة ممزّقة: «الحجز = الراكب + الرحلة + السعر، كلها معًا في المفتاح». من كتبها **لم يحسب التعدديات بتثبيت طرفين**: أعطى السعر حدًّا أقصى N.",
+     "key": true
+    },
+    "scene": {
+     "tone": "hall",
+     "icon": "🧳",
+     "props": [
+      [
+       "🧳",
+       250,
+       162,
+       58
+      ],
+      [
+       "🛄",
+       330,
+       162,
+       50
+      ],
+      [
+       "🎫",
+       420,
+       120,
+       40
+      ],
+      [
+       "🖥️",
+       520,
+       140,
+       60
+      ],
+      [
+       "🛃",
+       590,
+       100,
+       34
+      ]
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "act": 1,
+    "room": "حظيرة الصيانة",
+    "stars": 2,
+    "type": "choice",
+    "ref": "2.1 · الكيانات الضعيفة",
+    "ref_url": "/ud02-modelo-er/ud02-teoria/",
+    "story": "في الحظيرة خزنة بلوحة مفاتيح. ملصق يقول: «المعرّف الكامل لـ **LEG** (مرحلة) رحلة».",
+    "prompt": "تُعرَّف الرحلة بشركة الطيران ورقم الرحلة والتاريخ. وتُرقَّم المرحلة داخل رحلتها (1، 2، 3…). ما المعرّف الكامل لـ `LEG`؟",
+    "options": [
+     "`leg_no`",
+     "`flight_no`, `flight_date`, `leg_no`",
+     "`airline_code`, `flight_no`, `flight_date`, `leg_no`",
+     "`airline_code`, `flight_no`, `leg_no`"
+    ],
+    "answer": 2,
+    "hints": [
+     "`LEG` كيان ضعيف: لا يمكن تعريفه بمفرده.",
+     "مالكه هو `FLIGHT`، وهو بدوره ضعيف بالنسبة إلى `AIRLINE`. الضعف يتراكم.",
+     "اجمع كل الخصائص التي تعرّف `FLIGHT` وأضف إليها المميِّز (discriminator) الخاص بـ `LEG`."
+    ],
+    "explain": "الكيانات الضعيفة **ترث** تعريف مالكها. `FLIGHT` = (شركة الطيران، الرقم، التاريخ) و `LEG` = معرّف `FLIGHT` + `leg_no`. ومن دون التاريخ ستختلط المرحلة 1 من رحلة IB6250 اليوم بمرحلة الأمس.",
+    "clue": {
+     "title": "ورقة لاصقة في الحظيرة",
+     "text": "ورقة لاصقة صفراء: «المعرّفات في المخططات لها عدة خصائص؛ **لم أستبدلها بأي معرّف ذاتي الترقيم**». أحدهم احترم المفاتيح المركّبة.",
+     "key": true
+    },
+    "scene": {
+     "tone": "hangar",
+     "icon": "✈️",
+     "props": [
+      [
+       "✈️",
+       340,
+       140,
+       130
+      ],
+      [
+       "🔧",
+       500,
+       165,
+       44
+      ],
+      [
+       "🛠️",
+       210,
+       165,
+       40
+      ],
+      [
+       "⛽",
+       570,
+       165,
+       44
+      ]
+     ]
+    }
+   },
+   {
+    "id": "p3",
+    "act": 1,
+    "room": "غرفة جداول المناوبات",
+    "stars": 2,
+    "type": "multi",
+    "ref": "4.2 · التسلسلات الهرمية الجزئية والمتداخلة",
+    "ref_url": "/ud02-modelo-er/ud02-teoria/",
+    "story": "في دفتر مناوبات الموظفين صفحة التسلسل الهرمي مُسطَّرة. القفل يطلب جملتين.",
+    "prompt": "للتسلسل الهرمي للموظفين ثلاثة أنواع فرعية: الطيارون وطاقم الضيافة والمدرّبون. حدّد **الجملتين** في المواصفات اللتين تبيّنان أنه **جزئي** و **متداخل**.",
+    "options": [
+     "للطيارين رخصة وساعات طيران.",
+     "بعض الموظفين ليسوا أيًّا مما سبق، مثل الطاقم الأرضي.",
+     "للموظفين رقم بطاقة هوية واسم وتاريخ التحاق، وتُحسب مدة خدمتهم.",
+     "يمكن للطيار المخضرم أن يكون مدرّبًا أيضًا."
+    ],
+    "answer": [
+     1,
+     3
+    ],
+    "hints": [
+     "جزئي/كلّي يتعلّق بما إذا كان يجب أن تكون **كل** نسخة من النوع الأعلى في نوع فرعي ما. ومنفصل/متداخل يتعلّق بما إذا كان يمكن أن تكون في **عدة** أنواع.",
+     "ابحث عن جملة عن موظفين لا ينتمون إلى أي نوع فرعي، وأخرى عن موظفين ينتمون إلى نوعين.",
+     "خصائص الأنواع الفرعية أو النوع الأعلى لا تقول شيئًا عن خصائص التسلسل الهرمي."
+    ],
+    "explain": "«بعض الموظفين ليسوا أيًّا مما سبق» ← **جزئي** (يوجد موظفون بلا نوع فرعي). «يمكن للطيار أن يكون مدرّبًا أيضًا» ← **متداخل** (موظف واحد في نوعين فرعيين).",
+    "clue": {
+     "title": "دفتر المناوبات",
+     "text": "في تلك الليلة لم يكن في المبنى سوى **الطاقم الأرضي**: لا طيارون ولا طاقم ضيافة ولا مدرّبون. كان بإمكان أيٍّ من المشتبه بهم الثلاثة الدخول.",
+     "key": false
+    },
+    "scene": {
+     "tone": "warm",
+     "icon": "📋",
+     "props": [
+      [
+       "📋",
+       250,
+       150,
+       56
+      ],
+      [
+       "🕒",
+       350,
+       92,
+       54
+      ],
+      [
+       "🧑‍✈️",
+       450,
+       165,
+       62
+      ],
+      [
+       "👷",
+       540,
+       165,
+       58
+      ]
+     ]
+    }
+   },
+   {
+    "id": "p4",
+    "act": 1,
+    "room": "غرفة الخوادم",
+    "stars": 2,
+    "type": "match",
+    "ref": "2.2 · الخصائص",
+    "ref_url": "/ud02-modelo-er/ud02-teoria/",
+    "story": "للخوادم شاشة عليها أربع خصائص مختلطة. عليك تصنيف كل واحدة قبل أن تُقفل.",
+    "prompt": "صنّف كل خاصية بحسب نوعها.",
+    "items": [
+     "`coordinates` لمطار (خط العرض وخط الطول، يُتعامل معهما دائمًا معًا)",
+     "`phones` لراكب (قد يكون له عدة أرقام)",
+     "`seniority` لموظف (تُحسب من تاريخ الالتحاق)",
+     "`registration` لطائرة (تعرّفها)"
+    ],
+    "choices": [
+     "بسيطة",
+     "مركّبة",
+     "متعددة القيم",
+     "مشتقة"
+    ],
+    "answer": [
+     1,
+     2,
+     3,
+     0
+    ],
+    "hints": [
+     "مركّبة = تنقسم إلى أجزاء. متعددة القيم = عدة قيم في آن واحد. مشتقة = يمكن حسابها.",
+     "إذا أمكن حساب خاصية من خاصية أخرى، فلا حاجة إلى تخزينها: إنها مشتقة.",
+     "التسجيل قيمة واحدة، بلا أجزاء ولا حساب."
+    ],
+    "explain": "`coordinates` **مركّبة** (خط العرض + خط الطول)؛ و `phones` **متعددة القيم** (في الوحدة UD03 ستصبح جدولًا منفصلًا)؛ و `seniority` **مشتقة** (تُحسب من تاريخ الالتحاق)؛ و `registration` **بسيطة** وهي معرّف.",
+    "clue": {
+     "title": "نسخة من جدول البيانات",
+     "text": "في جدول البيانات الذي تركه المخرّب مفتوحًا توجد خلية فيها **ثلاثة أرقام هاتف مفصولة بفواصل** للراكب نفسه. خاصية متعددة القيم حُشرت في خلية واحدة.",
+     "key": true
+    },
+    "scene": {
+     "tone": "server",
+     "icon": "🖥️",
+     "props": [
+      [
+       "🗄️",
+       250,
+       160,
+       66
+      ],
+      [
+       "💾",
+       340,
+       160,
+       46
+      ],
+      [
+       "📡",
+       430,
+       160,
+       56
+      ],
+      [
+       "🔌",
+       520,
+       165,
+       40
+      ]
+     ],
+     "leds": true
+    }
+   },
+   {
+    "id": "p5",
+    "act": 1,
+    "room": "خريطة الخطوط",
+    "stars": 3,
+    "type": "choice",
+    "ref": "2.3 · العلاقات والأدوار",
+    "ref_url": "/ud02-modelo-er/ud02-teoria/",
+    "story": "على الجدار خريطة خطوط عليها ملصق: «Valencia–Madrid و Madrid–Valencia خطّان **مختلفان**». آخر قفل في الفصل يسأل كيف يُنمذج الخط.",
+    "prompt": "يربط الخط مطار انطلاق بمطار وصول ويخزّن المسافة. إنه فهرس مشترك: لا يعتمد على أي شركة طيران. كيف يُنمذج؟",
+    "options": [
+     "As an attribute `route` inside `FLIGHT`.",
+     "كعلاقة 1:N بين `AIRLINE` و `AIRPORT`.",
+     "كعلاقة انعكاسية N:M على `AIRPORT`، مع الدورين origin و destination والخاصية `distance`.",
+     "ككيان ضعيف تابع لـ `AIRLINE`."
+    ],
+    "answer": 2,
+    "hints": [
+     "الخط يربط نسختين من الكيان **نفسه**.",
+     "أسماء الأدوار (origin، destination) تميّز اتجاهًا عن الآخر: Valencia→Madrid ليس Madrid→Valencia.",
+     "المطار نقطة انطلاق لخطوط كثيرة ونقطة وصول لخطوط كثيرة: ما الحد الأقصى لكل طرف؟"
+    ],
+    "explain": "إنها علاقة **انعكاسية N:M** مع أدوار. المطار نقطة انطلاق لخطوط كثيرة ونقطة وصول لخطوط كثيرة، والاتجاه مهم. و `distance` خاصية للعلاقة. ولا تعتمد على شركة الطيران.",
+    "clue": {
+     "title": "خريطة الخطوط",
+     "text": "في فهرس الخطوط **Madrid→Valencia مفقود**، لكن Valencia→Madrid ما زال موجودًا: أحدهم حذف اتجاهًا واحدًا فقط. من فعل ذلك كان يعرف أنهما صفّان مختلفان.",
+     "key": false
+    },
+    "scene": {
+     "tone": "map",
+     "icon": "🗺️",
+     "props": [
+      [
+       "🗺️",
+       360,
+       125,
+       120
+      ],
+      [
+       "📍",
+       262,
+       160,
+       44
+      ],
+      [
+       "📍",
+       478,
+       160,
+       44
+      ],
+      [
+       "🧭",
+       570,
+       160,
+       44
+      ]
+     ],
+     "route": true
+    }
+   },
+   {
+    "id": "p6",
+    "act": 2,
+    "room": "أرشيف الموظفين",
+    "stars": 2,
+    "type": "match",
+    "ref": "3.3 · التكامل المرجعي",
+    "ref_url": "/ud03-modelo-relacional/ud03-teoria/",
+    "story": "يُفتح القبو باختبار حذف. إذا اخترت السياسة الخاطئة، يُقفل الباب.",
+    "prompt": "في `STAFF` يشير المفتاح الأجنبي `supervisor` إلى الجدول نفسه. يُحذف الموظف **10**. ماذا يحدث في ظل كل سياسة للمفتاح الأجنبي؟",
+    "table": {
+     "head": [
+      "code",
+      "name",
+      "supervisor"
+     ],
+     "rows": [
+      [
+       "10",
+       "Dr. Salas",
+       "NULL"
+      ],
+      [
+       "11",
+       "Ana Ríos",
+       "10"
+      ],
+      [
+       "12",
+       "Pablo Mora",
+       "10"
+      ],
+      [
+       "13",
+       "Eva Lara",
+       "11"
+      ]
+     ]
+    },
+    "items": [
+     "سياسة **التقييد** (`RESTRICT`)",
+     "سياسة **التتالي** (`CASCADE`)",
+     "سياسة **التعيين إلى فارغ** (`SET NULL`)"
+    ],
+    "choices": [
+     "يُرفض الحذف ولا يتغيّر شيء.",
+     "تُحذف 3 صفوف: 10 و 11 و 12.",
+     "تُحذف 4 صفوف: 10، وبالتسلسل 11 و 12 و 13.",
+     "يُحذف الصف 10 فقط؛ ويبقى الصفّان 11 و 12 مع supervisor بقيمة `NULL`."
+    ],
+    "answer": [
+     0,
+     2,
+     3
+    ],
+    "hints": [
+     "التقييد: قاعدة البيانات تحمي الصفوف التي تعتمد على الصف المحذوف.",
+     "مع التتالي ينتشر الحذف: كل صف محذوف قد يكون له بدوره أشخاص يشرف عليهم.",
+     "التعيين إلى فارغ لا يؤثّر إلا في الصفوف التي كانت تشير مباشرة إلى 10."
+    ],
+    "explain": "`RESTRICT` يرفضه. و `CASCADE` ينتشر **بالتسلسل**: حذف 11 يحذف 13. و `SET NULL` يترك 11 و 12 بلا مشرف ولا يمسّ 13، التابع لـ 11. تذكّر: `SET NULL` يتطلّب أن يقبل المفتاح الأجنبي القيم الفارغة.",
+    "clue": {
+     "title": "سجلّ الأرشيف",
+     "text": "حذفُ المشرف ترك الشخصين اللذين كان يشرف عليهما بحقل فارغ: المفتاح الأجنبي كان مضبوطًا على **`SET NULL`**، لا على التتالي. من ضبطه لم يرد خسارة بيانات أكثر من اللازم.",
+     "key": false
+    },
+    "scene": {
+     "tone": "vault",
+     "icon": "🗄️",
+     "props": [
+      [
+       "🗄️",
+       250,
+       162,
+       66
+      ],
+      [
+       "🗃️",
+       340,
+       162,
+       60
+      ],
+      [
+       "📁",
+       430,
+       162,
+       50
+      ],
+      [
+       "🧑‍⚕️",
+       530,
+       165,
+       58
+      ]
+     ]
+    }
+   },
+   {
+    "id": "p7",
+    "act": 2,
+    "room": "سجلّ الأسرّة",
+    "stars": 3,
+    "type": "choice",
+    "ref": "4.5 · تحويل N:M",
+    "ref_url": "/ud03-modelo-relacional/ud03-teoria/",
+    "story": "لوحة مفاتيح تطلب المفتاح الأساسي لجدول إشغال الأسرّة. اللوحة لا تقبل إلا خيارًا واحدًا.",
+    "prompt": "لديك `ADMISSION(mrn, admission_no)` و `BED(floor, room_no, bed_letter)`. يمكن لحالة الدخول (admission) أن **تعود إلى السرير نفسه في تواريخ مختلفة**؛ والإشغال الجاري يكون `end_date` فيه فارغًا. الجدول هو `OCCUPIES(…, start_date, end_date)`. ما مفتاحه الأساسي؟",
+    "options": [
+     "`mrn`, `admission_no`, `floor`, `room_no`, `bed_letter`",
+     "`mrn`, `admission_no`, `floor`, `room_no`, `bed_letter`, `start_date`",
+     "`mrn`, `admission_no`, `floor`, `room_no`, `bed_letter`, `start_date`, `end_date`",
+     "لا حاجة إلى مفتاح أساسي: المفتاحان الأجنبيان يكفيان."
+    ],
+    "answer": 1,
+    "hints": [
+     "علاقة N:M تصبح جدولًا يحتوي مفتاحه على مفتاحي الكيانين اللذين تربطهما.",
+     "إذا لم تُضف شيئًا آخر، فلن يتكرّر الزوج نفسه (دخول–سرير): لكن المواصفات تقول إنه يمكن أن يتكرّر.",
+     "المفتاح الأساسي لا يقبل `NULL` أبدًا، و `end_date` يكون فارغًا ما دام الإشغال مستمرًا."
+    ],
+    "explain": "المفتاح هو **الدخول + السرير + `start_date`**: فـ `start_date` هو مميِّز العلاقة ويسمح بتكرار السرير نفسه في تواريخ مختلفة. ولا يمكن أن يكون `end_date` في المفتاح لأنه يقبل `NULL`.",
+    "clue": {
+     "title": "سجلّ الأسرّة",
+     "text": "في السجلّ يظهر السرير نفسه مشغولًا **مرتين من حالة الدخول نفسها في تاريخين مختلفين**، وقد حُفظ الصفّان. التصميم الأصلي كان يسمح بتكرار السرير.",
+     "key": false
+    },
+    "scene": {
+     "tone": "clinic",
+     "icon": "🛏️",
+     "props": [
+      [
+       "🛏️",
+       250,
+       165,
+       64
+      ],
+      [
+       "🛏️",
+       360,
+       165,
+       64
+      ],
+      [
+       "🛏️",
+       470,
+       165,
+       64
+      ],
+      [
+       "🩺",
+       565,
+       130,
+       44
+      ]
+     ]
+    }
+   },
+   {
+    "id": "p8",
+    "act": 2,
+    "room": "غرفة السكربتات",
+    "stars": 3,
+    "type": "order",
+    "ref": "4 · قواعد التحويل",
+    "ref_url": "/ud03-modelo-relacional/ud03-teoria/",
+    "story": "ست قوالب جداول مختلطة على المكتب. كل مفتاح أجنبي يتطلّب أن يكون الجدول الذي يشير إليه موجودًا مسبقًا. عليك أن ترتّبها ترتيبًا قابلًا للتنفيذ.",
+    "prompt": "رتّب الجداول من الأعلى (يُنشأ أولًا) إلى الأسفل (يُنشأ أخيرًا)، بحيث لا يشير أي مفتاح أجنبي إلى جدول لم يُنشأ بعد.",
+    "items": [
+     "`ATTENDS`(mrn, admission_no, doctor_code, first_visit_date)",
+     "`MEDICINE`(medicine_code, name)",
+     "`ADMISSION`(mrn, admission_no, admission_date)",
+     "`PRESCRIBES`(mrn, admission_no, doctor_code, medicine_code, prescription_date, dose)",
+     "`PATIENT`(mrn, name)",
+     "`DOCTOR`(doctor_code, name)"
+    ],
+    "before": [
+     [
+      4,
+      2
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "hints": [
+     "ارسم سهمًا من كل مفتاح أجنبي إلى الجدول الذي يشير إليه.",
+     "`ADMISSION` ضعيف بالنسبة إلى `PATIENT`؛ و `ATTENDS` يربط حالة دخول بطبيب.",
+     "`PRESCRIBES` يشير إلى `ATTENDS` (حلقة الرعاية) وإلى `MEDICINE`، لذا يأتي أخيرًا."
+    ],
+    "explain": "هناك عدة ترتيبات صحيحة. الشروط هي: `PATIENT` قبل `ADMISSION`؛ و `ADMISSION` و `DOCTOR` قبل `ATTENDS`؛ و `ATTENDS` و `MEDICINE` قبل `PRESCRIBES`. وهذا هو الترتيب الذي ستكتب به تعليمات `CREATE TABLE` في الوحدة UD05.",
+    "clue": {
+     "title": "ورقة لاصقة بالخطوات",
+     "text": "ورقة لاصقة عليها الجداول مرتّبة **بترتيب الإنشاء**؛ والخطوة الأخيرة مشطوبة. من كتبها كان يعرف جيدًا كيف ترتبط الجداول.",
+     "key": false
+    },
+    "scene": {
+     "tone": "code",
+     "icon": "💻",
+     "props": [
+      [
+       "📜",
+       250,
+       160,
+       50
+      ],
+      [
+       "💻",
+       360,
+       150,
+       76
+      ],
+      [
+       "🧩",
+       470,
+       160,
+       50
+      ],
+      [
+       "⌨️",
+       555,
+       165,
+       40
+      ]
+     ],
+     "leds": true
+    }
+   },
+   {
+    "id": "p9",
+    "act": 2,
+    "room": "غرفة العدّ",
+    "stars": 3,
+    "type": "number",
+    "ref": "4.2 و 4.3 · الكيانات الضعيفة والخصائص متعددة القيم",
+    "ref_url": "/ud03-modelo-relacional/ud03-teoria/",
+    "story": "عدّاد ميكانيكي بأربع عجلات ينتظر عدد الجداول في مخطط العيادة الصغيرة.",
+    "prompt": "مخطط EER فيه: `PATIENT` (خاصية متعددة القيم `allergies`)، و `ADMISSION` (ضعيف بالنسبة إلى `PATIENT`)، و `DOCTOR`، و `MEDICINE` (خاصية متعددة القيم `active_ingredients`). وهناك أيضًا علاقتان N:M: *attends* (`DOCTOR`–`ADMISSION`) و *prescribes* (حلقة الرعاية مع `MEDICINE`). كم جدولًا في المخطط العلائقي؟",
+    "answer": 8,
+    "min": 0,
+    "max": 20,
+    "hints": [
+     "كل كيان جدول.",
+     "كل خاصية متعددة القيم تحتاج إلى جدول خاص بها.",
+     "كل علاقة N:M تحتاج إلى جدول خاص بها. اجمع: الكيانات + الخصائص متعددة القيم + علاقات N:M."
+    ],
+    "explain": "4 كيانات (`PATIENT`، `ADMISSION`، `DOCTOR`، `MEDICINE`) + 2 للخصائص متعددة القيم (`ALLERGY`، `ACTIVE_INGREDIENT`) + 2 لعلاقات N:M (`ATTENDS`، `PRESCRIBES`) = **8** جداول.",
+    "clue": {
+     "title": "عدد جداول المخطط",
+     "text": "للمخطط الكامل **ثمانية** جداول. ملف المخرّب لا يحتوي إلا على جداول الكيانات والعلاقتين: ضاعت بالضبط جداول الخصائص متعددة القيم.",
+     "key": false
+    },
+    "scene": {
+     "tone": "vault",
+     "icon": "🧮",
+     "props": [
+      [
+       "🔢",
+       250,
+       160,
+       50
+      ],
+      [
+       "🧮",
+       360,
+       150,
+       90
+      ],
+      [
+       "📊",
+       475,
+       160,
+       56
+      ]
+     ]
+    }
+   },
+   {
+    "id": "p10",
+    "act": 2,
+    "room": "سجلّ المشغّلات",
+    "stars": 3,
+    "type": "multi",
+    "ref": "6 · القيود التي لا يستطيع النموذج المنطقي التعبير عنها",
+    "ref_url": "/ud03-modelo-relacional/ud03-teoria/",
+    "story": "سجلّ المشغّلات (triggers) في القبو فارغ. لفتح الكوّة عليك أن تحدّد القواعد التي **لم** يكن المخطط نفسه قادرًا على فرضها.",
+    "prompt": "حدّد القواعد **الثلاث** التي **لا يمكن** التصريح بها بالمفاتيح أو `NOT NULL` أو المفاتيح الأجنبية أو قواعد الصف، والتي تحتاج إلى مشغّل (trigger) أو إجراء.",
+    "options": [
+     "وقت وصول المرحلة لاحق لوقت انطلاقها.",
+     "لا يمكن أن يكون لكل مرحلة إلا قائد طائرة واحد.",
+     "جواز السفر يعرّف كل راكب.",
+     "لا يمكن للطائرة أن تطير مرحلتين متداخلتين زمنيًا.",
+     "يجب أن يكون مطار انطلاق المرحلة موجودًا في `AIRPORT`.",
+     "المسافة بين نقطة الانطلاق ونقطة الوصول في المرحلة لا تتجاوز مدى طراز طائرتها."
+    ],
+    "answer": [
+     1,
+     3,
+     5
+    ],
+    "hints": [
+     "القاعدة المتعلقة بـ **صف واحد** أو بـ **مفتاح** يمكن التصريح بها. أمّا التي تقارن **عدة صفوف أو عدة جداول** فلا يمكن.",
+     "اسأل نفسك عن كل قاعدة: هل يكفي النظر إلى صف واحد؟ هل هي مفتاح أو مفتاح أجنبي؟",
+     "اثنتان من القواعد «السهلة» هما قاعدة صف (وقت الوصول) ومفتاح أجنبي (مطار الانطلاق)؛ وأخرى مفتاح (جواز السفر)."
+    ],
+    "explain": "القواعد الثلاث الصحيحة تشمل **عدة صفوف أو جداول**: عدّ قادة الطائرة لكل مرحلة، ومقارنة مراحل الطائرة نفسها، والمطابقة بين `LEG` و `ROUTE` و `AIRCRAFT` و `MODEL`. أمّا وقت الوصول فقاعدة صف، وجواز السفر مفتاح، والمطار مفتاح أجنبي: وهذه يُصرَّح بها في المخطط.",
+    "clue": {
+     "title": "سجلّ المشغّلات",
+     "text": "سجلّ المشغّلات **فارغ**: لم تكن أي قاعدة متعددة الصفوف محمية من قاعدة البيانات. ولهذا لم يُطلق التخريب أي إنذار.",
+     "key": false
+    },
+    "scene": {
+     "tone": "alarm",
+     "icon": "⚡",
+     "props": [
+      [
+       "⚡",
+       250,
+       150,
+       60
+      ],
+      [
+       "🚨",
+       350,
+       150,
+       60
+      ],
+      [
+       "📟",
+       450,
+       160,
+       56
+      ],
+      [
+       "🔒",
+       540,
+       160,
+       50
+      ]
+     ]
+    }
+   },
+   {
+    "id": "p11",
+    "act": 3,
+    "room": "باب الخروج",
+    "stars": 3,
+    "type": "choice",
+    "ref": "UD02 + UD03 · من العلاقة الثلاثية إلى الجدول",
+    "ref_url": "/ud03-modelo-relacional/ud03-teoria/",
+    "story": "يعرض باب الخروج مخطط كيان/علاقة فيه العلاقة الثلاثية **booking** (passenger, flight, fare) ويطلب الجدول الناتج. لديك مفتاح نموذج الكيان/العلاقة ومفتاح النموذج العلائقي: حان وقت استخدامهما معًا.",
+    "prompt": "تذكّر: يسافر الراكب بـ **سعر واحد فقط** في الرحلة (`FARE` حدّه الأقصى 1). وتُعرَّف `FLIGHT` بـ (`airline_code`, `flight_no`, `flight_date`). ما المفتاح الأساسي لـ `BOOKING(passport, airline_code, flight_no, flight_date, fare_code, seat, price)`؟",
+    "options": [
+     "`passport`, `airline_code`, `flight_no`, `flight_date`, `fare_code`",
+     "`passport`, `fare_code`",
+     "`passport`, `airline_code`, `flight_no`, `flight_date`",
+     "`airline_code`, `flight_no`, `flight_date`"
+    ],
+    "answer": 2,
+    "hints": [
+     "مفتاح العلاقة الثلاثية التي لأحد أطرافها حدّ أقصى 1 **لا** يتضمّن ذلك الطرف.",
+     "فكّر فيما يعرّف الحجز: راكب واحد في رحلة معيّنة.",
+     "سيكون `fare_code` مفتاحًا أجنبيًا إلزاميًا، لكنه ليس جزءًا من المفتاح الأساسي."
+    ],
+    "explain": "بما أن `FARE` حدّه الأقصى 1، فبمجرد تثبيت الراكب والرحلة لا يوجد إلا سعر واحد: المفتاح هو **الراكب + الرحلة كاملة**، و `fare_code` مجرد مفتاح أجنبي (`NOT NULL`). ولو أدرجته في المفتاح لسمحت بسعرين للراكب نفسه في الرحلة نفسها، مما يخرق القاعدة.",
+    "clue": {
+     "title": "القطعة الأخيرة",
+     "text": "يُفتح الباب. على الأرض ورقة فيها بيانات الراكب ES-10: **سعران في الرحلة نفسها**. أحدهم غيّر مفتاح الحجز ليسمح بذلك.",
+     "key": false
+    },
+    "scene": {
+     "tone": "dawn",
+     "icon": "🚪",
+     "props": [
+      [
+       "🚪",
+       360,
+       165,
+       120
+      ],
+      [
+       "🗝️",
+       250,
+       150,
+       50
+      ],
+      [
+       "🌅",
+       520,
+       110,
+       56
+      ]
+     ]
+    }
+   }
+  ],
+  "accusation": {
+   "title": "الاتهام النهائي",
+   "text": "الباب مفتوح، لكن قبل أن تغادر عليك أن تقول من تتّهم. راجع الدفتر: **الأدلة الحاسمة** تستبعد اثنين من المشتبه بهم.",
+   "answer": "tablas",
+   "right": "**Óscar Tablas.** الأدلة الحاسمة توضّح الأمر: الملاحظة المكتوبة بخط اليد تبيّن أن من عبث بالملف لا يحسب التعدديات بتثبيت طرفين، إذن **ليست Dr Vega**؛ والمعرّفات المركّبة ما زالت سليمة، إذن **ليست Marga Nulos** (كانت ستستبدلها بمعرّف)؛ والخلية التي فيها ثلاثة أرقام هاتف مفصولة بفواصل هي البصمة المميزة للمتدرّب.",
+   "wrong": {
+    "vega": "ليست Dr Vega: فهي تحسب دائمًا تعدديات العلاقة الثلاثية بتثبيت طرفين، والملاحظة المكتوبة بخط اليد تثبت أن من عبث بالملف لم يفعل ذلك.",
+    "nulos": "ليست Marga Nulos: فهي لا تستخدم أبدًا المفاتيح المركّبة، والمفاتيح في الملف ما زالت مركّبة. راجع الورقة اللاصقة في الحظيرة."
+   }
+  },
+  "ending": {
+   "title": "أُغلقت القضية",
+   "text": "يعترف Óscar Tablas: حذف النموذج لأنه لم يفهم لماذا «لم تكن جداوله المنفردة جيدة بما يكفي». سيستعيد الفريق المخططات وستُطلق قاعدة البيانات غدًا في موعدها. وقد غادرت المبنى مع بزوغ الفجر.",
+   "next": "إن كانت لديك شكوك بعد، فراجع الدرس النظري للوحدة [UD02](/ud02-modelo-er/ud02-teoria/) والوحدة [UD03](/ud03-modelo-relacional/ud03-teoria/)، أو جرّب [تطبيقات UD03 العملية](/ud03-modelo-relacional/ud03-practicas/)."
+  }
  }
 }

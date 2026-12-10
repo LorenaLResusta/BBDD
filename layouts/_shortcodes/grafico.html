@@ -4,18 +4,27 @@
   tipo: barras | lineas · datos: «etiqueta=valor» separados por «;»
   log="true" añade un conmutador lineal/logarítmico. horizontal="true" para barras horizontales.
 */ -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $S := dict
+  "es" (dict "loc" "es-ES" "tip" "Pasa el ratón o pulsa una barra para ver su valor." "scale" "Escala: " "lin" "lineal" "log" "logarítmica")
+  "val" (dict "loc" "ca-ES" "tip" "Passa el ratolí o polsa una barra per a veure'n el valor." "scale" "Escala: " "lin" "lineal" "log" "logarítmica")
+  "en" (dict "loc" "en-GB" "tip" "Hover over or tap a bar to see its value." "scale" "Scale: " "lin" "linear" "log" "logarithmic")
+  "ar" (dict "loc" "en-GB" "tip" "مرّر الفأرة فوق عمود أو اضغط عليه لرؤية قيمته." "scale" "المقياس: " "lin" "خطي" "log" "لوغاريتمي")
+-}}
+{{- $T := index $S $lang | default (index $S "es") -}}
 <figure class="bd-grafico" data-tipo="{{ .Get "tipo" | default "barras" }}" data-datos="{{ .Get "datos" }}" data-unidad="{{ .Get "unidad" }}" data-log="{{ .Get "log" }}" data-h="{{ .Get "horizontal" }}">
   {{- with .Get "titulo" }}<div class="bd-grafico-t">{{ . }}</div>{{ end }}
-  <div class="bd-grafico-canvas"></div>
-  <output class="bd-grafico-tip" aria-live="polite">Pasa el ratón o pulsa una barra para ver su valor.</output>
+  <div class="bd-grafico-canvas"{{ if eq $lang "ar" }} dir="ltr"{{ end }}></div>
+  <output class="bd-grafico-tip" aria-live="polite">{{ $T.tip }}</output>
   {{- with .Get "nota" }}<figcaption>{{ . }}</figcaption>{{ end }}
 </figure>
 {{- if not (.Page.Store.Get "bdGraficoJS") -}}
 {{- .Page.Store.Set "bdGraficoJS" true -}}
 <script>
 (function () {
+  var T = {{ $T | jsonify | safeJS }};
   var COL = ['#38bdf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa', '#f87171', '#22d3ee', '#fb923c'];
-  function fmt(v) { return v.toLocaleString('es-ES', { maximumFractionDigits: 2 }); }
+  function fmt(v) { return v.toLocaleString(T.loc, { maximumFractionDigits: 2 }); }
   function draw(fig, log) {
     var data = fig.dataset.datos.split(';').map(function (p) { var q = p.split('='); return { l: q[0].trim(), v: parseFloat(q[1]) }; });
     var tipo = fig.dataset.tipo, u = fig.dataset.unidad || '', horiz = fig.dataset.h === 'true';
@@ -60,9 +69,9 @@
   function init() {
     document.querySelectorAll('.bd-grafico').forEach(function (fig) {
       if (fig.dataset.log === 'true') {
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'bd-btn bd-btn--ghost bd-grafico-sw'; b.textContent = 'Escala: lineal';
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'bd-btn bd-btn--ghost bd-grafico-sw'; b.textContent = T.scale + T.lin;
         var log = false;
-        b.addEventListener('click', function () { log = !log; b.textContent = 'Escala: ' + (log ? 'logarítmica' : 'lineal'); draw(fig, log); });
+        b.addEventListener('click', function () { log = !log; b.textContent = T.scale + (log ? T.log : T.lin); draw(fig, log); });
         fig.insertBefore(b, fig.querySelector('.bd-grafico-canvas'));
       }
       draw(fig, false);

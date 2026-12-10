@@ -1,47 +1,59 @@
 {{- /* Widget UD05: roles, privilegios y mínimo privilegio, con errores de Oracle. */ -}}
 {{- $id := printf "prv-%d" .Ordinal -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $S := dict
+  "es" (dict "tag" "Interactivo" "title" "Taller de roles y privilegios" "sub" "Diseña el rol y comprueba qué puede hacer cada usuario" "rolL" "1 · Rol que editas" "dont" "(¡no lo hagas!)" "userL" "2 · Prueba como usuario" "actL" "Acción" "go" "Ejecutar" "res0" "Resultado de la prueba…" "obj" "Objeto" "aria" "{p} sobre {o}" "tabla" "tabla" "vista" "vista" "anyCmt" "  -- ¡afecta a TODOS los esquemas!" "minAny" "✕ SELECT ANY TABLE rompe el mínimo privilegio: el rol vería datos de cualquier esquema. Mejor concede SELECT sobre las vistas necesarias." "minDel" "⚠ DELETE sobre ALUMNO: ¿de verdad necesita este rol borrar alumnado? Plantéate una baja lógica." "minOk" "{n} privilegio(s) de objeto concedido(s)." "conn" "Conectado como {u} (rol {r})" "e1045" "ORA-01045: user {U} lacks CREATE SESSION privilege; logon denied. Sin CREATE SESSION ni siquiera puede conectarse." "dropPriv" "ORA-01031: insufficient privileges. Solo el propietario (o quien tenga DROP ANY TABLE) puede borrar la tabla." "dropNone" "ORA-00942: table or view does not exist. Sin ningún privilegio, el objeto es invisible para el usuario." "ok" "✓ {a} → permitido." "ko1031" "✕ {a} → ORA-01031: insufficient privileges. Tiene algún privilegio sobre {o}, pero no {p}." "ko942" "✕ {a} → ORA-00942: table or view does not exist. Sin ningún privilegio, Oracle ni siquiera revela que el objeto existe." "id" (dict "al" "alumno" "v" "v_alumno_listado" "mat" "matricula" "fa" "falta_asistencia" "nf" "nota_final" "im" "id_modulo" "rp" "rol_profesorado" "rs" "rol_secretaria" "rc" "rol_consulta"))
+  "val" (dict "tag" "Interactiu" "title" "Taller de rols i privilegis" "sub" "Dissenya el rol i comprova què pot fer cada usuari" "rolL" "1 · Rol que edites" "dont" "(no ho faces!)" "userL" "2 · Prova com a usuari" "actL" "Acció" "go" "Executar" "res0" "Resultat de la prova…" "obj" "Objecte" "aria" "{p} sobre {o}" "tabla" "taula" "vista" "vista" "anyCmt" "  -- afecta TOTS els esquemes!" "minAny" "✕ SELECT ANY TABLE trenca el mínim privilegi: el rol veuria dades de qualsevol esquema. Millor concedix SELECT sobre les vistes necessàries." "minDel" "⚠ DELETE sobre ALUMNO: de veritat necessita este rol esborrar alumnat? Planteja't una baixa lògica." "minOk" "{n} privilegi(s) d'objecte concedit(s)." "conn" "Connectat com a {u} (rol {r})" "e1045" "ORA-01045: user {U} lacks CREATE SESSION privilege; logon denied. Sense CREATE SESSION ni tan sols pot connectar-se." "dropPriv" "ORA-01031: insufficient privileges. Només el propietari (o qui tinga DROP ANY TABLE) pot esborrar la taula." "dropNone" "ORA-00942: table or view does not exist. Sense cap privilegi, l'objecte és invisible per a l'usuari." "ok" "✓ {a} → permés." "ko1031" "✕ {a} → ORA-01031: insufficient privileges. Té algun privilegi sobre {o}, però no {p}." "ko942" "✕ {a} → ORA-00942: table or view does not exist. Sense cap privilegi, Oracle ni tan sols revela que l'objecte existix." "id" (dict "al" "alumno" "v" "v_alumno_listado" "mat" "matricula" "fa" "falta_asistencia" "nf" "nota_final" "im" "id_modulo" "rp" "rol_profesorado" "rs" "rol_secretaria" "rc" "rol_consulta"))
+  "en" (dict "tag" "Interactive" "title" "Roles and privileges workshop" "sub" "Design the role and check what each user can do" "rolL" "1 · Role you are editing" "dont" "(don't do it!)" "userL" "2 · Test as user" "actL" "Action" "go" "Run" "res0" "Test result…" "obj" "Object" "aria" "{p} on {o}" "tabla" "table" "vista" "view" "anyCmt" "  -- affects ALL schemas!" "minAny" "✕ SELECT ANY TABLE breaks least privilege: the role would see data in any schema. Grant SELECT on the views it needs instead." "minDel" "⚠ DELETE on STUDENT: does this role really need to delete students? Consider a logical deregistration instead." "minOk" "{n} object privilege(s) granted." "conn" "Connected as {u} (role {r})" "e1045" "ORA-01045: user {U} lacks CREATE SESSION privilege; logon denied. Without CREATE SESSION the user cannot even connect." "dropPriv" "ORA-01031: insufficient privileges. Only the owner (or someone with DROP ANY TABLE) can drop the table." "dropNone" "ORA-00942: table or view does not exist. Without any privilege, the object is invisible to the user." "ok" "✓ {a} → allowed." "ko1031" "✕ {a} → ORA-01031: insufficient privileges. The user has some privilege on {o}, but not {p}." "ko942" "✕ {a} → ORA-00942: table or view does not exist. Without any privilege, Oracle does not even reveal that the object exists." "id" (dict "al" "student" "v" "v_student_list" "mat" "enrolment" "fa" "absence" "nf" "final_mark" "im" "module_id" "rp" "role_teacher" "rs" "role_office" "rc" "role_readonly"))
+  "ar" (dict "tag" "تفاعلي" "title" "ورشة الأدوار والصلاحيات" "sub" "صمّم الدور وتحقّق ممّا يستطيع كل مستخدم فعله" "rolL" "1 · الدور الذي تعدّله" "dont" "(لا تفعل ذلك!)" "userL" "2 · اختبر بصفتك المستخدم" "actL" "الإجراء" "go" "تنفيذ" "res0" "نتيجة الاختبار…" "obj" "الكائن" "aria" "{p} على {o}" "tabla" "جدول" "vista" "عرض" "anyCmt" "  -- affects ALL schemas!" "minAny" "✕ SELECT ANY TABLE يخرق مبدأ الحدّ الأدنى من الصلاحيات: سيرى الدور بيانات أي مخطّط. الأفضل منح SELECT على العروض اللازمة فقط." "minDel" "⚠ DELETE على STUDENT: هل يحتاج هذا الدور فعلًا إلى حذف الطلاب؟ فكّر في إلغاء منطقي للتسجيل بدلًا من ذلك." "minOk" "عدد صلاحيات الكائنات الممنوحة: {n}." "conn" "متّصل بصفة {u} (الدور {r})" "e1045" "ORA-01045: user {U} lacks CREATE SESSION privilege; logon denied. دون CREATE SESSION لا يستطيع المستخدم حتى الاتصال." "dropPriv" "ORA-01031: insufficient privileges. وحده المالك (أو من يملك DROP ANY TABLE) يستطيع حذف الجدول." "dropNone" "ORA-00942: table or view does not exist. دون أي صلاحية يكون الكائن غير مرئي للمستخدم." "ok" "✓ {a} ← مسموح." "ko1031" "✕ {a} ← ORA-01031: insufficient privileges. لدى المستخدم صلاحية ما على {o}، لكن ليس {p}." "ko942" "✕ {a} ← ORA-00942: table or view does not exist. دون أي صلاحية لا يكشف Oracle حتى عن وجود الكائن." "id" (dict "al" "student" "v" "v_student_list" "mat" "enrolment" "fa" "absence" "nf" "final_mark" "im" "module_id" "rp" "role_teacher" "rs" "role_office" "rc" "role_readonly"))
+-}}
+{{- $T := index $S $lang | default (index $S "es") -}}
 <div class="bd-w" id="{{ $id }}" style="--c: var(--color-accent-caution)">
-  <div class="bd-w-head"><span class="bd-w-tag">Interactivo</span> Taller de roles y privilegios <span class="bd-w-sub">Diseña el rol y comprueba qué puede hacer cada usuario</span></div>
+  <div class="bd-w-head"><span class="bd-w-tag">{{ $T.tag }}</span> {{ $T.title }} <span class="bd-w-sub">{{ $T.sub }}</span></div>
   <div class="bd-w-body">
     <div class="bd-w-row">
-      <label class="bd-f">1 · Rol que editas
+      <label class="bd-f">{{ $T.rolL }}
         <select data-p="rol"></select></label>
       <label class="bd-f"><span>&nbsp;</span><span><input type="checkbox" data-p="cs" checked> CREATE SESSION</span></label>
-      <label class="bd-f"><span>&nbsp;</span><span><input type="checkbox" data-p="any"> SELECT ANY TABLE <span class="ko">(¡no lo hagas!)</span></span></label>
+      <label class="bd-f"><span>&nbsp;</span><span><input type="checkbox" data-p="any"> SELECT ANY TABLE <span class="ko">{{ $T.dont }}</span></span></label>
     </div>
-    <div style="overflow-x:auto"><table data-p="tab"></table></div>
-    <pre data-p="sql"></pre>
+    <div style="overflow-x:auto"{{ if eq $lang "ar" }} dir="ltr"{{ end }}><table data-p="tab"></table></div>
+    <pre data-p="sql"{{ if eq $lang "ar" }} dir="ltr"{{ end }}></pre>
     <div class="bd-w-row">
-      <label class="bd-f">2 · Prueba como usuario
+      <label class="bd-f">{{ $T.userL }}
         <select data-p="user"></select></label>
-      <label class="bd-f">Acción
-        <select data-p="act"></select></label>
-      <button type="button" data-p="go">Ejecutar</button>
+      <label class="bd-f">{{ $T.actL }}
+        <select data-p="act"{{ if eq $lang "ar" }} dir="ltr"{{ end }}></select></label>
+      <button type="button" data-p="go">{{ $T.go }}</button>
     </div>
-    <div class="bd-w-out" data-p="res" aria-live="polite">Resultado de la prueba…</div>
+    <div class="bd-w-out" data-p="res" aria-live="polite">{{ $T.res0 }}</div>
     <div class="bd-w-note" data-p="min"></div>
   </div>
 </div>
 <script>
 (function () {
   var root = document.getElementById({{ $id }});
+  var T = {{ $T | jsonify | safeJS }}, I = T.id;
+  var f = function (s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); };
   var q = function (n) { return root.querySelector('[data-p="' + n + '"]'); };
-  var objs = [['alumno', 'tabla'], ['v_alumno_listado', 'vista'], ['matricula', 'tabla'], ['falta_asistencia', 'tabla']];
+  var AL = I.al, VL = I.v, MA = I.mat, FA = I.fa, UPC = 'UPDATE(' + I.nf + ')';
+  var objs = [[AL, 'tabla'], [VL, 'vista'], [MA, 'tabla'], [FA, 'tabla']];
   var PRIVS = ['SELECT', 'INSERT', 'UPDATE', 'DELETE'];
-  var roles = {
-    rol_profesorado: { cs: true, any: false, g: { 'v_alumno_listado': { SELECT: 1 }, 'matricula': { SELECT: 1, 'UPDATE(nota_final)': 1 }, 'falta_asistencia': { SELECT: 1, INSERT: 1, UPDATE: 1 } } },
-    rol_secretaria: { cs: true, any: false, g: { alumno: { SELECT: 1, INSERT: 1, UPDATE: 1 }, 'v_alumno_listado': { SELECT: 1 }, matricula: { SELECT: 1, INSERT: 1, UPDATE: 1 }, falta_asistencia: { SELECT: 1 } } },
-    rol_consulta: { cs: true, any: false, g: { 'v_alumno_listado': { SELECT: 1 } } }
-  };
-  var users = { prof_marta: 'rol_profesorado', sec_ana: 'rol_secretaria', dir_jefatura: 'rol_consulta' };
+  function G(pairs) { var g = {}; pairs.forEach(function (p) { g[p[0]] = p[1]; }); return g; }
+  function P1(list) { var o = {}; list.forEach(function (k) { o[k] = 1; }); return o; }
+  var roles = {};
+  roles[I.rp] = { cs: true, any: false, g: G([[VL, P1(['SELECT'])], [MA, P1(['SELECT', UPC])], [FA, P1(['SELECT', 'INSERT', 'UPDATE'])]]) };
+  roles[I.rs] = { cs: true, any: false, g: G([[AL, P1(['SELECT', 'INSERT', 'UPDATE'])], [VL, P1(['SELECT'])], [MA, P1(['SELECT', 'INSERT', 'UPDATE'])], [FA, P1(['SELECT'])]]) };
+  roles[I.rc] = { cs: true, any: false, g: G([[VL, P1(['SELECT'])]]) };
+  var users = { prof_marta: I.rp, sec_ana: I.rs, dir_jefatura: I.rc };
   var acts = [
-    ['SELECT * FROM edugest.alumno', 'alumno', 'SELECT'],
-    ['SELECT * FROM edugest.v_alumno_listado', 'v_alumno_listado', 'SELECT'],
-    ['UPDATE edugest.matricula SET nota_final = 7 …', 'matricula', 'UPDATE(nota_final)'],
-    ['UPDATE edugest.matricula SET id_modulo = 3 …', 'matricula', 'UPDATE'],
-    ['INSERT INTO edugest.falta_asistencia …', 'falta_asistencia', 'INSERT'],
-    ['DELETE FROM edugest.alumno WHERE …', 'alumno', 'DELETE'],
-    ['DROP TABLE edugest.alumno', 'alumno', 'DROP']
+    ['SELECT * FROM edugest.' + AL, AL, 'SELECT'],
+    ['SELECT * FROM edugest.' + VL, VL, 'SELECT'],
+    ['UPDATE edugest.' + MA + ' SET ' + I.nf + ' = 7 …', MA, UPC],
+    ['UPDATE edugest.' + MA + ' SET ' + I.im + ' = 3 …', MA, 'UPDATE'],
+    ['INSERT INTO edugest.' + FA + ' …', FA, 'INSERT'],
+    ['DELETE FROM edugest.' + AL + ' WHERE …', AL, 'DELETE'],
+    ['DROP TABLE edugest.' + AL, AL, 'DROP']
   ];
   Object.keys(roles).forEach(function (r) { var o = document.createElement('option'); o.value = o.textContent = r; q('rol').appendChild(o); });
   Object.keys(users).forEach(function (u) { var o = document.createElement('option'); o.value = u; o.textContent = u + ' (' + users[u] + ')'; q('user').appendChild(o); });
@@ -49,21 +61,21 @@
   function cur() { return roles[q('rol').value]; }
   function has(role, obj, p) {
     var r = roles[role], g = r.g[obj] || {};
-    if (p === 'UPDATE(nota_final)') return !!(g.UPDATE || g['UPDATE(nota_final)']);
+    if (p === UPC) return !!(g.UPDATE || g[UPC]);
     if (p === 'SELECT' && r.any) return true;
     return !!g[p];
   }
   function anyOn(role, obj) { var r = roles[role], g = r.g[obj] || {}; return r.any || Object.keys(g).some(function (k) { return g[k]; }); }
   function table() {
     var t = q('tab'); while (t.firstChild) t.removeChild(t.firstChild);
-    var h = document.createElement('tr'); ['Objeto'].concat(PRIVS).concat(['UPDATE (nota_final)']).forEach(function (x) { var th = document.createElement('th'); th.textContent = x; h.appendChild(th); }); t.appendChild(h);
+    var h = document.createElement('tr'); [T.obj].concat(PRIVS).concat(['UPDATE (' + I.nf + ')']).forEach(function (x) { var th = document.createElement('th'); th.textContent = x; h.appendChild(th); }); t.appendChild(h);
     var r = cur();
     objs.forEach(function (o) {
-      var tr = document.createElement('tr'), td = document.createElement('td'); td.textContent = o[0] + ' (' + o[1] + ')'; tr.appendChild(td);
-      PRIVS.concat(['UPDATE(nota_final)']).forEach(function (p) {
+      var tr = document.createElement('tr'), td = document.createElement('td'); td.textContent = o[0] + ' (' + T[o[1]] + ')'; tr.appendChild(td);
+      PRIVS.concat([UPC]).forEach(function (p) {
         var c = document.createElement('td');
-        var ok = !(o[1] === 'vista' && p !== 'SELECT') && !(p === 'UPDATE(nota_final)' && o[0] !== 'matricula');
-        if (ok) { var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!((r.g[o[0]] || {})[p]); cb.setAttribute('aria-label', p + ' sobre ' + o[0]);
+        var ok = !(o[1] === 'vista' && p !== 'SELECT') && !(p === UPC && o[0] !== MA);
+        if (ok) { var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!((r.g[o[0]] || {})[p]); cb.setAttribute('aria-label', f(T.aria, { p: p, o: o[0] }));
           cb.addEventListener('change', function () { r.g[o[0]] = r.g[o[0]] || {}; r.g[o[0]][p] = cb.checked ? 1 : 0; sql(); minimo(); }); c.appendChild(cb); } else c.textContent = '·';
         tr.appendChild(c);
       });
@@ -73,11 +85,11 @@
   function sql() {
     var role = q('rol').value, r = cur(), l = ['CREATE ROLE ' + role + ';'];
     if (r.cs) l.push('GRANT CREATE SESSION TO ' + role + ';');
-    if (r.any) l.push('GRANT SELECT ANY TABLE TO ' + role + ';  -- ¡afecta a TODOS los esquemas!');
+    if (r.any) l.push('GRANT SELECT ANY TABLE TO ' + role + ';' + T.anyCmt);
     objs.forEach(function (o) {
       var g = r.g[o[0]] || {}, ps = PRIVS.filter(function (p) { return g[p]; });
-      var colUp = g['UPDATE(nota_final)'] && !g.UPDATE;
-      var list = ps.slice(); if (colUp) list.push('UPDATE (nota_final)');
+      var colUp = g[UPC] && !g.UPDATE;
+      var list = ps.slice(); if (colUp) list.push('UPDATE (' + I.nf + ')');
       if (list.length) l.push('GRANT ' + list.join(', ') + ' ON edugest.' + o[0] + ' TO ' + role + ';');
     });
     q('sql').textContent = l.join('\n');
@@ -85,26 +97,26 @@
   function minimo() {
     var r = cur(), n = 0; objs.forEach(function (o) { var g = r.g[o[0]] || {}; Object.keys(g).forEach(function (k) { if (g[k]) n++; }); });
     var m = q('min'); m.textContent = ''; var s = document.createElement('span');
-    if (r.any) { s.className = 'ko'; s.textContent = '✕ SELECT ANY TABLE rompe el mínimo privilegio: el rol vería datos de cualquier esquema. Mejor concede SELECT sobre las vistas necesarias.'; }
-    else if ((r.g.alumno || {}).DELETE) { s.className = 'warn'; s.textContent = '⚠ DELETE sobre ALUMNO: ¿de verdad necesita este rol borrar alumnado? Plantéate una baja lógica.'; }
-    else { s.className = 'ok'; s.textContent = n + ' privilegio(s) de objeto concedido(s).'; }
+    if (r.any) { s.className = 'ko'; s.textContent = T.minAny; }
+    else if ((r.g[AL] || {}).DELETE) { s.className = 'warn'; s.textContent = T.minDel; }
+    else { s.className = 'ok'; s.textContent = f(T.minOk, { n: n }); }
     m.appendChild(s);
   }
   function probar() {
     var u = q('user').value, role = users[u], a = acts[+q('act').value], res = q('res'), r = roles[role];
     while (res.firstChild) res.removeChild(res.firstChild);
     function P(cls, t) { var e = document.createElement('p'); if (cls) e.className = cls; e.textContent = t; res.appendChild(e); }
-    P('', 'Conectado como ' + u + ' (rol ' + role + ')');
-    if (!r.cs) { P('ko', 'ORA-01045: user ' + u.toUpperCase() + ' lacks CREATE SESSION privilege; logon denied. Sin CREATE SESSION ni siquiera puede conectarse.'); return; }
-    if (a[2] === 'DROP') { P('ko', anyOn(role, a[1]) ? 'ORA-01031: insufficient privileges. Solo el propietario (o quien tenga DROP ANY TABLE) puede borrar la tabla.' : 'ORA-00942: table or view does not exist. Sin ningún privilegio, el objeto es invisible para el usuario.'); return; }
-    if (has(role, a[1], a[2])) P('ok', '✓ ' + a[0] + ' → permitido.');
-    else if (anyOn(role, a[1])) P('ko', '✕ ' + a[0] + ' → ORA-01031: insufficient privileges. Tiene algún privilegio sobre ' + a[1] + ', pero no ' + a[2] + '.');
-    else P('ko', '✕ ' + a[0] + ' → ORA-00942: table or view does not exist. Sin ningún privilegio, Oracle ni siquiera revela que el objeto existe.');
+    P('', f(T.conn, { u: u, r: role }));
+    if (!r.cs) { P('ko', f(T.e1045, { U: u.toUpperCase() })); return; }
+    if (a[2] === 'DROP') { P('ko', anyOn(role, a[1]) ? T.dropPriv : T.dropNone); return; }
+    if (has(role, a[1], a[2])) P('ok', f(T.ok, { a: a[0] }));
+    else if (anyOn(role, a[1])) P('ko', f(T.ko1031, { a: a[0], o: a[1], p: a[2] }));
+    else P('ko', f(T.ko942, { a: a[0] }));
   }
   q('rol').addEventListener('change', function () { q('cs').checked = cur().cs; q('any').checked = cur().any; table(); sql(); minimo(); });
   q('cs').addEventListener('change', function () { cur().cs = q('cs').checked; sql(); });
   q('any').addEventListener('change', function () { cur().any = q('any').checked; sql(); minimo(); });
   q('go').addEventListener('click', probar);
-  q('rol').value = 'rol_profesorado'; q('rol').dispatchEvent(new Event('change'));
+  q('rol').value = I.rp; q('rol').dispatchEvent(new Event('change'));
 })();
 </script>

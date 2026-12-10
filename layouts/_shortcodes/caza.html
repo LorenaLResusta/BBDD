@@ -11,7 +11,9 @@
 {{- $id := printf "cz-%s-%d" $name .Ordinal -}}
 <div class="cz" id="{{ $id }}" data-base="{{ "" | relLangURL }}"></div>
 <script type="application/json" id="{{ $id }}-data">{{ dict "d" $d "ui" $ui | jsonify | safeJS }}</script>
-{{- with resources.Get (printf "juegos/%s.svg" $d.img) }}
+{{- $res := resources.Get (printf "juegos/%s.svg" $d.img) }}
+{{- if in (slice "en" "ar") $lang }}{{ with resources.Get (printf "juegos/en/%s.svg" $d.img) }}{{ $res = . }}{{ end }}{{ end }}
+{{- with $res }}
 {{- $c := .Content }}{{ range $d.img_text }}{{ $c = replace $c (index . 0) (index . 1) }}{{ end }}
 <template id="{{ $id }}-img">{{ $c | safeHTML }}</template>
 {{- else }}{{ warnf "caza: falta assets/juegos/%s.svg" $d.img }}{{ end }}

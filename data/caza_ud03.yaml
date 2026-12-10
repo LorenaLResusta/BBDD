@@ -194,3 +194,177 @@ val:
     label: CLASSE.cod_classe
     title: PK cod_classe
     explain: És l'identificador de CLASSE. (I la FK `id_monitor` està ben col·locada en CLASSE, el costat N d'IMPARTIX… però mira on apunta la seua fletxa.)
+en:
+  title: Error hunt · FitZone schema
+  img: caza-ud03
+  img_text: []
+  intro: 'This is the relational schema the intern obtained from the gym''s **already corrected** E/R diagram: MEMBER (with the multivalued `phones` and the reflexive 1:N *recommends*), CLASS, INSTRUCTOR (identified by `instructor_id`), the N:M ENROLS between MEMBER and CLASS with the attribute `enrolment_date`, the 1:N TEACHES between INSTRUCTOR and CLASS, and ROOM, identified by `room_number`. The arrows go from each foreign key to the column it references.'
+  errors:
+  - x: 32
+    y: 116
+    w: 226
+    h: 22
+    label: MEMBER.phones
+    title: Multivalued attribute stored as a column
+    explain: '`phones` is multivalued: it goes to a new table `MEMBER_PHONE(id_card, phone)` with a composite PK and `id_card` as FK. Putting it in a single column breaks atomicity.'
+    ref: 4.3 Multivalued attributes
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#43-mapping-composite-and-multivalued-attributes
+  - x: 32
+    y: 138
+    w: 226
+    h: 22
+    label: MEMBER.class_code
+    title: The N:M turned into an FK
+    explain: 'The MEMBER–CLASS relationship is N:M and already has its own ENROLMENT table. An FK `class_code` in MEMBER would only allow one class per member and duplicates information: it should not be there.'
+    ref: 4.5 N:M relationships
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - x: 312
+    y: 52
+    w: 196
+    h: 70
+    label: ENROLMENT key
+    title: Incomplete PK in ENROLMENT
+    explain: 'The PK of the table for an N:M combines both keys: (`id_card`, `class_code`). With only `id_card`, a member could not enrol in two classes.'
+    ref: 4.5 N:M relationships
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - x: 760
+    y: 94
+    w: 50
+    h: 214
+    label: Arrow from CLASS.instructor_id
+    title: FK pointing to a column that is not a key
+    explain: 'A foreign key references the **primary key** (or an alternative key) of the parent table: `instructor_id → INSTRUCTOR.instructor_id`, not `name`.'
+    ref: 2.3 Foreign key
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#23-foreign-key-fk
+  - x: 310
+    y: 250
+    w: 200
+    h: 80
+    label: ROOM table
+    title: ROOM without a primary key
+    explain: 'Every table needs a primary key: `room_number` must be marked as the PK.'
+    ref: 4.1 Strong entities
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#41-mapping-strong-entities
+  decoys:
+  - x: 2
+    y: 160
+    w: 256
+    h: 22
+    label: MEMBER.recommender_id
+    title: Reflexive FK recommender_id
+    explain: The reflexive 1:N is mapped with an optional FK pointing to the MEMBER table itself.
+  - x: 32
+    y: 50
+    w: 226
+    h: 22
+    label: MEMBER.id_card
+    title: PK id_card of MEMBER
+    explain: It is the identifier of MEMBER.
+  - x: 312
+    y: 104
+    w: 196
+    h: 22
+    label: ENROLMENT.enrolment_date
+    title: enrolment_date in ENROLMENT
+    explain: It is an attribute of the N:M relationship, so it goes in that relationship’s table.
+  - x: 572
+    y: 260
+    w: 186
+    h: 22
+    label: INSTRUCTOR.instructor_id
+    title: PK instructor_id
+    explain: It is the identifier of INSTRUCTOR.
+  - x: 572
+    y: 50
+    w: 196
+    h: 22
+    label: CLASS.class_code
+    title: PK class_code
+    explain: It is the identifier of CLASS. (And the FK `instructor_id` is correctly placed in CLASS, the N side of TEACHES… but look at where its arrow points.)
+ar:
+  title: صيد الأخطاء · مخطط FitZone
+  img: caza-ud03
+  img_text: []
+  intro: 'هذا هو المخطط العلائقي الذي حصل عليه المتدرّب من مخطط الكيان/العلاقة للنادي **بعد تصحيحه**: MEMBER (مع الخاصية متعددة القيم `phones` والعلاقة الانعكاسية 1:N *recommends*)، و CLASS، و INSTRUCTOR (المعرَّف بـ `instructor_id`)، والعلاقة N:M المسماة ENROLS بين MEMBER و CLASS مع الخاصية `enrolment_date`، والعلاقة 1:N المسماة TEACHES بين INSTRUCTOR و CLASS، و ROOM المعرَّفة بـ `room_number`. تتجه الأسهم من كل مفتاح أجنبي إلى العمود الذي يشير إليه.'
+  errors:
+  - x: 32
+    y: 116
+    w: 226
+    h: 22
+    label: MEMBER.phones
+    title: خاصية متعددة القيم مخزّنة كعمود
+    explain: '`phones` متعددة القيم: تنتقل إلى جدول جديد `MEMBER_PHONE(id_card, phone)` بمفتاح أساسي مركّب و `id_card` كمفتاح أجنبي (FK). ووضعها في عمود واحد يُخلّ بالذرّية (atomicity).'
+    ref: 4.3 الخصائص متعددة القيم
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - x: 32
+    y: 138
+    w: 226
+    h: 22
+    label: MEMBER.class_code
+    title: العلاقة N:M تحوّلت إلى مفتاح أجنبي
+    explain: 'العلاقة بين MEMBER و CLASS من نوع N:M ولها بالفعل جدولها الخاص ENROLMENT. والمفتاح الأجنبي `class_code` في MEMBER لن يسمح إلا بحصة واحدة لكل عضو، ويكرّر المعلومات: يجب ألا يكون هنا.'
+    ref: 4.5 علاقات N:M
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - x: 312
+    y: 52
+    w: 196
+    h: 70
+    label: مفتاح ENROLMENT
+    title: مفتاح أساسي ناقص في ENROLMENT
+    explain: 'المفتاح الأساسي (PK) لجدول علاقة N:M يجمع المفتاحين معًا: (`id_card`, `class_code`). وباستخدام `id_card` وحده لن يتمكّن العضو من التسجيل في حصتين.'
+    ref: 4.5 علاقات N:M
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - x: 760
+    y: 94
+    w: 50
+    h: 214
+    label: السهم الخارج من CLASS.instructor_id
+    title: مفتاح أجنبي يشير إلى عمود ليس مفتاحًا
+    explain: 'المفتاح الأجنبي يشير إلى **المفتاح الأساسي** (أو إلى مفتاح بديل) في الجدول الأب: `instructor_id → INSTRUCTOR.instructor_id`، لا إلى `name`.'
+    ref: 2.3 المفتاح الأجنبي
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - x: 310
+    y: 250
+    w: 200
+    h: 80
+    label: الجدول ROOM
+    title: ROOM بلا مفتاح أساسي
+    explain: 'كل جدول يحتاج إلى مفتاح أساسي: يجب تمييز `room_number` على أنه المفتاح الأساسي (PK).'
+    ref: 4.1 الكيانات القوية
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  decoys:
+  - x: 2
+    y: 160
+    w: 256
+    h: 22
+    label: MEMBER.recommender_id
+    title: المفتاح الأجنبي الانعكاسي recommender_id
+    explain: تُحوَّل العلاقة الانعكاسية 1:N بمفتاح أجنبي اختياري يشير إلى الجدول MEMBER نفسه.
+  - x: 32
+    y: 50
+    w: 226
+    h: 22
+    label: MEMBER.id_card
+    title: المفتاح الأساسي id_card للجدول MEMBER
+    explain: إنه معرّف MEMBER.
+  - x: 312
+    y: 104
+    w: 196
+    h: 22
+    label: ENROLMENT.enrolment_date
+    title: enrolment_date في ENROLMENT
+    explain: إنها خاصية للعلاقة N:M، لذا توضع في جدول تلك العلاقة.
+  - x: 572
+    y: 260
+    w: 186
+    h: 22
+    label: INSTRUCTOR.instructor_id
+    title: المفتاح الأساسي instructor_id
+    explain: إنه معرّف INSTRUCTOR.
+  - x: 572
+    y: 50
+    w: 196
+    h: 22
+    label: CLASS.class_code
+    title: المفتاح الأساسي class_code
+    explain: إنه معرّف CLASS. (والمفتاح الأجنبي `instructor_id` موضوع بشكل صحيح في CLASS، الطرف N من TEACHES… لكن انظر إلى أين يشير سهمه.)

@@ -1,36 +1,211 @@
 {{- /* Widget UD06: laboratorio de composiciones sobre GRUPO y PROFESOR de EduGest. */ -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $S := `{
+ "ui": {
+  "es": {
+   "tag": "Interactivo",
+   "title": "Laboratorio de composiciones",
+   "sub": "GRUPO (6 filas) y PROFESOR (7 filas) de EduGest · simulación didáctica, no es un SGBD",
+   "tg": "<strong>GRUPO</strong> (<code>id_tutor</code> es clave ajena opcional)",
+   "tp": "<strong>PROFESOR</strong> (muestra de 7)",
+   "s0": "0 · Predicción",
+   "pred_lbl": "¿Cuántas filas crees que saldrán con el ajuste actual?",
+   "pred_ph": "nº de filas",
+   "check": "Comprobar",
+   "fb0": "Escribe tu predicción y pulsa «Comprobar» para ver el resultado.",
+   "s1": "1 · Tipo de composición",
+   "type_lbl": "Composición",
+   "s2": "2 · Las dos trampas",
+   "fil": "(a) añadir un filtro en el <code>WHERE</code> sobre la tabla opcional",
+   "on": "(b) mover ese filtro al <code>ON</code> en lugar del <code>WHERE</code>",
+   "cross_a": "CROSS JOIN no lleva ON: cada grupo se combina con cada profesor, 6 × 7 = 42 filas",
+   "cross_w": "; el WHERE deja {n}.",
+   "res": "Resultado: {n} fila(s) = {m} emparejada(s)",
+   "res_l": " + {l} grupo(s) conservado(s) sin profesor",
+   "res_r": " + {r} profesor(es) conservado(s) sin grupo",
+   "full_ko": "El filtro sobre {f} descarta las filas conservadas sin profesor (su valor es NULL, y NULL = … es UNKNOWN): el grupo sin tutor desaparece. Quedan los profesores sin grupo que cumplen el filtro. La externa se ha degradado.",
+   "inner_ko": "El WHERE ha eliminado todas las filas conservadas con NULL: la composición externa se comporta como una INNER JOIN ({n} filas). Era la trampa: el filtro sobre la tabla opcional anula la composición externa.",
+   "part_warn": "El filtro ha eliminado parte de las filas conservadas.",
+   "on_inner": "En una composición interna da igual poner el filtro en el ON o en el WHERE: el resultado es el mismo.",
+   "on_outer": "Con el filtro en el ON la composición externa sigue conservando todas las filas del lado preservado; lo que no cumple el filtro se queda con NULL en vez de desaparecer.",
+   "inner_note": "Con INNER JOIN el filtro en el WHERE o en el ON da el mismo resultado. Prueba con LEFT JOIN.",
+   "ok": "Correcto: {n} filas.",
+   "ko": "Tu predicción ({v}) no coincide con el ajuste actual, que da {n} filas.",
+   "exp_cross": "Producto cartesiano: filas de GRUPO × filas de PROFESOR.",
+   "exp": "Los 5 grupos con tutor emparejan con 5 profesores; hay 1 grupo sin tutor (2ASIR) y 2 profesores que no tutorizan (101 y 102). INNER 5 · LEFT 6 (+1) · RIGHT 7 (+2) · FULL 8 (+1 +2).",
+   "legend": "Filas: {n}. Fondo azul: fila emparejada por el ON. Fondo ámbar: fila conservada con NULL en la otra tabla.",
+   "need_num": "Escribe primero un número."
+  },
+  "val": {
+   "tag": "Interactiu",
+   "title": "Laboratori de composicions",
+   "sub": "GRUPO (6 files) i PROFESOR (7 files) d'EduGest · simulació didàctica, no és un SGBD",
+   "tg": "<strong>GRUPO</strong> (<code>id_tutor</code> és clau aliena opcional)",
+   "tp": "<strong>PROFESOR</strong> (mostra de 7)",
+   "s0": "0 · Predicció",
+   "pred_lbl": "Quantes files creus que eixiran amb l'ajust actual?",
+   "pred_ph": "nre. de files",
+   "check": "Comprovar",
+   "fb0": "Escriu la teua predicció i prem «Comprovar» per a veure el resultat.",
+   "s1": "1 · Tipus de composició",
+   "type_lbl": "Composició",
+   "s2": "2 · Les dues trampes",
+   "fil": "(a) afegir un filtre en el <code>WHERE</code> sobre la taula opcional",
+   "on": "(b) moure eixe filtre a l'<code>ON</code> en lloc del <code>WHERE</code>",
+   "cross_a": "CROSS JOIN no porta ON: cada grup es combina amb cada professor, 6 × 7 = 42 files",
+   "cross_w": "; el WHERE en deixa {n}.",
+   "res": "Resultat: {n} fila(es) = {m} emparellada(es)",
+   "res_l": " + {l} grup(s) conservat(s) sense professor",
+   "res_r": " + {r} professor(s) conservat(s) sense grup",
+   "full_ko": "El filtre sobre {f} descarta les files conservades sense professor (el seu valor és NULL, i NULL = … és UNKNOWN): el grup sense tutor desapareix. Queden els professors sense grup que complixen el filtre. L'externa s'ha degradat.",
+   "inner_ko": "El WHERE ha eliminat totes les files conservades amb NULL: la composició externa es comporta com una INNER JOIN ({n} files). Era la trampa: el filtre sobre la taula opcional anul·la la composició externa.",
+   "part_warn": "El filtre ha eliminat part de les files conservades.",
+   "on_inner": "En una composició interna és igual posar el filtre en l'ON o en el WHERE: el resultat és el mateix.",
+   "on_outer": "Amb el filtre en l'ON la composició externa continua conservant totes les files del costat preservat; el que no complix el filtre es queda amb NULL en lloc de desaparéixer.",
+   "inner_note": "Amb INNER JOIN el filtre en el WHERE o en l'ON dona el mateix resultat. Prova amb LEFT JOIN.",
+   "ok": "Correcte: {n} files.",
+   "ko": "La teua predicció ({v}) no coincidix amb l'ajust actual, que dona {n} files.",
+   "exp_cross": "Producte cartesià: files de GRUPO × files de PROFESOR.",
+   "exp": "Els 5 grups amb tutor s'emparellen amb 5 professors; hi ha 1 grup sense tutor (2ASIR) i 2 professors que no són tutors (101 i 102). INNER 5 · LEFT 6 (+1) · RIGHT 7 (+2) · FULL 8 (+1 +2).",
+   "legend": "Files: {n}. Fons blau: fila emparellada per l'ON. Fons ambre: fila conservada amb NULL en l'altra taula.",
+   "need_num": "Escriu primer un número."
+  },
+  "en": {
+   "tag": "Interactive",
+   "title": "Joins lab",
+   "sub": "EduGest STUDENT_GROUP (6 rows) and TEACHER (7 rows) · teaching simulation, not a DBMS",
+   "tg": "<strong>STUDENT_GROUP</strong> (<code>tutor_id</code> is an optional foreign key)",
+   "tp": "<strong>TEACHER</strong> (sample of 7)",
+   "s0": "0 · Prediction",
+   "pred_lbl": "How many rows do you think the current settings will return?",
+   "pred_ph": "no. of rows",
+   "check": "Check",
+   "fb0": "Type your prediction and press 'Check' to see the result.",
+   "s1": "1 · Type of join",
+   "type_lbl": "Join",
+   "s2": "2 · The two traps",
+   "fil": "(a) add a filter in the <code>WHERE</code> on the optional table",
+   "on": "(b) move that filter to the <code>ON</code> instead of the <code>WHERE</code>",
+   "cross_a": "CROSS JOIN has no ON: each group is combined with each teacher, 6 × 7 = 42 rows",
+   "cross_w": "; the WHERE keeps {n}.",
+   "res": "Result: {n} row(s) = {m} matched",
+   "res_l": " + {l} group(s) kept without a teacher",
+   "res_r": " + {r} teacher(s) kept without a group",
+   "full_ko": "The filter on {f} discards the rows kept without a teacher (their value is NULL, and NULL = … is UNKNOWN): the group without a tutor disappears. The teachers without a group who meet the filter remain. The outer join has been degraded.",
+   "inner_ko": "The WHERE has removed all the rows kept with NULL: the outer join behaves like an INNER JOIN ({n} rows). That was the trap: a filter on the optional table cancels the outer join.",
+   "part_warn": "The filter has removed some of the kept rows.",
+   "on_inner": "In an inner join it makes no difference whether the filter goes in the ON or in the WHERE: the result is the same.",
+   "on_outer": "With the filter in the ON, the outer join still keeps every row on the preserved side; whatever does not meet the filter gets NULL instead of disappearing.",
+   "inner_note": "With INNER JOIN, the filter in the WHERE or in the ON gives the same result. Try LEFT JOIN.",
+   "ok": "Correct: {n} rows.",
+   "ko": "Your prediction ({v}) does not match the current settings, which give {n} rows.",
+   "exp_cross": "Cartesian product: STUDENT_GROUP rows × TEACHER rows.",
+   "exp": "The 5 groups with a tutor match 5 teachers; there is 1 group without a tutor (2ASIR) and 2 teachers who are not tutors (101 and 102). INNER 5 · LEFT 6 (+1) · RIGHT 7 (+2) · FULL 8 (+1 +2).",
+   "legend": "Rows: {n}. Blue background: row matched by the ON. Amber background: row kept with NULL in the other table.",
+   "need_num": "Type a number first."
+  },
+  "ar": {
+   "tag": "تفاعلي",
+   "title": "مختبر الربط",
+   "sub": "الجدولان STUDENT_GROUP (6 صفوف) و TEACHER (7 صفوف) في EduGest · محاكاة تعليمية، وليس نظامًا لإدارة قواعد البيانات",
+   "tg": "<strong>STUDENT_GROUP</strong> (<code>tutor_id</code> مفتاح أجنبي اختياري)",
+   "tp": "<strong>TEACHER</strong> (عيّنة من 7)",
+   "s0": "0 · التوقّع",
+   "pred_lbl": "كم صفًا تتوقّع أن يخرج مع الإعداد الحالي؟",
+   "pred_ph": "عدد الصفوف",
+   "check": "تحقّق",
+   "fb0": "اكتب توقّعك واضغط «تحقّق» لرؤية النتيجة.",
+   "s1": "1 · نوع الربط",
+   "type_lbl": "الربط",
+   "s2": "2 · الفخّان",
+   "fil": "(أ) أضِف مرشّحًا في <code>WHERE</code> على الجدول الاختياري",
+   "on": "(ب) انقل هذا المرشّح إلى <code>ON</code> بدل <code>WHERE</code>",
+   "cross_a": "لا يحتوي CROSS JOIN على ON: يُدمج كل فوج مع كل أستاذ، 6 × 7 = 42 صفًا",
+   "cross_w": "؛ وتُبقي WHERE على {n}.",
+   "res": "عدد صفوف النتيجة: {n} = {m} (صفوف مقترنة)",
+   "res_l": " + {l} (أفواج محفوظة بلا أستاذ)",
+   "res_r": " + {r} (أساتذة محفوظون بلا فوج)",
+   "full_ko": "المرشّح على {f} يستبعد الصفوف المحفوظة بلا أستاذ (قيمتها NULL، و NULL = … تُقيَّم UNKNOWN): يختفي الفوج الذي بلا مرشد. ويبقى الأساتذة بلا فوج الذين يحقّقون المرشّح. لقد تدهور الربط الخارجي.",
+   "inner_ko": "حذفت WHERE جميع الصفوف المحفوظة ذات NULL: يتصرّف الربط الخارجي كـ INNER JOIN (عدد الصفوف: {n}). هذا هو الفخ: المرشّح على الجدول الاختياري يلغي الربط الخارجي.",
+   "part_warn": "حذف المرشّح جزءًا من الصفوف المحفوظة.",
+   "on_inner": "في الربط الداخلي لا فرق بين وضع المرشّح في ON أو في WHERE: النتيجة واحدة.",
+   "on_outer": "مع وضع المرشّح في ON يبقى الربط الخارجي محافظًا على جميع صفوف الجانب المحفوظ؛ وما لا يحقّق المرشّح يأخذ NULL بدل أن يختفي.",
+   "inner_note": "مع INNER JOIN يعطي المرشّح في WHERE أو في ON النتيجة نفسها. جرّب LEFT JOIN.",
+   "ok": "صحيح: عدد الصفوف {n}.",
+   "ko": "توقّعك ({v}) لا يطابق الإعداد الحالي، الذي يعطي {n} من الصفوف.",
+   "exp_cross": "الجداء الديكارتي: صفوف STUDENT_GROUP × صفوف TEACHER.",
+   "exp": "الأفواج الخمسة التي لها مرشد تقترن بخمسة أساتذة؛ وهناك فوج واحد بلا مرشد (2ASIR) وأستاذان ليسا مرشدَين (101 و102). INNER 5 · LEFT 6 (+1) · RIGHT 7 (+2) · FULL 8 (+1 +2).",
+   "legend": "الصفوف: {n}. الخلفية الزرقاء: صف اقترن عبر ON. الخلفية الكهرمانية: صف محفوظ مع NULL في الجدول الآخر.",
+   "need_num": "اكتب رقمًا أولًا."
+  }
+ },
+ "id": {
+  "es": {
+   "g": [
+    "cod_grupo",
+    "turno",
+    "id_tutor"
+   ],
+   "p": [
+    "id_profesor",
+    "nombre",
+    "especialidad"
+   ],
+   "tg": "grupo",
+   "tp": "profesor"
+  },
+  "en": {
+   "g": [
+    "group_code",
+    "shift",
+    "tutor_id"
+   ],
+   "p": [
+    "teacher_id",
+    "name",
+    "specialism"
+   ],
+   "tg": "student_group",
+   "tp": "teacher"
+  }
+ }
+}` | transform.Unmarshal -}}
+{{- $T := index $S.ui $lang | default (index $S.ui "es") -}}
+{{- $idl := "es" -}}{{- if or (eq $lang "en") (eq $lang "ar") -}}{{- $idl = "en" -}}{{- end -}}
+{{- $I := index $S.id $idl -}}
+{{- $ltr := eq $lang "ar" -}}
 {{- $id := printf "joi-%d" .Ordinal -}}
 <div class="bd-w" id="{{ $id }}" style="--c: var(--color-accent-note)">
-  <div class="bd-w-head"><span class="bd-w-tag">Interactivo</span> Laboratorio de composiciones <span class="bd-w-sub">GRUPO (6 filas) y PROFESOR (7 filas) de EduGest · simulación didáctica, no es un SGBD</span></div>
+  <div class="bd-w-head"><span class="bd-w-tag">{{ $T.tag }}</span> {{ $T.title }} <span class="bd-w-sub">{{ $T.sub }}</span></div>
   <div class="bd-w-body">
     <div class="bd-w-cols">
       <div>
-        <p style="margin:0 0 .3rem"><strong>GRUPO</strong> (<code>id_tutor</code> es clave ajena opcional)</p>
-        <table data-j="tg"></table>
+        <p style="margin:0 0 .3rem">{{ $T.tg | safeHTML }}</p>
+        <table data-j="tg"{{ if $ltr }} dir="ltr"{{ end }}></table>
       </div>
       <div>
-        <p style="margin:0 0 .3rem"><strong>PROFESOR</strong> (muestra de 7)</p>
-        <table data-j="tp"></table>
+        <p style="margin:0 0 .3rem">{{ $T.tp | safeHTML }}</p>
+        <table data-j="tp"{{ if $ltr }} dir="ltr"{{ end }}></table>
       </div>
     </div>
-    <p style="margin:.7rem 0 .3rem"><strong>0 · Predicción</strong></p>
+    <p style="margin:.7rem 0 .3rem"><strong>{{ $T.s0 }}</strong></p>
     <div class="bd-w-row">
-      <label class="bd-f">¿Cuántas filas crees que saldrán con el ajuste actual? <input type="number" data-j="pred" min="0" max="99" placeholder="nº de filas"></label>
-      <button type="button" data-j="check">Comprobar</button>
+      <label class="bd-f">{{ $T.pred_lbl }} <input type="number" data-j="pred" min="0" max="99" placeholder="{{ $T.pred_ph }}"></label>
+      <button type="button" data-j="check">{{ $T.check }}</button>
     </div>
-    <div class="bd-w-out" data-j="fb" aria-live="polite">Escribe tu predicción y pulsa «Comprobar» para ver el resultado.</div>
-    <p style="margin:.7rem 0 .3rem"><strong>1 · Tipo de composición</strong></p>
+    <div class="bd-w-out" data-j="fb" aria-live="polite">{{ $T.fb0 }}</div>
+    <p style="margin:.7rem 0 .3rem"><strong>{{ $T.s1 }}</strong></p>
     <div class="bd-w-row">
-      <label class="bd-f">Composición
-        <select data-j="type"><option>INNER JOIN</option><option>LEFT JOIN</option><option>RIGHT JOIN</option><option>FULL JOIN</option><option>CROSS JOIN</option></select></label>
+      <label class="bd-f">{{ $T.type_lbl }}
+        <select data-j="type"{{ if $ltr }} dir="ltr"{{ end }}><option>INNER JOIN</option><option>LEFT JOIN</option><option>RIGHT JOIN</option><option>FULL JOIN</option><option>CROSS JOIN</option></select></label>
     </div>
-    <p style="margin:.3rem 0 .3rem"><strong>2 · Las dos trampas</strong></p>
-    <div><label><input type="checkbox" data-j="fil"> (a) añadir un filtro en el <code>WHERE</code> sobre la tabla opcional <span data-j="filtxt"></span></label></div>
-    <div><label><input type="checkbox" data-j="on" disabled> (b) mover ese filtro al <code>ON</code> en lugar del <code>WHERE</code></label></div>
-    <pre data-j="sql"></pre>
+    <p style="margin:.3rem 0 .3rem"><strong>{{ $T.s2 }}</strong></p>
+    <div><label><input type="checkbox" data-j="fil"> {{ $T.fil | safeHTML }} <span data-j="filtxt"{{ if $ltr }} dir="ltr"{{ end }}></span></label></div>
+    <div><label><input type="checkbox" data-j="on" disabled> {{ $T.on | safeHTML }}</label></div>
+    <pre data-j="sql"{{ if $ltr }} dir="ltr"{{ end }}></pre>
     <div class="bd-w-out" data-j="msg" aria-live="polite"></div>
     <div data-j="resbox" hidden>
-      <div style="overflow-x:auto;max-height:22rem;overflow-y:auto"><table data-j="res"></table></div>
+      <div style="overflow-x:auto;max-height:22rem;overflow-y:auto"{{ if $ltr }} dir="ltr"{{ end }}><table data-j="res"></table></div>
       <p class="bd-w-note" data-j="legend"></p>
     </div>
   </div>
@@ -39,6 +214,9 @@
 (function () {
   var root = document.getElementById({{ $id }});
   var q = function (n) { return root.querySelector('[data-j="' + n + '"]'); };
+  var T = {{ $T | jsonify | safeJS }}, I = {{ $I | jsonify | safeJS }};
+  function F(s, o) { return s.replace(/\{(\w+)\}/g, function (x, k) { return k in o ? o[k] : x; }); }
+  function U(a) { return a.map(function (x) { return x.toUpperCase(); }); }
   var G = [['1DAM','M',103],['2DAM','M',104],['1DAW','T',106],['2DAW','T',107],['1ASIR','M',105],['2ASIR','M',null]];
   var P = [[101,'Marta','Informática'],[102,'Javier','Sistemas y Aplicaciones Informáticas'],[103,'Lucía','Informática'],[104,'Andrés','Informática'],[105,'Elena','Sistemas y Aplicaciones Informáticas'],[106,'Raúl','Informática'],[107,'Nuria','Informática']];
   var revealed = false, predicted = false;
@@ -47,12 +225,12 @@
     clear(t); var h = document.createElement('tr'); head.forEach(function (x) { var th = document.createElement('th'); th.textContent = x; h.appendChild(th); }); t.appendChild(h);
     rows.forEach(function (r) { var tr = document.createElement('tr'); r.forEach(function (v) { var td = document.createElement('td'); if (v === null) { td.textContent = '(null)'; td.className = 'null'; } else td.textContent = v; tr.appendChild(td); }); t.appendChild(tr); });
   }
-  fill(q('tg'), ['COD_GRUPO', 'TURNO', 'ID_TUTOR'], G);
-  fill(q('tp'), ['ID_PROFESOR', 'NOMBRE', 'ESPECIALIDAD'], P);
+  fill(q('tg'), U(I.g), G);
+  fill(q('tp'), U(I.p), P);
   function model() {
     var type = q('type').value, fil = q('fil').checked, onm = fil && q('on').checked;
     var filG = type === 'RIGHT JOIN'; // tabla opcional: GRUPO en RIGHT, PROFESOR en el resto
-    var ftxt = filG ? "g.turno = 'M'" : "p.especialidad = 'Informática'";
+    var ftxt = filG ? 'g.' + I.g[1] + " = 'M'" : 'p.' + I.p[2] + " = 'Informática'";
     function f(g, p) { var v = filG ? (g ? g[1] : null) : (p ? p[2] : null); return v === null ? null : (filG ? v === 'M' : v === 'Informática'); }
     var cross = type === 'CROSS JOIN', keep = { l: type === 'LEFT JOIN' || type === 'FULL JOIN', r: type === 'RIGHT JOIN' || type === 'FULL JOIN' };
     function key(g, p) { return g[2] !== null && g[2] === p[0]; }
@@ -73,49 +251,49 @@
     var m = model(), fil = q('fil'), on = q('on');
     q('filtxt').textContent = m.cross ? '' : '(' + m.ftxt + ')';
     fil.disabled = false; on.disabled = !m.fil; if (!m.fil) on.checked = false;
-    var sql = 'SELECT g.cod_grupo, g.turno, g.id_tutor, p.id_profesor, p.nombre, p.especialidad\nFROM   grupo g\n';
-    if (m.cross) { sql += '       CROSS JOIN profesor p'; if (m.fil) sql += '\nWHERE  ' + m.ftxt; }
-    else { sql += '       ' + m.type + ' profesor p\n         ON g.id_tutor = p.id_profesor' + (m.onm ? '\n        AND ' + m.ftxt : ''); if (m.fil && !m.onm) sql += '\nWHERE  ' + m.ftxt; }
-    sql += '\nORDER  BY g.cod_grupo, p.id_profesor;';
+    var sql = 'SELECT ' + I.g.map(function (c) { return 'g.' + c; }).concat(I.p.map(function (c) { return 'p.' + c; })).join(', ') + '\nFROM   ' + I.tg + ' g\n';
+    if (m.cross) { sql += '       CROSS JOIN ' + I.tp + ' p'; if (m.fil) sql += '\nWHERE  ' + m.ftxt; }
+    else { sql += '       ' + m.type + ' ' + I.tp + ' p\n         ON g.' + I.g[2] + ' = p.' + I.p[0] + (m.onm ? '\n        AND ' + m.ftxt : ''); if (m.fil && !m.onm) sql += '\nWHERE  ' + m.ftxt; }
+    sql += '\nORDER  BY g.' + I.g[0] + ', p.' + I.p[0] + ';';
     q('sql').textContent = sql;
     var msg = q('msg'); clear(msg);
     function Pp(cls, t) { var e = document.createElement('p'); if (cls) e.className = cls; e.textContent = t; msg.appendChild(e); }
     var n = m.rows.length, c = m.cnt;
     if (m.cross) {
-      Pp('', 'CROSS JOIN no lleva ON: cada grupo se combina con cada profesor, 6 × 7 = 42 filas' + (m.fil ? '; el WHERE deja ' + n + '.' : '.'));
+      Pp('', T.cross_a + (m.fil ? F(T.cross_w, { n: n }) : '.'));
     } else {
-      Pp('', 'Resultado: ' + n + ' fila(s) = ' + c.m + ' emparejada(s)' + (c.l ? ' + ' + c.l + ' grupo(s) conservado(s) sin profesor' : '') + (c.r ? ' + ' + c.r + ' profesor(es) conservado(s) sin grupo' : '') + '.');
+      Pp('', F(T.res, { n: n, m: c.m }) + (c.l ? F(T.res_l, { l: c.l }) : '') + (c.r ? F(T.res_r, { r: c.r }) : '') + '.');
       if (m.fil && !m.onm && m.type !== 'INNER JOIN') {
         var lost = (m.type === 'LEFT JOIN' || m.type === 'FULL JOIN') ? m.before.filter(function (r) { return r.t === 'l'; }).length : m.before.filter(function (r) { return r.t === 'r'; }).length;
         var lostWhere = m.rows.filter(function (r) { return r.t !== 'm'; }).length;
-        if (m.type === 'FULL JOIN') Pp('ko', 'El filtro sobre p.especialidad descarta las filas conservadas sin profesor (su valor es NULL, y NULL = … es UNKNOWN): el grupo sin tutor desaparece. Quedan los profesores sin grupo que cumplen el filtro. La externa se ha degradado.');
-        else if (lostWhere === 0) Pp('ko', 'El WHERE ha eliminado todas las filas conservadas con NULL: la composición externa se comporta como una INNER JOIN (' + n + ' filas). Era la trampa: el filtro sobre la tabla opcional anula la composición externa.');
-        else Pp('warn', 'El filtro ha eliminado parte de las filas conservadas.');
+        if (m.type === 'FULL JOIN') Pp('ko', F(T.full_ko, { f: 'p.' + I.p[2] }));
+        else if (lostWhere === 0) Pp('ko', F(T.inner_ko, { n: n }));
+        else Pp('warn', T.part_warn);
       }
-      if (m.onm) Pp('ok', m.type === 'INNER JOIN' ? 'En una composición interna da igual poner el filtro en el ON o en el WHERE: el resultado es el mismo.' : 'Con el filtro en el ON la composición externa sigue conservando todas las filas del lado preservado; lo que no cumple el filtro se queda con NULL en vez de desaparecer.');
-      if (m.fil && !m.onm && m.type === 'INNER JOIN') Pp('bd-w-note', 'Con INNER JOIN el filtro en el WHERE o en el ON da el mismo resultado. Prueba con LEFT JOIN.');
+      if (m.onm) Pp('ok', m.type === 'INNER JOIN' ? T.on_inner : T.on_outer);
+      if (m.fil && !m.onm && m.type === 'INNER JOIN') Pp('bd-w-note', T.inner_note);
     }
     // predicción
     var fb = q('fb');
     if (predicted) {
       var v = parseInt(q('pred').value, 10); clear(fb);
       var e = document.createElement('p'), exp = document.createElement('p'); exp.className = 'bd-w-note';
-      if (v === n) { e.className = 'ok'; e.textContent = 'Correcto: ' + n + ' filas.'; }
-      else { e.className = 'ko'; e.textContent = 'Tu predicción (' + v + ') no coincide con el ajuste actual, que da ' + n + ' filas.'; }
-      exp.textContent = m.cross ? 'Producto cartesiano: filas de GRUPO × filas de PROFESOR.' : 'Los 5 grupos con tutor emparejan con 5 profesores; hay 1 grupo sin tutor (2ASIR) y 2 profesores que no tutorizan (101 y 102). INNER 5 · LEFT 6 (+1) · RIGHT 7 (+2) · FULL 8 (+1 +2).';
+      if (v === n) { e.className = 'ok'; e.textContent = F(T.ok, { n: n }); }
+      else { e.className = 'ko'; e.textContent = F(T.ko, { v: v, n: n }); }
+      exp.textContent = m.cross ? T.exp_cross : T.exp;
       fb.appendChild(e); fb.appendChild(exp);
     }
     // resultado
     q('resbox').hidden = !revealed;
     msg.hidden = !revealed;
     var rows = m.rows.map(function (r) { return [r.g ? r.g[0] : null, r.g ? r.g[1] : null, r.g ? r.g[2] : null, r.p ? r.p[0] : null, r.p ? r.p[1] : null, r.p ? r.p[2] : null]; });
-    fill(q('res'), ['COD_GRUPO', 'TURNO', 'ID_TUTOR', 'ID_PROFESOR', 'NOMBRE', 'ESPECIALIDAD'], rows);
+    fill(q('res'), U(I.g.concat(I.p)), rows);
     Array.prototype.forEach.call(q('res').querySelectorAll('tr'), function (tr, i) { if (i > 0) { var t = m.rows[i - 1].t; if (t === 'm') tr.className = 'sel'; else if (t === 'l' || t === 'r') tr.className = 'chg'; } });
-    q('legend').textContent = 'Filas: ' + n + '. Fondo azul: fila emparejada por el ON. Fondo ámbar: fila conservada con NULL en la otra tabla.';
+    q('legend').textContent = F(T.legend, { n: n });
   }
   q('check').addEventListener('click', function () {
     var v = parseInt(q('pred').value, 10);
-    if (isNaN(v)) { var fb = q('fb'); clear(fb); var e = document.createElement('p'); e.className = 'warn'; e.textContent = 'Escribe primero un número.'; fb.appendChild(e); return; }
+    if (isNaN(v)) { var fb = q('fb'); clear(fb); var e = document.createElement('p'); e.className = 'warn'; e.textContent = T.need_num; fb.appendChild(e); return; }
     predicted = true; revealed = true; run();
   });
   ['type', 'fil', 'on'].forEach(function (nm) { q(nm).addEventListener('change', run); });

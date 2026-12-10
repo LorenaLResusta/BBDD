@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img" aria-labelledby="t d" font-family='system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+<title id="t">Mapping rules from the E/R model to the relational model</title><desc id="d">Four rules: 1:N, N:M, weak entity and reflexive relationship.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e293b"/></linearGradient></defs>
+<style>.hot{cursor:pointer;transition:filter .15s}.hot:hover,.hot:focus,.hot.on{filter:brightness(1.35) drop-shadow(0 0 6px rgba(255,255,255,.35));outline:none}</style>
+<rect width="900" height="560" rx="12" fill="url(#bg)"/>
+<text x="450.0" y="40.0" font-size="21" fill="#f1f5f9" text-anchor="middle" font-weight="700">From E/R to relational: 4 rules</text>
+<g class="hot" tabindex="0" data-tip="No new table is created: the FK travels to the N side.">
+<rect x="24.0" y="66.0" width="420.0" height="224.0" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+<text x="234.0" y="94.0" font-size="16" fill="#38bdf8" text-anchor="middle" font-weight="700">1. 1:N relationship</text>
+<text x="44.0" y="124.0" font-size="13.5" fill="#f1f5f9" text-anchor="start">The PK of the “1” side moves to the “N” side as an FK.</text>
+<rect x="44.0" y="166.0" width="380.0" height="42.0" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="56.0" y="192.0" font-size="12.5" fill="#f1f5f9" text-anchor="start">DEPARTMENT (dept_id PK, name)</text>
+<rect x="44.0" y="218.0" width="380.0" height="42.0" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+<text x="56.0" y="244.0" font-size="12.5" fill="#f1f5f9" text-anchor="start">EMPLOYEE (emp_id PK, name, dept_id FK)</text>
+</g>
+<g class="hot" tabindex="0" data-tip="The PK of the new table is composite; the attributes of the relationship (mark) go here.">
+<rect x="462.0" y="66.0" width="420.0" height="224.0" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+<text x="672.0" y="94.0" font-size="16" fill="#34d399" text-anchor="middle" font-weight="700">2. N:M relationship</text>
+<text x="482.0" y="124.0" font-size="13.5" fill="#f1f5f9" text-anchor="start">An intermediate table is created with both keys.</text>
+<rect x="482.0" y="166.0" width="380.0" height="42.0" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+<text x="494.0" y="192.0" font-size="12.5" fill="#f1f5f9" text-anchor="start">STUDENT (student_id PK) · SUBJECT (subject_id PK)</text>
+<rect x="482.0" y="218.0" width="380.0" height="42.0" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+<text x="494.0" y="244.0" font-size="12.5" fill="#f1f5f9" text-anchor="start">ENROLMENT (student_id PK,FK · subject_id PK,FK · mark)</text>
+</g>
+<g class="hot" tabindex="0" data-tip="No building, no classroom: the FK is part of the PK.">
+<rect x="24.0" y="306.0" width="420.0" height="224.0" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+<text x="234.0" y="334.0" font-size="16" fill="#a78bfa" text-anchor="middle" font-weight="700">3. Weak entity</text>
+<text x="44.0" y="364.0" font-size="13.5" fill="#f1f5f9" text-anchor="start">The PK of the weak entity includes the PK of its owner.</text>
+<rect x="44.0" y="406.0" width="380.0" height="42.0" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="56.0" y="432.0" font-size="12.5" fill="#f1f5f9" text-anchor="start">BUILDING (building_id PK, address)</text>
+<rect x="44.0" y="458.0" width="380.0" height="42.0" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="56.0" y="484.0" font-size="12.5" fill="#f1f5f9" text-anchor="start">CLASSROOM (building_id PK,FK · room_number PK)</text>
+</g>
+<g class="hot" tabindex="0" data-tip="An employee's boss is another employee; the FK allows NULL for the managing director.">
+<rect x="462.0" y="306.0" width="420.0" height="224.0" rx="10" fill="#1e293b" stroke="#f472b6" stroke-width="2"/>
+<text x="672.0" y="334.0" font-size="16" fill="#f472b6" text-anchor="middle" font-weight="700">4. Reflexive 1:N</text>
+<text x="482.0" y="364.0" font-size="13.5" fill="#f1f5f9" text-anchor="start">Self-reference: the FK points to its own table.</text>
+<rect x="482.0" y="406.0" width="380.0" height="42.0" rx="6" fill="#0f172a" stroke="#f472b6" stroke-width="1.5"/>
+<text x="494.0" y="432.0" font-size="12.5" fill="#f1f5f9" text-anchor="start">EMPLOYEE (emp_id PK, name,</text>
+<rect x="482.0" y="458.0" width="380.0" height="42.0" rx="6" fill="#0f172a" stroke="#f472b6" stroke-width="1.5"/>
+<text x="494.0" y="484.0" font-size="12.5" fill="#f1f5f9" text-anchor="start">boss_id FK → EMPLOYEE.emp_id)</text>
+</g>
+<text x="450.0" y="548.0" font-size="12" fill="#94a3b8" text-anchor="middle" font-style="italic">Hover over each rule to see why.</text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 515" width="820" height="515" role="img" aria-labelledby="t d" font-family='system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+<title id="t">Overview of a DBMS</title><desc id="d">Users and applications send SQL queries to the DBMS, which manages physical storage.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e293b"/></linearGradient></defs>
+<style>.hot{cursor:pointer;transition:filter .15s}.hot:hover,.hot:focus,.hot.on{filter:brightness(1.35) drop-shadow(0 0 6px rgba(255,255,255,.35));outline:none}</style>
+<rect width="820" height="515" rx="12" fill="url(#bg)"/>
+<text x="410.0" y="40.0" font-size="21" fill="#f1f5f9" text-anchor="middle" font-weight="700">Overview of a DBMS</text>
+<rect x="24.0" y="70.0" width="220.0" height="380.0" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+<text x="134.0" y="98.0" font-size="16" fill="#38bdf8" text-anchor="middle" font-weight="700">Users and apps</text>
+<g class="hot" tabindex="0" data-tip="Applications that connect to the DBMS through a driver (JDBC, ODBC…).">
+<rect x="42.0" y="118.0" width="184.0" height="56.0" rx="8" fill="#334155" stroke="#475569" stroke-width="2"/>
+<text x="134.0" y="150.9" font-size="14" fill="#f1f5f9" text-anchor="middle">Web / mobile apps</text>
+</g>
+<g class="hot" tabindex="0" data-tip="They query data through forms or reports; they do not write SQL.">
+<rect x="42.0" y="196.0" width="184.0" height="56.0" rx="8" fill="#334155" stroke="#475569" stroke-width="2"/>
+<text x="134.0" y="228.9" font-size="14" fill="#f1f5f9" text-anchor="middle">End users</text>
+</g>
+<g class="hot" tabindex="0" data-tip="Creates users, tunes performance and makes backups.">
+<rect x="42.0" y="274.0" width="184.0" height="56.0" rx="8" fill="#334155" stroke="#475569" stroke-width="2"/>
+<text x="134.0" y="306.9" font-size="14" fill="#f1f5f9" text-anchor="middle">Administrator (DBA)</text>
+</g>
+<g class="hot" tabindex="0" data-tip="They write queries and stored procedures.">
+<rect x="42.0" y="352.0" width="184.0" height="56.0" rx="8" fill="#334155" stroke="#475569" stroke-width="2"/>
+<text x="134.0" y="384.9" font-size="14" fill="#f1f5f9" text-anchor="middle">SQL developers</text>
+</g>
+<rect x="300.0" y="70.0" width="230.0" height="380.0" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+<text x="415.0" y="98.0" font-size="16" fill="#60a5fa" text-anchor="middle" font-weight="700">DBMS</text>
+<g class="hot" tabindex="0" data-tip="Parses and validates each SQL statement.">
+<rect x="318.0" y="118.0" width="194.0" height="56.0" rx="8" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
+<text x="415.0" y="150.9" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Query processor</text>
+</g>
+<g class="hot" tabindex="0" data-tip="Chooses the cheapest execution plan: which index to use and in which order to do the joins.">
+<rect x="318.0" y="196.0" width="194.0" height="56.0" rx="8" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
+<text x="415.0" y="228.9" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">SQL optimiser</text>
+</g>
+<g class="hot" tabindex="0" data-tip="Guarantees ACID: COMMIT, ROLLBACK, locks and recovery.">
+<rect x="318.0" y="274.0" width="194.0" height="56.0" rx="8" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
+<text x="415.0" y="306.9" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Transaction manager</text>
+</g>
+<g class="hot" tabindex="0" data-tip="Checks privileges and constraints (PK, FK, CHECK).">
+<rect x="318.0" y="352.0" width="194.0" height="56.0" rx="8" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
+<text x="415.0" y="384.9" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Security and integrity</text>
+</g>
+<rect x="586.0" y="70.0" width="210.0" height="380.0" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+<text x="691.0" y="98.0" font-size="16" fill="#34d399" text-anchor="middle" font-weight="700">Storage</text>
+<g class="hot" tabindex="0" data-tip="Data files on disk, organised in blocks/pages.">
+<rect x="604.0" y="118.0" width="174.0" height="56.0" rx="8" fill="#047857" stroke="#34d399" stroke-width="2"/>
+<text x="691.0" y="150.9" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Physical data</text>
+</g>
+<g class="hot" tabindex="0" data-tip="Metadata: which tables, columns and users exist. It is queried with views such as USER_TABLES (Oracle).">
+<rect x="604.0" y="196.0" width="174.0" height="56.0" rx="8" fill="#047857" stroke="#34d399" stroke-width="2"/>
+<text x="691.0" y="228.9" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Data dictionary</text>
+</g>
+<g class="hot" tabindex="0" data-tip="Structures (B-trees) that speed up searches.">
+<rect x="604.0" y="274.0" width="174.0" height="56.0" rx="8" fill="#047857" stroke="#34d399" stroke-width="2"/>
+<text x="691.0" y="306.9" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Indexes</text>
+</g>
+<g class="hot" tabindex="0" data-tip="Record of changes used to undo and redo transactions.">
+<rect x="604.0" y="352.0" width="174.0" height="56.0" rx="8" fill="#047857" stroke="#34d399" stroke-width="2"/>
+<text x="691.0" y="384.9" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Logs (redo/undo)</text>
+</g>
+<line x1="244.0" y1="216.0" x2="298.0" y2="216.0" stroke="#38bdf8" stroke-width="2.5"/>
+<polygon points="298.0,216.0 288.8,219.9 288.8,212.1" fill="#38bdf8"/>
+<line x1="532.0" y1="216.0" x2="584.0" y2="216.0" stroke="#34d399" stroke-width="2.5"/>
+<polygon points="584.0,216.0 574.8,219.9 574.8,212.1" fill="#34d399"/>
+<line x1="244.0" y1="294.0" x2="298.0" y2="294.0" stroke="#38bdf8" stroke-width="2.5"/>
+<polygon points="298.0,294.0 288.8,297.9 288.8,290.1" fill="#38bdf8"/>
+<line x1="532.0" y1="294.0" x2="584.0" y2="294.0" stroke="#34d399" stroke-width="2.5"/>
+<polygon points="584.0,294.0 574.8,297.9 574.8,290.1" fill="#34d399"/>
+<text x="410.0" y="480.0" font-size="14" fill="#94a3b8" text-anchor="middle">The DBMS is the layer between the applications and physical storage.</text>
+<text x="410.0" y="502.0" font-size="12" fill="#94a3b8" text-anchor="middle" font-style="italic">Hover over each block to see what it does.</text>
+</svg>

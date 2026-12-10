@@ -271,3 +271,275 @@ val:
     explain: ''
     ref: 4.10 Agregacions
     ref_url: /ud03-modelo-relacional/ud03-teoria/#410-transformació-dagregacions
+en:
+  title: Relational duel · UniArena League
+  time: 90
+  intro: The same case as the UD02 duel, now with its EER diagram solved. Twelve rounds to map it to tables.
+  case:
+  - The **UniArena** university eSports league wants a database. For each **member** it stores the ID card number, the name, the date of birth and one or more email addresses; the age is shown on the website, but it is calculated. Every member is a **player**, a **coach** or both (some veteran players also coach). For players we need their *nick*, which is never repeated, and their rank; for coaches, their licence number.
+  - Each **team** has a code, a name and a city. Each coach coaches exactly one team, and each team has one or two coaches. Each team has exactly one captain, who is one of the players; a player can be captain of one team at most.
+  - The league is organised in **seasons**, identified by their year. In each season, a player signs for a single team, where they play with a role (for example, *support*); a team has many players in each season, and a player can stay with the same team over several seasons.
+  - 'Each **match** has an identifier, a date and a result, and is played by two teams: one at home and the other away. Matches are played in **rounds** numbered 1, 2, 3… within each match; the map is stored for each round.'
+  - The system records which players take part in each match and their statistics (*kills* and deaths). A **referee** (licence number and name) can penalise a specific participation, stating the reason; each participation receives one penalty at most.
+  - '**Sponsors** (tax ID and name) sponsor teams, and the amount of each sponsorship is stored.'
+  case_img: duelo-eer-en
+  solution_img: duelo-esquema-en
+  solution_txt: 'This is the complete relational schema: 13 tables.'
+  rounds:
+  - pts: 100
+    type: number
+    q: How many columns does the primary key of the SIGNS table have?
+    answer: 2
+    explain: 'SIGNS is a 1:N:N ternary relationship: its PK is made of the keys of the two N sides, (`id_card`, `season_year`). `team_code` is an ordinary FK.'
+    hint: The key of the «1» side is not part of the PK.
+    ref: 4.8 Ternary relationships
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 100
+    type: choice
+    q: How are the member's email addresses mapped?
+    options:
+    - A column `emails` in MEMBER
+    - Columns `email1`, `email2` and `email3` in MEMBER
+    - EMAIL(_id_card_ → MEMBER, _email_) with a composite PK
+    - EMAIL(id_card → MEMBER, email) with PK `id_card` only
+    answer: 2
+    explain: Multivalued → **new table** with the entity's key and the value, both in the PK. With PK `id_card` only, each member would have a single email address.
+    ref: 4.3 Multivalued attributes
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#43-mapping-composite-and-multivalued-attributes
+  - pts: 200
+    type: choice
+    q: The hierarchy MEMBER → PLAYER, COACH is (T, S). Which mapping is appropriate?
+    options:
+    - One table for the supertype and one for each subtype, with the same PK, which in the subtypes is also an FK
+    - Only one table per subtype, copying the attributes of MEMBER into each one
+    - A single MEMBER table with a single-valued `member_type` column
+    - Only the MEMBER table, without `nick` or `licence`
+    answer: 0
+    explain: 'Because it is **overlapping**, a person can be in both subtypes: with subtype-only tables their data would be duplicated, and a single-valued `member_type` column does not allow someone to be both.'
+    ref: 4.9 Hierarchies
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 200
+    type: choice
+    q: How is CAPTAINS mapped (each team has exactly one captain; a player captains one team at most)?
+    options:
+    - FK `captain_id_card` in TEAM, with UQ and NN
+    - FK `team_code` in PLAYER, with no constraints
+    - New table CAPTAINS(_team_code_, _id_card_)
+    - FK `captain_id_card` in TEAM, without UQ
+    answer: 0
+    explain: '1:1 (1,1)–(0,1): the FK goes on the side that **always** has a partner (TEAM), with **NN** (there is always a captain) and **UQ** (nobody captains two teams).'
+    ref: 4.6 1:1 relationships
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 200
+    type: choice
+    q: And COACHES (each coach coaches exactly one team; each team has one or two)?
+    options:
+    - FK `team_code` in COACH, with NN
+    - FK `coach_id_card` in TEAM
+    - New table COACHES with a composite PK
+    - Columns `coach1` and `coach2` in TEAM
+    answer: 0
+    explain: 'It is 1:N: the FK goes on the N side (COACH) and is mandatory. The «one or two» is not guaranteed by the schema: it is documented.'
+    ref: 4.4 1:N relationships
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 300
+    type: number
+    q: How many foreign keys does the MATCH table have?
+    answer: 2
+    explain: 'Two: `home_code` and `away_code`, both pointing to TEAM and both mandatory (one for each 1:N relationship).'
+    ref: 4.4 1:N relationships
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 300
+    type: choice
+    q: What is the primary key of ROUND?
+    options:
+    - (`match_id`, `round_number`)
+    - (`round_number`)
+    - A new `round_id`, with no FK
+    - (`match_id`)
+    answer: 0
+    explain: 'Weak by identification: its PK **includes** the key of MATCH, which is also an FK.'
+    ref: 4.2 Weak entities
+    ref_url: /ud03-modelo-relacional/ud03-teoria/#42-mapping-weak-entities-by-identification-and-by-existence
+  - pts: 300
+    type: choice
+    q: Which table comes from the ternary relationship SIGNS?
+    options:
+    - SIGNS(_id_card_, _season_year_, team_code, player_role)
+    - SIGNS(_id_card_, _season_year_, _team_code_, player_role)
+    - SIGNS(_id_card_, _team_code_, season_year, player_role)
+    - An FK `team_code` in PLAYER
+    answer: 0
+    explain: '1:N:N with TEAM on the 1 side: PK (`id_card`, `season_year`) and `team_code` as a mandatory FK. With all three in the PK, a player could sign for two teams in the same season.'
+    ref: 4.8 Ternary relationships
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 400
+    type: choice
+    q: How is the penalty mapped (aggregation of PLAYS_IN related to REFEREE, one penalty per participation at most)?
+    options:
+    - Add to PLAYS_IN the columns `licence_number` (FK to REFEREE, allows nulls) and `reason`
+    - Table PENALISES(_id_card_, _match_id_, _licence_number_, reason)
+    - FK in REFEREE pointing to PLAYS_IN
+    - A ternary PLAYER–MATCH–REFEREE without a PLAYS_IN table
+    answer: 0
+    explain: 'The aggregation is mapped like an entity (PLAYS_IN) and PENALISES is a 1:N towards it with minimum 0: an optional FK in PLAYS_IN. With the three columns in the PK, several penalties per participation would be allowed.'
+    ref: 4.10 Aggregations
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 400
+    type: number
+    q: How many tables does the complete relational schema have?
+    answer: 13
+    explain: 'MEMBER, EMAIL, PLAYER, COACH, TEAM, SEASON, SIGNS, MATCH, ROUND, PLAYS_IN, REFEREE, SPONSOR and SPONSORS: **13**. CAPTAINS, COACHES, HOME, AWAY, HAS and PENALISES are resolved with FKs.'
+    hint: Count entities (including subtypes), multivalued attributes, N:M relationships, ternary relationships and aggregations.
+    ref: 4.12 Summary table
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 500
+    type: open
+    q: How would you guarantee that a team does not play against itself? And that each team has one or two coaches?
+    model: '`CHECK (home_code <> away_code)` in MATCH: it is a row rule and it can be declared. «One or two coaches» means counting rows in another table: it cannot be done with PK, FK, UQ, NN or CHECK; it is documented and implemented with a trigger or in the application.'
+    explain: ''
+    ref: 6. Constraints the model cannot express
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 500
+    type: open
+    q: Write the complete schema of PLAYS_IN with its PK, its FKs and which columns allow nulls.
+    model: PLAYS_IN(_id_card_ → PLAYER, _match_id_ → MATCH, kills, deaths, licence_number → REFEREE, reason). PK (`id_card`, `match_id`); `licence_number` and `reason` allow nulls (not every participation has a penalty).
+    explain: ''
+    ref: 4.10 Aggregations
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+ar:
+  title: المبارزة العلائقية · دوري UniArena
+  time: 90
+  intro: الحالة نفسها التي في مبارزة الوحدة UD02، ولكن الآن مع حلّ مخطط EER الخاص بها. اثنتا عشرة جولة لتحويله إلى جداول.
+  case:
+  - يريد دوري **UniArena** الجامعي للرياضات الإلكترونية قاعدة بيانات. لكل **عضو** يخزّن رقم بطاقة الهوية والاسم وتاريخ الميلاد وعنوان بريد إلكتروني واحدًا أو أكثر؛ ويُعرض العمر على الموقع الإلكتروني، لكنه يُحسب حسابًا. كل عضو إمّا **لاعب** أو **مدرّب** أو كلاهما (بعض اللاعبين القدامى يدرّبون أيضًا). للاعبين نحتاج إلى *الاسم المستعار (nick)* الذي لا يتكرّر أبدًا، وإلى رتبتهم؛ وللمدرّبين نحتاج إلى رقم الرخصة.
+  - لكل **فريق** رمز واسم ومدينة. كل مدرّب يدرّب فريقًا واحدًا بالضبط، ولكل فريق مدرّب واحد أو اثنان. لكل فريق قائد واحد بالضبط، وهو أحد اللاعبين؛ ويمكن للاعب أن يكون قائدًا لفريق واحد على الأكثر.
+  - ينتظم الدوري في **مواسم** تُعرَّف بسنتها. في كل موسم يوقّع اللاعب مع فريق واحد فقط، يلعب فيه بدور معيّن (مثل *support*)؛ وللفريق لاعبون كثيرون في كل موسم، ويمكن للاعب أن يبقى مع الفريق نفسه عدة مواسم.
+  - 'لكل **مباراة** معرّف وتاريخ ونتيجة، ويلعبها فريقان: أحدهما على أرضه والآخر ضيف. تُلعب المباريات في **جولات** مرقّمة 1، 2، 3… داخل كل مباراة؛ وتُخزَّن الخريطة لكل جولة.'
+  - يسجّل النظام اللاعبين الذين يشاركون في كل مباراة وإحصاءاتهم (*kills* والوفيات). ويمكن لـ **حَكَم** (رقم الرخصة والاسم) أن يعاقب مشاركة معيّنة مع ذكر السبب؛ وكل مشاركة تتلقى عقوبة واحدة على الأكثر.
+  - 'يرعى **الرعاة** (الرقم الضريبي والاسم) الفرقَ، ويُخزَّن مبلغ كل رعاية.'
+  case_img: duelo-eer-en
+  solution_img: duelo-esquema-en
+  solution_txt: 'هذا هو المخطط العلائقي الكامل: 13 جدولًا.'
+  rounds:
+  - pts: 100
+    type: number
+    q: كم عمودًا في المفتاح الأساسي للجدول SIGNS؟
+    answer: 2
+    explain: 'SIGNS علاقة ثلاثية 1:N:N: يتكوّن مفتاحها الأساسي من مفتاحي الطرفين N، أي (`id_card`, `season_year`). أمّا `team_code` فهو مفتاح أجنبي عادي.'
+    hint: مفتاح الطرف «1» ليس جزءًا من المفتاح الأساسي.
+    ref: 4.8 العلاقات الثلاثية
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 100
+    type: choice
+    q: كيف تُحوَّل عناوين البريد الإلكتروني للعضو؟
+    options:
+    - عمود `emails` في MEMBER
+    - الأعمدة `email1` و `email2` و `email3` في MEMBER
+    - EMAIL(_id_card_ → MEMBER, _email_) بمفتاح أساسي مركّب
+    - EMAIL(id_card → MEMBER, email) بمفتاح أساسي `id_card` فقط
+    answer: 2
+    explain: متعددة القيم ← **جدول جديد** يضم مفتاح الكيان والقيمة، وكلاهما في المفتاح الأساسي. ومع مفتاح أساسي `id_card` فقط سيكون لكل عضو عنوان بريد واحد فقط.
+    ref: 4.3 الخصائص متعددة القيم
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 200
+    type: choice
+    q: التسلسل الهرمي MEMBER → PLAYER, COACH من نوع (T, S). ما التحويل المناسب؟
+    options:
+    - جدول للنوع الأعلى وجدول لكل نوع فرعي، بالمفتاح الأساسي نفسه، وهو في الأنواع الفرعية مفتاح أجنبي أيضًا
+    - جدول واحد فقط لكل نوع فرعي، مع نسخ خصائص MEMBER في كل منها
+    - جدول MEMBER واحد مع عمود أحادي القيمة `member_type`
+    - الجدول MEMBER وحده، بلا `nick` ولا `licence`
+    answer: 0
+    explain: 'لأنه **متداخل**، يمكن للشخص أن يكون في النوعين الفرعيين معًا: مع جداول الأنواع الفرعية وحدها ستتكرّر بياناته، والعمود أحادي القيمة `member_type` لا يسمح بأن يكون أحد ما الاثنين معًا.'
+    ref: 4.9 التسلسلات الهرمية
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 200
+    type: choice
+    q: كيف تُحوَّل CAPTAINS (لكل فريق قائد واحد بالضبط؛ واللاعب قائد لفريق واحد على الأكثر)؟
+    options:
+    - مفتاح أجنبي `captain_id_card` في TEAM، مع UQ و NN
+    - مفتاح أجنبي `team_code` في PLAYER، بلا قيود
+    - جدول جديد CAPTAINS(_team_code_, _id_card_)
+    - مفتاح أجنبي `captain_id_card` في TEAM، بلا UQ
+    answer: 0
+    explain: '1:1 (1,1)–(0,1): يوضع المفتاح الأجنبي في الطرف الذي له شريك **دائمًا** (TEAM)، مع **NN** (يوجد قائد دائمًا) و **UQ** (لا أحد قائد لفريقين).'
+    ref: 4.6 علاقات 1:1
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 200
+    type: choice
+    q: وماذا عن COACHES (كل مدرّب يدرّب فريقًا واحدًا بالضبط؛ ولكل فريق مدرّب واحد أو اثنان)؟
+    options:
+    - مفتاح أجنبي `team_code` في COACH، مع NN
+    - مفتاح أجنبي `coach_id_card` في TEAM
+    - جدول جديد COACHES بمفتاح أساسي مركّب
+    - العمودان `coach1` و `coach2` في TEAM
+    answer: 0
+    explain: 'إنها 1:N: يوضع المفتاح الأجنبي في الطرف N (COACH) ويكون إلزاميًا. أمّا «واحد أو اثنان» فلا يضمنه المخطط: بل يُوثَّق.'
+    ref: 4.4 علاقات 1:N
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 300
+    type: number
+    q: كم مفتاحًا أجنبيًا في الجدول MATCH؟
+    answer: 2
+    explain: 'اثنان: `home_code` و `away_code`، وكلاهما يشير إلى TEAM وكلاهما إلزامي (واحد لكل علاقة 1:N).'
+    ref: 4.4 علاقات 1:N
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 300
+    type: choice
+    q: ما هو المفتاح الأساسي لـ ROUND؟
+    options:
+    - (`match_id`, `round_number`)
+    - (`round_number`)
+    - معرّف جديد `round_id`، بلا مفتاح أجنبي
+    - (`match_id`)
+    answer: 0
+    explain: 'ضعيف بالتعريف: مفتاحه الأساسي **يتضمّن** مفتاح MATCH، وهو مفتاح أجنبي أيضًا.'
+    ref: 4.2 الكيانات الضعيفة
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 300
+    type: choice
+    q: أيّ جدول ينتج عن العلاقة الثلاثية SIGNS؟
+    options:
+    - SIGNS(_id_card_, _season_year_, team_code, player_role)
+    - SIGNS(_id_card_, _season_year_, _team_code_, player_role)
+    - SIGNS(_id_card_, _team_code_, season_year, player_role)
+    - مفتاح أجنبي `team_code` في PLAYER
+    answer: 0
+    explain: '1:N:N مع TEAM في الطرف 1: المفتاح الأساسي (`id_card`, `season_year`) و `team_code` مفتاح أجنبي إلزامي. ولو كانت الثلاثة في المفتاح الأساسي لأمكن للاعب أن يوقّع مع فريقين في الموسم نفسه.'
+    ref: 4.8 العلاقات الثلاثية
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 400
+    type: choice
+    q: كيف تُحوَّل العقوبة (تجميع PLAYS_IN المرتبط بـ REFEREE، بعقوبة واحدة على الأكثر لكل مشاركة)؟
+    options:
+    - إضافة العمودين `licence_number` (مفتاح أجنبي نحو REFEREE، يقبل القيم الفارغة) و `reason` إلى PLAYS_IN
+    - الجدول PENALISES(_id_card_, _match_id_, _licence_number_, reason)
+    - مفتاح أجنبي في REFEREE يشير إلى PLAYS_IN
+    - علاقة ثلاثية PLAYER–MATCH–REFEREE بلا جدول PLAYS_IN
+    answer: 0
+    explain: 'يُحوَّل التجميع كما يُحوَّل الكيان (PLAYS_IN)، و PENALISES علاقة 1:N نحوه بحد أدنى 0: مفتاح أجنبي اختياري في PLAYS_IN. ولو وُضعت الأعمدة الثلاثة في المفتاح الأساسي لسُمح بعدة عقوبات لكل مشاركة.'
+    ref: 4.10 التجميعات
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 400
+    type: number
+    q: كم جدولًا في المخطط العلائقي الكامل؟
+    answer: 13
+    explain: 'MEMBER و EMAIL و PLAYER و COACH و TEAM و SEASON و SIGNS و MATCH و ROUND و PLAYS_IN و REFEREE و SPONSOR و SPONSORS: **13**. أمّا CAPTAINS و COACHES و HOME و AWAY و HAS و PENALISES فتُحلّ بمفاتيح أجنبية.'
+    hint: عُدّ الكيانات (بما فيها الأنواع الفرعية)، والخصائص متعددة القيم، وعلاقات N:M، والعلاقات الثلاثية، والتجميعات.
+    ref: 4.12 الجدول الملخّص
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 500
+    type: open
+    q: كيف تضمن ألّا يلعب الفريق ضد نفسه؟ وأن يكون لكل فريق مدرّب واحد أو اثنان؟
+    model: '`CHECK (home_code <> away_code)` في MATCH: إنها قاعدة على مستوى الصف ويمكن التصريح بها. أمّا «مدرّب واحد أو اثنان» فيعني عدّ صفوف في جدول آخر: لا يمكن ذلك بـ PK أو FK أو UQ أو NN أو CHECK؛ بل يُوثَّق ويُنفَّذ بمشغّل (trigger) أو في التطبيق.'
+    explain: ''
+    ref: 6. القيود التي لا يستطيع النموذج التعبير عنها
+    ref_url: /ud03-modelo-relacional/ud03-teoria/
+  - pts: 500
+    type: open
+    q: اكتب المخطط الكامل لـ PLAYS_IN مع مفتاحه الأساسي ومفاتيحه الأجنبية والأعمدة التي تقبل القيم الفارغة.
+    model: PLAYS_IN(_id_card_ → PLAYER, _match_id_ → MATCH, kills, deaths, licence_number → REFEREE, reason). المفتاح الأساسي (`id_card`, `match_id`)؛ و `licence_number` و `reason` يقبلان القيم الفارغة (ليست لكل مشاركة عقوبة).
+    explain: ''
+    ref: 4.10 التجميعات
+    ref_url: /ud03-modelo-relacional/ud03-teoria/

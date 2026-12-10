@@ -11,8 +11,8 @@ It is time to move from paper to the server. In this unit you implement in **Ora
 
 | Page | Content |
 |---|---|
-| [Theory](/ud05-ddl-dcl/ud05-teoria) | Storage, data types, `CREATE`/`ALTER`/`DROP`, constraints, sequences, indexes, views, users, privileges, roles and the data dictionary |
-| [Practicals (Spanish)](https://lorenalresusta.github.io/BBDD/ud05-ddl-dcl/ud05-practicas/) | Eight practicals (from MySQL to Oracle, test battery, `ALTER`, views, security, debugging) and the EduGest implementation |
-| [Games (Spanish)](https://lorenalresusta.github.io/BBDD/ud05-ddl-dcl/ud05-juegos/) | *Backstage: let the festival begin*: three rooms with clickable objects, diagrams and number and letter padlocks |
+| [Theory](/ud05-ddl-dcl/ud05-teoria) | Storage, data types, `CREATE`/`ALTER`/`DROP`, constraints, sequences, indexes, views, users, privileges, roles and data dictionary |
+| [Practicals](/ud05-ddl-dcl/ud05-practicas) | Eight practicals (from MySQL to Oracle, test battery, `ALTER`, views, security, debugging) and the implementation of EduGest |
+| [Games](/ud05-ddl-dcl/ud05-juegos) | *Backstage: let the festival begin*: three rooms with clickable objects, diagrams and number and letter locks |
 
 **Duration:** 35 classroom hours, from 23/11/2026 to 27/01/2027. See the [course guide](/) for its place in the course calendar.
