@@ -256,7 +256,7 @@ Per a transformar de manera metòdica un diagrama EER conceptual en un esquema r
 > [!NOTE]
 > **Notació de l'esquema.** Cada taula s'escriu amb les seues columnes i, davall, les seues restriccions:
 > **PK** = clau primària · **FK** = clau aliena (`columna → TAULA`) · **UK** = clau alternativa (*unique*) · **VNN** = valor no nul (obligatori).
-> És la mateixa notació de les [tasques de transformació](/ud03-modelo-relacional/ud03-practicas#ANCLA_TASQUES).
+> És la mateixa notació de les [tasques de transformació](/ud03-modelo-relacional/ud03-practicas#tasques-de-transformació-de-ler-al-model-relacional).
 
 ---
 
@@ -1334,7 +1334,7 @@ Esta taula reunix els **patrons generals** dels exemples anteriors. És la xulet
 | Atribut multivalorat | 2 | `A2 (a0, a2)` · PK: (a0, a2) · FK: a0 → A |
 
 > [!TIP]
-> **Comprovació ràpida de qualsevol transformació:** agafa cada FK i pregunta't *es pot repetir?* (si no, li falta UK o forma part de la PK) i *pot faltar?* (si no, li falta VNN). És el mateix raonament, al revés, de la [pràctica 3.6](/ud03-modelo-relacional/ud03-practicas#ANCLA_36).
+> **Comprovació ràpida de qualsevol transformació:** agafa cada FK i pregunta't *es pot repetir?* (si no, li falta UK o forma part de la PK) i *pot faltar?* (si no, li falta VNN). És el mateix raonament, al revés, de la [pràctica 3.6](/ud03-modelo-relacional/ud03-practicas#pràctica-36--entendre-un-esquema-relacional).
 
 ---
 
