@@ -1,0 +1,148 @@
+{
+ "paginas": {
+  "ud01-introduccion/ud01-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Una base de datos para ir a la Luna",
+    "texto": "IMS, uno de los primeros sistemas gestores de bases de datos (jerárquico), lo desarrolló IBM a partir de 1966 para controlar los millones de piezas del cohete Saturno V del programa Apolo. Hoy todavía lo usan bancos y aseguradoras.",
+    "fuente": "Wikipedia · IBM Information Management System",
+    "url": "https://en.wikipedia.org/wiki/IBM_Information_Management_System"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Oracle debe su nombre a la CIA",
+    "texto": "Larry Ellison y sus socios trabajaron en un proyecto de base de datos para la CIA cuyo nombre en clave era «Oracle». Les gustó tanto que acabaron poniéndoselo a su producto y, más tarde, a la empresa.",
+    "fuente": "Wikipedia · Oracle Corporation",
+    "url": "https://en.wikipedia.org/wiki/Oracle_Corporation"
+   }
+  ],
+  "ud02-modelo-er/ud02-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "La «pata de gallo» de las relaciones",
+    "texto": "La notación crow's foot, la que dibuja tres rayitas para indicar «muchos», la propuso Gordon Everest en 1976, el mismo año que Chen publicó el modelo E/R. Hoy la usan herramientas como MySQL Workbench.",
+    "fuente": "Wikipedia · Entity–relationship model",
+    "url": "https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El esquema de la Wikipedia es público",
+    "texto": "MediaWiki, el programa que mueve la Wikipedia, publica el diseño completo de su base de datos: tablas page, revision, user, categorylinks… Es un caso real de modelo de datos usado por millones de personas cada día.",
+    "fuente": "MediaWiki · Database layout",
+    "url": "https://www.mediawiki.org/wiki/Manual:Database_layout"
+   }
+  ],
+  "ud03-modelo-relacional/ud03-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Las 12 reglas de Codd son 13",
+    "texto": "En 1985 Codd publicó sus «12 reglas» para decidir si un sistema era de verdad relacional. En realidad son 13, porque empiezan en la regla 0. Ningún SGBD comercial las cumple todas.",
+    "fuente": "Wikipedia · 12 reglas de Codd",
+    "url": "https://es.wikipedia.org/wiki/12_reglas_de_Codd"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "PostgreSQL nació en una universidad",
+    "texto": "PostgreSQL desciende del proyecto Postgres de Michael Stonebraker en la Universidad de California en Berkeley (1986), sucesor de Ingres. Stonebraker recibió el Premio Turing en 2014 por sus aportaciones a las bases de datos.",
+    "fuente": "Wikipedia · PostgreSQL",
+    "url": "https://es.wikipedia.org/wiki/PostgreSQL"
+   }
+  ],
+  "ud04-normalizacion/ud04-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "La «B» de FNBC es Raymond Boyce",
+    "texto": "La forma normal de Boyce-Codd (1974) lleva el nombre de Raymond Boyce, cocreador de SQL, y de Codd. Boyce murió ese mismo año, con menos de 30 años.",
+    "fuente": "Wikipedia · Raymond F. Boyce",
+    "url": "https://en.wikipedia.org/wiki/Raymond_F._Boyce"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "16 000 positivos perdidos en una hoja de cálculo",
+    "texto": "En octubre de 2020 Inglaterra dejó de comunicar casi 16 000 positivos de covid porque los datos se pasaban en un formato antiguo de Excel (XLS) que solo admite unas 65 000 filas. Una base de datos no tiene ese tope.",
+    "fuente": "The Register · Excel and test and trace",
+    "url": "https://www.theregister.com/2020/10/05/excel_england_coronavirus_contact_error/"
+   }
+  ],
+  "ud05-ddl-dcl/ud05-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "El tipo TIMESTAMP caduca en 2038",
+    "texto": "En MySQL una columna TIMESTAMP solo llega hasta el 19 de enero de 2038 a las 03:14:07 UTC, porque se guarda como segundos en un entero de 32 bits. Para fechas lejanas hay que elegir DATETIME al crear la tabla.",
+    "fuente": "MySQL 8.0 Reference Manual · DATE, DATETIME, TIMESTAMP",
+    "url": "https://dev.mysql.com/doc/refman/8.0/en/datetime.html"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El efecto 2000",
+    "texto": "Muchos programas guardaban el año con dos cifras para ahorrar espacio, así que «00» podía leerse como 1900. Corregirlo antes del 1 de enero de 2000 costó en todo el mundo cientos de miles de millones de dólares. Elegir bien el tipo de dato importa.",
+    "fuente": "Wikipedia · Problema del año 2000",
+    "url": "https://es.wikipedia.org/wiki/Problema_del_a%C3%B1o_2000"
+   }
+  ],
+  "ud06-consultas/ud06-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Tú dices qué; el optimizador decide cómo",
+    "texto": "SQL es declarativo: no indicas cómo buscar, solo qué quieres. El primer optimizador basado en costes lo describió Patricia Selinger en 1979 para System R, de IBM, y casi todos los SGBD actuales siguen esa idea.",
+    "fuente": "Wikipedia · IBM System R",
+    "url": "https://en.wikipedia.org/wiki/IBM_System_R"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Consultas reales sobre Stack Overflow",
+    "texto": "Stack Exchange Data Explorer permite lanzar consultas SQL contra una copia pública de la base de datos de Stack Overflow: preguntas, respuestas, votos y usuarios reales. Es un laboratorio gratuito para practicar JOIN y GROUP BY.",
+    "fuente": "Stack Exchange Data Explorer",
+    "url": "https://data.stackexchange.com/"
+   }
+  ],
+  "ud07-dml-transacciones/ud07-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Un Premio Turing por las transacciones",
+    "texto": "Jim Gray recibió el Premio Turing en 1998 por sus trabajos sobre bases de datos y procesamiento de transacciones, la base de lo que hoy hacen COMMIT y ROLLBACK.",
+    "fuente": "Wikipedia · Jim Gray",
+    "url": "https://es.wikipedia.org/wiki/Jim_Gray"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "La migración del banco TSB",
+    "texto": "En abril de 2018 el banco británico TSB migró los datos de sus clientes a una plataforma nueva y casi dos millones de personas se quedaron días sin poder entrar en su cuenta o vieron datos ajenos. Mover datos sin transacciones y pruebas sólidas sale caro.",
+    "fuente": "Wikipedia · TSB Bank",
+    "url": "https://en.wikipedia.org/wiki/TSB_Bank_(United_Kingdom)"
+   }
+  ],
+  "ud08-plsql/ud08-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "PL/SQL se parece a Ada",
+    "texto": "La sintaxis de PL/SQL (bloques BEGIN…END, paquetes, excepciones) está inspirada en Ada, el lenguaje que creó el Departamento de Defensa de EE. UU. y que lleva el nombre de Ada Lovelace.",
+    "fuente": "Wikipedia · PL/SQL",
+    "url": "https://en.wikipedia.org/wiki/PL/SQL"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Un índice bursátil que se hundía solo",
+    "texto": "En 1982 la Bolsa de Vancouver estrenó un índice que se recalculaba miles de veces al día truncando a tres decimales en vez de redondear. En 22 meses el índice cayó casi a la mitad sin que el mercado bajara. Elegir bien NUMBER y ROUND en un procedimiento importa.",
+    "fuente": "Wikipedia · Vancouver Stock Exchange",
+    "url": "https://en.wikipedia.org/wiki/Vancouver_Stock_Exchange"
+   }
+  ],
+  "ud09-nosql/ud09-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "«NoSQL» nació como nombre de una base de datos SQL",
+    "texto": "Carlo Strozzi llamó NoSQL en 1998 a una base de datos relacional ligera que no usaba SQL. El término resucitó en 2009 en un encuentro sobre bases de datos distribuidas y no relacionales, y ahí se quedó.",
+    "fuente": "Wikipedia · NoSQL",
+    "url": "https://es.wikipedia.org/wiki/NoSQL"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Los Papeles de Panamá, en un grafo",
+    "texto": "El Consorcio Internacional de Periodistas de Investigación (ICIJ) cargó 11,5 millones de documentos filtrados en la base de datos de grafos Neo4j para seguir la pista de empresas, intermediarios y personas. Las relaciones eran justo lo importante.",
+    "fuente": "Neo4j · How the ICIJ used Neo4j",
+    "url": "https://neo4j.com/blog/icij-neo4j-unravel-panama-papers/"
+   }
+  ]
+ }
+}
