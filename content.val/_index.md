@@ -20,6 +20,22 @@ Apunts del mòdul professional **0484. Bases de dades**, comú als cicles format
 > Estos apunts **no són un manual de SQL**. Estan organitzats perquè assolisques els resultats d'aprenentatge oficials del mòdul. Recorren el cicle de vida complet d'una base de dades:
 > **anàlisi → model conceptual → model lògic → normalització → disseny físic → implementació → consultes → modificació → programació → optimització → NoSQL.**
 
+## Unitats didàctiques
+
+Cada unitat té dos pàgines: **teoria** (conceptes, exemples i autoavaluació) i **pràctiques** (pràctiques guiades, autònomes, reptes i la tasca del projecte EduGest).
+
+<div class="bd-cards">
+  <div class="bd-card"><span class="bd-card-ra">RA1</span><h3>UD01 · Sistemes d'emmagatzematge i SGBD</h3><p>Fitxers enfront de bases de dades, arquitectura i funcions d'un SGBD, tipus de bases de dades, distribució, Big Data i protecció de dades.</p><div class="bd-card-links"><a href="ud01-introduccion/ud01-teoria/">Teoria</a> · <a href="ud01-introduccion/ud01-practicas/">Pràctiques</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>UD02 · Model Entitat/Relació</h3><p>Anàlisi de requisits, entitats, atributs, relacions, cardinalitats, entitats febles i extensions EER.</p><div class="bd-card-links"><a href="ud02-modelo-er/ud02-teoria/">Teoria</a> · <a href="ud02-modelo-er/ud02-practicas/">Pràctiques</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA6 · RA2</span><h3>UD03 · Model relacional</h3><p>Relacions, claus, restriccions, integritat i transformació del model E/R al model relacional.</p><div class="bd-card-links"><a href="ud03-modelo-relacional/ud03-teoria/">Teoria</a> · <a href="ud03-modelo-relacional/ud03-practicas/">Pràctiques</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>UD04 · Normalització</h3><p>Anomalies, dependències funcionals, 1FN, 2FN, 3FN i FNBC. Restriccions que el disseny lògic no pot expressar.</p><div class="bd-card-links"><a href="ud04-normalizacion/ud04-teoria/">Teoria</a> · <a href="ud04-normalizacion/ud04-practicas/">Pràctiques</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA2</span><h3>UD05 · DDL: definició de dades</h3><p>DDL en Oracle: taules, tipus, restriccions, índexs, vistes i seqüències. DCL: usuaris, rols i privilegis.</p><div class="bd-card-links"><a href="ud05-ddl-dcl/ud05-teoria/">Teoria</a> · <a href="ud05-ddl-dcl/ud05-practicas/">Pràctiques</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA3</span><h3>UD06 · Consultes (DML)</h3><p>SELECT, valors nuls, funcions de fila, composicions, agrupaments, subconsultes i optimització. Dos parts: una taula i diverses taules.</p><div class="bd-card-links"><a href="ud06-consultas/ud06-teoria/">Teoria I</a> · <a href="ud06-consultas/ud06-practicas/">Pràctiques I</a> · <a href="ud06-consultas/ud06-teoria-avanzada/">Teoria II</a> · <a href="ud06-consultas/ud06-practicas-avanzadas/">Pràctiques II</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA4</span><h3>UD07 · Manipulació de dades i transaccions</h3><p>INSERT, UPDATE, DELETE, MERGE, transaccions, ACID, concurrència i bloquejos.</p><div class="bd-card-links"><a href="ud07-dml-transacciones/ud07-teoria/">Teoria</a> · <a href="ud07-dml-transacciones/ud07-practicas/">Pràctiques</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA5</span><h3>UD08 · Programació amb PL/SQL</h3><p>Blocs, variables, control de flux, procediments, funcions, cursors, excepcions, triggers i tasques programades.</p><div class="bd-card-links"><a href="ud08-plsql/ud08-teoria/">Teoria</a> · <a href="ud08-plsql/ud08-practicas/">Pràctiques</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA7</span><h3>UD09 · Bases de dades NoSQL</h3><p>Tipus de bases de dades no relacionals, modelatge documental i operacions CRUD i d'agregació amb MongoDB.</p><div class="bd-card-links"><a href="ud09-nosql/ud09-teoria/">Teoria</a> · <a href="ud09-nosql/ud09-practicas/">Pràctiques</a></div></div>
+</div>
+
 ## El cicle de treball amb una base de dades
 
 ```mermaid
@@ -79,22 +95,6 @@ L'avaluació extraordinària està prevista per al **21 de juny de 2027**. Com q
 
 > [!CAUTION]
 > **Calendari provisional.** Les dates procedixen del calendari escolar provisional 2026/27 i de les dates d'avaluació comunicades pel centre. Els festius locals i els tres dies no lectius que fixe el centre **no estan descomptats**: com que no queda marge abans de la FE, caldrà retallar sessions de pràctica d'UD08 i de les unitats finals. Quan es publique el calendari definitiu es revisaran estes dates.
-
-## Unitats didàctiques
-
-Cada unitat té dos pàgines: **teoria** (conceptes, exemples i autoavaluació) i **pràctiques** (pràctiques guiades, autònomes, reptes i la tasca del projecte EduGest).
-
-<div class="bd-cards">
-  <div class="bd-card"><span class="bd-card-ra">RA1</span><h3>UD01 · Sistemes d'emmagatzematge i SGBD</h3><p>Fitxers enfront de bases de dades, arquitectura i funcions d'un SGBD, tipus de bases de dades, distribució, Big Data i protecció de dades.</p><div class="bd-card-links"><a href="ud01-introduccion/ud01-teoria/">Teoria</a> · <a href="ud01-introduccion/ud01-practicas/">Pràctiques</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>UD02 · Model Entitat/Relació</h3><p>Anàlisi de requisits, entitats, atributs, relacions, cardinalitats, entitats febles i extensions EER.</p><div class="bd-card-links"><a href="ud02-modelo-er/ud02-teoria/">Teoria</a> · <a href="ud02-modelo-er/ud02-practicas/">Pràctiques</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA6 · RA2</span><h3>UD03 · Model relacional</h3><p>Relacions, claus, restriccions, integritat i transformació del model E/R al model relacional.</p><div class="bd-card-links"><a href="ud03-modelo-relacional/ud03-teoria/">Teoria</a> · <a href="ud03-modelo-relacional/ud03-practicas/">Pràctiques</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>UD04 · Normalització</h3><p>Anomalies, dependències funcionals, 1FN, 2FN, 3FN i FNBC. Restriccions que el disseny lògic no pot expressar.</p><div class="bd-card-links"><a href="ud04-normalizacion/ud04-teoria/">Teoria</a> · <a href="ud04-normalizacion/ud04-practicas/">Pràctiques</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA2</span><h3>UD05 · DDL: definició de dades</h3><p>DDL en Oracle: taules, tipus, restriccions, índexs, vistes i seqüències. DCL: usuaris, rols i privilegis.</p><div class="bd-card-links"><a href="ud05-ddl-dcl/ud05-teoria/">Teoria</a> · <a href="ud05-ddl-dcl/ud05-practicas/">Pràctiques</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA3</span><h3>UD06 · Consultes (DML)</h3><p>SELECT, valors nuls, funcions de fila, composicions, agrupaments, subconsultes i optimització. Dos parts: una taula i diverses taules.</p><div class="bd-card-links"><a href="ud06-consultas/ud06-teoria/">Teoria I</a> · <a href="ud06-consultas/ud06-practicas/">Pràctiques I</a> · <a href="ud06-consultas/ud06-teoria-avanzada/">Teoria II</a> · <a href="ud06-consultas/ud06-practicas-avanzadas/">Pràctiques II</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA4</span><h3>UD07 · Manipulació de dades i transaccions</h3><p>INSERT, UPDATE, DELETE, MERGE, transaccions, ACID, concurrència i bloquejos.</p><div class="bd-card-links"><a href="ud07-dml-transacciones/ud07-teoria/">Teoria</a> · <a href="ud07-dml-transacciones/ud07-practicas/">Pràctiques</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA5</span><h3>UD08 · Programació amb PL/SQL</h3><p>Blocs, variables, control de flux, procediments, funcions, cursors, excepcions, triggers i tasques programades.</p><div class="bd-card-links"><a href="ud08-plsql/ud08-teoria/">Teoria</a> · <a href="ud08-plsql/ud08-practicas/">Pràctiques</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA7</span><h3>UD09 · Bases de dades NoSQL</h3><p>Tipus de bases de dades no relacionals, modelatge documental i operacions CRUD i d'agregació amb MongoDB.</p><div class="bd-card-links"><a href="ud09-nosql/ud09-teoria/">Teoria</a> · <a href="ud09-nosql/ud09-practicas/">Pràctiques</a></div></div>
-</div>
 
 ## Relació entre unitats i resultats d'aprenentatge
 
