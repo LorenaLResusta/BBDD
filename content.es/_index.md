@@ -20,6 +20,22 @@ Apuntes del módulo profesional **0484. Bases de datos**, común a los ciclos fo
 > Estos apuntes **no son un manual de SQL**. Están organizados para que alcances los resultados de aprendizaje oficiales del módulo. Recorren el ciclo de vida completo de una base de datos:
 > **análisis → modelo conceptual → modelo lógico → normalización → diseño físico → implementación → consultas → modificación → programación → optimización → NoSQL.**
 
+## Unidades didácticas
+
+Cada unidad tiene dos páginas: **teoría** (conceptos, ejemplos y autoevaluación) y **prácticas** (prácticas guiadas, autónomas, retos y la tarea del proyecto EduGest).
+
+<div class="bd-cards">
+  <div class="bd-card"><span class="bd-card-ra">RA1</span><h3>UD01 · Sistemas de almacenamiento y SGBD</h3><p>Ficheros frente a bases de datos, arquitectura y funciones de un SGBD, tipos de bases de datos, distribución, Big Data y protección de datos.</p><div class="bd-card-links"><a href="ud01-introduccion/ud01-teoria/">Teoría</a> · <a href="ud01-introduccion/ud01-practicas/">Prácticas</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>UD02 · Modelo Entidad/Relación</h3><p>Análisis de requisitos, entidades, atributos, relaciones, cardinalidades, entidades débiles y extensiones EER.</p><div class="bd-card-links"><a href="ud02-modelo-er/ud02-teoria/">Teoría</a> · <a href="ud02-modelo-er/ud02-practicas/">Prácticas</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA6 · RA2</span><h3>UD03 · Modelo relacional</h3><p>Relaciones, claves, restricciones, integridad y transformación del modelo E/R al modelo relacional.</p><div class="bd-card-links"><a href="ud03-modelo-relacional/ud03-teoria/">Teoría</a> · <a href="ud03-modelo-relacional/ud03-practicas/">Prácticas</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>UD04 · Normalización</h3><p>Anomalías, dependencias funcionales, 1FN, 2FN, 3FN y FNBC. Restricciones que el diseño lógico no puede expresar.</p><div class="bd-card-links"><a href="ud04-normalizacion/ud04-teoria/">Teoría</a> · <a href="ud04-normalizacion/ud04-practicas/">Prácticas</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA2</span><h3>UD05 · DDL: definición de datos</h3><p>DDL en Oracle: tablas, tipos, restricciones, índices, vistas y secuencias. DCL: usuarios, roles y privilegios.</p><div class="bd-card-links"><a href="ud05-ddl-dcl/ud05-teoria/">Teoría</a> · <a href="ud05-ddl-dcl/ud05-practicas/">Prácticas</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA3</span><h3>UD06 · Consultas (DML)</h3><p>SELECT, valores nulos, funciones de fila, composiciones, agrupamientos, subconsultas y optimización. Dos partes: una tabla y varias tablas.</p><div class="bd-card-links"><a href="ud06-consultas/ud06-teoria/">Teoría I</a> · <a href="ud06-consultas/ud06-practicas/">Prácticas I</a> · <a href="ud06-consultas/ud06-teoria-avanzada/">Teoría II</a> · <a href="ud06-consultas/ud06-practicas-avanzadas/">Prácticas II</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA4</span><h3>UD07 · Manipulación de datos y transacciones</h3><p>INSERT, UPDATE, DELETE, MERGE, transacciones, ACID, concurrencia y bloqueos.</p><div class="bd-card-links"><a href="ud07-dml-transacciones/ud07-teoria/">Teoría</a> · <a href="ud07-dml-transacciones/ud07-practicas/">Prácticas</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA5</span><h3>UD08 · Programación con PL/SQL</h3><p>Bloques, variables, control de flujo, procedimientos, funciones, cursores, excepciones, triggers y tareas programadas.</p><div class="bd-card-links"><a href="ud08-plsql/ud08-teoria/">Teoría</a> · <a href="ud08-plsql/ud08-practicas/">Prácticas</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA7</span><h3>UD09 · Bases de datos NoSQL</h3><p>Tipos de bases de datos no relacionales, modelado documental y operaciones CRUD y de agregación con MongoDB.</p><div class="bd-card-links"><a href="ud09-nosql/ud09-teoria/">Teoría</a> · <a href="ud09-nosql/ud09-practicas/">Prácticas</a></div></div>
+</div>
+
 ## El ciclo de trabajo con una base de datos
 
 ```mermaid
@@ -79,22 +95,6 @@ La evaluación extraordinaria está prevista para el **21 de junio de 2027**. Co
 
 > [!CAUTION]
 > **Calendario provisional.** Las fechas proceden del calendario escolar provisional 2026/27 y de las fechas de evaluación comunicadas por el centro. Los festivos locales y los tres días no lectivos que fije el centro **no están descontados**: como no queda margen antes de la FE, habrá que recortar sesiones de práctica de UD08 y de las unidades finales. Cuando se publique el calendario definitivo se revisarán estas fechas.
-
-## Unidades didácticas
-
-Cada unidad tiene dos páginas: **teoría** (conceptos, ejemplos y autoevaluación) y **prácticas** (prácticas guiadas, autónomas, retos y la tarea del proyecto EduGest).
-
-<div class="bd-cards">
-  <div class="bd-card"><span class="bd-card-ra">RA1</span><h3>UD01 · Sistemas de almacenamiento y SGBD</h3><p>Ficheros frente a bases de datos, arquitectura y funciones de un SGBD, tipos de bases de datos, distribución, Big Data y protección de datos.</p><div class="bd-card-links"><a href="ud01-introduccion/ud01-teoria/">Teoría</a> · <a href="ud01-introduccion/ud01-practicas/">Prácticas</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>UD02 · Modelo Entidad/Relación</h3><p>Análisis de requisitos, entidades, atributos, relaciones, cardinalidades, entidades débiles y extensiones EER.</p><div class="bd-card-links"><a href="ud02-modelo-er/ud02-teoria/">Teoría</a> · <a href="ud02-modelo-er/ud02-practicas/">Prácticas</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA6 · RA2</span><h3>UD03 · Modelo relacional</h3><p>Relaciones, claves, restricciones, integridad y transformación del modelo E/R al modelo relacional.</p><div class="bd-card-links"><a href="ud03-modelo-relacional/ud03-teoria/">Teoría</a> · <a href="ud03-modelo-relacional/ud03-practicas/">Prácticas</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>UD04 · Normalización</h3><p>Anomalías, dependencias funcionales, 1FN, 2FN, 3FN y FNBC. Restricciones que el diseño lógico no puede expresar.</p><div class="bd-card-links"><a href="ud04-normalizacion/ud04-teoria/">Teoría</a> · <a href="ud04-normalizacion/ud04-practicas/">Prácticas</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA2</span><h3>UD05 · DDL: definición de datos</h3><p>DDL en Oracle: tablas, tipos, restricciones, índices, vistas y secuencias. DCL: usuarios, roles y privilegios.</p><div class="bd-card-links"><a href="ud05-ddl-dcl/ud05-teoria/">Teoría</a> · <a href="ud05-ddl-dcl/ud05-practicas/">Prácticas</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA3</span><h3>UD06 · Consultas (DML)</h3><p>SELECT, valores nulos, funciones de fila, composiciones, agrupamientos, subconsultas y optimización. Dos partes: una tabla y varias tablas.</p><div class="bd-card-links"><a href="ud06-consultas/ud06-teoria/">Teoría I</a> · <a href="ud06-consultas/ud06-practicas/">Prácticas I</a> · <a href="ud06-consultas/ud06-teoria-avanzada/">Teoría II</a> · <a href="ud06-consultas/ud06-practicas-avanzadas/">Prácticas II</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA4</span><h3>UD07 · Manipulación de datos y transacciones</h3><p>INSERT, UPDATE, DELETE, MERGE, transacciones, ACID, concurrencia y bloqueos.</p><div class="bd-card-links"><a href="ud07-dml-transacciones/ud07-teoria/">Teoría</a> · <a href="ud07-dml-transacciones/ud07-practicas/">Prácticas</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA5</span><h3>UD08 · Programación con PL/SQL</h3><p>Bloques, variables, control de flujo, procedimientos, funciones, cursores, excepciones, triggers y tareas programadas.</p><div class="bd-card-links"><a href="ud08-plsql/ud08-teoria/">Teoría</a> · <a href="ud08-plsql/ud08-practicas/">Prácticas</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA7</span><h3>UD09 · Bases de datos NoSQL</h3><p>Tipos de bases de datos no relacionales, modelado documental y operaciones CRUD y de agregación con MongoDB.</p><div class="bd-card-links"><a href="ud09-nosql/ud09-teoria/">Teoría</a> · <a href="ud09-nosql/ud09-practicas/">Prácticas</a></div></div>
-</div>
 
 ## Relación entre unidades y resultados de aprendizaje
 

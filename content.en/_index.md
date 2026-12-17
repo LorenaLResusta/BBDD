@@ -23,6 +23,22 @@ Notes for the vocational module **0484. Databases** (*Bases de datos*), shared b
 > [!IMPORTANT]
 > **About this English version.** The original notes are in Spanish. In this version table and column names are in English (for example `STUDENT`, `birth_date`), and the class notation for relational schemas uses **PK** (primary key), **FK** (foreign key), **NN** (not null) and **UQ** (unique). Data values (names of people, modules, towns) stay as in the original Spanish school. The [identifier glossary](/guia/glosario) lists every equivalence.
 
+## Units
+
+Each unit has two pages: **theory** (concepts, examples and self-assessment) and **practicals** (guided and independent practicals, challenges and the EduGest project task).
+
+<div class="bd-cards">
+  <div class="bd-card"><span class="bd-card-ra">RA1</span><h3>UD01 · Storage systems and DBMS</h3><p>Files versus databases, DBMS architecture and functions, types of databases, distribution, Big Data and data protection.</p><div class="bd-card-links"><a href="ud01-introduccion/ud01-teoria/">Theory</a> · <a href="ud01-introduccion/ud01-practicas/">Practicals</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>UD02 · Entity/Relationship model</h3><p>Requirements analysis, entities, attributes, relationships, cardinalities, weak entities and EER extensions.</p><div class="bd-card-links"><a href="ud02-modelo-er/ud02-teoria/">Theory</a> · <a href="ud02-modelo-er/ud02-practicas/">Practicals</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA6 · RA2</span><h3>UD03 · Relational model</h3><p>Relations, keys, constraints, integrity and mapping the E/R model to the relational model.</p><div class="bd-card-links"><a href="ud03-modelo-relacional/ud03-teoria/">Theory</a> · <a href="ud03-modelo-relacional/ud03-practicas/">Practicals</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>UD04 · Normalisation</h3><p>Anomalies, functional dependencies, 1NF, 2NF, 3NF and BCNF. Constraints the logical design cannot express.</p><div class="bd-card-links"><a href="ud04-normalizacion/ud04-teoria/">Theory</a> · <a href="ud04-normalizacion/ud04-practicas/">Practicals</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA2</span><h3>UD05 · DDL: data definition</h3><p>DDL in Oracle: tables, types, constraints, indexes, views and sequences. DCL: users, roles and privileges.</p><div class="bd-card-links"><a href="ud05-ddl-dcl/ud05-teoria/">Theory</a> · <a href="ud05-ddl-dcl/ud05-practicas/">Practicals</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA3</span><h3>UD06 · Queries (DML)</h3><p>SELECT, null values, single-row functions, joins, grouping, subqueries and optimisation. Two parts: one table and several tables.</p><div class="bd-card-links"><a href="ud06-consultas/ud06-teoria/">Theory I</a> · <a href="ud06-consultas/ud06-practicas/">Practicals I</a> · <a href="ud06-consultas/ud06-teoria-avanzada/">Theory II</a> · <a href="ud06-consultas/ud06-practicas-avanzadas/">Practicals II</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA4</span><h3>UD07 · Data manipulation and transactions</h3><p>INSERT, UPDATE, DELETE, MERGE, transactions, ACID, concurrency and locking.</p><div class="bd-card-links"><a href="ud07-dml-transacciones/ud07-teoria/">Theory</a> · <a href="ud07-dml-transacciones/ud07-practicas/">Practicals</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA5</span><h3>UD08 · PL/SQL programming</h3><p>Blocks, variables, flow control, procedures, functions, cursors, exceptions, triggers and scheduled jobs.</p><div class="bd-card-links"><a href="ud08-plsql/ud08-teoria/">Theory</a> · <a href="ud08-plsql/ud08-practicas/">Practicals</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA7</span><h3>UD09 · NoSQL databases</h3><p>Types of non-relational databases, document modelling, and CRUD and aggregation operations with MongoDB.</p><div class="bd-card-links"><a href="ud09-nosql/ud09-teoria/">Theory</a> · <a href="ud09-nosql/ud09-practicas/">Practicals</a></div></div>
+</div>
+
 ## The database work cycle
 
 ```mermaid
@@ -82,22 +98,6 @@ The resit assessment is planned for **21 June 2027**. Because work placement tak
 
 > [!CAUTION]
 > **Provisional calendar.** The dates come from the provisional 2026/27 school calendar and the assessment dates set by the school. Local holidays and the three non-teaching days the school will set **have not been subtracted**: since there is no slack before work placement, practice sessions from UD08 and the final units will have to be cut. These dates will be reviewed when the final calendar is published.
-
-## Units
-
-Each unit has two pages: **theory** (concepts, examples and self-assessment) and **practicals** (guided and independent practicals, challenges and the EduGest project task).
-
-<div class="bd-cards">
-  <div class="bd-card"><span class="bd-card-ra">RA1</span><h3>UD01 · Storage systems and DBMS</h3><p>Files versus databases, DBMS architecture and functions, types of databases, distribution, Big Data and data protection.</p><div class="bd-card-links"><a href="ud01-introduccion/ud01-teoria/">Theory</a> · <a href="ud01-introduccion/ud01-practicas/">Practicals</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>UD02 · Entity/Relationship model</h3><p>Requirements analysis, entities, attributes, relationships, cardinalities, weak entities and EER extensions.</p><div class="bd-card-links"><a href="ud02-modelo-er/ud02-teoria/">Theory</a> · <a href="ud02-modelo-er/ud02-practicas/">Practicals</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA6 · RA2</span><h3>UD03 · Relational model</h3><p>Relations, keys, constraints, integrity and mapping the E/R model to the relational model.</p><div class="bd-card-links"><a href="ud03-modelo-relacional/ud03-teoria/">Theory</a> · <a href="ud03-modelo-relacional/ud03-practicas/">Practicals</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>UD04 · Normalisation</h3><p>Anomalies, functional dependencies, 1NF, 2NF, 3NF and BCNF. Constraints the logical design cannot express.</p><div class="bd-card-links"><a href="ud04-normalizacion/ud04-teoria/">Theory</a> · <a href="ud04-normalizacion/ud04-practicas/">Practicals</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA2</span><h3>UD05 · DDL: data definition</h3><p>DDL in Oracle: tables, types, constraints, indexes, views and sequences. DCL: users, roles and privileges.</p><div class="bd-card-links"><a href="ud05-ddl-dcl/ud05-teoria/">Theory</a> · <a href="ud05-ddl-dcl/ud05-practicas/">Practicals</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA3</span><h3>UD06 · Queries (DML)</h3><p>SELECT, null values, single-row functions, joins, grouping, subqueries and optimisation. Two parts: one table and several tables.</p><div class="bd-card-links"><a href="ud06-consultas/ud06-teoria/">Theory I</a> · <a href="ud06-consultas/ud06-practicas/">Practicals I</a> · <a href="ud06-consultas/ud06-teoria-avanzada/">Theory II</a> · <a href="ud06-consultas/ud06-practicas-avanzadas/">Practicals II</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA4</span><h3>UD07 · Data manipulation and transactions</h3><p>INSERT, UPDATE, DELETE, MERGE, transactions, ACID, concurrency and locking.</p><div class="bd-card-links"><a href="ud07-dml-transacciones/ud07-teoria/">Theory</a> · <a href="ud07-dml-transacciones/ud07-practicas/">Practicals</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA5</span><h3>UD08 · PL/SQL programming</h3><p>Blocks, variables, flow control, procedures, functions, cursors, exceptions, triggers and scheduled jobs.</p><div class="bd-card-links"><a href="ud08-plsql/ud08-teoria/">Theory</a> · <a href="ud08-plsql/ud08-practicas/">Practicals</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA7</span><h3>UD09 · NoSQL databases</h3><p>Types of non-relational databases, document modelling, and CRUD and aggregation operations with MongoDB.</p><div class="bd-card-links"><a href="ud09-nosql/ud09-teoria/">Theory</a> · <a href="ud09-nosql/ud09-practicas/">Practicals</a></div></div>
-</div>
 
 ## Units and learning outcomes
 

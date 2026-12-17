@@ -23,6 +23,22 @@ bookToc: true
 > [!IMPORTANT]
 > **حول هذه النسخة العربية.** الملاحظات الأصلية مكتوبة بالإسبانية. في هذه النسخة تُكتب أسماء الجداول والأعمدة **بالإنجليزية** (مثل `STUDENT` و `birth_date`)، كما هو شائع في البرمجة، ويبقى الكود (SQL و PL/SQL و JavaScript) مكتوبًا من اليسار إلى اليمين. ويستخدم ترميز المخططات العلائقية الاختصارات **PK** (المفتاح الأساسي) و**FK** (المفتاح الأجنبي) و**NN** (غير فارغ) و**UQ** (فريد). أما قيم البيانات (أسماء الأشخاص والوحدات والمدن) فتبقى كما هي في المعهد الإسباني الأصلي. ويعرض [مسرد المعرّفات](/guia/glosario) كل المقابلات.
 
+## الوحدات الدراسية
+
+لكل وحدة صفحتان: **النظري** (المفاهيم والأمثلة والتقييم الذاتي) و**التمارين** (تمارين موجَّهة ومستقلة وتحديات ومهمة مشروع EduGest).
+
+<div class="bd-cards">
+  <div class="bd-card"><span class="bd-card-ra">RA1</span><h3>UD01 · أنظمة التخزين وأنظمة إدارة قواعد البيانات</h3><p>الملفات مقابل قواعد البيانات، بنية نظام إدارة قواعد البيانات ووظائفه، أنواع قواعد البيانات، التوزيع، البيانات الضخمة وحماية البيانات.</p><div class="bd-card-links"><a href="ud01-introduccion/ud01-teoria/">النظري</a> · <a href="ud01-introduccion/ud01-practicas/">التمارين</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>UD02 · نموذج الكيان/العلاقة</h3><p>تحليل المتطلبات، الكيانات، الصفات، العلاقات، التعدديات، الكيانات الضعيفة وامتدادات EER.</p><div class="bd-card-links"><a href="ud02-modelo-er/ud02-teoria/">النظري</a> · <a href="ud02-modelo-er/ud02-practicas/">التمارين</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA6 · RA2</span><h3>UD03 · النموذج العلائقي</h3><p>العلاقات، المفاتيح، القيود، السلامة وتحويل نموذج الكيان/العلاقة إلى النموذج العلائقي.</p><div class="bd-card-links"><a href="ud03-modelo-relacional/ud03-teoria/">النظري</a> · <a href="ud03-modelo-relacional/ud03-practicas/">التمارين</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>UD04 · التطبيع</h3><p>الشذوذات، الاعتماديات الوظيفية، 1NF و2NF و3NF وBCNF. القيود التي لا يستطيع التصميم المنطقي التعبير عنها.</p><div class="bd-card-links"><a href="ud04-normalizacion/ud04-teoria/">النظري</a> · <a href="ud04-normalizacion/ud04-practicas/">التمارين</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA2</span><h3>UD05 · DDL: تعريف البيانات</h3><p>لغة DDL في Oracle: الجداول، الأنواع، القيود، الفهارس، العروض والمتسلسلات. لغة DCL: المستخدمون والأدوار والصلاحيات.</p><div class="bd-card-links"><a href="ud05-ddl-dcl/ud05-teoria/">النظري</a> · <a href="ud05-ddl-dcl/ud05-practicas/">التمارين</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA3</span><h3>UD06 · الاستعلامات (DML)</h3><p>SELECT، القيم الفارغة، دوال الصفوف، الربط، التجميع، الاستعلامات الفرعية وتحسين الأداء. جزآن: جدول واحد وعدة جداول.</p><div class="bd-card-links"><a href="ud06-consultas/ud06-teoria/">النظري 1</a> · <a href="ud06-consultas/ud06-practicas/">التمارين 1</a> · <a href="ud06-consultas/ud06-teoria-avanzada/">النظري 2</a> · <a href="ud06-consultas/ud06-practicas-avanzadas/">التمارين 2</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA4</span><h3>UD07 · معالجة البيانات والمعاملات</h3><p>INSERT وUPDATE وDELETE وMERGE، المعاملات، ACID، التزامن والأقفال.</p><div class="bd-card-links"><a href="ud07-dml-transacciones/ud07-teoria/">النظري</a> · <a href="ud07-dml-transacciones/ud07-practicas/">التمارين</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA5</span><h3>UD08 · البرمجة بلغة PL/SQL</h3><p>الكتل، المتغيرات، التحكم في التدفق، الإجراءات، الدوال، المؤشرات، الاستثناءات، المشغّلات والمهام المجدولة.</p><div class="bd-card-links"><a href="ud08-plsql/ud08-teoria/">النظري</a> · <a href="ud08-plsql/ud08-practicas/">التمارين</a></div></div>
+  <div class="bd-card"><span class="bd-card-ra">RA7</span><h3>UD09 · قواعد بيانات NoSQL</h3><p>أنواع قواعد البيانات غير العلائقية، النمذجة الوثائقية، وعمليات CRUD والتجميع في MongoDB.</p><div class="bd-card-links"><a href="ud09-nosql/ud09-teoria/">النظري</a> · <a href="ud09-nosql/ud09-practicas/">التمارين</a></div></div>
+</div>
+
 ## دورة العمل مع قاعدة البيانات
 
 ```mermaid
@@ -82,22 +98,6 @@ flowchart LR
 
 > [!CAUTION]
 > **تقويم مؤقت.** التواريخ مأخوذة من التقويم المدرسي المؤقت 2026/27 ومن مواعيد التقييم التي حددها المعهد. العطل المحلية والأيام الثلاثة غير الدراسية التي سيحددها المعهد **لم تُطرح بعد**: وبما أنه لا يوجد هامش قبل التدريب، سيتعيّن اختصار حصص تطبيقية من UD08 ومن الوحدات الأخيرة. وستُراجَع هذه التواريخ عند نشر التقويم النهائي.
-
-## الوحدات الدراسية
-
-لكل وحدة صفحتان: **النظري** (المفاهيم والأمثلة والتقييم الذاتي) و**التمارين** (تمارين موجَّهة ومستقلة وتحديات ومهمة مشروع EduGest).
-
-<div class="bd-cards">
-  <div class="bd-card"><span class="bd-card-ra">RA1</span><h3>UD01 · أنظمة التخزين وأنظمة إدارة قواعد البيانات</h3><p>الملفات مقابل قواعد البيانات، بنية نظام إدارة قواعد البيانات ووظائفه، أنواع قواعد البيانات، التوزيع، البيانات الضخمة وحماية البيانات.</p><div class="bd-card-links"><a href="ud01-introduccion/ud01-teoria/">النظري</a> · <a href="ud01-introduccion/ud01-practicas/">التمارين</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>UD02 · نموذج الكيان/العلاقة</h3><p>تحليل المتطلبات، الكيانات، الصفات، العلاقات، التعدديات، الكيانات الضعيفة وامتدادات EER.</p><div class="bd-card-links"><a href="ud02-modelo-er/ud02-teoria/">النظري</a> · <a href="ud02-modelo-er/ud02-practicas/">التمارين</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA6 · RA2</span><h3>UD03 · النموذج العلائقي</h3><p>العلاقات، المفاتيح، القيود، السلامة وتحويل نموذج الكيان/العلاقة إلى النموذج العلائقي.</p><div class="bd-card-links"><a href="ud03-modelo-relacional/ud03-teoria/">النظري</a> · <a href="ud03-modelo-relacional/ud03-practicas/">التمارين</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA6</span><h3>UD04 · التطبيع</h3><p>الشذوذات، الاعتماديات الوظيفية، 1NF و2NF و3NF وBCNF. القيود التي لا يستطيع التصميم المنطقي التعبير عنها.</p><div class="bd-card-links"><a href="ud04-normalizacion/ud04-teoria/">النظري</a> · <a href="ud04-normalizacion/ud04-practicas/">التمارين</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA2</span><h3>UD05 · DDL: تعريف البيانات</h3><p>لغة DDL في Oracle: الجداول، الأنواع، القيود، الفهارس، العروض والمتسلسلات. لغة DCL: المستخدمون والأدوار والصلاحيات.</p><div class="bd-card-links"><a href="ud05-ddl-dcl/ud05-teoria/">النظري</a> · <a href="ud05-ddl-dcl/ud05-practicas/">التمارين</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA3</span><h3>UD06 · الاستعلامات (DML)</h3><p>SELECT، القيم الفارغة، دوال الصفوف، الربط، التجميع، الاستعلامات الفرعية وتحسين الأداء. جزآن: جدول واحد وعدة جداول.</p><div class="bd-card-links"><a href="ud06-consultas/ud06-teoria/">النظري 1</a> · <a href="ud06-consultas/ud06-practicas/">التمارين 1</a> · <a href="ud06-consultas/ud06-teoria-avanzada/">النظري 2</a> · <a href="ud06-consultas/ud06-practicas-avanzadas/">التمارين 2</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA4</span><h3>UD07 · معالجة البيانات والمعاملات</h3><p>INSERT وUPDATE وDELETE وMERGE، المعاملات، ACID، التزامن والأقفال.</p><div class="bd-card-links"><a href="ud07-dml-transacciones/ud07-teoria/">النظري</a> · <a href="ud07-dml-transacciones/ud07-practicas/">التمارين</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA5</span><h3>UD08 · البرمجة بلغة PL/SQL</h3><p>الكتل، المتغيرات، التحكم في التدفق، الإجراءات، الدوال، المؤشرات، الاستثناءات، المشغّلات والمهام المجدولة.</p><div class="bd-card-links"><a href="ud08-plsql/ud08-teoria/">النظري</a> · <a href="ud08-plsql/ud08-practicas/">التمارين</a></div></div>
-  <div class="bd-card"><span class="bd-card-ra">RA7</span><h3>UD09 · قواعد بيانات NoSQL</h3><p>أنواع قواعد البيانات غير العلائقية، النمذجة الوثائقية، وعمليات CRUD والتجميع في MongoDB.</p><div class="bd-card-links"><a href="ud09-nosql/ud09-teoria/">النظري</a> · <a href="ud09-nosql/ud09-practicas/">التمارين</a></div></div>
-</div>
 
 ## العلاقة بين الوحدات ونتائج التعلم
 
