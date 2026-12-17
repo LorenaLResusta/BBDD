@@ -396,6 +396,31 @@ alumno:1:nota:0485       -> "7.25"
 El nombre de MongoDB viene de *humongous* («enorme»), en referencia a su pensamiento para manejar grandes volúmenes de datos.
 {{% /curiosidad %}}
 
+{{< animacion titulo="El mismo pedido: tablas frente a documento" alto="250" >}}
+nodos:
+  - {id: t1, x: 100, y: 55, t: "cliente", sub: "Ana", w: 120, h: 38, c: 1}
+  - {id: t2, x: 100, y: 110, t: "pedido", sub: "nº 10 · fecha", w: 120, h: 38, c: 2}
+  - {id: t3, x: 100, y: 165, t: "línea_pedido", sub: "2 filas", w: 120, h: 38, c: 3}
+  - {id: tt, x: 100, y: 215, t: "SQL: 3 tablas + JOIN", forma: texto, w: 180, h: 20}
+  - {id: doc, x: 455, y: 115, t: "{ pedido: 10, cliente: «Ana»,", sub: "líneas: [ {producto:«café», cant:2}, {producto:«taza», cant:1} ] }", w: 390, h: 90, c: 5}
+  - {id: dt, x: 470, y: 215, t: "MongoDB: un documento", forma: texto, w: 240, h: 20}
+flechas:
+  - {id: f1, de: t3, a: t2}
+  - {id: f2, de: t2, a: t1}
+pasos:
+  - texto: "En el modelo relacional, un pedido se reparte en **tres tablas** que se unen con claves foráneas."
+    mostrar: [t1, t2, t3, f1, f2, tt]
+  - texto: "Para mostrar el pedido hacen falta **dos `JOIN`**: Ana + pedido 10 + sus líneas."
+    resaltar: [t1, t2, t3]
+    viaje: [{de: t1, a: t2, t: "JOIN", c: 5}, {de: t3, a: t2, t: "JOIN", c: 5, tras: 300}]
+  - texto: "En una base **documental**, el pedido es **un solo documento** con las líneas **incrustadas**."
+    mostrar: [doc, dt]
+    resaltar: [doc]
+    viaje: [{de: t3, a: doc, t: "líneas", c: 3}, {de: t2, a: doc, t: "pedido", c: 2, tras: 200}, {de: t1, a: doc, t: "cliente", c: 1, tras: 400}]
+  - texto: "Se lee con **una sola consulta**, sin `JOIN`. A cambio, si un dato se repite en muchos documentos, hay que actualizarlo en todos: **modelar según cómo vas a consultar**."
+    resaltar: [doc]
+{{< /animacion >}}
+
 ## 4. MongoDB: elementos y herramientas
 
 ### 4.1 El servidor y sus herramientas cliente
