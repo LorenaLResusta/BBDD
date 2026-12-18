@@ -22,7 +22,7 @@ bookToc: true
 
 > [!IMPORTANT]
 > - Trabaja como `EDUGEST` sobre los datos originales (scripts 01 y 02).
-> - Activa la salida en cada sesión: `SET SERVEROUTPUT ON` (en SQL Developer, también *Ver → Salida de DBMS* y el botón **+** para la conexión).
+> - Activa la salida en cada sesión: `SET SERVEROUTPUT ON` (en {{< g "sql" "SQL" >}} Developer, también *Ver → Salida de DBMS* y el botón **+** para la conexión).
 > - Guarda **cada** subprograma en su propio fichero `.sql` terminado en `/`. Así podrás recompilarlo y versionarlo.
 
 ---
@@ -30,6 +30,8 @@ bookToc: true
 ## Práctica 8.1 · Primeros bloques: el expediente de un alumno
 
 {{< practica num="8.1" tipo="Guiada" duracion="2 sesiones" nivel="1" ra="RA5: b, c, e, g" sgbd="Oracle 26ai · SQL Developer y SQLcl" entrega="p9_1.sql + salida" >}}
+
+{{< teoria "8.1" >}}
 
 #### Objetivo
 
@@ -72,7 +74,7 @@ Escribir y ejecutar bloques anónimos con variables, consultas `SELECT INTO`, fu
 
     SQLcl preguntará `Enter value for id_alumno:`. Escribe **20**.
 
-3. **Añade estadísticas** con `SELECT INTO` de funciones de agregado y una condición:
+3. **Añade estadísticas** con `SELECT INTO` de {{< g "agregado" "funciones de agregado" >}} y una condición:
 
     ```sql
         -- (dentro del bloque anterior; declara v_media NUMBER y v_horas NUMBER)
@@ -95,7 +97,7 @@ Escribir y ejecutar bloques anónimos con variables, consultas `SELECT INTO`, fu
         END IF;
     ```
 
-4. **Ejecuta el guion desde SQLcl** con `@p9_1.sql` y compara con la ejecución en SQL Developer.
+4. **Ejecuta el guion desde SQLcl** con `@p9_1.sql` y compara con la ejecución en {{< g "sql" "SQL" >}} Developer.
 
 {{% /steps %}}
 
@@ -131,9 +133,11 @@ Tiene faltas registradas
 
 {{< practica num="8.2" tipo="Guiada" duracion="2 sesiones" nivel="2" ra="RA5: e, f" sgbd="Oracle 26ai" entrega="funciones/*.sql + pruebas" >}}
 
+{{< teoria "8.2" >}}
+
 #### Objetivo
 
-Crear funciones de usuario reutilizables y usarlas tanto en PL/SQL como en consultas SQL.
+Crear funciones de usuario reutilizables y usarlas tanto en {{< g "plsql" "PL/SQL" >}} como en consultas {{< g "sql" "SQL" >}}.
 
 #### Desarrollo
 
@@ -177,7 +181,7 @@ ORDER  BY id_alumno;
 
 #### Ampliación
 
-¿Qué pasa si intentas usar en un `SELECT` una función que hace un `INSERT`? Pruébalo y anota el error (`ORA-14551`). ¿Por qué Oracle lo impide?
+¿Qué pasa si intentas usar en un `SELECT` una función que hace un `INSERT`? Pruébalo y anota el error (`ORA-14551`). ¿Por qué {{< g "oracle" "Oracle" >}} lo impide?
 
 ---
 
@@ -185,9 +189,11 @@ ORDER  BY id_alumno;
 
 {{< practica num="8.3" tipo="Guiada" duracion="2 sesiones" nivel="2" ra="RA5: f, g, j" sgbd="Oracle 26ai" entrega="pr_matricular.sql + batería de pruebas" >}}
 
+{{< teoria "8.3" >}}
+
 #### Objetivo
 
-Implementar un procedimiento almacenado que valida reglas de negocio y comunica los errores de forma controlada.
+Implementar un {{< g "procedimiento" "procedimiento almacenado" >}} que valida reglas de negocio y comunica los errores de forma controlada.
 
 #### Desarrollo
 
@@ -233,7 +239,7 @@ El alumno 1 ya tenía una matrícula del módulo 4 en 2025-26 (convocatoria 1). 
 
 #### Ampliación
 
-Añade un parámetro `p_forzar BOOLEAN DEFAULT FALSE` que permita saltarse la regla del ciclo (matrícula autorizada por jefatura). ¿Se puede llamar a este procedimiento desde SQL\*Plus con un `BOOLEAN`? ¿Y desde Oracle 23ai?
+Añade un parámetro `p_forzar BOOLEAN DEFAULT FALSE` que permita saltarse la regla del ciclo (matrícula autorizada por jefatura). ¿Se puede llamar a este procedimiento desde {{< g "sql" "SQL" >}}\*Plus con un `BOOLEAN`? ¿Y desde {{< g "oracle" "Oracle" >}} 23ai?
 
 ---
 
@@ -241,9 +247,11 @@ Añade un parámetro `p_forzar BOOLEAN DEFAULT FALSE` que permita saltarse la re
 
 {{< practica num="8.4" tipo="Autónoma" duracion="2 sesiones" nivel="2" ra="RA5: g, i" sgbd="Oracle 26ai" entrega="pr_boletin.sql + pr_alerta_faltas.sql + salidas" >}}
 
+{{< teoria "8.4" >}}
+
 #### Enunciado
 
-**1. Boletín de notas.** Crea `pr_boletin(p_id_alumno)` que muestre el boletín de un alumno usando un **cursor explícito** sobre sus matrículas. Para el alumno 20 la salida debe ser:
+**1. Boletín de notas.** Crea `pr_boletin(p_id_alumno)` que muestre el boletín de un alumno usando un **{{< g "cursor" "cursor" >}} explícito** sobre sus matrículas. Para el alumno 20 la salida debe ser:
 
 ```text
 BOLETÍN DE NOTAS · Curso 2025-26
@@ -278,9 +286,11 @@ Pistas: `RPAD(nombre, 45)` alinea columnas; `TO_CHAR(nota, '90.00')` formatea la
 
 {{< practica num="8.5" tipo="Guiada" duracion="3 sesiones" nivel="3" ra="RA5: h · RA6: h · RA4: h" sgbd="Oracle 26ai" entrega="triggers/*.sql + matriz de pruebas" >}}
 
+{{< teoria "8.5" >}}
+
 #### Objetivo
 
-Implementar con disparadores la auditoría de cambios y las restricciones de EduGest que no pudieron declararse en el modelo lógico (catálogo de la UD03).
+Implementar con {{< g "trigger" "disparadores" >}} la auditoría de cambios y las restricciones de EduGest que no pudieron declararse en el modelo lógico (catálogo de la UD03).
 
 #### Desarrollo
 
@@ -350,6 +360,8 @@ Implementar con disparadores la auditoría de cambios y las restricciones de Edu
 
 {{< practica num="8.6" tipo="Reto" duracion="2 sesiones" nivel="3" ra="RA5: h, i" sgbd="Oracle 26ai" entrega="trg_imparte_max_horas.sql + pruebas + explicación" >}}
 
+{{< teoria "8.6" >}}
+
 #### Enunciado
 
 Hay que implementar la restricción R4: «un profesor no puede superar 20 horas lectivas semanales en un curso académico».
@@ -372,6 +384,8 @@ Cada sesión ve solo sus propios cambios sin confirmar (consistencia de lectura)
 ## Práctica 8.7 · Tareas programadas
 
 {{< practica num="8.7" tipo="Guiada" duracion="1 sesión" nivel="2" ra="RA5: a, d, h" sgbd="Oracle 26ai · DBMS_SCHEDULER" entrega="jobs.sql + captura del historial" >}}
+
+{{< teoria "8.7" >}}
 
 #### Objetivo
 
@@ -414,6 +428,8 @@ Automatizar tareas periódicas en el servidor y comprobar su ejecución.
 
 {{< practica num="8.8" tipo="Reto" duracion="3 sesiones" nivel="3" ra="RA5: d, f, j · RA4: d" sgbd="Oracle 26ai" entrega="pkg_secretaria.sql (especificación y cuerpo) + pruebas + defensa" >}}
 
+{{< teoria "8.8" >}}
+
 #### Enunciado
 
 Agrupa la lógica de secretaría en un **paquete** `pkg_secretaria`:
@@ -452,11 +468,11 @@ END pkg_secretaria;
 
 #### Enunciado
 
-1. **Catálogo de restricciones cerrado.** Implementa con disparadores o procedimientos **todas** las restricciones de tu catálogo (UD03-UD05) que queden pendientes. Para cada una, una prueba que demuestre que funciona.
+1. **Catálogo de restricciones cerrado.** Implementa con {{< g "trigger" "disparadores" >}} o procedimientos **todas** las restricciones de tu catálogo (UD03-UD05) que queden pendientes. Para cada una, una prueba que demuestre que funciona.
 2. **Auditoría.** Audita los cambios de nota y las bajas de alumnado. La auditoría debe conservarse aunque la transacción se deshaga.
 3. **API de secretaría.** Paquete `pkg_secretaria` (práctica 8.8) y concesión de `EXECUTE` sobre él al rol de secretaría. Retira a ese rol los privilegios `INSERT` directos sobre `MATRICULA`: ahora solo podrá matricular **a través del procedimiento**. Explica qué ventaja de seguridad tiene.
 4. **Tarea nocturna** que recalcula el resumen por grupo y registra su ejecución.
-5. **Documentación**: tabla con cada objeto PL/SQL, su finalidad, sus parámetros y los errores propios que puede lanzar (código y mensaje).
+5. **Documentación**: tabla con cada objeto {{< g "plsql" "PL/SQL" >}}, su finalidad, sus parámetros y los errores propios que puede lanzar (código y mensaje).
 
 #### Comprobación
 

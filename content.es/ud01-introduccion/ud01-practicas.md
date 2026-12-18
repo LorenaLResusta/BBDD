@@ -24,6 +24,8 @@ bookToc: true
 
 {{< practica num="1.1" tipo="Guiada" duracion="2 sesiones" nivel="1" ra="RA1: a, d" sgbd="Hoja de cálculo (LibreOffice Calc / Excel)" entrega="Documento con las respuestas" >}}
 
+{{< teoria "1.1" >}}
+
 #### Objetivo
 
 Detectar los problemas que provoca guardar la información en ficheros independientes y justificar con argumentos técnicos por qué una organización necesita un sistema gestor de bases de datos.
@@ -44,7 +46,7 @@ Además, el profesor de inglés guarda una **copia propia** del fichero en su po
 
 #### Requisitos
 
-- Haber leído los apartados 3 y 4 de la teoría (ficheros tradicionales y SGBD).
+- Haber leído los apartados 3 y 4 de la teoría (ficheros tradicionales y {{< g "sgbd" "SGBD" >}}).
 - Una hoja de cálculo para reproducir la tabla (opcional).
 
 #### Enunciado
@@ -53,7 +55,7 @@ Analiza la hoja y responde de forma razonada:
 
 1. Localiza al menos **cuatro inconsistencias** en los datos. Indica la fila y la columna de cada una.
 2. Identifica la **redundancia**: ¿qué datos se repiten y cuántas veces habría que modificar la hoja si John Smith cambia de teléfono?
-3. Describe una **anomalía de inserción**, una de **modificación** y una de **borrado** con ejemplos concretos de esta hoja.
+3. Describe una **{{< g "anomalia" "anomalía" >}} de inserción**, una de **modificación** y una de **borrado** con ejemplos concretos de esta hoja.
 4. ¿Qué problemas provoca la **copia propia** del profesor de inglés?
 5. ¿Qué ocurre si la secretaria y un profesor abren y guardan el fichero a la vez?
 6. Redacta un párrafo dirigido a la dirección de la academia que justifique el uso de un SGBD. Usa al menos cinco de las funciones de un SGBD que aparecen en la teoría.
@@ -107,9 +109,11 @@ Propón cómo dividirías la hoja en **varias tablas** para que cada dato aparez
 
 {{< practica num="1.2" tipo="Guiada" duracion="3 sesiones" nivel="2" ra="RA1: e · RA2: a, h" sgbd="Oracle AI Database 26ai Free · Docker · SQL Developer o SQLcl" entrega="Fichero de salida (SPOOL) + respuestas" >}}
 
+{{< teoria "1.2" >}}
+
 #### Objetivo
 
-Instalar un SGBD real y reconocer en él los elementos estudiados en la teoría: instancia y base de datos, procesos, memoria, ficheros de datos, diccionario de datos, usuarios y sesiones.
+Instalar un {{< g "sgbd" "SGBD" >}} real y reconocer en él los elementos estudiados en la teoría: instancia y base de datos, procesos, memoria, ficheros de datos, {{< g "diccionario" "diccionario de datos" >}}, usuarios y sesiones.
 
 #### Contexto
 
@@ -125,7 +129,7 @@ Te incorporas al departamento de sistemas de EduGest. Antes de empezar a desarro
 
 {{% steps %}}
 
-1. **Instala y arranca Oracle AI Database 26ai Free** siguiendo la [guía del entorno](/guia/entorno#2-oracle-ai-database-26ai-free-en-un-contenedor). Espera al mensaje `DATABASE IS READY TO USE!`.
+1. **Instala y arranca {{< g "oracle" "Oracle" >}} AI Database 26ai Free** siguiendo la [guía del entorno](/guia/entorno#2-oracle-ai-database-26ai-free-en-un-contenedor). Espera al mensaje `DATABASE IS READY TO USE!`.
 
 2. **Conéctate como `SYSTEM` al servicio `FREEPDB1`** y activa el registro de la sesión para conservar las evidencias:
 
@@ -216,7 +220,7 @@ Te incorporas al departamento de sistemas de EduGest. Antes de empezar a desarro
 #### Preguntas
 
 1. ¿Qué diferencia hay entre la **instancia** `FREE` y la **base de datos** `FREEPDB1`?
-2. Asocia cada proceso del paso 4 con una función del SGBD (escritura de datos, registro de transacciones, recuperación tras un fallo...).
+2. Asocia cada proceso del paso 4 con una función del SGBD (escritura de datos, registro de {{< g "transaccion" "transacciones" >}}, recuperación tras un fallo...).
 3. ¿Cuál es el tamaño de bloque? ¿Por qué un SGBD lee bloques y no filas sueltas?
 4. ¿En qué nivel de la arquitectura ANSI/SPARC situarías los ficheros `.dbf` del paso 6? ¿Y la vista `USER_TABLES`?
 5. ¿Cuántos usuarios no mantenidos por Oracle hay? ¿Qué usuario usarías para trabajar en el proyecto y por qué **no** deberías usar `SYSTEM`?
@@ -251,9 +255,11 @@ Ejecuta `docker stats oracle26ai` mientras lanzas varias consultas. Anota la mem
 
 {{< practica num="1.3" tipo="Autónoma" duracion="2 sesiones" nivel="2" ra="RA1: b, d, f" sgbd="Navegador web (documentación oficial, DB-Engines)" entrega="Informe comparativo (máx. 4 páginas)" >}}
 
+{{< teoria "1.3" >}}
+
 #### Objetivo
 
-Clasificar los SGBD con criterios técnicos y justificar cuál conviene en situaciones profesionales distintas.
+Clasificar los {{< g "sgbd" "SGBD" >}} con criterios técnicos y justificar cuál conviene en situaciones profesionales distintas.
 
 #### Contexto
 
@@ -271,7 +277,7 @@ Una consultora de desarrollo recibe cuatro encargos y te pide una recomendación
 Para cada caso:
 
 1. Clasifica la necesidad según el **modelo de datos**, el **número de usuarios**, la **ubicación** y el **propósito** (OLTP, OLAP u otro).
-2. Propón **dos** SGBD concretos y compáralos en una tabla: modelo, licencia, despliegue (local, nube), soporte de transacciones y última versión estable (consulta la web oficial).
+2. Propón **dos** SGBD concretos y compáralos en una tabla: modelo, licencia, despliegue (local, nube), soporte de {{< g "transaccion" "transacciones" >}} y última versión estable (consulta la web oficial).
 3. Recomienda uno y justifica la decisión en un párrafo. Indica también qué **perderías** con la otra opción.
 
 Termina con una tabla resumen y una conclusión: ¿existe un SGBD que sea el mejor para todo?
@@ -282,7 +288,7 @@ Termina con una tabla resumen y una conclusión: ¿existe un SGBD que sea el mej
 - [ ] Cada caso tiene clasificación, comparativa, recomendación y la desventaja de la alternativa.
 - [ ] Las versiones y licencias proceden de fuentes oficiales y están citadas con fecha de consulta.
 - [ ] Al menos un caso usa un SGBD relacional y al menos otro uno no relacional.
-- [ ] El caso B justifica la necesidad de **transacciones ACID**.
+- [ ] El caso B justifica la necesidad de **transacciones {{< g "acid" "ACID" >}}**.
 
 {{% details title="Pista: por dónde empezar" %}}
 - Fíjate en las palabras clave de cada enunciado: «sin conexión» y «un único usuario» → embebido; «pagos no pueden quedar a medias» → transacciones; «amigos de amigos» → relaciones entre nodos; «cada 10 segundos» y «rangos de tiempo» → series temporales.
@@ -304,6 +310,8 @@ Añade un caso E propuesto por ti, a partir de una empresa real de tu entorno (p
 ## Práctica 1.4 · Diseño de la distribución de datos
 
 {{< practica num="1.4" tipo="Autónoma" duracion="2 sesiones" nivel="2" ra="RA1: c, g, h" sgbd="Papel o draw.io (SQL conceptual)" entrega="Documento con el diseño" >}}
+
+{{< teoria "1.4" >}}
 
 #### Objetivo
 
@@ -337,7 +345,7 @@ CLIENTE(id_cliente, dni, nombre, apellidos, telefono, provincia,
 - [ ] Cada fragmento horizontal tiene una condición, y entre todas cubren todas las provincias sin solaparse.
 - [ ] Los fragmentos verticales comparten la clave primaria `id_cliente`.
 - [ ] La reconstrucción usa `UNION ALL` para los fragmentos horizontales y `JOIN` para los verticales.
-- [ ] El diseño tiene en cuenta que los datos sanitarios son una **categoría especial** según el RGPD.
+- [ ] El diseño tiene en cuenta que los datos sanitarios son una **categoría especial** según el {{< g "rgpd" "RGPD" >}}.
 
 {{< solucion id="ud01-003" title="Solución parcial: reconstrucción" />}}
 
@@ -351,13 +359,15 @@ Investiga qué es el **sharding** en MongoDB y qué papel tiene la *clave de fra
 
 {{< practica num="1.5" tipo="Reto" duracion="2 sesiones" nivel="3" ra="RA1: i · RA6: h" sgbd="Documentación (RGPD, LOPDGDD, guías de la AEPD)" entrega="Informe de auditoría + defensa oral (5 min)" >}}
 
+{{< teoria "1.5" >}}
+
 #### Objetivo
 
 Identificar la legislación de protección de datos que afecta a una base de datos y traducir sus principios en medidas técnicas concretas.
 
 #### Contexto
 
-El instituto va a sustituir sus hojas de cálculo por EduGest. La dirección te pide una **auditoría previa** que garantice que el diseño cumple el RGPD desde el principio.
+El instituto va a sustituir sus hojas de cálculo por EduGest. La dirección te pide una **auditoría previa** que garantice que el diseño cumple el {{< g "rgpd" "RGPD" >}} desde el principio.
 
 #### Enunciado
 
@@ -399,6 +409,8 @@ Diseña cómo **anonimizarías** los datos de los antiguos alumnos para poder se
 ## Práctica 1.6 · De los datos a las decisiones
 
 {{< practica num="1.6" tipo="Autónoma" duracion="1 sesión" nivel="1" ra="RA1: j" sgbd="Hoja de cálculo (tablas dinámicas)" entrega="Hoja de cálculo + 3 conclusiones" >}}
+
+{{< teoria "1.6" >}}
 
 #### Objetivo
 
@@ -442,8 +454,8 @@ Iniciar el proyecto transversal con un análisis del sistema actual y la justifi
 Lee el [enunciado de EduGest](/guia/proyecto-edugest) y redacta `01-analisis.md` con estos apartados:
 
 1. **Situación actual.** El centro usa una hoja de cálculo por ciclo y otra de faltas por cada profesor. Describe tres problemas concretos que provoca.
-2. **Usuarios del sistema.** Identifica los perfiles (secretaría, profesorado, tutoría, jefatura, alumnado, administrador de la base de datos) y qué necesita hacer cada uno. Relaciónalos con los perfiles de usuario de un SGBD.
-3. **Solución propuesta.** Tipo de SGBD (modelo, ubicación, licencia) y justificación. Explica por qué usaremos Oracle para la parte relacional.
+2. **Usuarios del sistema.** Identifica los perfiles (secretaría, profesorado, tutoría, jefatura, alumnado, administrador de la base de datos) y qué necesita hacer cada uno. Relaciónalos con los perfiles de usuario de un {{< g "sgbd" "SGBD" >}}.
+3. **Solución propuesta.** Tipo de SGBD (modelo, ubicación, licencia) y justificación. Explica por qué usaremos {{< g "oracle" "Oracle" >}} para la parte relacional.
 4. **Protección de datos.** Resumen de las conclusiones de la práctica 1.5 aplicadas a EduGest.
 5. **Glosario.** Diez términos de la unidad con tu propia definición.
 

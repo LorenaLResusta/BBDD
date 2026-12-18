@@ -9,14 +9,14 @@ math: true
 
 ## Resumen del tema
 
-Un esquema relacional puede ser **correcto** (guarda toda la información) y aun así estar **mal diseñado**: repetir datos, permitir contradicciones y obligar a inventar valores para poder insertar una fila. La **normalización** es una técnica formal, basada en las **dependencias funcionales**, que detecta estos problemas y los corrige descomponiendo las tablas sin perder información.
+Un esquema relacional puede ser **correcto** (guarda toda la información) y aun así estar **mal diseñado**: repetir datos, permitir contradicciones y obligar a inventar valores para poder insertar una fila. La **normalización** es una técnica formal, basada en las **{{< g "dependencia" "dependencias funcionales" >}}**, que detecta estos problemas y los corrige descomponiendo las tablas sin perder información.
 
-En esta unidad aprenderás a reconocer las anomalías de un mal diseño, a identificar dependencias funcionales y claves candidatas, y a llevar un esquema hasta la **tercera forma normal (3FN)** y la **forma normal de Boyce-Codd (FNBC)**. También verás cuándo tiene sentido **desnormalizar** y cómo documentar las reglas que la normalización no resuelve.
+En esta unidad aprenderás a reconocer las {{< g "anomalia" "anomalías" >}} de un mal diseño, a identificar dependencias funcionales y {{< g "candidata" "claves candidatas" >}}, y a llevar un esquema hasta la **tercera forma normal (3FN)** y la **forma normal de Boyce-Codd (FNBC)**. También verás cuándo tiene sentido **{{< g "desnormalizacion" "desnormalizar" >}}** y cómo documentar las reglas que la normalización no resuelve.
 
 {{< ra "RA6:b,c,e,g,h" >}}
 ### Temporalización
 
-La unidad ocupa **2 horas de aula** (1 de teoría y 1 de práctica). Es una unidad **mínima**: en el aula se ven solo las ideas esenciales (anomalías, dependencias y las tres primeras formas normales). El resto de la teoría y las prácticas quedan como material de estudio y de ampliación.
+La unidad ocupa **2 horas de aula** (1 de teoría y 1 de práctica). Es una unidad **mínima**: en el aula se ven solo las ideas esenciales (anomalías, dependencias y las tres primeras {{< g "fn" "formas normales" >}}). El resto de la teoría y las prácticas quedan como material de estudio y de ampliación.
 
 {{< sesiones unidad="UD04" horas="2" >}}
 items:
@@ -98,6 +98,8 @@ pasos:
     resaltar: [a, b]
     viaje: [{de: a, a: b, t: "dni", c: 1}]
 {{< /animacion >}}
+
+{{< practicas "ud04-normalizacion/ud04-teoria#1" >}}
 
 ---
 
@@ -190,6 +192,8 @@ De ellas se derivan la **unión** (si $X \rightarrow Y$ y $X \rightarrow Z$, ent
 Es la frase que se usa para recordar la 3FN: cada atributo depende de **la clave** (1FN), **toda la clave** (2FN) y **nada más que la clave** (3FN). A menudo se completa con «…, así me ayude Codd».
 {{% /curiosidad %}}
 
+{{< practicas "ud04-normalizacion/ud04-teoria#2" >}}
+
 ## 3. Las formas normales
 
 Las **formas normales** son niveles de calidad de un esquema. Cada una incluye a la anterior: una relación en 3FN también está en 2FN y en 1FN.
@@ -214,7 +218,7 @@ La columna `telefonos` contiene una **lista** («611111111, 622222222»). Con el
 - MATRICULA_HOJA_1FN(<u>nia, cod_modulo, curso_acad</u>, alumno, cod_grupo, tutor, cod_ciclo, nombre_ciclo, nombre_modulo, horas, nota)
 
 > [!NOTE]
-> Atómico depende del uso. Una fecha `2025-09-15` es atómica aunque tenga día, mes y año, porque el SGBD la trata como un único valor. Un nombre completo «Adrián Ferri Baeza» puede considerarse atómico o no según si se necesita ordenar por apellidos.
+> Atómico depende del uso. Una fecha `2025-09-15` es atómica aunque tenga día, mes y año, porque el {{< g "sgbd" "SGBD" >}} la trata como un único valor. Un nombre completo «Adrián Ferri Baeza» puede considerarse atómico o no según si se necesita ordenar por apellidos.
 
 ### 3.2 Segunda forma normal (2FN)
 
@@ -319,6 +323,8 @@ En `PEDIDO`, `nombre_cliente` depende de `id_cliente`, que no es clave (dependen
 {{% /etapa %}}
 {{% /paso-a-paso %}}
 
+{{< practicas "ud04-normalizacion/ud04-teoria#3" >}}
+
 ## 4. Descomposición sin pérdida
 
 Normalizar es **descomponer** una tabla en varias. Una descomposición correcta cumple dos propiedades:
@@ -333,7 +339,7 @@ Normalizar es **descomponer** una tabla en varias. Una descomposición correcta 
 | ALUMNO(nia, alumno, cod_grupo) + GRUPO(cod_grupo, tutor, cod_ciclo...) | cod_grupo | Sí, de GRUPO | ✅ |
 | A(nia, alumno, tutor) + B(alumno, cod_grupo) | alumno | No | ❌ Si dos alumnos se llaman igual, el `JOIN` mezcla sus grupos y genera filas falsas |
 
-Cuando lleguemos a la UD06 podrás comprobarlo en Oracle: la consulta que reconstruye la hoja original es un `JOIN` de todas las tablas normalizadas.
+Cuando lleguemos a la UD06 podrás comprobarlo en {{< g "oracle" "Oracle" >}}: la consulta que reconstruye la hoja original es un `JOIN` de todas las tablas normalizadas.
 
 ---
 
@@ -354,6 +360,8 @@ Cuando lleguemos a la UD06 podrás comprobarlo en Oracle: la consulta que recons
 ---
 
 {{< sesion n="6" h="1" tipo="t" >}}Restricciones y procedimiento{{< /sesion >}}
+
+{{< practicas "ud04-normalizacion/ud04-teoria#5" >}}
 
 ## 6. Normalización y restricciones no representables
 
@@ -394,6 +402,8 @@ La normalización elimina las redundancias, pero **no** resuelve todas las regla
 - t: "Descomposición sin pérdida"
   d: "Dividir una relación de modo que el join de las partes recupere la original."
 {{< /tarjetas >}}
+
+{{< practicas "ud04-normalizacion/ud04-teoria#7" >}}
 
 ## 8. Errores frecuentes
 

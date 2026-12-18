@@ -34,9 +34,11 @@ bookToc: true
 
 {{< practica num="5.1" tipo="Guiada" duracion="2 sesiones" nivel="1" ra="RA2: b, c, d, e" sgbd="Oracle AI Database 26ai Free · SQL Developer o SQLcl" entrega="p5_1.sql + p5_1_salida.txt" >}}
 
+{{< teoria "5.1" >}}
+
 #### Objetivo
 
-Crear tablas relacionadas en Oracle, comprobar que las restricciones protegen los datos y aprender a interpretar los mensajes de error del SGBD.
+Crear tablas relacionadas en {{< g "oracle" "Oracle" >}}, comprobar que las restricciones protegen los datos y aprender a interpretar los mensajes de error del {{< g "sgbd" "SGBD" >}}.
 
 #### Contexto
 
@@ -67,7 +69,7 @@ Una tienda online necesita guardar sus **clientes** y sus **pedidos**. Un client
     );
     ```
 
-3. **Crea la tabla hija** con la clave ajena en el lado N:
+3. **Crea la tabla hija** con la {{< g "fk" "clave ajena" >}} en el lado N:
 
     ```sql
     CREATE TABLE pedido (
@@ -164,9 +166,11 @@ Cambia `fk_pedido_cliente` para que al borrar un cliente se borren sus pedidos. 
 
 {{< practica num="5.2" tipo="Guiada" duracion="2 sesiones" nivel="2" ra="RA2: b, d, e · RA6: f" sgbd="Oracle AI Database 26ai Free" entrega="p5_2.sql con los cinco casos" >}}
 
+{{< teoria "5.2" >}}
+
 #### Objetivo
 
-Implementar en Oracle los patrones de transformación de la UD03 (1:N, N:M, entidad débil, 1:1 y jerarquía) y reconocer las diferencias con otros SGBD.
+Implementar en {{< g "oracle" "Oracle" >}} los patrones de transformación de la UD03 (1:N, N:M, entidad débil, 1:1 y jerarquía) y reconocer las diferencias con otros {{< g "sgbd" "SGBD" >}}.
 
 #### Contexto
 
@@ -229,7 +233,7 @@ CREATE INDEX ix_matricula_asignatura ON matricula (id_asignatura);
 2. `ON UPDATE CASCADE` **no existe** en Oracle. Las claves primarias no deberían cambiar nunca.
 3. `nota IS NULL OR ...` sobra: un `CHECK` ya acepta las filas en las que la condición es desconocida.
 4. Se ha quitado `ON DELETE CASCADE` de la asignatura: borrar una asignatura no debería borrar en silencio las notas del alumnado. Es una decisión de diseño que debes justificar.
-5. Se añade un índice sobre `id_asignatura`. La columna `id_alumno` no lo necesita porque es la primera columna de la clave primaria, que ya tiene índice.
+5. Se añade un {{< g "indice" "índice" >}} sobre `id_asignatura`. La columna `id_alumno` no lo necesita porque es la primera columna de la {{< g "pk" "clave primaria" >}}, que ya tiene índice.
 {{% /details %}}
 
 ### Caso B · Entidad débil con clave compuesta
@@ -325,7 +329,7 @@ CREATE TABLE administrativo (
 ```
 
 > [!TIP]
-> **Truco profesional para garantizar una jerarquía disjunta solo con restricciones.** El discriminador `tipo` se repite en cada subclase con un `CHECK` de valor fijo, y la clave ajena es compuesta (id, tipo). Así, un empleado de tipo `'ADM'` no puede aparecer en `PROGRAMADOR`: la clave ajena (id, 'PRO') no encontraría su fila. Lo que **no** garantiza es que la jerarquía sea **total** (que todo empleado esté en alguna subclase).
+> **Truco profesional para garantizar una jerarquía disjunta solo con restricciones.** El discriminador `tipo` se repite en cada subclase con un `CHECK` de valor fijo, y la {{< g "fk" "clave ajena" >}} es compuesta (id, tipo). Así, un empleado de tipo `'ADM'` no puede aparecer en `PROGRAMADOR`: la clave ajena (id, 'PRO') no encontraría su fila. Lo que **no** garantiza es que la jerarquía sea **total** (que todo empleado esté en alguna subclase).
 
 #### Comprobación
 
@@ -347,6 +351,8 @@ ROLLBACK;
 ## Práctica 5.3 · Biblioteca: script completo y batería de pruebas
 
 {{< practica num="5.3" tipo="Guiada" duracion="2 sesiones" nivel="2" ra="RA2: b, c, d, e, h" sgbd="Oracle 26ai · SQL Developer Data Modeler (opcional)" entrega="biblioteca.sql + pruebas_biblioteca.sql" >}}
+
+{{< teoria "5.3" >}}
 
 #### Objetivo
 
@@ -474,12 +480,12 @@ Implementamos el esquema relacional de la biblioteca de la [práctica 3.1](/ud03
 - [ ] El script de creación se puede ejecutar **dos veces seguidas** sin más errores que los `ORA-00942` de los `DROP` iniciales la primera vez.
 - [ ] La batería tiene al menos **12 pruebas**: como mínimo una por cada restricción `CHECK`, `UNIQUE` y `FOREIGN KEY`.
 - [ ] Cada prueba indica el resultado esperado, y el obtenido coincide.
-- [ ] Opcional: importas el esquema en SQL Developer Data Modeler (*Archivo → Importar → Diccionario de datos*) y adjuntas el diagrama relacional generado.
+- [ ] Opcional: importas el esquema en {{< g "sql" "SQL" >}} Developer Data Modeler (*Archivo → Importar → Diccionario de datos*) y adjuntas el diagrama relacional generado.
 {{% /comprobacion %}}
 
 #### Ampliación
 
-La regla «un ejemplar no puede tener dos préstamos abiertos a la vez» no se puede expresar con un `CHECK`. Pista: Oracle permite **índices únicos basados en función** que solo indexan las filas que cumplen una condición:
+La regla «un ejemplar no puede tener dos préstamos abiertos a la vez» no se puede expresar con un `CHECK`. Pista: {{< g "oracle" "Oracle" >}} permite **{{< g "indice" "índices" >}} únicos basados en función** que solo indexan las filas que cumplen una condición:
 
 ```sql
 CREATE UNIQUE INDEX ux_prestamo_abierto ON prestamo (
@@ -496,13 +502,15 @@ Explica por qué funciona (piensa en cómo trata Oracle las filas cuyas claves d
 
 {{< practica num="5.4" tipo="Autónoma" duracion="3 sesiones" nivel="2" ra="RA2: b, c, d, e" sgbd="Oracle 26ai" entrega="Un script por caso + batería de pruebas" >}}
 
+{{< teoria "5.4" >}}
+
 #### Objetivo
 
 Implementar de forma autónoma esquemas pequeños con todas sus restricciones y probarlos.
 
 #### Enunciado
 
-Para cada caso: decide tablas, tipos, claves primarias y ajenas, restricciones y política de borrado; escribe el DDL en el orden correcto; y escribe **al menos tres pruebas** (una correcta y dos que deban fallar).
+Para cada caso: decide tablas, tipos, claves primarias y ajenas, restricciones y política de borrado; escribe el {{< g "ddl" "DDL" >}} en el orden correcto; y escribe **al menos tres pruebas** (una correcta y dos que deban fallar).
 
 **1. Clínica: consultas y pacientes.** Una consulta corresponde a un único paciente; un paciente puede tener varias consultas. De cada consulta se guarda fecha, motivo e importe. El importe no puede ser negativo. No se permite borrar pacientes con consultas registradas.
 
@@ -526,7 +534,7 @@ Para cada caso: decide tablas, tipos, claves primarias y ajenas, restricciones y
 
 {{% comprobacion %}}
 - [ ] Todas las restricciones tienen nombre con el prefijo correcto.
-- [ ] El caso 4 crea la clave ajena del jefe con `ALTER TABLE` después de crear las dos tablas.
+- [ ] El caso 4 crea la {{< g "fk" "clave ajena" >}} del jefe con `ALTER TABLE` después de crear las dos tablas.
 - [ ] El caso 5 usa `GENERATED ALWAYS AS (cantidad * precio_unitario) VIRTUAL`.
 - [ ] Ningún script usa `ON UPDATE` ni `ENGINE`.
 
@@ -540,6 +548,8 @@ Crea `DEPARTAMENTO` sin la columna del jefe o con la columna pero sin la clave a
 ## Práctica 5.5 · Evolución del esquema con ALTER
 
 {{< practica num="5.5" tipo="Guiada" duracion="1 sesión" nivel="2" ra="RA2: b, e, h" sgbd="Oracle 26ai" entrega="p5_5_cambios.sql" >}}
+
+{{< teoria "5.5" >}}
 
 #### Objetivo
 
@@ -577,6 +587,8 @@ Para cada cambio, escribe la sentencia y comprueba el resultado con `DESC` o con
 
 {{< practica num="5.6" tipo="Guiada" duracion="2 sesiones" nivel="2" ra="RA2: f, h" sgbd="Oracle 26ai · esquema EDUGEST con los scripts 01 y 02" entrega="edugest/04_vistas_indices.sql" >}}
 
+{{< teoria "5.6" >}}
+
 #### Objetivo
 
 Crear sobre el esquema de referencia de EduGest los objetos que facilitan y protegen el acceso a los datos.
@@ -589,7 +601,7 @@ Carga el esquema de referencia: ejecuta [los scripts del proyecto](/guia/proyect
 
 {{% steps %}}
 
-1. **Revisa los índices existentes** y explica por qué existe cada uno:
+1. **Revisa los {{< g "indice" "índices" >}} existentes** y explica por qué existe cada uno:
 
     ```sql
     SELECT i.table_name, i.index_name, i.uniqueness, c.column_name, c.column_position
@@ -627,7 +639,7 @@ Carga el esquema de referencia: ejecuta [los scripts del proyecto](/guia/proyect
     SELECT * FROM v_matricula_detalle WHERE nia = '10450037';
     ```
 
-5. **Vista con `WITH CHECK OPTION`** para que tutoría solo pueda registrar faltas no justificadas en una vista concreta:
+5. **Vista con `WITH CHECK OPTION`** para que tutoría solo pueda registrar faltas no justificadas en una {{< g "vista" "vista" >}} concreta:
 
     ```sql
     CREATE OR REPLACE VIEW v_falta_pendiente AS
@@ -656,7 +668,7 @@ Carga el esquema de referencia: ejecuta [los scripts del proyecto](/guia/proyect
 {{% comprobacion %}}
 - [ ] `SELECT COUNT(*) FROM v_alumno_listado;` devuelve **32**.
 - [ ] `SELECT COUNT(*) FROM v_matricula_detalle;` devuelve **143**.
-- [ ] `UPDATE v_alumno_listado SET nombre = 'X' WHERE id_alumno = 1;` falla con ORA-42399 (*cannot perform a DML operation on a read-only view*).
+- [ ] `UPDATE v_alumno_listado SET nombre = 'X' WHERE id_alumno = 1;` falla con ORA-42399 (*cannot perform a {{< g "dml" "DML" >}} operation on a read-only view*).
 - [ ] La inserción del paso 5 falla con ORA-01402.
 - [ ] `SELECT view_name FROM user_views;` muestra las tres vistas.
 {{% /comprobacion %}}
@@ -671,9 +683,11 @@ Crea una vista `v_resumen_grupo` con el código de grupo, el ciclo, el turno y e
 
 {{< practica num="5.7" tipo="Guiada" duracion="2 sesiones" nivel="3" ra="RA2: g, h" sgbd="Oracle 26ai (conexiones como SYSTEM, EDUGEST y los usuarios creados)" entrega="edugest/03_seguridad.sql + matriz de pruebas" >}}
 
+{{< teoria "5.7" >}}
+
 #### Objetivo
 
-Diseñar e implantar el modelo de seguridad de EduGest aplicando el principio de mínimo privilegio, y demostrar con pruebas que funciona.
+Diseñar e implantar el modelo de seguridad de EduGest aplicando el principio de mínimo {{< g "privilegio" "privilegio" >}}, y demostrar con pruebas que funciona.
 
 #### Contexto
 
@@ -727,7 +741,7 @@ EduGest tendrá estos perfiles de acceso:
     GRANT SELECT, INSERT, UPDATE ON falta_asistencia TO rol_profesorado;
     ```
 
-3. **Como `SYSTEM`**, da a jefatura lectura sobre todo el esquema con un privilegio de esquema (Oracle 23ai y posteriores):
+3. **Como `SYSTEM`**, da a jefatura lectura sobre todo el esquema con un privilegio de esquema ({{< g "oracle" "Oracle" >}} 23ai y posteriores):
 
     ```sql
     GRANT SELECT ANY TABLE ON SCHEMA edugest TO rol_jefatura;
@@ -791,13 +805,15 @@ Completa la matriz con ✅ (permitido) o ❌ (error y código). Tus resultados d
 
 {{< practica num="5.8" tipo="Reto" duracion="1 sesión" nivel="3" ra="RA2: b, c, d, e" sgbd="Oracle 26ai" entrega="Script corregido + informe de errores" >}}
 
+{{< teoria "5.8" >}}
+
 #### Objetivo
 
-Diagnosticar errores de sintaxis y de diseño a partir de los mensajes del SGBD.
+Diagnosticar errores de sintaxis y de diseño a partir de los mensajes del {{< g "sgbd" "SGBD" >}}.
 
 #### Enunciado
 
-Este script de un gimnasio tiene **al menos diez errores**, unos de sintaxis de Oracle y otros de diseño. Ejecútalo, corrige los errores uno a uno y documenta en una tabla: línea, mensaje de Oracle (si lo hay), causa y corrección.
+Este script de un gimnasio tiene **al menos diez errores**, unos de sintaxis de {{< g "oracle" "Oracle" >}} y otros de diseño. Ejecútalo, corrige los errores uno a uno y documenta en una tabla: línea, mensaje de Oracle (si lo hay), causa y corrección.
 
 ```sql
 CREATE TABLE sesion (
@@ -833,7 +849,7 @@ ALTER TABLE socio ADD COLUMN email VARCHAR2(100);
 ```
 
 {{% details title="Pista: categorías de errores que debes encontrar" %}}
-Sintaxis de otro SGBD (2), orden de creación (1), coma olvidada (1), `CHECK` no permitido en Oracle (1), precisión numérica insuficiente (1), tipo inadecuado para un identificador de persona (1), atributo derivado (1), clave primaria incorrecta (1), restricciones sin nombre (todas).
+Sintaxis de otro SGBD (2), orden de creación (1), coma olvidada (1), `CHECK` no permitido en Oracle (1), precisión numérica insuficiente (1), tipo inadecuado para un identificador de persona (1), atributo derivado (1), {{< g "pk" "clave primaria" >}} incorrecta (1), restricciones sin nombre (todas).
 {{% /details %}}
 
 ---
@@ -844,12 +860,12 @@ Sintaxis de otro SGBD (2), orden de creación (1), coma olvidada (1), `CHECK` no
 
 #### Enunciado
 
-1. **Tu script de esquema.** Implementa en Oracle **tu** modelo relacional normalizado (EduGest-4) en un script relanzable, con todas las restricciones con nombre, índices sobre las claves ajenas y comentarios en las tablas.
+1. **Tu script de esquema.** Implementa en {{< g "oracle" "Oracle" >}} **tu** modelo relacional normalizado (EduGest-4) en un script relanzable, con todas las restricciones con nombre, {{< g "indice" "índices" >}} sobre las claves ajenas y comentarios en las tablas.
 2. **Comparación.** Ejecuta tu script en un usuario `EDUGEST_MIO` y el de referencia en `EDUGEST`. Usa el diccionario (`USER_TAB_COLUMNS`, `USER_CONSTRAINTS`) para listar las diferencias y justifica las tuyas en `05-implementacion.md`.
-3. **Restricciones implementables con DDL.** De tu catálogo de restricciones (UD03-UD04), implementa todas las que se puedan expresar con `CHECK` o índices únicos basados en función. Marca las que quedan para la UD08.
+3. **Restricciones implementables con {{< g "ddl" "DDL" >}}.** De tu catálogo de restricciones (UD03-UD04), implementa todas las que se puedan expresar con `CHECK` o índices únicos basados en función. Marca las que quedan para la UD08.
 4. **Seguridad.** Entrega `03_seguridad.sql` (práctica 5.7 completa, con perfiles) y la matriz de pruebas.
 5. **Vistas e índices.** Entrega `04_vistas_indices.sql` (práctica 5.6 y su ampliación).
-6. **Diagrama.** Genera con SQL Developer Data Modeler el diagrama relacional del esquema `EDUGEST` por ingeniería inversa e inclúyelo en la documentación.
+6. **Diagrama.** Genera con {{< g "sql" "SQL" >}} Developer Data Modeler el diagrama relacional del esquema `EDUGEST` por ingeniería inversa e inclúyelo en la documentación.
 
 #### Comprobación
 

@@ -11,9 +11,9 @@ math: true
 ## Resumen del Tema
 
 **Visión General:**
-El **Modelo Entidad-Relación Extendido (EER)**, introducido originalmente por Peter Chen en 1976 y refinado posteriormente con potentes mecanismos semánticos de abstracción de datos, constituye el estándar de industria indiscutible para el **diseño conceptual de bases de datos**.
+El **Modelo Entidad-Relación Extendido ({{< g "eer" "EER" >}})**, introducido originalmente por Peter Chen en 1976 y refinado posteriormente con potentes mecanismos semánticos de abstracción de datos, constituye el estándar de industria indiscutible para el **diseño conceptual de bases de datos**.
 
-Su objetivo prioritario es modelar y estructurar la semántica de la información del mundo real de forma completamente abstracta e independiente del software informático o Sistema Gestor de Bases de Datos (SGBD) que se utilice en la fase de implementación. En esta unidad se analiza de forma exhaustiva el flujo de trabajo del diseño de datos, los componentes elementales del modelo (**entidades fuertes y débiles, atributos clasificatorios y relaciones**), las reglas minuciosas de **cardinalidad e integridad**, las jerarquías de **generalización y especialización** con herencia de atributos, el concepto de **agregación**, el cálculo formal de cardinalidades en **relaciones ternarias** y una metodología estructurada en 5 pasos respaldada por casos prácticos reales completos.
+Su objetivo prioritario es modelar y estructurar la semántica de la información del mundo real de forma completamente abstracta e independiente del software informático o Sistema Gestor de Bases de Datos ({{< g "sgbd" "SGBD" >}}) que se utilice en la fase de implementación. En esta unidad se analiza de forma exhaustiva el flujo de trabajo del diseño de datos, los componentes elementales del modelo (**{{< g "entidad" "entidades" >}} fuertes y débiles, {{< g "atributo" "atributos" >}} clasificatorios y relaciones**), las reglas minuciosas de **{{< g "cardinalidad" "cardinalidad" >}} e integridad**, las jerarquías de **generalización y especialización** con herencia de atributos, el concepto de **agregación**, el cálculo formal de cardinalidades en **{{< g "ternaria" "relaciones ternarias" >}}** y una metodología estructurada en 5 pasos respaldada por casos prácticos reales completos.
 
 {{< ra "RA6:a,d,e,h" >}}
 
@@ -93,10 +93,10 @@ graph TD
    Se sintetizan las especificaciones del mundo real en un diagrama gráfico normalizado (Diagrama Entidad-Relación Extendido). Este esquema representa la estructura semántica de los datos de forma totalmente **independiente del SGBD** y del soporte tecnológico que se vaya a utilizar.
 
 3. **Modelo Lógico (Esquema Lógico / Relacional):**
-   Se transforma el esquema conceptual EER a las estructuras propias del paradigma del SGBD elegido. En las bases de datos relacionales, esto implica aplicar reglas formales de paso de E/R a tablas, claves primarias (`PK`), claves foráneas (`FK`) y procesos de **normalización** (1FN, 2FN, 3FN).
+   Se transforma el esquema conceptual EER a las estructuras propias del paradigma del SGBD elegido. En las bases de datos relacionales, esto implica aplicar reglas formales de paso de {{< g "er" "E/R" >}} a tablas, claves primarias (`PK`), claves foráneas (`FK`) y procesos de **normalización** (1FN, 2FN, 3FN).
 
 4. **Modelo Físico (Esquema Físico SQL):**
-   Se traducen las tablas lógicas a código ejecutable en el SGBD destino (sentencias SQL DDL) definiendo los tipos de datos físicos concretos (`VARCHAR`, `NUMERIC`), métodos de almacenamiento, factor de empaquetamiento, particionamiento e índices B-Tree/Hash.
+   Se traducen las tablas lógicas a código ejecutable en el SGBD destino (sentencias SQL {{< g "ddl" "DDL" >}}) definiendo los tipos de datos físicos concretos (`VARCHAR`, `NUMERIC`), métodos de almacenamiento, factor de empaquetamiento, particionamiento e índices B-Tree/Hash.
 
 ---
 
@@ -282,6 +282,8 @@ pasos:
     resaltar: [c1, c2]
 {{< /animacion >}}
 
+{{< practicas "ud02-modelo-er/ud02-teoria#2" >}}
+
 ## 3. Restricciones Avanzadas sobre Relaciones
 
 En modelos conceptuales complejos donde existen múltiples relaciones cruzadas entre entidades, se pueden especificar restricciones semánticas avanzadas:
@@ -425,6 +427,8 @@ Fijamos una instancia de $A$ y una instancia de $B$ simultáneamente, y nos preg
 
 {{< sesion n="8" h="1" tipo="t" >}}Metodología en cinco pasos y ejemplos resueltos{{< /sesion >}}
 
+{{< practicas "ud02-modelo-er/ud02-teoria#4" >}}
+
 ## 5. Fases en la Construcción del Esquema Conceptual
 
 Para elaborar un esquema conceptual EER profesional a partir de un texto de requisitos, se debe aplicar una metodología en 5 pasos:
@@ -466,6 +470,8 @@ Un autor escribe (0,N) libros y un libro lo escriben (1,N) autores → **N:M**. 
 ¿Cada entidad tiene identificador? ¿Hay atributos que en realidad son entidades? ¿Falta alguna relación? Compáralo con el diagrama de la biblioteca de más arriba.
 {{% /etapa %}}
 {{% /paso-a-paso %}}
+
+{{< practicas "ud02-modelo-er/ud02-teoria#5" >}}
 
 ## 6. Ejemplos Prácticos Completos Resueltos
 
@@ -559,9 +565,11 @@ Un congreso científico necesita organizar sus actividades. Se registran los `PA
 
 {{< sesion n="9" h="1" tipo="t" >}}Notaciones y herramientas de modelado{{< /sesion >}}
 
+{{< practicas "ud02-modelo-er/ud02-teoria#6" >}}
+
 ## 7. Notaciones y Herramientas de Modelado
 
-El modelo E/R es **uno**, pero hay varias formas de dibujarlo. Es importante reconocerlas porque cada herramienta usa la suya (RA6.a).
+El {{< g "er" "modelo E/R" >}} es **uno**, pero hay varias formas de dibujarlo. Es importante reconocerlas porque cada herramienta usa la suya (RA6.a).
 
 | Notación | Cómo representa las relaciones | Cardinalidad | Dónde la encontrarás |
 |---|---|---|---|
@@ -572,7 +580,7 @@ El modelo E/R es **uno**, pero hay varias formas de dibujarlo. Es importante rec
 
 ### 7.1 Equivalencia entre la notación de Chen y la pata de gallo
 
-Lee siempre la cardinalidad **desde una entidad hacia la otra**. En la notación de pata de gallo, el símbolo que está **junto a una entidad** indica cuántas instancias de **esa** entidad se relacionan con una instancia de la entidad del otro extremo.
+Lee siempre la {{< g "cardinalidad" "cardinalidad" >}} **desde una {{< g "entidad" "entidad" >}} hacia la otra**. En la notación de pata de gallo, el símbolo que está **junto a una entidad** indica cuántas instancias de **esa** entidad se relacionan con una instancia de la entidad del otro extremo.
 
 | Chen (participación de la entidad opuesta) | Pata de gallo | Lectura |
 |---|---|---|
@@ -619,6 +627,8 @@ erDiagram
 
 {{< sesion n="11" h="2" tipo="p" practica="EduGest-2" >}}Modelo conceptual de EduGest{{< /sesion >}}
 
+{{< practicas "ud02-modelo-er/ud02-teoria#7" >}}
+
 ## 8. Caso Guiado: el Modelo E/R de EduGest
 
 Aplicamos la metodología del apartado 5 a una parte del [enunciado de EduGest](/guia/proyecto-edugest#1-enunciado-entrevista-con-la-jefatura-de-estudios): ciclos, módulos, grupos y alumnado.
@@ -664,7 +674,9 @@ La **nota** no es del alumno (tiene muchas) ni del módulo (lo cursan muchos): d
 {{< diagrama src="edugest-caso-guiado.svg" caption="EduGest (parte): diagrama E/R en la notación de los apuntes" >}}
 
 > [!NOTE]
-> La relación N:M *se matricula* lleva sus cuatro atributos en el propio rombo, negro porque es N:M. En la UD03 se convertirá en la tabla `MATRICULA`.
+> La relación N:M *se matricula* lleva sus cuatro {{< g "atributo" "atributos" >}} en el propio rombo, negro porque es N:M. En la UD03 se convertirá en la tabla `MATRICULA`.
+
+{{< practicas "ud02-modelo-er/ud02-teoria#8" >}}
 
 ---
 
@@ -680,7 +692,7 @@ La **nota** no es del alumno (tiene muchas) ni del módulo (lo cursan muchos): d
 | Atributos calculados (`edad`) guardados como atributos normales | Quedan desactualizados | Guarda `fecha_nacimiento` y calcula la edad |
 | Inventar requisitos | El diseño deja de responder al cliente | Anota las dudas como **supuestos** y valídalos con el cliente |
 
-**Buenas prácticas:** nombres de entidades en singular y en mayúsculas, relaciones con verbos, un diccionario de datos con el significado de cada atributo y una lista de **supuestos semánticos** que explique las decisiones que el enunciado no aclara.
+**Buenas prácticas:** nombres de entidades en singular y en mayúsculas, relaciones con verbos, un {{< g "diccionario" "diccionario de datos" >}} con el significado de cada atributo y una lista de **supuestos semánticos** que explique las decisiones que el enunciado no aclara.
 
 ---
 
@@ -701,10 +713,10 @@ La **nota** no es del alumno (tiene muchas) ni del módulo (lo cursan muchos): d
 
 ## 10. Resumen y Conclusiones
 
-- El **Modelo EER** es el lenguaje gráfico conceptual estándar para abstraer los requisitos del mundo real hacia un esquema de base de datos riguroso.
+- El **Modelo {{< g "eer" "EER" >}}** es el lenguaje gráfico conceptual estándar para abstraer los requisitos del mundo real hacia un esquema de base de datos riguroso.
 - Las **entidades débiles** dependen de una entidad fuerte y forman claves compuestas para garantizar la integridad existencial.
 - Las **jerarquías de generalización/especialización** evitan la duplicación de código mediante el principio de **herencia de atributos**.
-- La **agregación** y las **relaciones ternarias** permiten resolver semánticas de asociación complejas sin distorsionar las cardinalidades.
+- La **agregación** y las **{{< g "ternaria" "relaciones ternarias" >}}** permiten resolver semánticas de asociación complejas sin distorsionar las cardinalidades.
 - Una metodología rigurosa en 5 pasos garantiza que la posterior traducción al **modelo relacional** produzca tablas bien estructuradas y normalizadas.
 - El mismo modelo se puede dibujar en notación de **Chen**, **pata de gallo**, Barker o UML. Las herramientas gráficas ayudan a representarlo, pero las decisiones de diseño se razonan sobre el enunciado.
 - Las reglas que el diagrama no puede expresar se documentan como **restricciones textuales** para implementarlas más adelante.
