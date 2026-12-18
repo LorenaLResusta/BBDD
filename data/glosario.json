@@ -1,0 +1,262 @@
+{
+ "sgbd": {
+  "t": "SGBD",
+  "d": "Sistema Gestor de Bases de Datos: el programa que almacena los datos, controla quién accede y los protege (Oracle, MySQL, PostgreSQL…).",
+  "s": "ud01-introduccion/ud01-teoria#4"
+ },
+ "transaccion": {
+  "t": "Transacción",
+  "d": "Grupo de operaciones que se ejecuta como una sola: o se confirma todo (COMMIT) o se deshace todo (ROLLBACK).",
+  "s": "ud01-introduccion/ud01-teoria#6"
+ },
+ "acid": {
+  "t": "ACID",
+  "d": "Las cuatro propiedades de una transacción fiable: Atomicidad, Consistencia, Aislamiento (Isolation) y Durabilidad.",
+  "s": "ud07-dml-transacciones/ud07-teoria#6"
+ },
+ "er": {
+  "t": "Modelo entidad-relación",
+  "d": "Forma de diseñar una base de datos con dibujos: entidades (cosas), atributos (sus datos) y relaciones (cómo se conectan).",
+  "s": "ud02-modelo-er/ud02-teoria#2"
+ },
+ "entidad": {
+  "t": "Entidad",
+  "d": "Cosa del mundo real de la que guardamos datos (un alumno, un libro). Se convierte en una tabla.",
+  "s": "ud02-modelo-er/ud02-teoria#2"
+ },
+ "atributo": {
+  "t": "Atributo",
+  "d": "Dato que describe a una entidad o a una relación (el nombre de un alumno). Se convierte en una columna.",
+  "s": "ud02-modelo-er/ud02-teoria#2"
+ },
+ "cardinalidad": {
+  "t": "Cardinalidad",
+  "d": "Cuántos elementos de una entidad pueden relacionarse con cuántos de la otra: 1:1, 1:N o N:M.",
+  "s": "ud02-modelo-er/ud02-teoria#2"
+ },
+ "eer": {
+  "t": "Modelo E/R extendido (EER)",
+  "d": "Añade al E/R la generalización y la especialización: entidades que heredan de otras («empleado» y «profesor»).",
+  "s": "ud02-modelo-er/ud02-teoria#4"
+ },
+ "ternaria": {
+  "t": "Relación ternaria",
+  "d": "Relación que conecta tres entidades a la vez, como «profesor imparte asignatura a grupo».",
+  "s": "ud02-modelo-er/ud02-teoria#2"
+ },
+ "pk": {
+  "t": "Clave primaria",
+  "d": "Columna (o conjunto) cuyo valor identifica de forma única cada fila y nunca es nulo.",
+  "s": "ud03-modelo-relacional/ud03-teoria#2"
+ },
+ "fk": {
+  "t": "Clave ajena",
+  "d": "Columna que apunta a la clave primaria de otra tabla; así se relacionan las tablas.",
+  "s": "ud03-modelo-relacional/ud03-teoria#2"
+ },
+ "candidata": {
+  "t": "Clave candidata",
+  "d": "Cualquier columna o conjunto que podría ser clave primaria porque identifica cada fila sin repetirse.",
+  "s": "ud03-modelo-relacional/ud03-teoria#2"
+ },
+ "integridad": {
+  "t": "Integridad referencial",
+  "d": "Regla que impide tener una clave ajena que apunte a una fila que no existe.",
+  "s": "ud03-modelo-relacional/ud03-teoria#3"
+ },
+ "dependencia": {
+  "t": "Dependencia funcional",
+  "d": "Relación entre columnas: si conozco el valor de A, queda determinado el de B (el DNI determina el nombre).",
+  "s": "ud04-normalizacion/ud04-teoria#2"
+ },
+ "anomalia": {
+  "t": "Anomalía",
+  "d": "Fallo que aparece al insertar, modificar o borrar cuando una tabla repite datos. La normalización las evita.",
+  "s": "ud04-normalizacion/ud04-teoria#1"
+ },
+ "fn": {
+  "t": "Forma normal",
+  "d": "Nivel de calidad de una tabla (1FN, 2FN, 3FN, FNBC). Cada una elimina un tipo de repetición de datos.",
+  "s": "ud04-normalizacion/ud04-teoria#3"
+ },
+ "desnormalizacion": {
+  "t": "Desnormalización",
+  "d": "Repetir datos a propósito para que las consultas sean más rápidas, aceptando el riesgo de inconsistencias.",
+  "s": "ud04-normalizacion/ud04-teoria#5"
+ },
+ "sql": {
+  "t": "SQL",
+  "d": "Lenguaje estándar para crear, consultar y modificar bases de datos relacionales.",
+  "s": "ud05-ddl-dcl/ud05-teoria#1"
+ },
+ "oracle": {
+  "t": "Oracle",
+  "d": "SGBD relacional comercial muy extendido en empresas. En el módulo se usa su edición gratuita.",
+  "s": "ud05-ddl-dcl/ud05-teoria#1"
+ },
+ "ddl": {
+  "t": "DDL",
+  "d": "Lenguaje de definición de datos: las sentencias que crean y cambian la estructura (CREATE, ALTER, DROP).",
+  "s": "ud05-ddl-dcl/ud05-teoria#4"
+ },
+ "dml": {
+  "t": "DML",
+  "d": "Lenguaje de manipulación de datos: las sentencias que insertan, cambian y borran filas (INSERT, UPDATE, DELETE).",
+  "s": "ud07-dml-transacciones/ud07-teoria#1"
+ },
+ "dcl": {
+  "t": "DCL",
+  "d": "Lenguaje de control de datos: las sentencias que dan o quitan permisos (GRANT, REVOKE).",
+  "s": "ud05-ddl-dcl/ud05-teoria#10"
+ },
+ "restriccion": {
+  "t": "Restricción",
+  "d": "Regla que la base de datos obliga a cumplir en una columna o tabla: NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK.",
+  "s": "ud05-ddl-dcl/ud05-teoria#5"
+ },
+ "indice": {
+  "t": "Índice",
+  "d": "Estructura auxiliar que acelera las búsquedas por una columna, como el índice de un libro. Cuesta espacio y ralentiza un poco las escrituras.",
+  "s": "ud05-ddl-dcl/ud05-teoria#8"
+ },
+ "vista": {
+  "t": "Vista",
+  "d": "Consulta guardada con nombre que se usa como si fuera una tabla, pero sin guardar datos propios.",
+  "s": "ud05-ddl-dcl/ud05-teoria#9"
+ },
+ "secuencia": {
+  "t": "Secuencia",
+  "d": "Objeto que genera números consecutivos, muy usado para dar valor a las claves primarias.",
+  "s": "ud05-ddl-dcl/ud05-teoria#7"
+ },
+ "diccionario": {
+  "t": "Diccionario de datos",
+  "d": "Tablas especiales donde el propio SGBD guarda la descripción de todo lo que contiene: tablas, columnas, usuarios…",
+  "s": "ud05-ddl-dcl/ud05-teoria#11"
+ },
+ "privilegio": {
+  "t": "Privilegio y rol",
+  "d": "Un privilegio es un permiso concreto (consultar una tabla); un rol agrupa privilegios para dárselos a varios usuarios a la vez.",
+  "s": "ud05-ddl-dcl/ud05-teoria#10"
+ },
+ "nulo": {
+  "t": "Valor NULL",
+  "d": "Marca de «dato desconocido o inexistente». No es cero ni cadena vacía, y se compara con IS NULL, no con =.",
+  "s": "ud06-consultas/ud06-teoria#5"
+ },
+ "where": {
+  "t": "WHERE",
+  "d": "Cláusula que filtra las filas: solo pasan las que cumplen la condición.",
+  "s": "ud06-consultas/ud06-teoria#4"
+ },
+ "agregado": {
+  "t": "Función de agregado",
+  "d": "Función que resume muchas filas en un valor: COUNT, SUM, AVG, MIN, MAX.",
+  "s": "ud06-consultas/ud06-teoria-avanzada#1"
+ },
+ "groupby": {
+  "t": "GROUP BY",
+  "d": "Agrupa las filas con el mismo valor para calcular un resumen de cada grupo; HAVING filtra los grupos.",
+  "s": "ud06-consultas/ud06-teoria-avanzada#2"
+ },
+ "join": {
+  "t": "JOIN (composición)",
+  "d": "Une filas de dos tablas a través de columnas relacionadas, normalmente clave ajena con clave primaria.",
+  "s": "ud06-consultas/ud06-teoria-avanzada#3"
+ },
+ "subconsulta": {
+  "t": "Subconsulta",
+  "d": "Consulta escrita dentro de otra, cuyo resultado usa la consulta exterior.",
+  "s": "ud06-consultas/ud06-teoria-avanzada#6"
+ },
+ "commit": {
+  "t": "COMMIT y ROLLBACK",
+  "d": "COMMIT confirma de forma definitiva los cambios de la transacción; ROLLBACK los deshace.",
+  "s": "ud07-dml-transacciones/ud07-teoria#7"
+ },
+ "bloqueo": {
+  "t": "Bloqueo",
+  "d": "Reserva que el SGBD pone sobre una fila o tabla mientras una transacción la modifica, para que otra no la pise.",
+  "s": "ud07-dml-transacciones/ud07-teoria#8"
+ },
+ "interbloqueo": {
+  "t": "Interbloqueo (deadlock)",
+  "d": "Dos transacciones se esperan mutuamente, cada una con un bloqueo que necesita la otra. El SGBD aborta una.",
+  "s": "ud07-dml-transacciones/ud07-teoria#9"
+ },
+ "merge": {
+  "t": "MERGE",
+  "d": "Sentencia que, según exista o no la fila, la modifica o la inserta, todo en una operación.",
+  "s": "ud07-dml-transacciones/ud07-teoria#5"
+ },
+ "plsql": {
+  "t": "PL/SQL",
+  "d": "Lenguaje de programación de Oracle que añade variables, condiciones y bucles a SQL y se ejecuta dentro del servidor.",
+  "s": "ud08-plsql/ud08-teoria#1"
+ },
+ "cursor": {
+  "t": "Cursor",
+  "d": "Puntero que recorre fila a fila el resultado de una consulta dentro de un programa PL/SQL.",
+  "s": "ud08-plsql/ud08-teoria#5"
+ },
+ "trigger": {
+  "t": "Disparador (trigger)",
+  "d": "Código que se ejecuta solo cuando ocurre un evento en una tabla (INSERT, UPDATE o DELETE).",
+  "s": "ud08-plsql/ud08-teoria#11"
+ },
+ "procedimiento": {
+  "t": "Procedimiento almacenado",
+  "d": "Bloque de código con nombre guardado en la base de datos y que se ejecuta cuando se le llama.",
+  "s": "ud08-plsql/ud08-teoria#10"
+ },
+ "excepcion": {
+  "t": "Excepción",
+  "d": "Error en tiempo de ejecución que el programa puede capturar y tratar sin que se detenga todo.",
+  "s": "ud08-plsql/ud08-teoria#9"
+ },
+ "nosql": {
+  "t": "NoSQL",
+  "d": "Bases de datos que no usan tablas relacionales: documentos, clave-valor, columnas o grafos.",
+  "s": "ud09-nosql/ud09-teoria#1"
+ },
+ "cap": {
+  "t": "Teorema CAP",
+  "d": "En una base de datos distribuida solo se pueden garantizar dos de tres: Consistencia, Disponibilidad y tolerancia a Particiones.",
+  "s": "ud09-nosql/ud09-teoria#2"
+ },
+ "mongodb": {
+  "t": "MongoDB",
+  "d": "Base de datos documental muy usada: guarda documentos parecidos a JSON dentro de colecciones.",
+  "s": "ud09-nosql/ud09-teoria#4"
+ },
+ "documento": {
+  "t": "Documento",
+  "d": "En MongoDB, un registro con campos y valores en formato JSON; puede contener otros documentos y listas.",
+  "s": "ud09-nosql/ud09-teoria#4"
+ },
+ "json": {
+  "t": "JSON",
+  "d": "Formato de texto ligero para datos: objetos {…}, listas […], cadenas, números y booleanos.",
+  "s": "ud09-nosql/ud09-teoria#1"
+ },
+ "agregacion": {
+  "t": "Pipeline de agregación",
+  "d": "En MongoDB, una secuencia de etapas ($match, $group, $sort…) por las que pasan los documentos para filtrarlos y resumirlos.",
+  "s": "ud09-nosql/ud09-teoria#7"
+ },
+ "bigdata": {
+  "t": "Big Data",
+  "d": "Datos tan numerosos, variados y rápidos que no caben en un SGBD tradicional y se tratan con otras técnicas.",
+  "s": "ud01-introduccion/ud01-teoria#11"
+ },
+ "rgpd": {
+  "t": "RGPD",
+  "d": "Reglamento europeo de protección de datos personales: fija qué se puede guardar, para qué y los derechos de las personas.",
+  "s": "ud01-introduccion/ud01-teoria#12"
+ },
+ "distribuida": {
+  "t": "Base de datos distribuida",
+  "d": "Base de datos cuyos datos se reparten en varios servidores o lugares pero se usan como si fuesen una sola.",
+  "s": "ud01-introduccion/ud01-teoria#10"
+ }
+}

@@ -20,13 +20,15 @@ bookToc: true
 | [Proyecto EduGest · UD09](#proyecto-edugest--ud09-el-expediente-documental) | Proyecto | ●●● | RA7 completo |
 
 > [!IMPORTANT]
-> Usaremos **MongoDB Community Server 8.0** en Docker, `mongosh` y **MongoDB Compass**. Los resultados indicados suponen que has cargado {{< recurso "nosql/edugest_mongo.js" >}} y no has modificado los datos (repite la carga antes de cada práctica: el script borra y recrea las colecciones).
+> Usaremos **{{< g "mongodb" "MongoDB" >}} Community Server 8.0** en Docker, `mongosh` y **MongoDB Compass**. Los resultados indicados suponen que has cargado {{< recurso "nosql/edugest_mongo.js" >}} y no has modificado los datos (repite la carga antes de cada práctica: el script borra y recrea las colecciones).
 
 ---
 
 ## Práctica 9.1 · Puesta en marcha de MongoDB
 
 {{< practica num="9.1" tipo="Guiada" duracion="1 sesión" nivel="1" ra="RA7: c, e" sgbd="MongoDB 8.0 · Docker · mongosh · Compass" entrega="Capturas + respuestas" >}}
+
+{{< teoria "9.1" >}}
 
 #### Objetivo
 
@@ -63,13 +65,13 @@ Instalar el servidor, conectar con las dos herramientas cliente y reconocer los 
     db.expedientes.getIndexes()
     ```
 
-4. **Explora con Compass.** Conecta con `mongodb://localhost:27017`. Abre `edugest.expedientes`, cambia entre las vistas *Lista*, *JSON* y *Tabla* y usa la pestaña **Schema** (*Analyze*) para ver qué campos tiene la colección y en qué porcentaje de documentos aparece cada uno.
+4. **Explora con Compass.** Conecta con `mongodb://localhost:27017`. Abre `edugest.expedientes`, cambia entre las vistas *Lista*, *{{< g "json" "JSON" >}}* y *Tabla* y usa la pestaña **Schema** (*Analyze*) para ver qué campos tiene la colección y en qué porcentaje de {{< g "documento" "documentos" >}} aparece cada uno.
 
 {{% /steps %}}
 
 #### Preguntas
 
-1. Compara los documentos con `_id` 1 y 30. ¿Qué campos tiene uno y no el otro? ¿Cómo se representaría esa diferencia en Oracle?
+1. Compara los documentos con `_id` 1 y 30. ¿Qué campos tiene uno y no el otro? ¿Cómo se representaría esa diferencia en {{< g "oracle" "Oracle" >}}?
 2. ¿Qué índices tiene la colección? ¿Quién los ha creado?
 3. Según la pestaña *Schema* de Compass, ¿en qué porcentaje de expedientes aparece el campo `dni`? ¿Y `grupo`?
 4. ¿De qué tipo BSON es `fechaNacimiento`? ¿Y `nota`?
@@ -88,15 +90,17 @@ Instalar el servidor, conectar con las dos herramientas cliente y reconocer los 
 
 {{< practica num="9.2" tipo="Guiada" duracion="2 sesiones" nivel="1" ra="RA7: d, e" sgbd="MongoDB 8.0 · mongosh" entrega="p10_2.mongodb.js" >}}
 
+{{< teoria "9.2" >}}
+
 #### Objetivo
 
-Realizar las cuatro operaciones básicas sobre documentos con subdocumentos y arrays, y comparar cada una con su equivalente SQL.
+Realizar las cuatro operaciones básicas sobre {{< g "documento" "documentos" >}} con subdocumentos y arrays, y comparar cada una con su equivalente {{< g "sql" "SQL" >}}.
 
 #### Desarrollo
 
 {{% steps %}}
 
-1. **Crear.** Inserta a Marina López (consulta el ejemplo de la [teoría](/ud09-nosql/ud09-teoria#51-crear-insertone-e-insertmany)) y a dos alumnos más con `insertMany`. Uno de ellos **sin** `_id`: ¿qué valor le asigna MongoDB?
+1. **Crear.** Inserta a Marina López (consulta el ejemplo de la [teoría](/ud09-nosql/ud09-teoria#51-crear-insertone-e-insertmany)) y a dos alumnos más con `insertMany`. Uno de ellos **sin** `_id`: ¿qué valor le asigna {{< g "mongodb" "MongoDB" >}}?
 
 2. **Leer.** Escribe y ejecuta:
 
@@ -137,7 +141,7 @@ Realizar las cuatro operaciones básicas sobre documentos con subdocumentos y ar
 
 5. **Eliminar.** Borra a los alumnos que has insertado en el paso 1 con **una sola** orden. Pista: `{ _id: { $in: [...] } }` no sirve para el que no tenía `_id`. Usa el NIA.
 
-6. **Equivalencias.** Escribe, para cada orden de los pasos 2, 3a, 3b y 5, la sentencia SQL equivalente en EduGest-Oracle. ¿Cuál de las operaciones 3c y 3d necesita **otra tabla** en SQL?
+6. **Equivalencias.** Escribe, para cada orden de los pasos 2, 3a, 3b y 5, la sentencia SQL equivalente en EduGest-{{< g "oracle" "Oracle" >}}. ¿Cuál de las operaciones 3c y 3d necesita **otra tabla** en SQL?
 
 {{% /steps %}}
 
@@ -164,6 +168,8 @@ Realizar las cuatro operaciones básicas sobre documentos con subdocumentos y ar
 
 {{< practica num="9.3" tipo="Autónoma" duracion="2 sesiones" nivel="2" ra="RA7: d, e" sgbd="MongoDB 8.0 · mongosh o Compass" entrega="p10_3.mongodb.js" >}}
 
+{{< teoria "9.3" >}}
+
 #### Enunciado
 
 Resuelve cada consulta. Comprueba que obtienes el resultado indicado.
@@ -184,7 +190,7 @@ Resuelve cada consulta. Comprueba que obtienes el resultado indicado.
 | N12 | Los tres alumnos más jóvenes | Manuel, Alba y Víctor |
 
 {{% details title="Pista: la trampa de N5" %}}
-Prueba primero `db.expedientes.find({ "matriculas.nota": { $exists: false } })`. Devuelve los `_id` 30, 31 y 32: los documentos en los que **ningún** elemento del array tiene `nota` (¡porque su array está vacío!). Para «**algún** elemento sin nota» necesitas `$elemMatch`:
+Prueba primero `db.expedientes.find({ "matriculas.nota": { $exists: false } })`. Devuelve los `_id` 30, 31 y 32: los {{< g "documento" "documentos" >}} en los que **ningún** elemento del array tiene `nota` (¡porque su array está vacío!). Para «**algún** elemento sin nota» necesitas `$elemMatch`:
 
 ```javascript
 db.expedientes.find({ matriculas: { $elemMatch: { nota: { $exists: false } } } }, { nombre: 1 })
@@ -198,7 +204,7 @@ db.expedientes.find({ matriculas: { $elemMatch: { nota: { $exists: false } } } }
 {{% comprobacion %}}
 - [ ] Las doce consultas dan el resultado esperado.
 - [ ] Explicas con tus palabras la diferencia entre N5 con y sin `$elemMatch`.
-- [ ] Para N4 y N10 explicas qué equivalente tendrían en SQL (`IS NULL`, `NOT EXISTS`/`LEFT JOIN`).
+- [ ] Para N4 y N10 explicas qué equivalente tendrían en {{< g "sql" "SQL" >}} (`IS NULL`, `NOT EXISTS`/`LEFT JOIN`).
 {{% /comprobacion %}}
 
 ---
@@ -207,9 +213,11 @@ db.expedientes.find({ matriculas: { $elemMatch: { nota: { $exists: false } } } }
 
 {{< practica num="9.4" tipo="Guiada" duracion="2 sesiones" nivel="2" ra="RA7: d, e" sgbd="MongoDB 8.0 · Compass (Aggregations) · Oracle 26ai" entrega="p10_4.mongodb.js + p10_4.sql + comparación" >}}
 
+{{< teoria "9.4" >}}
+
 #### Objetivo
 
-Construir pipelines de agregación etapa a etapa y comparar su resultado y su legibilidad con la consulta SQL equivalente.
+Construir pipelines de agregación etapa a etapa y comparar su resultado y su legibilidad con la consulta {{< g "sql" "SQL" >}} equivalente.
 
 #### Desarrollo
 
@@ -271,7 +279,7 @@ Construir pipelines de agregación etapa a etapa y comparar su resultado y su le
 
 5. **Alumnado por nombre de ciclo con `$lookup`** sobre la colección `ciclos`. Resultado: DAM 13, DAW 11, ASIR 5.
 
-6. **Escribe en SQL (Oracle)** las consultas de los pasos 2 a 5 y compara: número de líneas, legibilidad y qué te resulta más natural en cada caso.
+6. **Escribe en SQL ({{< g "oracle" "Oracle" >}})** las consultas de los pasos 2 a 5 y compara: número de líneas, legibilidad y qué te resulta más natural en cada caso.
 
 {{% /steps %}}
 
@@ -283,7 +291,7 @@ Construir pipelines de agregación etapa a etapa y comparar su resultado y su le
 - [ ] En el paso 3 explicas por qué hace falta `$sort` por `_id` además de por `horas` (hay un empate en el quinto puesto).
 
 > [!WARNING]
-> `$round` de MongoDB redondea los valores que están **exactamente** a mitad de camino hacia el número **par** (*round half to even*): `$round: [2.345, 2]` da 2.34. El `ROUND` de Oracle redondea hacia arriba (2.35). Con los datos de EduGest no hay empates de este tipo, pero tenlo en cuenta al comparar informes.
+> `$round` de {{< g "mongodb" "MongoDB" >}} redondea los valores que están **exactamente** a mitad de camino hacia el número **par** (*round half to even*): `$round: [2.345, 2]` da 2.34. El `ROUND` de Oracle redondea hacia arriba (2.35). Con los datos de EduGest no hay empates de este tipo, pero tenlo en cuenta al comparar informes.
 {{% /comprobacion %}}
 
 ---
@@ -292,13 +300,15 @@ Construir pipelines de agregación etapa a etapa y comparar su resultado y su le
 
 {{< practica num="9.5" tipo="Autónoma" duracion="2 sesiones" nivel="3" ra="RA7: c, d" sgbd="MongoDB 8.0" entrega="Documento de diseño + script con validador, datos y consultas" >}}
 
+{{< teoria "9.5" >}}
+
 #### Objetivo
 
 Diseñar una base de datos documental a partir de los **patrones de consulta**, justificando qué se incrusta y qué se referencia.
 
 #### Contexto
 
-Una tienda online de material informático quiere migrar su catálogo a MongoDB. Los productos son muy diferentes entre sí:
+Una tienda online de material informático quiere migrar su catálogo a {{< g "mongodb" "MongoDB" >}}. Los productos son muy diferentes entre sí:
 
 - Portátiles: procesador, RAM, almacenamiento, pantalla, peso.
 - Ratones: conexión (USB/Bluetooth), DPI, si es inalámbrico.
@@ -314,7 +324,7 @@ Consultas más frecuentes:
 
 #### Enunciado
 
-1. Diseña las colecciones y la estructura de los documentos. Justifica cada decisión de incrustar o referenciar en función de las consultas.
+1. Diseña las colecciones y la estructura de los {{< g "documento" "documentos" >}}. Justifica cada decisión de incrustar o referenciar en función de las consultas.
 2. Explica cómo resolverías la «media de puntuación» sin recalcularla en cada consulta (pista: patrón de **campo calculado** actualizado en cada nueva opinión).
 3. Crea la colección `productos` con un **validador** `$jsonSchema` que exija los campos comunes, `precio >= 0` y `stock` entero no negativo.
 4. Inserta al menos **10 productos** de tres tipos distintos y 20 opiniones.
@@ -339,9 +349,11 @@ Guarda todas las opiniones en una colección `opiniones` (con la referencia del 
 
 {{< practica num="9.6" tipo="Autónoma" duracion="2 sesiones" nivel="2" ra="RA7: a, b" sgbd="Redis/Valkey (Docker) · Neo4j (Docker o Sandbox)" entrega="Informe con capturas" >}}
 
+{{< teoria "9.6" >}}
+
 #### Objetivo
 
-Experimentar brevemente con otros dos tipos de bases de datos NoSQL para evaluar sus puntos fuertes y sus limitaciones.
+Experimentar brevemente con otros dos tipos de bases de datos {{< g "nosql" "NoSQL" >}} para evaluar sus puntos fuertes y sus limitaciones.
 
 #### Parte A · Clave-valor con Valkey (compatible con Redis)
 
@@ -388,6 +400,8 @@ Completa una tabla con los cuatro modelos (relacional, documental, clave-valor y
 
 {{< practica num="9.7" tipo="Reto" duracion="1 sesión + defensa" nivel="3" ra="RA7: a, b · RA1: b" sgbd="—" entrega="Informe de decisión (1 página por caso) + defensa oral" >}}
 
+{{< teoria "9.7" >}}
+
 #### Enunciado
 
 Para cada caso, recomienda el modelo (o la combinación de modelos) y justifícalo con argumentos de **estructura de los datos**, **consultas**, **consistencia**, **escalabilidad** y **coste**. Indica también qué **perderías** con la alternativa descartada.
@@ -414,7 +428,7 @@ Para cada caso, recomienda el modelo (o la combinación de modelos) y justifíca
 
 #### Enunciado
 
-1. **Exportación.** Escribe una consulta en Oracle que genere, para cada alumno, su expediente en **JSON** usando las funciones SQL/JSON de Oracle (`JSON_OBJECT`, `JSON_ARRAYAGG`). Exporta el resultado a un fichero e impórtalo en MongoDB (Compass → *Add data* → *Import JSON*, o `mongoimport`).
+1. **Exportación.** Escribe una consulta en {{< g "oracle" "Oracle" >}} que genere, para cada alumno, su expediente en **{{< g "json" "JSON" >}}** usando las funciones {{< g "sql" "SQL" >}}/JSON de Oracle (`JSON_OBJECT`, `JSON_ARRAYAGG`). Exporta el resultado a un fichero e impórtalo en {{< g "mongodb" "MongoDB" >}} (Compass → *Add data* → *Import JSON*, o `mongoimport`).
 
     ```sql
     SELECT JSON_OBJECT(
@@ -445,5 +459,5 @@ Para cada caso, recomienda el modelo (o la combinación de modelos) y justifíca
 - [ ] El informe final justifica las decisiones con criterios técnicos.
 
 > [!TIP]
-> Oracle 23ai y 26ai incluyen **JSON Relational Duality Views**, que permiten consultar y modificar datos relacionales **como si fueran documentos JSON**, con todas las garantías de integridad del modelo relacional. Investiga esta característica: es un buen ejemplo de que la frontera entre SQL y NoSQL es cada vez más difusa.
+> Oracle 23ai y 26ai incluyen **JSON Relational Duality Views**, que permiten consultar y modificar datos relacionales **como si fueran {{< g "documento" "documentos" >}} JSON**, con todas las garantías de integridad del modelo relacional. Investiga esta característica: es un buen ejemplo de que la frontera entre SQL y {{< g "nosql" "NoSQL" >}} es cada vez más difusa.
 {{% /comprobacion %}}

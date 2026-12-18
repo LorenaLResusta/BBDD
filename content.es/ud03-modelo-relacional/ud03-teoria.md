@@ -50,9 +50,9 @@ autonomo:
 Al terminar esta unidad serás capaz de:
 
 - Describir los elementos del modelo relacional: relación, atributo, dominio, tupla, grado y cardinalidad.
-- Identificar claves candidatas, primarias, alternativas y ajenas, y la semántica del valor `NULL`.
+- Identificar {{< g "candidata" "claves candidatas" >}}, primarias, alternativas y ajenas, y la semántica del valor `NULL`.
 - Aplicar las reglas de integridad de entidad, referencial y de dominio, y elegir la política de borrado adecuada.
-- Transformar un diagrama E/R extendido en un esquema relacional aplicando reglas sistemáticas.
+- Transformar un diagrama {{< g "er" "E/R" >}} extendido en un esquema relacional aplicando reglas sistemáticas.
 - Documentar las restricciones que el modelo lógico no puede expresar.
 
 {{< diagrama src="relational-table-anatomy.svg" caption="Anatomía de una Relación en el Modelo Relacional" >}}
@@ -94,12 +94,12 @@ El propio Codd propuso más tarde distinguir entre un valor **ausente pero aplic
 - **Tupla (Fila, Registro u Ocurrencia):** Cada fila individual de la tabla representa una instancia concreta de la entidad o relación del mundo real. Cada tupla tiene un valor para cada atributo de la tabla; el orden de las columnas no es significativo (véase el apartado 3.1).
 - **Valores Nulos (`NULL`):** Representan la **ausencia de valor**, valor desconocido o no aplicable.
   - *Diferencia Semántica Importante:* El valor `NULL` no equivale al número cero (`0`) ni a una cadena de texto vacía (`""`). Un cero en `saldo` significa que el saldo es de 0 euros; un `NULL` en `saldo` significa que se desconoce el saldo.
-  - *Nota sobre Oracle:* en Oracle, el gestor que usaremos, la cadena vacía `''` se almacena como `NULL`. Es una peculiaridad de Oracle, no del modelo relacional.
+  - *Nota sobre {{< g "oracle" "Oracle" >}}:* en Oracle, el gestor que usaremos, la cadena vacía `''` se almacena como `NULL`. Es una peculiaridad de Oracle, no del modelo relacional.
 
 ---
 
 {{% curiosidad titulo="Las reglas de Codd" %}}
-En 1985 Codd publicó una lista de 12 reglas (numeradas de la 1 a la 12, más una «regla 0») que un sistema debía cumplir para llamarse realmente relacional. Casi ningún SGBD comercial las cumple todas, pero siguen siendo el listón de referencia.
+En 1985 Codd publicó una lista de 12 reglas (numeradas de la 1 a la 12, más una «regla 0») que un sistema debía cumplir para llamarse realmente relacional. Casi ningún {{< g "sgbd" "SGBD" >}} comercial las cumple todas, pero siguen siendo el listón de referencia.
 {{% /curiosidad %}}
 
 ## 2. Estudio Exhaustivo de Claves
@@ -111,7 +111,7 @@ Las claves constituyen el pilar fundamental para garantizar la unicidad de las f
 ### 2.1 Clave Candidata y Clave Primaria (Primary Key - PK)
 
 - **Clave Candidata:** Es un atributo o conjunto mínimo de atributos cuyos valores identifican de forma única e unívoca cada tupla de una relación, sin que ningún subconjunto propio de dichos atributos pueda identificarla.
-- **Clave Primaria (Primary Key - PK):** Es la clave candidata elegida explícitamente por el diseñador de la base de datos como el identificador principal de las tuplas de la tabla. Por regla absoluta del modelo relacional, **ningún atributo de la clave primaria puede ser nulo (`NOT NULL`) y no puede haber dos filas con el mismo valor de clave primaria**. En una clave compuesta se compara la combinación completa: cada atributo por separado sí puede repetirse (véase el apartado 2.4).
+- **Clave Primaria (Primary Key - PK):** Es la clave candidata elegida explícitamente por el diseñador de la base de datos como el identificador principal de las tuplas de la tabla. Por regla absoluta del modelo relacional, **ningún atributo de la {{< g "pk" "clave primaria" >}} puede ser nulo (`NOT NULL`) y no puede haber dos filas con el mismo valor de clave primaria**. En una clave compuesta se compara la combinación completa: cada atributo por separado sí puede repetirse (véase el apartado 2.4).
 
 ---
 
@@ -164,6 +164,8 @@ Con datos reales de la tabla `ALUMNO` de EduGest, prueba qué conjuntos de colum
 
 {{< sesion n="2" h="2" tipo="t" >}}Restricciones e integridad referencial{{< /sesion >}}
 
+{{< practicas "ud03-modelo-relacional/ud03-teoria#2" >}}
+
 ## 3. Restricciones del Modelo Relacional
 
 ### 3.1 Restricciones Inherentes al Modelo
@@ -190,9 +192,9 @@ Son reglas de negocio definidas explícitamente por el diseñador de la base de 
 
 ### 3.3 Integridad Referencial y Políticas de Borrado/Modificación
 
-La **Integridad Referencial** exige que los valores almacenados en una clave foránea (`FK`) existan previamente en la clave primaria (`PK`) de la tabla referenciada.
+La **Integridad Referencial** exige que los valores almacenados en una {{< g "fk" "clave foránea" >}} (`FK`) existan previamente en la clave primaria (`PK`) de la tabla referenciada.
 
-Cuando se intenta eliminar o actualizar una fila en la tabla padre (la tabla que contiene la `PK`), el SGBD puede aplicar una de las siguientes 4 **políticas de integridad referencial**:
+Cuando se intenta eliminar o actualizar una fila en la tabla padre (la tabla que contiene la `PK`), el SGBD puede aplicar una de las siguientes 4 **políticas de {{< g "integridad" "integridad referencial" >}}**:
 
 1. **En Cascada:**
    Al borrar o modificar una tupla en la tabla padre, el SGBD borra o actualiza automáticamente todas las tuplas de la tabla hija que contenían esa clave foránea.
@@ -243,6 +245,8 @@ La práctica 3.2 se hace en la [página de prácticas](/ud03-modelo-relacional/u
 ---
 
 {{< sesion n="4" h="2" tipo="t" >}}Reglas de transformación (I){{< /sesion >}}
+
+{{< practicas "ud03-modelo-relacional/ud03-teoria#3" >}}
 
 ## 4. Reglas de Transformación del Modelo EER al Modelo Relacional
 
@@ -1413,6 +1417,8 @@ pasos:
     viaje: [{de: pk, a: fk, t: "dni", c: 1}]
 {{< /animacion >}}
 
+{{< practicas "ud03-modelo-relacional/ud03-teoria#4" >}}
+
 ---
 
 ## 5. Colección de Ejemplos de Transformación Completa
@@ -1497,7 +1503,7 @@ Un `ALUMNO` (`id_alumno`, `nombre`, `email`) se matricula en múltiples `ASIGNAT
 
 #### Enunciado Semántico (5.3)
 
-Un `EDIFICIO` (`id_edificio`, `nombre_edificio`, `direccion`) contiene múltiples `AULA` (`num_aula`, `capacidad`). El aula es una **entidad débil por identificación** respecto al edificio: el número de aula `num_aula` (101, 102...) se repite en distintos edificios, por lo que su clave primaria relacional se compone conjuntamente con el código del edificio.
+Un `EDIFICIO` (`id_edificio`, `nombre_edificio`, `direccion`) contiene múltiples `AULA` (`num_aula`, `capacidad`). El aula es una **entidad débil por identificación** respecto al edificio: el número de aula `num_aula` (101, 102...) se repite en distintos edificios, por lo que su {{< g "pk" "clave primaria" >}} relacional se compone conjuntamente con el código del edificio.
 
 #### Esquema Relacional Formal (5.3)
 
@@ -1591,7 +1597,7 @@ Un concesionario vende `COCHE` (`matricula`, `modelo`, `precio`) a `CLIENTE` (`i
 
 ## 6. Restricciones que el Modelo Lógico no Puede Expresar
 
-El modelo relacional expresa muy bien las restricciones **de una fila** (atributo obligatorio, regla de fila) y **de clave** (clave primaria, clave alternativa, clave ajena). Pero muchas reglas de negocio afectan a **varias filas o varias tablas** y no se pueden declarar así. El criterio RA6.h exige **analizarlas y documentarlas** para que no se pierdan entre el diseño y la implementación.
+El modelo relacional expresa muy bien las restricciones **de una fila** (atributo obligatorio, regla de fila) y **de clave** (clave primaria, clave alternativa, {{< g "fk" "clave ajena" >}}). Pero muchas reglas de negocio afectan a **varias filas o varias tablas** y no se pueden declarar así. El criterio RA6.h exige **analizarlas y documentarlas** para que no se pierdan entre el diseño y la implementación.
 
 | Regla de negocio (EduGest) | ¿Por qué no basta con una restricción declarativa? | Dónde se implementará |
 |---|---|---|
@@ -1615,6 +1621,8 @@ R1. Jefe de departamento
 
 > [!IMPORTANT]
 > Una regla que solo se comprueba en la aplicación (en el código Java, Kotlin o PHP) puede saltarse insertando datos directamente en la base de datos o desde otra aplicación. Siempre que sea posible, las reglas de integridad deben vivir **en la base de datos**.
+
+{{< practicas "ud03-modelo-relacional/ud03-teoria#6" >}}
 
 ---
 
@@ -1641,6 +1649,8 @@ Hazte tres preguntas, en este orden: ¿se decide mirando **una sola fila**? → 
 {{< sesion n="8" h="2" tipo="p" practica="3.3" >}}Tres formas de transformar una jerarquía{{< /sesion >}}
 
 {{< sesion n="9" h="1" tipo="p" practica="3.5" >}}Catálogo de restricciones de un hotel{{< /sesion >}}
+
+{{< practicas "ud03-modelo-relacional/ud03-teoria#7" >}}
 
 ## 8. Caso Guiado: EduGest del Modelo E/R al Relacional
 
@@ -1696,8 +1706,8 @@ Esquema relacional en la notación de clase:
 ## 9. Resumen y Conclusiones
 
 - El **Modelo Relacional** estructura lógicamente la información mediante relaciones (tablas), tuplas (filas) y atributos (columnas), basándose en la teoría matemática de conjuntos.
-- Las **claves primarias (PK)** y **claves alternativas (UK)** garantizan la unicidad de las tuplas, mientras que las **claves foráneas (FK)** representan los vínculos e imponen integridad referencial.
-- Las políticas de integridad referencial (`CASCADE`, `RESTRICT`, `SET NULL`) determinan la respuesta del SGBD ante borrados o modificaciones de claves primarias.
+- Las **claves primarias (PK)** y **claves alternativas (UK)** garantizan la unicidad de las tuplas, mientras que las **claves foráneas (FK)** representan los vínculos e imponen {{< g "integridad" "integridad referencial" >}}.
+- Las políticas de integridad referencial (`CASCADE`, `RESTRICT`, `SET NULL`) determinan la respuesta del {{< g "sgbd" "SGBD" >}} ante borrados o modificaciones de claves primarias.
 - El paso de EER a Relacional se rige por un catálogo estricto de reglas de transformación que mapea entidades a tablas, relaciones $1:N$ a propagaciones de clave, relaciones $N:M$ a tablas intermedias de enlace y entidades débiles a claves compuestas.
 
 ---
@@ -1706,7 +1716,7 @@ Esquema relacional en la notación de clase:
 
 ### 1. Pregunta Teórica: Claves en el Modelo Relacional
 
-**Pregunta:** ¿Cuál es la diferencia entre una clave candidata, una clave primaria y una clave foránea?
+**Pregunta:** ¿Cuál es la diferencia entre una {{< g "candidata" "clave candidata" >}}, una clave primaria y una clave foránea?
 {{% details title="Solución Explicada" %}}
 - *Clave Candidata:* Cualquier conjunto mínimo de atributos que identifica de forma única a cada tupla de una tabla.
 - *Clave Primaria (PK):* La clave candidata elegida por el diseñador como identificador principal. No admite valores nulos ni repetidos.

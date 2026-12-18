@@ -8,9 +8,9 @@ bookToc: true
 
 ## Resumen del tema
 
-Hasta ahora, la lógica de nuestras tareas vivía **fuera** de la base de datos: en un guion `.sql` que lanzábamos a mano o en la aplicación que consulta Oracle. Eso funciona mientras la tarea sea una secuencia de sentencias. Deja de funcionar cuando hace falta **decidir** (¿tiene el alumno faltas suficientes para perder la evaluación continua?), **repetir** (recorrer todos los alumnos de un grupo), **reaccionar a un error** (¿qué hago si el módulo no existe?) o **garantizar una regla** que nadie pueda saltarse, entre ellas las que en la UD03 llamamos *restricciones que el modelo lógico no puede expresar*.
+Hasta ahora, la lógica de nuestras tareas vivía **fuera** de la base de datos: en un guion `.sql` que lanzábamos a mano o en la aplicación que consulta {{< g "oracle" "Oracle" >}}. Eso funciona mientras la tarea sea una secuencia de sentencias. Deja de funcionar cuando hace falta **decidir** (¿tiene el alumno faltas suficientes para perder la evaluación continua?), **repetir** (recorrer todos los alumnos de un grupo), **reaccionar a un error** (¿qué hago si el módulo no existe?) o **garantizar una regla** que nadie pueda saltarse, entre ellas las que en la UD03 llamamos *restricciones que el modelo lógico no puede expresar*.
 
-La solución es programar **dentro del servidor**. Oracle incorpora para ello el lenguaje **PL/SQL** (*Procedural Language / SQL*): SQL más variables, condiciones, bucles, cursores y excepciones, organizado en **bloques**. Con él se construyen los objetos que guarda la propia base de datos: **funciones**, **procedimientos**, **paquetes** y **disparadores**, y con el planificador `DBMS_SCHEDULER` se ejecutan solos a la hora que se indique.
+La solución es programar **dentro del servidor**. Oracle incorpora para ello el lenguaje **{{< g "plsql" "PL/SQL" >}}** (*Procedural Language / {{< g "sql" "SQL" >}}*): SQL más variables, condiciones, bucles, {{< g "cursor" "cursores" >}} y {{< g "excepcion" "excepciones" >}}, organizado en **bloques**. Con él se construyen los objetos que guarda la propia base de datos: **funciones**, **procedimientos**, **paquetes** y **{{< g "trigger" "disparadores" >}}**, y con el planificador `DBMS_SCHEDULER` se ejecutan solos a la hora que se indique.
 
 La unidad avanza en cinco pasos: primero qué formas hay de automatizar y con qué herramientas se trabaja (§1 y §2); después el lenguaje (bloques, variables, control de flujo, funciones del gestor y cursores, §3 a §7); a continuación los subprogramas almacenados y el tratamiento de errores (§8 a §10); luego los disparadores, con la auditoría de notas, la integridad que las restricciones no alcanzan y el famoso error de la **tabla mutante** (§11); y por último las tareas programadas, los paquetes y la comparación con otros gestores (§12 a §14).
 
@@ -91,7 +91,7 @@ La UD03 ya identificó las reglas de negocio de EduGest que el modelo lógico no
 | R6 | La nota va en múltiplos de 0,25 | Es una regla de **una fila** | `CHECK` (UD05): no necesita PL/SQL |
 
 > [!NOTE]
-> La regla R6 está en la tabla a propósito: **no todo se resuelve con un disparador**. Si una restricción declarativa (`CHECK`, `UNIQUE`, clave ajena) puede expresar la regla, es siempre preferible: es más rápida, más clara y el optimizador la conoce.
+> La regla R6 está en la tabla a propósito: **no todo se resuelve con un disparador**. Si una restricción declarativa (`CHECK`, `UNIQUE`, {{< g "fk" "clave ajena" >}}) puede expresar la regla, es siempre preferible: es más rápida, más clara y el optimizador la conoce.
 
 ### 1.2 Formas de automatizar tareas
 
@@ -131,7 +131,7 @@ Tres ideas para quedarse con la tabla:
 
 ### 1.4 Cliente o servidor: dónde poner la lógica
 
-Cada vez que una aplicación lanza una sentencia SQL hay un **viaje de ida y vuelta** por la red. Si la matrícula de un alumno en cinco módulos se programa en la aplicación, son decenas de viajes; si se programa en un procedimiento almacenado, es **una** llamada.
+Cada vez que una aplicación lanza una sentencia SQL hay un **viaje de ida y vuelta** por la red. Si la matrícula de un alumno en cinco módulos se programa en la aplicación, son decenas de viajes; si se programa en un {{< g "procedimiento" "procedimiento almacenado" >}}, es **una** llamada.
 
 ```text
  Lógica en la aplicación                       Lógica en el servidor
@@ -178,13 +178,15 @@ Cada paso de un motor al otro (*context switch*) tiene un coste pequeño pero me
 
 PL/SQL es propio de Oracle. Cada gestor tiene su lenguaje: PostgreSQL usa **PL/pgSQL**, MySQL y MariaDB usan el lenguaje de rutinas almacenadas **SQL/PSM**, SQL Server usa **Transact-SQL (T-SQL)**. Los conceptos (variables, condiciones, bucles, cursores, excepciones, disparadores) son los mismos; la sintaxis cambia. El apartado 14 los compara.
 
+{{< practicas "ud08-plsql/ud08-teoria#1" >}}
+
 ---
 
 ## 2. Herramientas y ejecución de guiones
 
 ### 2.1 Herramientas para editar guiones
 
-El criterio RA5.c pide identificar las herramientas disponibles. Un guion PL/SQL es texto: se puede escribir en cualquier editor, pero las herramientas especializadas aportan resaltado, ejecución directa y acceso al diccionario de datos.
+El criterio RA5.c pide identificar las herramientas disponibles. Un guion PL/SQL es texto: se puede escribir en cualquier editor, pero las herramientas especializadas aportan resaltado, ejecución directa y acceso al {{< g "diccionario" "diccionario de datos" >}}.
 
 | Herramienta | Tipo | Qué aporta | Cuándo usarla |
 |---|---|---|---|
@@ -314,6 +316,8 @@ ORDER  BY sequence;
 {{% curiosidad titulo="PL/SQL se parece a Ada" %}}
 La sintaxis de PL/SQL (`BEGIN … END;`, `:=`, `IF … THEN … END IF;`, las excepciones) está inspirada en el lenguaje **Ada**. Apareció a finales de los años ochenta, para poder meter lógica de programa dentro del servidor y no solo sentencias sueltas.
 {{% /curiosidad %}}
+
+{{< practicas "ud08-plsql/ud08-teoria#2" >}}
 
 ## 3. Estructura de un bloque PL/SQL
 
@@ -642,9 +646,11 @@ Estas funciones son las que permiten registrar **quién** hizo un cambio y **des
 
 {{< sesion n="3" h="1" tipo="t" >}}Control de flujo, funciones del gestor, cursores y funciones de usuario{{< /sesion >}}
 
+{{< practicas "ud08-plsql/ud08-teoria#4" >}}
+
 ## 5. Estructuras de control de flujo
 
-El criterio RA5.g pide utilizar estructuras de control. PL/SQL tiene las tres familias habituales: **condicionales** (`IF`, `CASE`), **repetitivas** (`LOOP`, `WHILE`, `FOR`) y de **salto** (`EXIT`, `CONTINUE`, `GOTO`).
+El criterio RA5.g pide utilizar estructuras de control. {{< g "plsql" "PL/SQL" >}} tiene las tres familias habituales: **condicionales** (`IF`, `CASE`), **repetitivas** (`LOOP`, `WHILE`, `FOR`) y de **salto** (`EXIT`, `CONTINUE`, `GOTO`).
 
 ### 5.1 `IF`, `ELSIF` y `ELSE`
 
@@ -738,7 +744,7 @@ Hora de entrada: 15:00
 ```
 
 > [!CAUTION]
-> Si ninguna rama de una **sentencia** `CASE` se cumple y no hay `ELSE`, Oracle lanza `CASE_NOT_FOUND` (`ORA-06592`). La **expresión** `CASE` sin `ELSE` devuelve `NULL` en silencio. Escribe siempre el `ELSE`.
+> Si ninguna rama de una **sentencia** `CASE` se cumple y no hay `ELSE`, {{< g "oracle" "Oracle" >}} lanza `CASE_NOT_FOUND` (`ORA-06592`). La **expresión** `CASE` sin `ELSE` devuelve `NULL` en silencio. Escribe siempre el `ELSE`.
 
 ### 5.3 Bucles
 
@@ -879,7 +885,7 @@ El `CASE` es una **expresión**: devuelve el prefijo que se concatena al texto.
 
 ## 6. Funciones proporcionadas por el sistema gestor
 
-El criterio RA5.e pide hacer uso de las funciones del gestor. Ya las conoces de SQL (UD06); en PL/SQL son las mismas y se usan igual en las expresiones.
+El criterio RA5.e pide hacer uso de las funciones del gestor. Ya las conoces de {{< g "sql" "SQL" >}} (UD06); en PL/SQL son las mismas y se usan igual en las expresiones.
 
 ### 6.1 Catálogo de funciones útiles
 
@@ -975,7 +981,7 @@ Además de las de SQL, PL/SQL ofrece funciones y atributos que solo existen en e
 
 ### 7.1 Qué es un cursor y cuál es el implícito
 
-Cuando Oracle ejecuta una sentencia SQL reserva una zona de memoria privada (el **área de contexto**) con la sentencia analizada y las filas del resultado. Un **cursor** es el puntero a esa zona. `SELECT ... INTO` solo puede traer **una fila**; para recorrer un resultado de varias filas hace falta un cursor.
+Cuando Oracle ejecuta una sentencia SQL reserva una zona de memoria privada (el **área de contexto**) con la sentencia analizada y las filas del resultado. Un **{{< g "cursor" "cursor" >}}** es el puntero a esa zona. `SELECT ... INTO` solo puede traer **una fila**; para recorrer un resultado de varias filas hace falta un cursor.
 
 | Tipo | Quién lo gestiona | Se usa para |
 |---|---|---|
@@ -1014,7 +1020,7 @@ Faltas justificadas: 7
 ```
 
 > [!WARNING]
-> `SQL%ROWCOUNT` se **sobrescribe con cada sentencia SQL** que se ejecute después, incluido un `SELECT INTO`. Léelo en la instrucción inmediatamente posterior al DML, o guárdalo en una variable. Y recuerda: un `UPDATE` que no encuentra filas **no lanza error** (`SQL%NOTFOUND` vale `TRUE`); solo `SELECT ... INTO` lanza `NO_DATA_FOUND`.
+> `SQL%ROWCOUNT` se **sobrescribe con cada sentencia SQL** que se ejecute después, incluido un `SELECT INTO`. Léelo en la instrucción inmediatamente posterior al {{< g "dml" "DML" >}}, o guárdalo en una variable. Y recuerda: un `UPDATE` que no encuentra filas **no lanza error** (`SQL%NOTFOUND` vale `TRUE`); solo `SELECT ... INTO` lanza `NO_DATA_FOUND`.
 
 ### 7.2 Cursores explícitos
 
@@ -1073,7 +1079,7 @@ Los atributos del cursor permiten saber en qué punto está:
 
 ### 7.3 Cursor `FOR`: la forma habitual
 
-El bucle `FOR` de cursor **hace los cuatro pasos por ti**: abre el cursor, lee fila a fila, declara el registro y cierra el cursor al terminar, incluso si se sale por una excepción. Es más corto, más seguro y se debe preferir salvo que se necesite el control fino del cursor explícito.
+El bucle `FOR` de cursor **hace los cuatro pasos por ti**: abre el cursor, lee fila a fila, declara el registro y cierra el cursor al terminar, incluso si se sale por una {{< g "excepcion" "excepción" >}}. Es más corto, más seguro y se debe preferir salvo que se necesite el control fino del cursor explícito.
 
 ```sql
 BEGIN
@@ -1286,6 +1292,8 @@ pasos:
     cambiar: {out: "NOTFOUND → CLOSE c"}
 {{< /animacion >}}
 
+{{< practicas "ud08-plsql/ud08-teoria#7" >}}
+
 ---
 
 ## 8. Funciones de usuario
@@ -1294,7 +1302,7 @@ pasos:
 
 Una **función de usuario** es un subprograma almacenado en la base de datos que **recibe parámetros y devuelve un único valor**. El criterio RA5.f pide definirlas. Se crea una función cuando hay un cálculo que se repite y que se quiere escribir **una sola vez**: la calificación en texto de una nota, la edad a partir de una fecha, la media de un alumno.
 
-Su gran ventaja sobre un procedimiento es que **se puede usar dentro de una consulta SQL**, como cualquier función del gestor:
+Su gran ventaja sobre un procedimiento es que **se puede usar dentro de una consulta {{< g "sql" "SQL" >}}**, como cualquier función del gestor:
 
 ```sql
 SELECT nia, fn_edad(fecha_nacimiento) FROM alumno WHERE cod_grupo = '2DAW';
@@ -1395,7 +1403,7 @@ ORDER  BY a.nia;
 
 *5 filas*
 
-Desde **PL/SQL**, en una asignación o una expresión:
+Desde **{{< g "plsql" "PL/SQL" >}}**, en una asignación o una expresión:
 
 ```sql
 DECLARE
@@ -1455,7 +1463,7 @@ SELECT fn_nombre_modulo(2) AS existe, fn_nombre_modulo(999) AS no_existe FROM du
 
 ### 8.6 Restricciones de las funciones llamadas desde SQL
 
-Una función que se ejecuta dentro de un `SELECT` está sujeta a reglas, porque Oracle debe poder evaluarla muchas veces y en el orden que más le convenga:
+Una función que se ejecuta dentro de un `SELECT` está sujeta a reglas, porque {{< g "oracle" "Oracle" >}} debe poder evaluarla muchas veces y en el orden que más le convenga:
 
 | Regla | Si se incumple |
 |---|---|
@@ -1487,11 +1495,13 @@ Si una función depende de una tabla y ésta cambia (por ejemplo, `ALTER TABLE`)
 
 {{< sesion n="5" h="1" tipo="t" >}}Excepciones y procedimientos almacenados{{< /sesion >}}
 
+{{< practicas "ud08-plsql/ud08-teoria#8" >}}
+
 ## 9. Excepciones
 
 ### 9.1 Qué es una excepción
 
-Una **excepción** es un error que ocurre durante la ejecución de un bloque. Cuando se produce, el flujo normal se **interrumpe**: Oracle abandona las instrucciones restantes de la sección `BEGIN` y busca un **manejador** en la sección `EXCEPTION`.
+Una **{{< g "excepcion" "excepción" >}}** es un error que ocurre durante la ejecución de un bloque. Cuando se produce, el flujo normal se **interrumpe**: Oracle abandona las instrucciones restantes de la sección `BEGIN` y busca un **manejador** en la sección `EXCEPTION`.
 
 ```text
 BEGIN
@@ -1565,7 +1575,7 @@ END;
 2ASIR no tiene alumnado: no se puede calcular la media
 ```
 
-Y un `INSERT` que viola la clave primaria de `CICLO`:
+Y un `INSERT` que viola la {{< g "pk" "clave primaria" >}} de `CICLO`:
 
 ```sql
 BEGIN
@@ -1625,7 +1635,7 @@ SQLERRM = ORA-01476: divisor is equal to zero
 
 ### 9.4 Excepciones definidas por el usuario
 
-Cuando la «anomalía» es de negocio y no del gestor, se declara una excepción propia en la sección `DECLARE`, se lanza con `RAISE` y se trata como las demás:
+Cuando la «{{< g "anomalia" "anomalía" >}}» es de negocio y no del gestor, se declara una excepción propia en la sección `DECLARE`, se lanza con `RAISE` y se trata como las demás:
 
 ```sql
 DECLARE
@@ -1653,7 +1663,7 @@ Una excepción declarada así solo existe dentro de su bloque. Si no se trata, a
 
 ### 9.5 `PRAGMA EXCEPTION_INIT`: ponerle nombre a un error de Oracle
 
-Hay muchos errores `ORA-` que no tienen nombre predefinido. `PRAGMA EXCEPTION_INIT` asocia un nombre propio a un código, para poder tratarlo en un `WHEN`. Un caso típico de EduGest: borrar un profesor que todavía imparte módulos (`ORA-02292`, clave ajena sin `ON DELETE`):
+Hay muchos errores `ORA-` que no tienen nombre predefinido. `PRAGMA EXCEPTION_INIT` asocia un nombre propio a un código, para poder tratarlo en un `WHEN`. Un caso típico de EduGest: borrar un profesor que todavía imparte módulos (`ORA-02292`, {{< g "fk" "clave ajena" >}} sin `ON DELETE`):
 
 ```sql
 DECLARE
@@ -1784,13 +1794,15 @@ END;
 > [!IMPORTANT]
 > No dependas del comportamiento implícito. Un subprograma que hace varias modificaciones y trata sus propios errores debe decidir **explícitamente** qué se conserva y qué se deshace, y quien lo llama debe saberlo. En la práctica 8.8 el paquete de secretaría usa exactamente esta técnica.
 
+{{< practicas "ud08-plsql/ud08-teoria#9" >}}
+
 ---
 
 ## 10. Procedimientos almacenados
 
 ### 10.1 Qué es un procedimiento
 
-Un **procedimiento almacenado** es un subprograma con nombre, guardado y compilado en la base de datos, que **realiza una acción** y no devuelve valor (la información de salida viaja por los parámetros `OUT`). Se invoca desde un cliente, desde otro subprograma o desde una tarea programada.
+Un **{{< g "procedimiento" "procedimiento almacenado" >}}** es un subprograma con nombre, guardado y compilado en la base de datos, que **realiza una acción** y no devuelve valor (la información de salida viaja por los parámetros `OUT`). Se invoca desde un cliente, desde otro subprograma o desde una tarea programada.
 
 ```text
 CREATE [OR REPLACE] PROCEDURE nombre
@@ -2115,11 +2127,13 @@ Se ejecuta **una vez** al final. Si algo falla en cualquier punto, se deshace to
 {{% /etapa %}}
 {{% /paso-a-paso %}}
 
+{{< practicas "ud08-plsql/ud08-teoria#10" >}}
+
 ## 11. Disparadores (triggers)
 
 ### 11.1 Qué es un disparador y cómo se construye
 
-Un **disparador** es un bloque PL/SQL guardado en la base de datos y asociado a un **evento**. Nadie lo llama: Oracle lo ejecuta automáticamente cuando ocurre el evento. Es la herramienta con la que se implementan las reglas de integridad que el modelo lógico no puede declarar (RA6.h), la auditoría y los valores calculados que deben aplicarse **siempre**, venga el cambio de donde venga (RA4.h).
+Un **disparador** es un bloque {{< g "plsql" "PL/SQL" >}} guardado en la base de datos y asociado a un **evento**. Nadie lo llama: {{< g "oracle" "Oracle" >}} lo ejecuta automáticamente cuando ocurre el evento. Es la herramienta con la que se implementan las reglas de integridad que el modelo lógico no puede declarar (RA6.h), la auditoría y los valores calculados que deben aplicarse **siempre**, venga el cambio de donde venga (RA4.h).
 
 ```text
 CREATE [OR REPLACE] TRIGGER nombre
@@ -2200,7 +2214,7 @@ COMMENT ON TABLE auditoria_nota IS 'Histórico de cambios de MATRICULA.NOTA_FINA
 ```
 
 > [!NOTE]
-> La tabla de auditoría **no lleva clave ajena** a `MATRICULA`: el histórico debe sobrevivir a la fila auditada. Si se borrara una matrícula y la clave ajena lo impidiera (o lo arrastrara en cascada), la auditoría perdería su razón de ser.
+> La tabla de auditoría **no lleva {{< g "fk" "clave ajena" >}}** a `MATRICULA`: el histórico debe sobrevivir a la fila auditada. Si se borrara una matrícula y la clave ajena lo impidiera (o lo arrastrara en cascada), la auditoría perdería su razón de ser.
 
 Y el disparador:
 
@@ -2331,7 +2345,7 @@ Termina con `ROLLBACK;` para no dejar el alumno de prueba.
 
 ### 11.5 Disparadores `INSTEAD OF`: vistas que se pueden modificar
 
-Una vista construida con composiciones no siempre es actualizable. Un disparador `INSTEAD OF` se ejecuta **en lugar de** la sentencia DML sobre la vista, y decide qué hacer con las tablas reales. Es siempre de fila. Por ejemplo, una vista para que la secretaría matricule indicando el NIA y el código del módulo, en lugar de identificadores internos:
+Una vista construida con composiciones no siempre es actualizable. Un disparador `INSTEAD OF` se ejecuta **en lugar de** la sentencia {{< g "dml" "DML" >}} sobre la vista, y decide qué hacer con las tablas reales. Es siempre de fila. Por ejemplo, una vista para que la secretaría matricule indicando el NIA y el código del módulo, en lugar de identificadores internos:
 
 ```sql
 CREATE OR REPLACE VIEW v_matricula_nia AS
@@ -2399,7 +2413,7 @@ ORA-04088: error during execution of trigger 'EDUGEST.TRG_GRUPO_MAX_FILA'
 **Por qué.** Mientras una sentencia modifica una tabla, ésta se halla en un estado intermedio: unas filas ya han cambiado y otras no. Un disparador de fila que la consultase obtendría un resultado que **depende del orden** en que Oracle procese las filas. Para impedirlo, Oracle prohíbe que un disparador de fila (o una función llamada desde él) lea o modifique la tabla que se está modificando: es el error de la **tabla mutante**.
 
 > [!NOTE]
-> Hay excepciones puntuales a la restricción (por ejemplo, algunos `INSERT ... VALUES` de una sola fila), pero no deben utilizarse: el diseño correcto no depende de ellas. Los disparadores de **sentencia** no tienen esta restricción, porque se ejecutan antes o después de que la tabla cambie.
+> Hay {{< g "excepcion" "excepciones" >}} puntuales a la restricción (por ejemplo, algunos `INSERT ... VALUES` de una sola fila), pero no deben utilizarse: el diseño correcto no depende de ellas. Los {{< g "trigger" "disparadores" >}} de **sentencia** no tienen esta restricción, porque se ejecutan antes o después de que la tabla cambie.
 
 **La solución: el disparador compuesto.** Un disparador `COMPOUND` agrupa en un solo objeto las secciones de varios puntos de disparo (`BEFORE STATEMENT`, `BEFORE EACH ROW`, `AFTER EACH ROW`, `AFTER STATEMENT`) que **comparten las mismas variables mientras dura la sentencia**. La técnica tiene dos pasos:
 
@@ -2526,7 +2540,7 @@ En el escenario 2, la consulta del disparador de fila falla en cuanto se cambia 
 | Borrarlo | `DROP TRIGGER trg_auditoria_nota;` |
 
 > [!WARNING]
-> Desactivar un disparador **apaga la regla** que implementa. Se hace en cargas masivas controladas (y se reactiva y se **comprueba** después), nunca «para que funcione». Un disparador desactivado en producción es una restricción de integridad que ya no existe.
+> Desactivar un disparador **apaga la regla** que implementa. Se hace en cargas masivas controladas (y se reactiva y se **comprueba** después), nunca «para que funcione». Un disparador desactivado en producción es una {{< g "restriccion" "restricción de integridad" >}} que ya no existe.
 
 Los disparadores no se limitan a las sentencias DML. Oracle admite disparadores de **sistema**, que responden a eventos de la base de datos o de la sesión (RA5.h: «eventos y disparadores»):
 
@@ -2576,6 +2590,8 @@ Un disparador es lógica **invisible**: no aparece en el código de la aplicaci�
   answer: 1
   explain: "`INSTEAD OF` solo existe sobre vistas, es siempre de fila y sustituye a la sentencia DML: el programador decide cómo se traduce a las tablas base."
 {{< /quiz >}}
+
+{{< practicas "ud08-plsql/ud08-teoria#11" >}}
 
 
 ---
@@ -2794,7 +2810,7 @@ SELECT cron.schedule('resumen-nocturno', '0 2 * * *', 'CALL pr_recalcular_resume
 
 {{< sgbd "SQL Server" >}}
 
-Se programan con **SQL Server Agent** (no disponible en la edición Express) mediante procedimientos de `msdb`:
+Se programan con **{{< g "sql" "SQL" >}} Server Agent** (no disponible en la edición Express) mediante procedimientos de `msdb`:
 
 ```sql
 EXEC msdb.dbo.sp_add_job         @job_name = N'resumen_nocturno';
@@ -2813,13 +2829,15 @@ EXEC msdb.dbo.sp_add_jobserver   @job_name = N'resumen_nocturno';
 | **Historial** | Vistas `*_SCHEDULER_JOB_RUN_DETAILS` | No guarda historial; hay que registrarlo | Tabla `cron.job_run_details` | `msdb.dbo.sysjobhistory` |
 | **Activación** | Por defecto activo | `event_scheduler = ON` | Instalar y configurar la extensión | Servicio Agent en marcha |
 
+{{< practicas "ud08-plsql/ud08-teoria#12" >}}
+
 ---
 
 ## 13. Paquetes
 
 ### 13.1 Qué es un paquete
 
-Un **paquete** agrupa subprogramas, constantes, variables y tipos relacionados bajo un mismo nombre. Es la unidad de organización de PL/SQL (RA5.d, RA5.f): en lugar de veinte procedimientos sueltos, un `pkg_secretaria` con las operaciones de la secretaría. Se compone de dos partes:
+Un **paquete** agrupa subprogramas, constantes, variables y tipos relacionados bajo un mismo nombre. Es la unidad de organización de {{< g "plsql" "PL/SQL" >}} (RA5.d, RA5.f): en lugar de veinte procedimientos sueltos, un `pkg_secretaria` con las operaciones de la secretaría. Se compone de dos partes:
 
 | Parte | Qué contiene | Quién la ve |
 |---|---|---|
@@ -2890,7 +2908,7 @@ Grupo 2ASIR: 0 alumnos, media sin notas
          7
 ```
 
-Se llama con `paquete.elemento`. `media_grupo` no es accesible desde fuera (`pkg_informes.media_grupo(...)` daría `PLS-00302`); `alumnos_grupo` es pública y se puede usar incluso en una consulta SQL.
+Se llama con `paquete.elemento`. `media_grupo` no es accesible desde fuera (`pkg_informes.media_grupo(...)` daría `PLS-00302`); `alumnos_grupo` es pública y se puede usar incluso en una consulta {{< g "sql" "SQL" >}}.
 
 | Regla | Detalle |
 |---|---|
@@ -2903,11 +2921,13 @@ Se llama con `paquete.elemento`. `media_grupo` no es accesible desde fuera (`pkg
 > [!TIP]
 > El reto de la [práctica 8.8](/ud08-plsql/ud08-practicas#práctica-88--reto-el-paquete-de-secretaría) consiste en construir `pkg_secretaria` con `matricular`, `matricular_curso_completo`, `promocionar` y `media`. En el proyecto, ese paquete es la **única vía** de matrícula de la secretaría: tiene `EXECUTE` sobre él pero ningún `INSERT` sobre `MATRICULA`. Así las reglas del catálogo no se pueden saltar con una sentencia directa.
 
+{{< practicas "ud08-plsql/ud08-teoria#13" >}}
+
 ---
 
 ## 14. Comparación con otros gestores
 
-PL/SQL es de Oracle. Si mañana trabajas con otro gestor, los **conceptos** son los mismos (variables, condiciones, bucles, cursores, excepciones, disparadores); lo que cambia es la sintaxis y algunas decisiones de diseño. La tabla marca lo que es **específico de cada gestor**:
+PL/SQL es de {{< g "oracle" "Oracle" >}}. Si mañana trabajas con otro gestor, los **conceptos** son los mismos (variables, condiciones, bucles, {{< g "cursor" "cursores" >}}, {{< g "excepcion" "excepciones" >}}, {{< g "trigger" "disparadores" >}}); lo que cambia es la sintaxis y algunas decisiones de diseño. La tabla marca lo que es **específico de cada gestor**:
 
 | | Oracle | PostgreSQL | MySQL / MariaDB | SQL Server |
 |---|---|---|---|---|
@@ -3054,6 +3074,8 @@ END;
 > [!NOTE]
 > El diseño de SQL Server es un cambio de mentalidad: no existe el disparador de fila, así que **el problema de la tabla mutante no se plantea**, pero hay que pensar siempre en conjuntos de filas. Y en MySQL/MariaDB, al no existir `INSTEAD OF` ni disparadores de sentencia, las reglas de varias filas (R4, R5) se implementan normalmente con procedimientos que controlan el acceso.
 
+{{< practicas "ud08-plsql/ud08-teoria#14" >}}
+
 ---
 
 ## 15. Errores frecuentes
@@ -3097,7 +3119,7 @@ END;
 - **No hagas `COMMIT` en las operaciones de negocio** que otros llaman; sí en las tareas desatendidas.
 - **Si tienes que deshacer una parte, usa `SAVEPOINT`** de forma explícita; no dependas de lo que ocurra de forma implícita.
 - **Una regla, un disparador; cada disparador corto.** Comenta qué restricción del catálogo implementa y escribe una prueba para cada una.
-- **Antes de un disparador, pregúntate si basta un `CHECK`, un `DEFAULT`, una clave ajena o un procedimiento** (§11.9).
+- **Antes de un disparador, pregúntate si basta un `CHECK`, un `DEFAULT`, una {{< g "fk" "clave ajena" >}} o un procedimiento** (§11.9).
 - **Concede `EXECUTE` sobre el procedimiento en lugar de `INSERT` sobre la tabla** cuando la regla de negocio importe.
 - **Una tarea programada registra su resultado** en una tabla y se revisa su historial. No olvides borrar las de prueba.
 - **Cada objeto en su propio `.sql`**, con `CREATE OR REPLACE`, terminado en `/` y bajo control de versiones.

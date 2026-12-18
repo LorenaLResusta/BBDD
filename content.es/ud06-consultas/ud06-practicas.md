@@ -32,6 +32,8 @@ bookToc: true
 
 {{< practica num="6.1" tipo="Guiada" duracion="1 sesión" nivel="1" ra="RA3: a, b" sgbd="Oracle 26ai · SQL Developer (o extensión de VS Code)" entrega="p6_1.sql + captura del generador de consultas" >}}
 
+{{< teoria "6.1" >}}
+
 #### Objetivo
 
 Conocer las herramientas de consulta (hoja de trabajo, generador de consultas, pestaña de datos) y escribir las primeras consultas sobre una tabla.
@@ -40,7 +42,7 @@ Conocer las herramientas de consulta (hoja de trabajo, generador de consultas, p
 
 {{% steps %}}
 
-1. **Explora sin SQL.** En el navegador de conexiones, despliega *Tablas* → `MODULO` → pestaña *Datos*. Usa el filtro de la parte superior (escribe `cod_ciclo = 'DAW'`). Observa que la herramienta **genera** una condición SQL.
+1. **Explora sin {{< g "sql" "SQL" >}}.** En el navegador de conexiones, despliega *Tablas* → `MODULO` → pestaña *Datos*. Usa el filtro de la parte superior (escribe `cod_ciclo = 'DAW'`). Observa que la herramienta **genera** una condición SQL.
 
 2. **Usa el generador de consultas.** Abre una hoja de trabajo, clic derecho → *Generador de consultas*. Arrastra la tabla `PROFESOR`, marca `NOMBRE`, `APELLIDOS` y `ESPECIALIDAD`, y añade el criterio `ID_DEPARTAMENTO = 1`. Pasa a la pestaña *SQL* y copia la consulta generada. Haz una captura.
 
@@ -79,6 +81,8 @@ Conocer las herramientas de consulta (hoja de trabajo, generador de consultas, p
 ## Práctica 6.2 · Consultas para secretaría
 
 {{< practica num="6.2" tipo="Autónoma" duracion="3 sesiones" nivel="2" ra="RA3: b" sgbd="Oracle 26ai · esquema EDUGEST" entrega="p6_2.sql comentado" >}}
+
+{{< teoria "6.2" >}}
 
 #### Objetivo
 
@@ -185,6 +189,8 @@ Escribe B5 de tres formas distintas (con `UPPER`, con `LOWER` y con `REGEXP_LIKE
 
 {{< practica num="6.3" tipo="Guiada" duracion="1 sesión" nivel="2" ra="RA3: b" sgbd="Oracle 26ai · esquema EDUGEST" entrega="Tabla de predicciones + resultados reales" >}}
 
+{{< teoria "6.3" >}}
+
 #### Objetivo
 
 Comprender la lógica de tres valores **prediciendo** el resultado de consultas con `NULL` antes de ejecutarlas.
@@ -219,9 +225,11 @@ Datos de partida: `ALUMNO` tiene 32 filas; 3 sin grupo, 4 sin DNI, 3 sin email y
 
 {{< practica num="6.4" tipo="Autónoma" duracion="2 sesiones" nivel="2" ra="RA3: b · RA5: e" sgbd="Oracle 26ai · esquema EDUGEST" entrega="p6_4.sql comentado" >}}
 
+{{< teoria "6.4" >}}
+
 #### Objetivo
 
-Usar las funciones de fila de Oracle para transformar y presentar los datos.
+Usar las funciones de fila de {{< g "oracle" "Oracle" >}} para transformar y presentar los datos.
 
 #### Enunciado
 
@@ -263,9 +271,11 @@ Usar las funciones de fila de Oracle para transformar y presentar los datos.
 
 {{< practica num="6.5" tipo="Reto" duracion="1 sesión" nivel="3" ra="RA3: b · RA5: e" sgbd="Oracle 26ai · esquema EDUGEST" entrega="p6_5.sql + informe de calidad de datos" >}}
 
+{{< teoria "6.5" >}}
+
 #### Objetivo
 
-Usar consultas y funciones del SGBD para auditar la **calidad de los datos**, una tarea profesional habitual antes de migrar o explotar una base de datos.
+Usar consultas y funciones del {{< g "sgbd" "SGBD" >}} para auditar la **calidad de los datos**, una tarea profesional habitual antes de migrar o explotar una base de datos.
 
 #### Contexto
 
@@ -308,7 +318,7 @@ Entrevista (o imagina) a tres perfiles de EduGest: secretaría, tutoría y jefat
 2. Usar al menos una de estas técnicas: `CASE`, una función de fecha, una función de texto, `NVL`/`COALESCE`, `FETCH FIRST`, `LIKE`, `IN` o `BETWEEN`.
 3. Estar ordenada cuando devuelva un listado.
 
-Incluye también una consulta creada con el **generador de consultas** de SQL Developer y explica qué ha generado.
+Incluye también una consulta creada con el **generador de consultas** de {{< g "sql" "SQL" >}} Developer y explica qué ha generado.
 
 #### Comprobación
 

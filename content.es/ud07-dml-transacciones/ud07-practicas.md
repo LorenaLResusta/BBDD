@@ -28,9 +28,11 @@ bookToc: true
 
 {{< practica num="7.1" tipo="Guiada" duracion="2 sesiones" nivel="1" ra="RA4: a, b" sgbd="Oracle 26ai · SQL Developer" entrega="p8_1.sql + capturas de la rejilla" >}}
 
+{{< teoria "7.1" >}}
+
 #### Objetivo
 
-Insertar, modificar y borrar datos con SQL y con la herramienta gráfica, comprobando en cada paso el efecto de las restricciones y la necesidad de confirmar los cambios.
+Insertar, modificar y borrar datos con {{< g "sql" "SQL" >}} y con la herramienta gráfica, comprobando en cada paso el efecto de las restricciones y la necesidad de confirmar los cambios.
 
 #### Desarrollo
 
@@ -110,6 +112,8 @@ Insertar, modificar y borrar datos con SQL y con la herramienta gráfica, compro
 ## Práctica 7.2 · Copias, históricos e INSERT … SELECT
 
 {{< practica num="7.2" tipo="Guiada" duracion="1 sesión" nivel="2" ra="RA4: c" sgbd="Oracle 26ai · EDUGEST" entrega="p8_2.sql" >}}
+
+{{< teoria "7.2" >}}
 
 #### Objetivo
 
@@ -196,7 +200,7 @@ Guardar en tablas el resultado de consultas: copias de seguridad rápidas, tabla
 
 {{% comprobacion %}}
 - [ ] `BAK_MATRICULA` solo conserva las restricciones `NOT NULL`.
-- [ ] `HISTORICO_NOTA` tiene 143 filas y su clave primaria impide archivar dos veces el mismo curso: repite el `INSERT` y comprueba que falla con ORA-00001.
+- [ ] `HISTORICO_NOTA` tiene 143 filas y su {{< g "pk" "clave primaria" >}} impide archivar dos veces el mismo curso: repite el `INSERT` y comprueba que falla con ORA-00001.
 - [ ] Tras el paso 4, las notas vuelven a ser las originales.
 {{% /comprobacion %}}
 
@@ -209,6 +213,8 @@ Guardar en tablas el resultado de consultas: copias de seguridad rápidas, tabla
 ## Práctica 7.3 · Modificaciones con subconsultas
 
 {{< practica num="7.3" tipo="Autónoma" duracion="2 sesiones" nivel="2" ra="RA4: b, c, h" sgbd="Oracle 26ai · EDUGEST" entrega="p8_3.sql (cada sentencia con su SELECT de comprobación)" >}}
+
+{{< teoria "7.3" >}}
 
 #### Objetivo
 
@@ -257,9 +263,11 @@ Ejecuta las tareas **en orden** sobre los datos originales. Para cada una escrib
 
 {{< practica num="7.4" tipo="Guiada" duracion="1 sesión" nivel="2" ra="RA4: e, f" sgbd="Oracle 26ai" entrega="p8_4.sql + tabla de resultados" >}}
 
+{{< teoria "7.4" >}}
+
 #### Objetivo
 
-Comprobar experimentalmente el funcionamiento de `COMMIT`, `ROLLBACK`, `SAVEPOINT`, la confirmación implícita del DDL y la atomicidad de sentencia.
+Comprobar experimentalmente el funcionamiento de `COMMIT`, `ROLLBACK`, `SAVEPOINT`, la confirmación implícita del {{< g "ddl" "DDL" >}} y la atomicidad de sentencia.
 
 #### Preparación
 
@@ -318,13 +326,15 @@ END;
 
 {{< practica num="7.5" tipo="Guiada" duracion="2 sesiones" nivel="3" ra="RA4: g, h" sgbd="Oracle 26ai · dos sesiones simultáneas (dos hojas con sesión propia o dos terminales SQLcl) + SYSTEM" entrega="Cronogramas completados + capturas" >}}
 
+{{< teoria "7.5" >}}
+
 #### Objetivo
 
-Observar en directo los efectos de las distintas políticas de bloqueo y de los niveles de aislamiento.
+Observar en directo los efectos de las distintas políticas de {{< g "bloqueo" "bloqueo" >}} y de los niveles de aislamiento.
 
 #### Preparación
 
-Usa la tabla `CUENTA` de la práctica 7.4 restaurada a A = 1000, B = 200, C = 50. Abre **dos sesiones** como `EDUGEST`: **S1** y **S2**. En SQL Developer, abre la segunda hoja con *Hoja de trabajo SQL no compartida* (`Ctrl+Mayús+N`); si no, las dos hojas comparten sesión y no verás nada.
+Usa la tabla `CUENTA` de la práctica 7.4 restaurada a A = 1000, B = 200, C = 50. Abre **dos sesiones** como `EDUGEST`: **S1** y **S2**. En {{< g "sql" "SQL" >}} Developer, abre la segunda hoja con *Hoja de trabajo SQL no compartida* (`Ctrl+Mayús+N`); si no, las dos hojas comparten sesión y no verás nada.
 
 #### Experimento 1 · Las lecturas no se bloquean
 
@@ -336,7 +346,7 @@ Usa la tabla `CUENTA` de la práctica 7.4 restaurada a A = 1000, B = 200, C = 50
 | 4 | | `SELECT saldo FROM cuenta WHERE id_cuenta = 'A';` → ¿? |
 
 {{% details title="Resultado" %}}
-En t2, S2 ve **1000** sin esperar: Oracle le muestra la última versión confirmada. En t4 ve **0**. No hay lecturas sucias ni lectores bloqueados.
+En t2, S2 ve **1000** sin esperar: {{< g "oracle" "Oracle" >}} le muestra la última versión confirmada. En t4 ve **0**. No hay lecturas sucias ni lectores bloqueados.
 {{% /details %}}
 
 #### Experimento 2 · Las escrituras sobre la misma fila esperan
@@ -401,7 +411,7 @@ t2: error inmediato `ORA-00054: resource busy and acquire with NOWAIT specified 
 | 5 | → ¿? | |
 
 {{% details title="Resultado" %}}
-A los pocos segundos, Oracle detecta el ciclo y una de las sesiones (normalmente la que esperaba primero, S1) recibe `ORA-00060: deadlock detected while waiting for resource`. Solo se deshace **esa sentencia**: la sesión sigue teniendo bloqueada la fila A y debe hacer `ROLLBACK`. Repite el experimento haciendo que **las dos** sesiones actualicen primero A y después B: el interbloqueo desaparece (S2 simplemente espera).
+A los pocos segundos, Oracle detecta el ciclo y una de las sesiones (normalmente la que esperaba primero, S1) recibe `ORA-00060: deadlock detected while waiting for resource`. Solo se deshace **esa sentencia**: la sesión sigue teniendo bloqueada la fila A y debe hacer `ROLLBACK`. Repite el experimento haciendo que **las dos** sesiones actualicen primero A y después B: el {{< g "interbloqueo" "interbloqueo" >}} desaparece (S2 simplemente espera).
 {{% /details %}}
 
 #### Experimento 6 · Informe consistente con READ ONLY
@@ -427,6 +437,8 @@ A los pocos segundos, Oracle detecta el ciclo y una de las sesiones (normalmente
 
 {{< practica num="7.6" tipo="Autónoma" duracion="1 sesión" nivel="2" ra="RA4: b, c" sgbd="Oracle 26ai · asistente de importación de SQL Developer" entrega="p8_6.sql + notas_0484_dam.csv" >}}
 
+{{< teoria "7.6" >}}
+
 #### Contexto
 
 El profesor de Bases de datos de DAM entrega las notas finales en un CSV. Algunas matrículas ya tenían nota (hay que actualizarla si ha cambiado) y se ha incorporado una alumna nueva que no estaba matriculada.
@@ -444,7 +456,7 @@ El profesor de Bases de datos de DAM entrega las notas finales en un CSV. Alguna
     10452001,6.5
     ```
 
-2. Crea la tabla de carga `carga_notas_0484 (nia CHAR(8), nota NUMBER(4,2))` e **impórtala** con el asistente de SQL Developer (clic derecho → *Importar datos*).
+2. Crea la tabla de carga `carga_notas_0484 (nia CHAR(8), nota NUMBER(4,2))` e **impórtala** con el asistente de {{< g "sql" "SQL" >}} Developer (clic derecho → *Importar datos*).
 3. Escribe un `MERGE` que, para cada fila del CSV, actualice la nota de la matrícula del curso 2025-26 en el módulo 0484 de DAM **solo si es distinta**.
 4. Para el NIA 10452001, que no tiene matrícula de 2025-26, el `MERGE` no debe hacer nada: escribe una consulta que lo detecte como **incidencia**.
 5. Ejecuta el `MERGE` dos veces. ¿Cuántas filas se fusionan cada vez?
@@ -474,6 +486,8 @@ WHEN MATCHED THEN UPDATE SET m.nota_final = o.nota
 ## Práctica 7.7 · Reto: guion de promoción de curso
 
 {{< practica num="7.7" tipo="Reto" duracion="3 sesiones" nivel="3" ra="RA4: d, e, f, h" sgbd="Oracle 26ai · SQLcl" entrega="promocion_2026_27.sql + salida (SPOOL) + defensa oral" >}}
+
+{{< teoria "7.7" >}}
 
 #### Objetivo
 
@@ -555,13 +569,13 @@ Con `WHENEVER SQLERROR EXIT`, el error termina el guion.
 
 1. **Datos de 2026-27.** Ejecuta tu guion de promoción (práctica 7.7) y añade un guion `alta_nuevo_alumnado.sql` que dé de alta a **diez** alumnos nuevos de primero con sus matrículas, en una sola transacción.
 2. **Baja lógica.** Añade a `ALUMNO` una columna `fecha_baja` y escribe el guion que da de baja a un alumno **sin borrar** su expediente. Modifica las vistas de la UD05 para que no muestren al alumnado dado de baja.
-3. **Política de concurrencia.** En `08-transacciones.md`, decide y justifica la estrategia de bloqueo (pesimista u optimista) para tres operaciones de la aplicación: poner notas, matricular y registrar faltas.
+3. **Política de concurrencia.** En `08-transacciones.md`, decide y justifica la estrategia de {{< g "bloqueo" "bloqueo" >}} (pesimista u optimista) para tres operaciones de la aplicación: poner notas, matricular y registrar faltas.
 4. **Integridad.** Revisa tu catálogo de restricciones (UD03-UD05): ¿alguna puede implementarse con una restricción diferida o con un guion transaccional? Documenta qué queda para la UD08.
 
 #### Comprobación
 
 {{% comprobacion %}}
 - [ ] Todos los guiones son transaccionales: un error deja la base de datos como estaba.
-- [ ] Ningún guion contiene DDL entre sentencias DML de la misma transacción.
+- [ ] Ningún guion contiene {{< g "ddl" "DDL" >}} entre sentencias {{< g "dml" "DML" >}} de la misma transacción.
 - [ ] La estrategia de concurrencia está justificada con argumentos de la práctica 7.5.
 {{% /comprobacion %}}

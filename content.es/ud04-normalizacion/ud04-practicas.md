@@ -25,6 +25,8 @@ math: true
 
 {{< practica num="4.1" tipo="Guiada" duracion="2 sesiones" nivel="1" ra="RA6: b, c, g" sgbd="Hoja de cálculo o papel" entrega="Documento con cada paso de la normalización" >}}
 
+{{< teoria "4.1" >}}
+
 #### Objetivo
 
 Seguir el procedimiento completo de normalización sobre un documento real (una factura) hasta obtener un esquema en 3FN.
@@ -72,7 +74,7 @@ Reglas del negocio (confirmadas con el taller):
     - En FACTURA_2: `num_factura → matricula → modelo, dni_cliente → cliente`.
     - En LINEA: `(num_factura, cod_servicio) → mecanico → especialidad_mecanico`.
 
-6. **Verifica** que con las tablas finales desaparecen las anomalías del principio.
+6. **Verifica** que con las tablas finales desaparecen las {{< g "anomalia" "anomalías" >}} del principio.
 
 {{% /steps %}}
 
@@ -81,7 +83,7 @@ Reglas del negocio (confirmadas con el taller):
 #### Comprobación
 
 {{% comprobacion %}}
-- [ ] Obtienes 7 tablas y todas tienen clave primaria.
+- [ ] Obtienes 7 tablas y todas tienen {{< g "pk" "clave primaria" >}}.
 - [ ] Ninguna tabla contiene a la vez `cliente` y `num_factura`.
 - [ ] El cliente de una factura se obtiene a través del vehículo (factura → vehículo → cliente).
 - [ ] Explicas por qué `precio_actual` y `precio_aplicado` están en tablas distintas.
@@ -103,9 +105,11 @@ Comprueba en tu solución que la descomposición es **sin pérdida**: para cada 
 
 {{< practica num="4.2" tipo="Guiada" duracion="1 sesión" nivel="2" ra="RA6: e, g" sgbd="Papel" entrega="Hoja de ejercicios" >}}
 
+{{< teoria "4.2" >}}
+
 #### Objetivo
 
-Dominar el cálculo del cierre de atributos para encontrar todas las claves candidatas de una relación.
+Dominar el cálculo del cierre de atributos para encontrar todas las {{< g "candidata" "claves candidatas" >}} de una relación.
 
 #### Enunciado
 
@@ -126,9 +130,11 @@ Para cada relación, calcula las claves candidatas indicando los cierres que has
 
 {{< practica num="4.3" tipo="Autónoma" duracion="1 sesión" nivel="2" ra="RA6: g" sgbd="Papel" entrega="Tabla de respuestas justificadas" >}}
 
+{{< teoria "4.3" >}}
+
 #### Enunciado
 
-Indica la forma normal más alta de cada relación (la clave primaria está subrayada) y, si no está en 3FN, normalízala.
+Indica la forma normal más alta de cada relación (la {{< g "pk" "clave primaria" >}} está subrayada) y, si no está en 3FN, normalízala.
 
 1. ALUMNO(<u>nia</u>, nombre, idiomas) donde `idiomas` = «inglés, francés».
 2. PRESTAMO(<u>isbn, num_socio, fecha</u>, titulo, nombre_socio, fecha_devolucion).
@@ -156,6 +162,8 @@ La clave es compuesta (num_vuelo, fecha). `avion` depende de toda la clave (el m
 
 {{< practica num="4.4" tipo="Autónoma" duracion="2 sesiones" nivel="2" ra="RA6: b, c, e, g" sgbd="Papel o Data Modeler" entrega="Informe de normalización completo" >}}
 
+{{< teoria "4.4" >}}
+
 #### Contexto
 
 Un hotel rural gestiona las reservas con este formulario en papel, que han pasado a una hoja de cálculo:
@@ -170,9 +178,9 @@ Una reserva puede incluir varias habitaciones, cada una con sus propios extras. 
 
 #### Enunciado
 
-1. Lista las anomalías que observas.
-2. Escribe las dependencias funcionales y justifica las que no sean evidentes.
-3. Determina la clave candidata.
+1. Lista las {{< g "anomalia" "anomalías" >}} que observas.
+2. Escribe las {{< g "dependencia" "dependencias funcionales" >}} y justifica las que no sean evidentes.
+3. Determina la {{< g "candidata" "clave candidata" >}}.
 4. Normaliza hasta 3FN mostrando el resultado de cada forma normal.
 5. Decide qué hacer con `importe_extras`: ¿es un atributo derivado? ¿Debe guardarse?
 6. Escribe al menos dos restricciones que no queden recogidas (por ejemplo, que una habitación no tenga dos reservas solapadas).
@@ -191,6 +199,8 @@ Una reserva puede incluir varias habitaciones, cada una con sus propios extras. 
 
 {{< practica num="4.5" tipo="Reto" duracion="1 sesión" nivel="3" ra="RA6: g, h" sgbd="Papel" entrega="Análisis razonado" >}}
 
+{{< teoria "4.5" >}}
+
 #### Contexto
 
 En una autoescuela, cada **profesor** da clase en **una sola** sede. Un alumno, en cada sede a la que acude, tiene asignado **un único** profesor.
@@ -199,7 +209,7 @@ CLASE(alumno, sede, profesor) con `alumno, sede → profesor` y `profesor → se
 
 #### Enunciado
 
-1. Calcula las claves candidatas.
+1. Calcula las {{< g "candidata" "claves candidatas" >}}.
 2. Demuestra que la relación está en 3FN pero no en FNBC.
 3. Descomponla en FNBC y comprueba que la descomposición es sin pérdida.
 4. ¿Qué dependencia se pierde? Escribe un ejemplo de datos que la incumpla y que las nuevas tablas aceptarían.
@@ -214,6 +224,8 @@ Las claves son (alumno, sede) y (alumno, profesor). La descomposición en FNBC e
 ## Práctica 4.6 · ¿Normalizar o desnormalizar?
 
 {{< practica num="4.6" tipo="Reto" duracion="1 sesión" nivel="3" ra="RA6: g" sgbd="Documento" entrega="Informe de decisión (1 página por caso)" >}}
+
+{{< teoria "4.6" >}}
 
 #### Enunciado
 
@@ -241,7 +253,7 @@ Para cada propuesta de un compañero, decide si la aceptas, la rechazas o la ace
 #### Enunciado
 
 1. **Migración de la hoja heredada.** Normaliza la hoja MATRICULA_HOJA de la [teoría](/ud04-normalizacion/ud04-teoria#1-por-qué-normalizar-las-anomalías) añadiéndole estas columnas: `email_tutor`, `departamento_tutor`, `faltas_totales`. Indica cómo encaja el resultado en tu modelo de EduGest.
-2. **Verificación de tu esquema.** Para cada tabla de tu modelo relacional (EduGest-3), escribe sus dependencias funcionales y justifica que está en 3FN (o en FNBC).
+2. **Verificación de tu esquema.** Para cada tabla de tu modelo relacional (EduGest-3), escribe sus {{< g "dependencia" "dependencias funcionales" >}} y justifica que está en 3FN (o en FNBC).
 3. **Comparación con la solución de referencia.** Ya puedes consultar el [modelo de referencia](/guia/proyecto-edugest#3-modelo-de-referencia). Escribe una tabla con las diferencias y, para cada una, si tu decisión era también válida o si la corriges.
 4. **Catálogo de restricciones actualizado** con las que hayan aparecido al normalizar.
 

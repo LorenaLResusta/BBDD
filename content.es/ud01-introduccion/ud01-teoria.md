@@ -11,9 +11,9 @@ math: true
 ## Resumen del tema
 
 **Visión general:**
-Un **sistema gestor de bases de datos (SGBD)** es el componente de software esencial que centraliza, organiza, consulta, mantiene y protege la información en las organizaciones modernas. En los inicios de la informática, las aplicaciones gestionaban los datos directamente mediante **sistemas de ficheros independientes**, lo que provocaba graves problemas de redundancia, incoherencia, acoplamiento físico y lógico, y fallos de seguridad.
+Un **sistema gestor de bases de datos ({{< g "sgbd" "SGBD" >}})** es el componente de software esencial que centraliza, organiza, consulta, mantiene y protege la información en las organizaciones modernas. En los inicios de la informática, las aplicaciones gestionaban los datos directamente mediante **sistemas de ficheros independientes**, lo que provocaba graves problemas de redundancia, incoherencia, acoplamiento físico y lógico, y fallos de seguridad.
 
-Esta unidad trata en profundidad la transición histórica desde los soportes físicos primitivos (tarjetas perforadas, cintas magnéticas y discos planos) hasta los SGBD relacionales y NoSQL actuales. Se analizan en detalle los métodos de organización de ficheros (secuenciales, de acceso aleatorio mediante el cálculo del *offset* e indexados con árboles B), la arquitectura estándar de tres niveles **ANSI/SPARC**, los componentes internos de un motor de base de datos, las reglas de integridad referencial y de dominio, la gestión de la concurrencia mediante **transacciones ACID**, las políticas de seguridad y recuperación, así como las topologías de despliegue y los subconjuntos del lenguaje SQL.
+Esta unidad trata en profundidad la transición histórica desde los soportes físicos primitivos (tarjetas perforadas, cintas magnéticas y discos planos) hasta los SGBD relacionales y {{< g "nosql" "NoSQL" >}} actuales. Se analizan en detalle los métodos de organización de ficheros (secuenciales, de acceso aleatorio mediante el cálculo del *offset* e indexados con árboles B), la arquitectura estándar de tres niveles **ANSI/SPARC**, los componentes internos de un motor de base de datos, las reglas de {{< g "integridad" "integridad referencial" >}} y de dominio, la gestión de la concurrencia mediante **{{< g "transaccion" "transacciones" >}} {{< g "acid" "ACID" >}}**, las políticas de seguridad y recuperación, así como las topologías de despliegue y los subconjuntos del lenguaje SQL.
 
 {{< ra "RA1:a,b,c,d,e,f,g,h,i,j" "RA2:a" "RA7:a" >}}
 ### Temporalización
@@ -41,12 +41,12 @@ Al terminar esta unidad serás capaz de:
 - Analizar los problemas de los sistemas basados en ficheros y valorar la utilidad de un SGBD.
 - Describir la arquitectura ANSI/SPARC, los componentes de un SGBD y los perfiles de usuario.
 - Clasificar los SGBD según el modelo de datos, la ubicación de la información y otros criterios.
-- Reconocer la utilidad de las bases de datos distribuidas y las políticas de fragmentación.
-- Reconocer los conceptos de Big Data y de inteligencia empresarial.
+- Reconocer la utilidad de las {{< g "distribuida" "bases de datos distribuidas" >}} y las políticas de fragmentación.
+- Reconocer los conceptos de {{< g "bigdata" "Big Data" >}} y de inteligencia empresarial.
 - Identificar la legislación de protección de datos que afecta al diseño de una base de datos.
 
 > [!NOTE]
-> Esta unidad es **conceptual**: todavía no instalamos nada ni escribimos SQL de forma sistemática. Los fragmentos SQL que aparecen son ilustrativos y utilizan una sintaxis genérica. A partir de la UD05 trabajaremos con Oracle.
+> Esta unidad es **conceptual**: todavía no instalamos nada ni escribimos SQL de forma sistemática. Los fragmentos SQL que aparecen son ilustrativos y utilizan una sintaxis genérica. A partir de la UD05 trabajaremos con {{< g "oracle" "Oracle" >}}.
 
 {{< diagrama src="sgbd-overview.svg" caption="Visión general de un SGBD" >}}
 
@@ -261,6 +261,8 @@ Cuando cada aplicación informática gestiona sus ficheros sin un SGBD centraliz
 
 {{< sesion n="3" h="2" tipo="t" >}}SGBD y arquitectura{{< /sesion >}}
 
+{{< practicas "ud01-introduccion/ud01-teoria#3" >}}
+
 ## 4. Bases de datos y sistemas gestores (SGBD)
 
 ### 4.1 Definición, conceptos clave y funciones de un SGBD
@@ -286,9 +288,9 @@ Un **sistema gestor de bases de datos (SGBD / DBMS)** es un conjunto complejo de
 
 #### Funciones fundamentales que ofrece un SGBD
 
-- **Definición de esquemas (función DDL):** Permite especificar estructuras, campos, tipos, claves e índices.
-- **Manipulación de datos (función DML):** Proporciona un motor de consultas declarativo de alto nivel (SQL) para buscar, insertar, modificar y eliminar datos.
-- **Control de seguridad y permisos (función DCL):** Autentica a los usuarios y verifica los privilegios a nivel de tabla, fila o columna.
+- **Definición de esquemas (función {{< g "ddl" "DDL" >}}):** Permite especificar estructuras, campos, tipos, claves e índices.
+- **Manipulación de datos (función {{< g "dml" "DML" >}}):** Proporciona un motor de consultas declarativo de alto nivel (SQL) para buscar, insertar, modificar y eliminar datos.
+- **Control de seguridad y permisos (función {{< g "dcl" "DCL" >}}):** Autentica a los usuarios y verifica los privilegios a nivel de tabla, fila o columna.
 - **Mantenimiento de la integridad:** Aplica automáticamente las reglas de clave primaria y foránea, así como las validaciones de rango.
 - **Gestión de transacciones y concurrencia:** Garantiza la ejecución segura de operaciones concurrentes mediante bloqueos y aislamiento.
 - **Resiliencia y recuperación ante fallos:** Mantiene registros de diario (*Write-Ahead Logging*) para evitar que se pierda ningún cambio confirmado si falla el servidor.
@@ -350,6 +352,8 @@ pasos:
     viaje: [{de: a1, a: sg, t: "INSERT", c: 1}, {de: a2, a: sg, t: "INSERT", c: 2, tras: 200}, {de: sg, a: bd, t: "ok", c: 3, tras: 900}]
 {{< /animacion >}}
 
+{{< practicas "ud01-introduccion/ud01-teoria#4" >}}
+
 ---
 
 ## 5. Arquitectura y componentes de un SGBD
@@ -364,7 +368,7 @@ En 1975, el comité **ANSI/X3/SPARC** (Study Group on Data Base Management Syste
    Es el nivel más próximo a los usuarios finales y a los desarrolladores. Define varias **vistas externas**, adaptadas a cada perfil. Cada vista muestra solo la parte de la base de datos que interesa al usuario y oculta el resto por motivos de simplicidad y seguridad.
 
 2. **Nivel conceptual (esquema conceptual):**
-   Es la representación lógica global y completa de la base de datos. Describe todas las entidades, los atributos y las relaciones, así como los tipos de datos y las restricciones de integridad. Es independiente de los detalles del almacenamiento físico en el disco.
+   Es la representación lógica global y completa de la base de datos. Describe todas las entidades, los atributos y las relaciones, así como los tipos de datos y las {{< g "restriccion" "restricciones de integridad" >}}. Es independiente de los detalles del almacenamiento físico en el disco.
 
 3. **Nivel interno (esquema interno / físico):**
    Es la representación física de la base de datos en los soportes de almacenamiento secundario. Especifica cómo se organizan los ficheros, el tamaño de las páginas de memoria, los punteros del disco, los índices (B-Tree/Hash), las técnicas de compresión y el cifrado físico.
@@ -400,7 +404,7 @@ La principal aportación de la arquitectura ANSI/SPARC es la **independencia de 
 Una aplicación (o una persona desde una herramienta como SQL Developer) envía una sentencia, por ejemplo `SELECT nombre FROM alumno WHERE id = 7;`, al SGBD por medio de una conexión.
 {{% /etapa %}}
 {{% etapa titulo="2. Análisis (parser)" %}}
-El SGBD comprueba la sintaxis, que la tabla y las columnas existan (consulta el **diccionario de datos**) y que el usuario tenga privilegios.
+El SGBD comprueba la sintaxis, que la tabla y las columnas existan (consulta el **{{< g "diccionario" "diccionario de datos" >}}**) y que el usuario tenga privilegios.
 {{% /etapa %}}
 {{% etapa titulo="3. Optimización" %}}
 El **optimizador** genera varios planes posibles y elige el de menor coste estimado: por ejemplo, usar un índice o leer la tabla entera.
@@ -460,6 +464,8 @@ En la gestión de bases de datos participan profesionales con perfiles y respons
 
 {{< sesion n="5" h="2" tipo="t" >}}Integridad, seguridad y modelos{{< /sesion >}}
 
+{{< practicas "ud01-introduccion/ud01-teoria#5" >}}
+
 ## 6. Integridad, concurrencia y transacciones
 
 ### 6.1 Reglas de integridad del modelo relacional
@@ -500,7 +506,7 @@ CREATE TABLE empleado (
 
 ### 6.2 Control de concurrencia y anomalías de lectura y escritura
 
-Cuando decenas o cientos de usuarios leen y escriben a la vez en una misma base de datos, el SGBD tiene que intervenir para evitar **anomalías de concurrencia**:
+Cuando decenas o cientos de usuarios leen y escriben a la vez en una misma base de datos, el SGBD tiene que intervenir para evitar **{{< g "anomalia" "anomalías" >}} de concurrencia**:
 
 - **Modificación perdida (*Lost Update*):**
   Se produce cuando la transacción $T_1$ lee un registro y, a continuación, la transacción $T_2$ lee el mismo registro. $T_1$ lo modifica y guarda los cambios; después, $T_2$ guarda su modificación, basada en la lectura inicial, y **sobrescribe y anula** el trabajo de $T_1$.
@@ -573,7 +579,7 @@ COMMIT;
 
 ### 7.1 Control de acceso, autenticación y cifrado
 
-El SGBD protege la confidencialidad, la disponibilidad y la integridad de los datos con mecanismos de varias capas:
+El {{< g "sgbd" "SGBD" >}} protege la confidencialidad, la disponibilidad y la integridad de los datos con mecanismos de varias capas:
 
 - **Autenticación:** Verificación rigurosa de la identidad de los usuarios mediante un nombre de usuario y una contraseña, certificados digitales SSL/TLS, tokens de acceso o integración con servicios de directorio LDAP/Active Directory.
 - **Autorización y control de acceso basado en roles (RBAC):** Definición de privilegios detallados. Se crean roles específicos (por ejemplo, `rol_ventas` o `rol_auditor`) y se les asignan permisos sobre tablas o vistas concretas (`GRANT SELECT, INSERT ON ventas TO rol_ventas`).
@@ -612,7 +618,7 @@ Un plan profesional de administración debe combinar varios tipos de copias de s
 1. **Copia de seguridad completa (*Full Backup*):** Copia íntegra de la base de datos y de los metadatos.
 2. **Copia diferencial:** Guarda solo los bloques de datos modificados desde la última copia completa.
 3. **Copia incremental:** Guarda solo los cambios hechos desde la última copia, completa o incremental.
-4. **Registros de diario y recuperación hasta un instante determinado (PITR):** El SGBD guarda continuamente los registros de transacciones (**Write-Ahead Log - WAL**). Si se produce un desastre, se restaura la última copia completa y se aplican sobre ella los registros WAL en orden, para recuperar la base de datos hasta el instante inmediatamente anterior a la avería.
+4. **Registros de diario y recuperación hasta un instante determinado (PITR):** El SGBD guarda continuamente los registros de {{< g "transaccion" "transacciones" >}} (**Write-Ahead Log - WAL**). Si se produce un desastre, se restaura la última copia completa y se aplican sobre ella los registros WAL en orden, para recuperar la base de datos hasta el instante inmediatamente anterior a la avería.
 
 > [!IMPORTANT]
 > **Principio de verificación:** una copia de seguridad no es fiable hasta que se ha probado periódicamente su **restauración completa** en un servidor de pruebas aislado.
@@ -636,8 +642,8 @@ graph TD
     NoSQL --> Col[Columnares: Cassandra]
 ```
 
-- **Modelo relacional (SQL):** Se basa en tablas y esquemas estrictos, y cumple las propiedades ACID. Es ideal para datos estructurados que requieren mucha integridad, como los de los sistemas bancarios, ERP y CRM.
-- **Modelos NoSQL:** Según el sistema y el caso de uso, priorizan la escalabilidad horizontal o la flexibilidad para gestionar datos semiestructurados, aunque pueden ofrecer garantías transaccionales distintas o no requerir un esquema rígido:
+- **Modelo relacional (SQL):** Se basa en tablas y esquemas estrictos, y cumple las propiedades {{< g "acid" "ACID" >}}. Es ideal para datos estructurados que requieren mucha integridad, como los de los sistemas bancarios, ERP y CRM.
+- **Modelos {{< g "nosql" "NoSQL" >}}:** Según el sistema y el caso de uso, priorizan la escalabilidad horizontal o la flexibilidad para gestionar datos semiestructurados, aunque pueden ofrecer garantías transaccionales distintas o no requerir un esquema rígido:
   - *Documentales:* Almacenan información en formato JSON/BSON (MongoDB).
   - *Clave-valor:* Utilizan estructuras hash en memoria de alta velocidad (Redis).
   - *Orientados a grafos:* Representan de forma nativa los nodos y las relaciones (Neo4j).
@@ -691,7 +697,7 @@ DROP TABLE producto;
 ```
 
 > [!WARNING]
-> Este ejemplo utiliza tipos y sintaxis genéricos. En Oracle, los tipos habituales son `NUMBER` y `VARCHAR2`, y `ALTER TABLE ... ADD` no incluye la palabra `COLUMN`. Lo verás en la UD05.
+> Este ejemplo utiliza tipos y sintaxis genéricos. En {{< g "oracle" "Oracle" >}}, los tipos habituales son `NUMBER` y `VARCHAR2`, y `ALTER TABLE ... ADD` no incluye la palabra `COLUMN`. Lo verás en la UD05.
 
 #### 2. DML (*Data Manipulation Language* - lenguaje de manipulación de datos)
 
@@ -748,6 +754,8 @@ Elegir un SGBD es una decisión técnica **y** económica. Estas preguntas ayuda
 3. **¿Qué volumen y qué crecimiento espero?** Unos cuantos miles de filas o miles de millones repartidas entre varios servidores.
 4. **¿Qué coste total tiene?** Licencias, soporte, hardware, nube y formación del equipo.
 5. **¿Qué conoce el equipo y qué exige el cliente?** Hay que tener en cuenta tanto la tecnología ya implantada como la que la empresa puede mantener.
+
+{{< practicas "ud01-introduccion/ud01-teoria#9" >}}
 
 ---
 
@@ -815,11 +823,13 @@ Además de fragmentar, se pueden **replicar** los datos: guardar copias completa
 
 {{< sesion n="7" h="1" tipo="t" >}}Big Data y protección de datos{{< /sesion >}}
 
+{{< practicas "ud01-introduccion/ud01-teoria#10" >}}
+
 ## 11. Big Data e inteligencia empresarial
 
 ### 11.1 Big Data
 
-**Big Data** es el conjunto de técnicas y tecnologías que permiten almacenar y analizar volúmenes de datos tan grandes, rápidos o variados que no se pueden tratar con las herramientas tradicionales (RA1.j). Se suele describir con las **V**:
+**{{< g "bigdata" "Big Data" >}}** es el conjunto de técnicas y tecnologías que permiten almacenar y analizar volúmenes de datos tan grandes, rápidos o variados que no se pueden tratar con las herramientas tradicionales (RA1.j). Se suele describir con las **V**:
 
 | V | Significado | Ejemplo |
 |---|---|---|
@@ -856,6 +866,8 @@ flowchart LR
 > [!TIP]
 > Las consultas de resumen con `GROUP BY` que harás en la UD06 son la base de cualquier informe de BI. Herramientas como Power BI, Tableau o Looker Studio generan internamente consultas SQL muy parecidas.
 
+{{< practicas "ud01-introduccion/ud01-teoria#11" >}}
+
 ---
 
 ## 12. Legislación sobre protección de datos
@@ -888,7 +900,7 @@ Las bases de datos almacenan muchos **datos personales**: nombre, DNI, correo el
 | Integridad y confidencialidad | Proteger los datos frente a accesos no autorizados y pérdidas | Usuarios, roles, cifrado, copias de seguridad, auditoría |
 | Responsabilidad proactiva | Poder demostrar que se cumple la normativa | Documentación del diseño, registro de accesos |
 
-**Protección de datos desde el diseño y por defecto** (art. 25 RGPD): la privacidad se tiene en cuenta **desde el primer diagrama**, no se añade al final. Algunas técnicas son la **seudonimización** (sustituir el DNI por un identificador interno, como hace `id_alumno` en EduGest), el cifrado de columnas sensibles y la separación de los datos sensibles en tablas con acceso restringido (fragmentación vertical).
+**Protección de datos desde el diseño y por defecto** (art. 25 {{< g "rgpd" "RGPD" >}}): la privacidad se tiene en cuenta **desde el primer diagrama**, no se añade al final. Algunas técnicas son la **seudonimización** (sustituir el DNI por un identificador interno, como hace `id_alumno` en EduGest), el cifrado de columnas sensibles y la separación de los datos sensibles en tablas con acceso restringido (fragmentación vertical).
 
 ### 12.4 Derechos de las personas interesadas
 
@@ -916,15 +928,17 @@ El sistema debe permitir atender los derechos de **acceso**, **rectificación**,
   d: "Repartir los datos de una base de datos distribuida entre varios nodos."
 {{< /tarjetas >}}
 
+{{< practicas "ud01-introduccion/ud01-teoria#12" >}}
+
 ## 13. Resumen y conclusiones
 
 - Los **SGBD** sustituyeron con éxito la gestión tradicional con ficheros independientes al eliminar la redundancia descontrolada, garantizar la consistencia y desacoplar la estructura física del código de las aplicaciones.
 - Los métodos de acceso a los ficheros han evolucionado desde la lectura **secuencial** estricta hasta el **acceso directo** mediante el cálculo del offset ($Posición = N \times L$) y los **ficheros indexados** estructurados con árboles B.
 - La **arquitectura ANSI/SPARC de 3 niveles** establece la independencia lógica y física de los datos y permite evolucionar el almacenamiento sin romper las aplicaciones existentes.
 - La integridad de los datos se basa en las reglas de **clave primaria (PK)**, **clave foránea (FK)** y las **restricciones de dominio**.
-- Las **transacciones ACID** son la garantía frente a las anomalías de concurrencia y los fallos de alimentación en sistemas críticos.
+- Las **transacciones ACID** son la garantía frente a las {{< g "anomalia" "anomalías" >}} de concurrencia y los fallos de alimentación en sistemas críticos.
 - Los SGBD se **clasifican** según el modelo de datos, el número de usuarios, la ubicación, la arquitectura, la licencia, el despliegue y el propósito. Elegir uno es una decisión técnica y económica que hay que justificar.
-- Las **bases de datos distribuidas** aportan disponibilidad y escalabilidad a cambio de una mayor complejidad. Los datos se reparten mediante **fragmentación** horizontal, vertical o mixta, y se guardan copias con la **replicación**.
+- Las **{{< g "distribuida" "bases de datos distribuidas" >}}** aportan disponibilidad y escalabilidad a cambio de una mayor complejidad. Los datos se reparten mediante **fragmentación** horizontal, vertical o mixta, y se guardan copias con la **replicación**.
 - **Big Data** y la **inteligencia empresarial** aprovechan grandes volúmenes de datos para tomar decisiones; los sistemas analíticos (OLAP) se diseñan de forma distinta a los transaccionales (OLTP).
 - El **RGPD** y la **LOPDGDD** obligan a diseñar las bases de datos con la protección de datos incorporada desde el principio: minimización, control de acceso, conservación limitada y seguridad.
 

@@ -28,9 +28,11 @@ bookToc: true
 
 {{< practica num="6.6" tipo="Guiada" duracion="2 sesiones" nivel="1" ra="RA3: e" sgbd="Oracle 26ai · EDUGEST" entrega="p7_1.sql" >}}
 
+{{< teoria "6.6" >}}
+
 #### Objetivo
 
-Usar funciones de agregado, `GROUP BY` y `HAVING`, y entender cómo influyen los valores nulos en los resultados.
+Usar {{< g "agregado" "funciones de agregado" >}}, `GROUP BY` y `HAVING`, y entender cómo influyen los valores nulos en los resultados.
 
 #### Desarrollo
 
@@ -176,6 +178,8 @@ Repite el paso 2 añadiendo `ROLLUP`: `GROUP BY ROLLUP(localidad)`. ¿Qué fila 
 
 {{< practica num="6.7" tipo="Guiada" duracion="2 sesiones" nivel="2" ra="RA3: c, d" sgbd="Oracle 26ai · EDUGEST" entrega="p7_2.sql + respuestas" >}}
 
+{{< teoria "6.7" >}}
+
 #### Objetivo
 
 Construir composiciones de varias tablas siguiendo el camino de claves ajenas, y decidir cuándo hace falta una composición externa.
@@ -194,7 +198,7 @@ Construir composiciones de varias tablas siguiendo el camino de claves ajenas, y
         MO -- cod_ciclo --> C[CICLO]
     ```
 
-2. **Añade las tablas una a una** y comprueba el número de filas en cada paso. Si el número **aumenta** de forma inesperada, falta una condición o la composición no sigue una clave ajena.
+2. **Añade las tablas una a una** y comprueba el número de filas en cada paso. Si el número **aumenta** de forma inesperada, falta una condición o la composición no sigue una {{< g "fk" "clave ajena" >}}.
 
     ```sql
     -- Paso a: solo faltas
@@ -239,7 +243,7 @@ Construir composiciones de varias tablas siguiendo el camino de claves ajenas, y
     *10 filas*
 
 
-4. **Provoca un producto cartesiano** quitando la condición `ON` de `MODULO` (en Oracle, sustituye `JOIN modulo mo ON ...` por `CROSS JOIN modulo mo`). ¿Cuántas filas salen ahora en el paso c? ¿Por qué?
+4. **Provoca un producto cartesiano** quitando la condición `ON` de `MODULO` (en {{< g "oracle" "Oracle" >}}, sustituye `JOIN modulo mo ON ...` por `CROSS JOIN modulo mo`). ¿Cuántas filas salen ahora en el paso c? ¿Por qué?
 
 5. **Interna frente a externa.** Ejecuta las dos consultas y explica la diferencia:
 
@@ -313,6 +317,8 @@ Construir composiciones de varias tablas siguiendo el camino de claves ajenas, y
 
 {{< practica num="6.8" tipo="Autónoma" duracion="3 sesiones" nivel="2" ra="RA3: c, d, e" sgbd="Oracle 26ai · EDUGEST" entrega="p7_3.sql comentado" >}}
 
+{{< teoria "6.8" >}}
+
 #### Objetivo
 
 Resolver de forma autónoma consultas de varias tablas, decidiendo el tipo de composición y combinándolas con agrupamientos.
@@ -365,6 +371,8 @@ Resolver de forma autónoma consultas de varias tablas, decidiendo el tipo de co
 
 {{< practica num="6.9" tipo="Autónoma" duracion="2 sesiones" nivel="2" ra="RA3: f" sgbd="Oracle 26ai · EDUGEST" entrega="p7_4.sql" >}}
 
+{{< teoria "6.9" >}}
+
 #### Enunciado
 
 **S1.** Alumnado de mayor edad (puede haber empates).
@@ -405,6 +413,8 @@ SELECT nombre FROM profesor WHERE id_profesor NOT IN (SELECT id_tutor FROM grupo
 
 {{< practica num="6.10" tipo="Autónoma" duracion="1 sesión" nivel="2" ra="RA3: g · RA2: f" sgbd="Oracle 26ai · EDUGEST" entrega="p7_5.sql" >}}
 
+{{< teoria "6.10" >}}
+
 #### Enunciado
 
 **U1.** Lista única de todas las **localidades** en las que vive alumnado de DAM o de DAW (sin repetir).
@@ -429,6 +439,8 @@ SELECT nombre FROM profesor WHERE id_profesor NOT IN (SELECT id_tutor FROM grupo
 
 {{< practica num="6.11" tipo="Guiada" duracion="2 sesiones" nivel="3" ra="RA3: h" sgbd="Oracle 26ai · SQL Developer (Explicar plan, Autotrace) o SQLcl" entrega="p7_6.sql + tabla de mediciones + capturas de los planes" >}}
 
+{{< teoria "6.11" >}}
+
 #### Objetivo
 
 Comprobar con mediciones reales cómo afectan los índices y la forma de escribir una consulta a su plan de ejecución y a su rendimiento.
@@ -441,7 +453,7 @@ EduGest tiene muy pocos datos para notar diferencias. Simularemos el **históric
 
 {{% steps %}}
 
-1. **Crea y llena la tabla** (conectado como `EDUGEST`). `CONNECT BY LEVEL` es un truco de Oracle para generar filas:
+1. **Crea y llena la tabla** (conectado como `EDUGEST`). `CONNECT BY LEVEL` es un truco de {{< g "oracle" "Oracle" >}} para generar filas:
 
     ```sql
     CREATE TABLE acceso_portal (
@@ -539,6 +551,8 @@ Añade `/*+ FULL(ap) */` justo después de `SELECT` en la consulta 1 con índice
 ## Práctica 6.12 · Reto: el cuadro de mando
 
 {{< practica num="6.12" tipo="Reto" duracion="2 sesiones" nivel="3" ra="RA3: c, d, e, f, g, h" sgbd="Oracle 26ai · EDUGEST" entrega="p7_7.sql + defensa oral" >}}
+
+{{< teoria "6.12" >}}
 
 #### Enunciado
 

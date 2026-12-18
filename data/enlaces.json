@@ -1,0 +1,1828 @@
+{
+ "teoria": {
+  "ud01-introduccion/ud01-teoria#1": {
+   "t": "Datos, información y representación",
+   "a": "1-datos-información-y-representación",
+   "p": "ud01-introduccion/ud01-teoria",
+   "n": "1"
+  },
+  "ud01-introduccion/ud01-teoria#2": {
+   "t": "Historia y evolución de las bases de datos",
+   "a": "2-historia-y-evolución-de-las-bases-de-datos",
+   "p": "ud01-introduccion/ud01-teoria",
+   "n": "2"
+  },
+  "ud01-introduccion/ud01-teoria#3": {
+   "t": "Sistemas tradicionales basados en ficheros",
+   "a": "3-sistemas-tradicionales-basados-en-ficheros",
+   "p": "ud01-introduccion/ud01-teoria",
+   "n": "3"
+  },
+  "ud01-introduccion/ud01-teoria#4": {
+   "t": "Bases de datos y sistemas gestores (SGBD)",
+   "a": "4-bases-de-datos-y-sistemas-gestores-sgbd",
+   "p": "ud01-introduccion/ud01-teoria",
+   "n": "4"
+  },
+  "ud01-introduccion/ud01-teoria#5": {
+   "t": "Arquitectura y componentes de un SGBD",
+   "a": "5-arquitectura-y-componentes-de-un-sgbd",
+   "p": "ud01-introduccion/ud01-teoria",
+   "n": "5"
+  },
+  "ud01-introduccion/ud01-teoria#6": {
+   "t": "Integridad, concurrencia y transacciones",
+   "a": "6-integridad-concurrencia-y-transacciones",
+   "p": "ud01-introduccion/ud01-teoria",
+   "n": "6"
+  },
+  "ud01-introduccion/ud01-teoria#7": {
+   "t": "Seguridad, recuperación y administración",
+   "a": "7-seguridad-recuperación-y-administración",
+   "p": "ud01-introduccion/ud01-teoria",
+   "n": "7"
+  },
+  "ud01-introduccion/ud01-teoria#8": {
+   "t": "Modelos de datos, arquitecturas y lenguajes",
+   "a": "8-modelos-de-datos-arquitecturas-y-lenguajes",
+   "p": "ud01-introduccion/ud01-teoria",
+   "n": "8"
+  },
+  "ud01-introduccion/ud01-teoria#9": {
+   "t": "Clasificación de los sistemas gestores de bases de datos",
+   "a": "9-clasificación-de-los-sistemas-gestores-de-bases-de-datos",
+   "p": "ud01-introduccion/ud01-teoria",
+   "n": "9"
+  },
+  "ud01-introduccion/ud01-teoria#10": {
+   "t": "Bases de datos distribuidas y fragmentación",
+   "a": "10-bases-de-datos-distribuidas-y-fragmentación",
+   "p": "ud01-introduccion/ud01-teoria",
+   "n": "10"
+  },
+  "ud01-introduccion/ud01-teoria#11": {
+   "t": "Big Data e inteligencia empresarial",
+   "a": "11-big-data-e-inteligencia-empresarial",
+   "p": "ud01-introduccion/ud01-teoria",
+   "n": "11"
+  },
+  "ud01-introduccion/ud01-teoria#12": {
+   "t": "Legislación sobre protección de datos",
+   "a": "12-legislación-sobre-protección-de-datos",
+   "p": "ud01-introduccion/ud01-teoria",
+   "n": "12"
+  },
+  "ud01-introduccion/ud01-teoria#13": {
+   "t": "Resumen y conclusiones",
+   "a": "13-resumen-y-conclusiones",
+   "p": "ud01-introduccion/ud01-teoria",
+   "n": "13"
+  },
+  "ud01-introduccion/ud01-teoria#14": {
+   "t": "Ejercicios resueltos",
+   "a": "14-ejercicios-resueltos",
+   "p": "ud01-introduccion/ud01-teoria",
+   "n": "14"
+  },
+  "ud01-introduccion/ud01-teoria#15": {
+   "t": "Autoevaluación",
+   "a": "15-autoevaluación",
+   "p": "ud01-introduccion/ud01-teoria",
+   "n": "15"
+  },
+  "ud02-modelo-er/ud02-teoria#1": {
+   "t": "Etapas en el Análisis y Diseño de Datos",
+   "a": "1-etapas-en-el-análisis-y-diseño-de-datos",
+   "p": "ud02-modelo-er/ud02-teoria",
+   "n": "1"
+  },
+  "ud02-modelo-er/ud02-teoria#2": {
+   "t": "El Modelo Conceptual Entidad-Relación (E/R)",
+   "a": "2-el-modelo-conceptual-entidad-relación-er",
+   "p": "ud02-modelo-er/ud02-teoria",
+   "n": "2"
+  },
+  "ud02-modelo-er/ud02-teoria#3": {
+   "t": "Restricciones Avanzadas sobre Relaciones",
+   "a": "3-restricciones-avanzadas-sobre-relaciones",
+   "p": "ud02-modelo-er/ud02-teoria",
+   "n": "3"
+  },
+  "ud02-modelo-er/ud02-teoria#4": {
+   "t": "Extensiones del Modelo (EER)",
+   "a": "4-extensiones-del-modelo-eer",
+   "p": "ud02-modelo-er/ud02-teoria",
+   "n": "4"
+  },
+  "ud02-modelo-er/ud02-teoria#5": {
+   "t": "Fases en la Construcción del Esquema Conceptual",
+   "a": "5-fases-en-la-construcción-del-esquema-conceptual",
+   "p": "ud02-modelo-er/ud02-teoria",
+   "n": "5"
+  },
+  "ud02-modelo-er/ud02-teoria#6": {
+   "t": "Ejemplos Prácticos Completos Resueltos",
+   "a": "6-ejemplos-prácticos-completos-resueltos",
+   "p": "ud02-modelo-er/ud02-teoria",
+   "n": "6"
+  },
+  "ud02-modelo-er/ud02-teoria#7": {
+   "t": "Notaciones y Herramientas de Modelado",
+   "a": "7-notaciones-y-herramientas-de-modelado",
+   "p": "ud02-modelo-er/ud02-teoria",
+   "n": "7"
+  },
+  "ud02-modelo-er/ud02-teoria#8": {
+   "t": "Caso Guiado: el Modelo E/R de EduGest",
+   "a": "8-caso-guiado-el-modelo-er-de-edugest",
+   "p": "ud02-modelo-er/ud02-teoria",
+   "n": "8"
+  },
+  "ud02-modelo-er/ud02-teoria#9": {
+   "t": "Errores Frecuentes y Buenas Prácticas",
+   "a": "9-errores-frecuentes-y-buenas-prácticas",
+   "p": "ud02-modelo-er/ud02-teoria",
+   "n": "9"
+  },
+  "ud02-modelo-er/ud02-teoria#10": {
+   "t": "Resumen y Conclusiones",
+   "a": "10-resumen-y-conclusiones",
+   "p": "ud02-modelo-er/ud02-teoria",
+   "n": "10"
+  },
+  "ud02-modelo-er/ud02-teoria#11": {
+   "t": "Ejercicios Resueltos",
+   "a": "11-ejercicios-resueltos",
+   "p": "ud02-modelo-er/ud02-teoria",
+   "n": "11"
+  },
+  "ud02-modelo-er/ud02-teoria#12": {
+   "t": "Autoevaluación",
+   "a": "12-autoevaluación",
+   "p": "ud02-modelo-er/ud02-teoria",
+   "n": "12"
+  },
+  "ud03-modelo-relacional/ud03-teoria#1": {
+   "t": "Conceptos Fundamentales del Modelo Relacional",
+   "a": "1-conceptos-fundamentales-del-modelo-relacional",
+   "p": "ud03-modelo-relacional/ud03-teoria",
+   "n": "1"
+  },
+  "ud03-modelo-relacional/ud03-teoria#2": {
+   "t": "Estudio Exhaustivo de Claves",
+   "a": "2-estudio-exhaustivo-de-claves",
+   "p": "ud03-modelo-relacional/ud03-teoria",
+   "n": "2"
+  },
+  "ud03-modelo-relacional/ud03-teoria#3": {
+   "t": "Restricciones del Modelo Relacional",
+   "a": "3-restricciones-del-modelo-relacional",
+   "p": "ud03-modelo-relacional/ud03-teoria",
+   "n": "3"
+  },
+  "ud03-modelo-relacional/ud03-teoria#4": {
+   "t": "Reglas de Transformación del Modelo EER al Modelo Relacional",
+   "a": "4-reglas-de-transformación-del-modelo-eer-al-modelo-relacional",
+   "p": "ud03-modelo-relacional/ud03-teoria",
+   "n": "4"
+  },
+  "ud03-modelo-relacional/ud03-teoria#5": {
+   "t": "Colección de Ejemplos de Transformación Completa",
+   "a": "5-colección-de-ejemplos-de-transformación-completa",
+   "p": "ud03-modelo-relacional/ud03-teoria",
+   "n": "5"
+  },
+  "ud03-modelo-relacional/ud03-teoria#6": {
+   "t": "Restricciones que el Modelo Lógico no Puede Expresar",
+   "a": "6-restricciones-que-el-modelo-lógico-no-puede-expresar",
+   "p": "ud03-modelo-relacional/ud03-teoria",
+   "n": "6"
+  },
+  "ud03-modelo-relacional/ud03-teoria#7": {
+   "t": "Herramientas Gráficas para el Diseño Lógico",
+   "a": "7-herramientas-gráficas-para-el-diseño-lógico",
+   "p": "ud03-modelo-relacional/ud03-teoria",
+   "n": "7"
+  },
+  "ud03-modelo-relacional/ud03-teoria#8": {
+   "t": "Caso Guiado: EduGest del Modelo E/R al Relacional",
+   "a": "8-caso-guiado-edugest-del-modelo-er-al-relacional",
+   "p": "ud03-modelo-relacional/ud03-teoria",
+   "n": "8"
+  },
+  "ud03-modelo-relacional/ud03-teoria#9": {
+   "t": "Resumen y Conclusiones",
+   "a": "9-resumen-y-conclusiones",
+   "p": "ud03-modelo-relacional/ud03-teoria",
+   "n": "9"
+  },
+  "ud03-modelo-relacional/ud03-teoria#10": {
+   "t": "Ejercicios Resueltos",
+   "a": "10-ejercicios-resueltos",
+   "p": "ud03-modelo-relacional/ud03-teoria",
+   "n": "10"
+  },
+  "ud03-modelo-relacional/ud03-teoria#11": {
+   "t": "Autoevaluación",
+   "a": "11-autoevaluación",
+   "p": "ud03-modelo-relacional/ud03-teoria",
+   "n": "11"
+  },
+  "ud04-normalizacion/ud04-teoria#1": {
+   "t": "Por qué normalizar: las anomalías",
+   "a": "1-por-qué-normalizar-las-anomalías",
+   "p": "ud04-normalizacion/ud04-teoria",
+   "n": "1"
+  },
+  "ud04-normalizacion/ud04-teoria#2": {
+   "t": "Dependencias funcionales",
+   "a": "2-dependencias-funcionales",
+   "p": "ud04-normalizacion/ud04-teoria",
+   "n": "2"
+  },
+  "ud04-normalizacion/ud04-teoria#3": {
+   "t": "Las formas normales",
+   "a": "3-las-formas-normales",
+   "p": "ud04-normalizacion/ud04-teoria",
+   "n": "3"
+  },
+  "ud04-normalizacion/ud04-teoria#4": {
+   "t": "Descomposición sin pérdida",
+   "a": "4-descomposición-sin-pérdida",
+   "p": "ud04-normalizacion/ud04-teoria",
+   "n": "4"
+  },
+  "ud04-normalizacion/ud04-teoria#5": {
+   "t": "Desnormalización controlada",
+   "a": "5-desnormalización-controlada",
+   "p": "ud04-normalizacion/ud04-teoria",
+   "n": "5"
+  },
+  "ud04-normalizacion/ud04-teoria#6": {
+   "t": "Normalización y restricciones no representables",
+   "a": "6-normalización-y-restricciones-no-representables",
+   "p": "ud04-normalizacion/ud04-teoria",
+   "n": "6"
+  },
+  "ud04-normalizacion/ud04-teoria#7": {
+   "t": "Procedimiento completo de normalización",
+   "a": "7-procedimiento-completo-de-normalización",
+   "p": "ud04-normalizacion/ud04-teoria",
+   "n": "7"
+  },
+  "ud04-normalizacion/ud04-teoria#8": {
+   "t": "Errores frecuentes",
+   "a": "8-errores-frecuentes",
+   "p": "ud04-normalizacion/ud04-teoria",
+   "n": "8"
+  },
+  "ud04-normalizacion/ud04-teoria#9": {
+   "t": "Resumen",
+   "a": "9-resumen",
+   "p": "ud04-normalizacion/ud04-teoria",
+   "n": "9"
+  },
+  "ud04-normalizacion/ud04-teoria#10": {
+   "t": "Ejercicios resueltos",
+   "a": "10-ejercicios-resueltos",
+   "p": "ud04-normalizacion/ud04-teoria",
+   "n": "10"
+  },
+  "ud04-normalizacion/ud04-teoria#11": {
+   "t": "Autoevaluación",
+   "a": "11-autoevaluación",
+   "p": "ud04-normalizacion/ud04-teoria",
+   "n": "11"
+  },
+  "ud05-ddl-dcl/ud05-teoria#1": {
+   "t": "SQL y Oracle",
+   "a": "1-sql-y-oracle",
+   "p": "ud05-ddl-dcl/ud05-teoria",
+   "n": "1"
+  },
+  "ud05-ddl-dcl/ud05-teoria#2": {
+   "t": "Formato de almacenamiento de la información",
+   "a": "2-formato-de-almacenamiento-de-la-información",
+   "p": "ud05-ddl-dcl/ud05-teoria",
+   "n": "2"
+  },
+  "ud05-ddl-dcl/ud05-teoria#3": {
+   "t": "Tipos de datos",
+   "a": "3-tipos-de-datos",
+   "p": "ud05-ddl-dcl/ud05-teoria",
+   "n": "3"
+  },
+  "ud05-ddl-dcl/ud05-teoria#4": {
+   "t": "Creación de tablas: CREATE TABLE",
+   "a": "4-creación-de-tablas-create-table",
+   "p": "ud05-ddl-dcl/ud05-teoria",
+   "n": "4"
+  },
+  "ud05-ddl-dcl/ud05-teoria#5": {
+   "t": "Restricciones de integridad",
+   "a": "5-restricciones-de-integridad",
+   "p": "ud05-ddl-dcl/ud05-teoria",
+   "n": "5"
+  },
+  "ud05-ddl-dcl/ud05-teoria#6": {
+   "t": "Modificar y eliminar la estructura",
+   "a": "6-modificar-y-eliminar-la-estructura",
+   "p": "ud05-ddl-dcl/ud05-teoria",
+   "n": "6"
+  },
+  "ud05-ddl-dcl/ud05-teoria#7": {
+   "t": "Secuencias y columnas identidad",
+   "a": "7-secuencias-y-columnas-identidad",
+   "p": "ud05-ddl-dcl/ud05-teoria",
+   "n": "7"
+  },
+  "ud05-ddl-dcl/ud05-teoria#8": {
+   "t": "Índices",
+   "a": "8-índices",
+   "p": "ud05-ddl-dcl/ud05-teoria",
+   "n": "8"
+  },
+  "ud05-ddl-dcl/ud05-teoria#9": {
+   "t": "Vistas",
+   "a": "9-vistas",
+   "p": "ud05-ddl-dcl/ud05-teoria",
+   "n": "9"
+  },
+  "ud05-ddl-dcl/ud05-teoria#10": {
+   "t": "Control de datos: usuarios, privilegios y roles",
+   "a": "10-control-de-datos-usuarios-privilegios-y-roles",
+   "p": "ud05-ddl-dcl/ud05-teoria",
+   "n": "10"
+  },
+  "ud05-ddl-dcl/ud05-teoria#11": {
+   "t": "Diccionario de datos",
+   "a": "11-diccionario-de-datos",
+   "p": "ud05-ddl-dcl/ud05-teoria",
+   "n": "11"
+  },
+  "ud05-ddl-dcl/ud05-teoria#12": {
+   "t": "Asistentes y herramientas gráficas",
+   "a": "12-asistentes-y-herramientas-gráficas",
+   "p": "ud05-ddl-dcl/ud05-teoria",
+   "n": "12"
+  },
+  "ud05-ddl-dcl/ud05-teoria#13": {
+   "t": "Errores frecuentes",
+   "a": "13-errores-frecuentes",
+   "p": "ud05-ddl-dcl/ud05-teoria",
+   "n": "13"
+  },
+  "ud05-ddl-dcl/ud05-teoria#14": {
+   "t": "Resumen",
+   "a": "14-resumen",
+   "p": "ud05-ddl-dcl/ud05-teoria",
+   "n": "14"
+  },
+  "ud05-ddl-dcl/ud05-teoria#15": {
+   "t": "Autoevaluación",
+   "a": "15-autoevaluación",
+   "p": "ud05-ddl-dcl/ud05-teoria",
+   "n": "15"
+  },
+  "ud06-consultas/ud06-teoria-avanzada#1": {
+   "t": "Funciones de agregado",
+   "a": "1-funciones-de-agregado",
+   "p": "ud06-consultas/ud06-teoria-avanzada",
+   "n": "1"
+  },
+  "ud06-consultas/ud06-teoria-avanzada#2": {
+   "t": "Agrupamiento: GROUP BY y HAVING",
+   "a": "2-agrupamiento-group-by-y-having",
+   "p": "ud06-consultas/ud06-teoria-avanzada",
+   "n": "2"
+  },
+  "ud06-consultas/ud06-teoria-avanzada#3": {
+   "t": "Composiciones internas: INNER JOIN",
+   "a": "3-composiciones-internas-inner-join",
+   "p": "ud06-consultas/ud06-teoria-avanzada",
+   "n": "3"
+  },
+  "ud06-consultas/ud06-teoria-avanzada#4": {
+   "t": "Composiciones externas: LEFT, RIGHT y FULL JOIN",
+   "a": "4-composiciones-externas-left-right-y-full-join",
+   "p": "ud06-consultas/ud06-teoria-avanzada",
+   "n": "4"
+  },
+  "ud06-consultas/ud06-teoria-avanzada#5": {
+   "t": "Autocomposición y otras composiciones",
+   "a": "5-autocomposición-y-otras-composiciones",
+   "p": "ud06-consultas/ud06-teoria-avanzada",
+   "n": "5"
+  },
+  "ud06-consultas/ud06-teoria-avanzada#6": {
+   "t": "Subconsultas",
+   "a": "6-subconsultas",
+   "p": "ud06-consultas/ud06-teoria-avanzada",
+   "n": "6"
+  },
+  "ud06-consultas/ud06-teoria-avanzada#7": {
+   "t": "Vistas con composiciones",
+   "a": "7-vistas-con-composiciones",
+   "p": "ud06-consultas/ud06-teoria-avanzada",
+   "n": "7"
+  },
+  "ud06-consultas/ud06-teoria-avanzada#8": {
+   "t": "Múltiples selecciones: UNION, INTERSECT y MINUS",
+   "a": "8-múltiples-selecciones-union-intersect-y-minus",
+   "p": "ud06-consultas/ud06-teoria-avanzada",
+   "n": "8"
+  },
+  "ud06-consultas/ud06-teoria-avanzada#9": {
+   "t": "Funciones analíticas",
+   "a": "9-funciones-analíticas",
+   "p": "ud06-consultas/ud06-teoria-avanzada",
+   "n": "9"
+  },
+  "ud06-consultas/ud06-teoria-avanzada#10": {
+   "t": "Optimización de consultas y plan de ejecución",
+   "a": "10-optimización-de-consultas-y-plan-de-ejecución",
+   "p": "ud06-consultas/ud06-teoria-avanzada",
+   "n": "10"
+  },
+  "ud06-consultas/ud06-teoria-avanzada#11": {
+   "t": "Errores frecuentes",
+   "a": "11-errores-frecuentes",
+   "p": "ud06-consultas/ud06-teoria-avanzada",
+   "n": "11"
+  },
+  "ud06-consultas/ud06-teoria-avanzada#12": {
+   "t": "Buenas prácticas",
+   "a": "12-buenas-prácticas",
+   "p": "ud06-consultas/ud06-teoria-avanzada",
+   "n": "12"
+  },
+  "ud06-consultas/ud06-teoria-avanzada#13": {
+   "t": "Resumen",
+   "a": "13-resumen",
+   "p": "ud06-consultas/ud06-teoria-avanzada",
+   "n": "13"
+  },
+  "ud06-consultas/ud06-teoria-avanzada#14": {
+   "t": "Autoevaluación",
+   "a": "14-autoevaluación",
+   "p": "ud06-consultas/ud06-teoria-avanzada",
+   "n": "14"
+  },
+  "ud06-consultas/ud06-teoria#1": {
+   "t": "Herramientas y sentencias para consultar",
+   "a": "1-herramientas-y-sentencias-para-consultar",
+   "p": "ud06-consultas/ud06-teoria",
+   "n": "1"
+  },
+  "ud06-consultas/ud06-teoria#2": {
+   "t": "Proyección: elegir columnas",
+   "a": "2-proyección-elegir-columnas",
+   "p": "ud06-consultas/ud06-teoria",
+   "n": "2"
+  },
+  "ud06-consultas/ud06-teoria#3": {
+   "t": "Ordenación: ORDER BY",
+   "a": "3-ordenación-order-by",
+   "p": "ud06-consultas/ud06-teoria",
+   "n": "3"
+  },
+  "ud06-consultas/ud06-teoria#4": {
+   "t": "Selección: filtrar filas con WHERE",
+   "a": "4-selección-filtrar-filas-con-where",
+   "p": "ud06-consultas/ud06-teoria",
+   "n": "4"
+  },
+  "ud06-consultas/ud06-teoria#5": {
+   "t": "El valor NULL",
+   "a": "5-el-valor-null",
+   "p": "ud06-consultas/ud06-teoria",
+   "n": "5"
+  },
+  "ud06-consultas/ud06-teoria#6": {
+   "t": "Limitar el número de filas",
+   "a": "6-limitar-el-número-de-filas",
+   "p": "ud06-consultas/ud06-teoria",
+   "n": "6"
+  },
+  "ud06-consultas/ud06-teoria#7": {
+   "t": "Funciones de fila",
+   "a": "7-funciones-de-fila",
+   "p": "ud06-consultas/ud06-teoria",
+   "n": "7"
+  },
+  "ud06-consultas/ud06-teoria#8": {
+   "t": "Errores frecuentes",
+   "a": "8-errores-frecuentes",
+   "p": "ud06-consultas/ud06-teoria",
+   "n": "8"
+  },
+  "ud06-consultas/ud06-teoria#9": {
+   "t": "Buenas prácticas",
+   "a": "9-buenas-prácticas",
+   "p": "ud06-consultas/ud06-teoria",
+   "n": "9"
+  },
+  "ud06-consultas/ud06-teoria#10": {
+   "t": "Resumen",
+   "a": "10-resumen",
+   "p": "ud06-consultas/ud06-teoria",
+   "n": "10"
+  },
+  "ud06-consultas/ud06-teoria#11": {
+   "t": "Autoevaluación",
+   "a": "11-autoevaluación",
+   "p": "ud06-consultas/ud06-teoria",
+   "n": "11"
+  },
+  "ud07-dml-transacciones/ud07-teoria#1": {
+   "t": "Modificar datos: herramientas y responsabilidad",
+   "a": "1-modificar-datos-herramientas-y-responsabilidad",
+   "p": "ud07-dml-transacciones/ud07-teoria",
+   "n": "1"
+  },
+  "ud07-dml-transacciones/ud07-teoria#2": {
+   "t": "Insertar filas: INSERT",
+   "a": "2-insertar-filas-insert",
+   "p": "ud07-dml-transacciones/ud07-teoria",
+   "n": "2"
+  },
+  "ud07-dml-transacciones/ud07-teoria#3": {
+   "t": "Modificar filas: UPDATE",
+   "a": "3-modificar-filas-update",
+   "p": "ud07-dml-transacciones/ud07-teoria",
+   "n": "3"
+  },
+  "ud07-dml-transacciones/ud07-teoria#4": {
+   "t": "Borrar filas: DELETE y TRUNCATE",
+   "a": "4-borrar-filas-delete-y-truncate",
+   "p": "ud07-dml-transacciones/ud07-teoria",
+   "n": "4"
+  },
+  "ud07-dml-transacciones/ud07-teoria#5": {
+   "t": "Insertar desde consultas y MERGE",
+   "a": "5-insertar-desde-consultas-y-merge",
+   "p": "ud07-dml-transacciones/ud07-teoria",
+   "n": "5"
+  },
+  "ud07-dml-transacciones/ud07-teoria#6": {
+   "t": "Transacciones y propiedades ACID",
+   "a": "6-transacciones-y-propiedades-acid",
+   "p": "ud07-dml-transacciones/ud07-teoria",
+   "n": "6"
+  },
+  "ud07-dml-transacciones/ud07-teoria#7": {
+   "t": "Control de la transacción: COMMIT, ROLLBACK y SAVEPOINT",
+   "a": "7-control-de-la-transacción-commit-rollback-y-savepoint",
+   "p": "ud07-dml-transacciones/ud07-teoria",
+   "n": "7"
+  },
+  "ud07-dml-transacciones/ud07-teoria#8": {
+   "t": "Concurrencia y bloqueos",
+   "a": "8-concurrencia-y-bloqueos",
+   "p": "ud07-dml-transacciones/ud07-teoria",
+   "n": "8"
+  },
+  "ud07-dml-transacciones/ud07-teoria#9": {
+   "t": "Interbloqueos",
+   "a": "9-interbloqueos",
+   "p": "ud07-dml-transacciones/ud07-teoria",
+   "n": "9"
+  },
+  "ud07-dml-transacciones/ud07-teoria#10": {
+   "t": "Integridad referencial y restricciones diferidas",
+   "a": "10-integridad-referencial-y-restricciones-diferidas",
+   "p": "ud07-dml-transacciones/ud07-teoria",
+   "n": "10"
+  },
+  "ud07-dml-transacciones/ud07-teoria#11": {
+   "t": "Guiones de mantenimiento",
+   "a": "11-guiones-de-mantenimiento",
+   "p": "ud07-dml-transacciones/ud07-teoria",
+   "n": "11"
+  },
+  "ud07-dml-transacciones/ud07-teoria#12": {
+   "t": "Errores frecuentes",
+   "a": "12-errores-frecuentes",
+   "p": "ud07-dml-transacciones/ud07-teoria",
+   "n": "12"
+  },
+  "ud07-dml-transacciones/ud07-teoria#13": {
+   "t": "Buenas prácticas",
+   "a": "13-buenas-prácticas",
+   "p": "ud07-dml-transacciones/ud07-teoria",
+   "n": "13"
+  },
+  "ud07-dml-transacciones/ud07-teoria#14": {
+   "t": "Resumen",
+   "a": "14-resumen",
+   "p": "ud07-dml-transacciones/ud07-teoria",
+   "n": "14"
+  },
+  "ud07-dml-transacciones/ud07-teoria#15": {
+   "t": "Autoevaluación",
+   "a": "15-autoevaluación",
+   "p": "ud07-dml-transacciones/ud07-teoria",
+   "n": "15"
+  },
+  "ud08-plsql/ud08-teoria#1": {
+   "t": "Programar dentro del servidor",
+   "a": "1-programar-dentro-del-servidor",
+   "p": "ud08-plsql/ud08-teoria",
+   "n": "1"
+  },
+  "ud08-plsql/ud08-teoria#2": {
+   "t": "Herramientas y ejecución de guiones",
+   "a": "2-herramientas-y-ejecución-de-guiones",
+   "p": "ud08-plsql/ud08-teoria",
+   "n": "2"
+  },
+  "ud08-plsql/ud08-teoria#3": {
+   "t": "Estructura de un bloque PL/SQL",
+   "a": "3-estructura-de-un-bloque-plsql",
+   "p": "ud08-plsql/ud08-teoria",
+   "n": "3"
+  },
+  "ud08-plsql/ud08-teoria#4": {
+   "t": "Variables, constantes y tipos",
+   "a": "4-variables-constantes-y-tipos",
+   "p": "ud08-plsql/ud08-teoria",
+   "n": "4"
+  },
+  "ud08-plsql/ud08-teoria#5": {
+   "t": "Estructuras de control de flujo",
+   "a": "5-estructuras-de-control-de-flujo",
+   "p": "ud08-plsql/ud08-teoria",
+   "n": "5"
+  },
+  "ud08-plsql/ud08-teoria#6": {
+   "t": "Funciones proporcionadas por el sistema gestor",
+   "a": "6-funciones-proporcionadas-por-el-sistema-gestor",
+   "p": "ud08-plsql/ud08-teoria",
+   "n": "6"
+  },
+  "ud08-plsql/ud08-teoria#7": {
+   "t": "Cursores",
+   "a": "7-cursores",
+   "p": "ud08-plsql/ud08-teoria",
+   "n": "7"
+  },
+  "ud08-plsql/ud08-teoria#8": {
+   "t": "Funciones de usuario",
+   "a": "8-funciones-de-usuario",
+   "p": "ud08-plsql/ud08-teoria",
+   "n": "8"
+  },
+  "ud08-plsql/ud08-teoria#9": {
+   "t": "Excepciones",
+   "a": "9-excepciones",
+   "p": "ud08-plsql/ud08-teoria",
+   "n": "9"
+  },
+  "ud08-plsql/ud08-teoria#10": {
+   "t": "Procedimientos almacenados",
+   "a": "10-procedimientos-almacenados",
+   "p": "ud08-plsql/ud08-teoria",
+   "n": "10"
+  },
+  "ud08-plsql/ud08-teoria#11": {
+   "t": "Disparadores (triggers)",
+   "a": "11-disparadores-triggers",
+   "p": "ud08-plsql/ud08-teoria",
+   "n": "11"
+  },
+  "ud08-plsql/ud08-teoria#12": {
+   "t": "Eventos y tareas programadas",
+   "a": "12-eventos-tareas-programadas",
+   "p": "ud08-plsql/ud08-teoria",
+   "n": "12"
+  },
+  "ud08-plsql/ud08-teoria#13": {
+   "t": "Paquetes",
+   "a": "13-paquetes",
+   "p": "ud08-plsql/ud08-teoria",
+   "n": "13"
+  },
+  "ud08-plsql/ud08-teoria#14": {
+   "t": "Comparación con otros gestores",
+   "a": "14-comparación-con-otros-gestores",
+   "p": "ud08-plsql/ud08-teoria",
+   "n": "14"
+  },
+  "ud08-plsql/ud08-teoria#15": {
+   "t": "Errores frecuentes",
+   "a": "15-errores-frecuentes",
+   "p": "ud08-plsql/ud08-teoria",
+   "n": "15"
+  },
+  "ud08-plsql/ud08-teoria#16": {
+   "t": "Buenas prácticas",
+   "a": "16-buenas-prácticas",
+   "p": "ud08-plsql/ud08-teoria",
+   "n": "16"
+  },
+  "ud08-plsql/ud08-teoria#17": {
+   "t": "Resumen",
+   "a": "17-resumen",
+   "p": "ud08-plsql/ud08-teoria",
+   "n": "17"
+  },
+  "ud08-plsql/ud08-teoria#18": {
+   "t": "Autoevaluación",
+   "a": "18-autoevaluación",
+   "p": "ud08-plsql/ud08-teoria",
+   "n": "18"
+  },
+  "ud09-nosql/ud09-teoria#1": {
+   "t": "Qué son las bases de datos NoSQL",
+   "a": "1-qué-son-las-bases-de-datos-nosql",
+   "p": "ud09-nosql/ud09-teoria",
+   "n": "1"
+  },
+  "ud09-nosql/ud09-teoria#2": {
+   "t": "Transacciones distribuidas: BASE y el teorema CAP",
+   "a": "2-transacciones-distribuidas-base-y-el-teorema-cap",
+   "p": "ud09-nosql/ud09-teoria",
+   "n": "2"
+  },
+  "ud09-nosql/ud09-teoria#3": {
+   "t": "Tipos de bases de datos NoSQL",
+   "a": "3-tipos-de-bases-de-datos-nosql",
+   "p": "ud09-nosql/ud09-teoria",
+   "n": "3"
+  },
+  "ud09-nosql/ud09-teoria#4": {
+   "t": "MongoDB: elementos y herramientas",
+   "a": "4-mongodb-elementos-y-herramientas",
+   "p": "ud09-nosql/ud09-teoria",
+   "n": "4"
+  },
+  "ud09-nosql/ud09-teoria#5": {
+   "t": "Operaciones CRUD",
+   "a": "5-operaciones-crud",
+   "p": "ud09-nosql/ud09-teoria",
+   "n": "5"
+  },
+  "ud09-nosql/ud09-teoria#6": {
+   "t": "Consultas sobre subdocumentos y arrays",
+   "a": "6-consultas-sobre-subdocumentos-y-arrays",
+   "p": "ud09-nosql/ud09-teoria",
+   "n": "6"
+  },
+  "ud09-nosql/ud09-teoria#7": {
+   "t": "Agregaciones",
+   "a": "7-agregaciones",
+   "p": "ud09-nosql/ud09-teoria",
+   "n": "7"
+  },
+  "ud09-nosql/ud09-teoria#8": {
+   "t": "Modelado de información en una base documental",
+   "a": "8-modelado-de-información-en-una-base-documental",
+   "p": "ud09-nosql/ud09-teoria",
+   "n": "8"
+  },
+  "ud09-nosql/ud09-teoria#9": {
+   "t": "Validación de esquema e índices",
+   "a": "9-validación-de-esquema-e-índices",
+   "p": "ud09-nosql/ud09-teoria",
+   "n": "9"
+  },
+  "ud09-nosql/ud09-teoria#10": {
+   "t": "Seguridad y usuarios",
+   "a": "10-seguridad-y-usuarios",
+   "p": "ud09-nosql/ud09-teoria",
+   "n": "10"
+  },
+  "ud09-nosql/ud09-teoria#11": {
+   "t": "SQL frente a NoSQL: cómo elegir",
+   "a": "11-sql-frente-a-nosql-cómo-elegir",
+   "p": "ud09-nosql/ud09-teoria",
+   "n": "11"
+  },
+  "ud09-nosql/ud09-teoria#12": {
+   "t": "Errores frecuentes",
+   "a": "12-errores-frecuentes",
+   "p": "ud09-nosql/ud09-teoria",
+   "n": "12"
+  },
+  "ud09-nosql/ud09-teoria#13": {
+   "t": "Buenas prácticas",
+   "a": "13-buenas-prácticas",
+   "p": "ud09-nosql/ud09-teoria",
+   "n": "13"
+  },
+  "ud09-nosql/ud09-teoria#14": {
+   "t": "Resumen",
+   "a": "14-resumen",
+   "p": "ud09-nosql/ud09-teoria",
+   "n": "14"
+  },
+  "ud09-nosql/ud09-teoria#15": {
+   "t": "Autoevaluación",
+   "a": "15-autoevaluación",
+   "p": "ud09-nosql/ud09-teoria",
+   "n": "15"
+  }
+ },
+ "practicas": {
+  "1.1": {
+   "t": "De la hoja de cálculo al SGBD",
+   "a": "práctica-11--de-la-hoja-de-cálculo-al-sgbd",
+   "p": "ud01-introduccion/ud01-practicas",
+   "n": "1.1"
+  },
+  "1.2": {
+   "t": "Primer contacto con Oracle: dentro de un SGBD",
+   "a": "práctica-12--primer-contacto-con-oracle-dentro-de-un-sgbd",
+   "p": "ud01-introduccion/ud01-practicas",
+   "n": "1.2"
+  },
+  "1.3": {
+   "t": "Elegir un SGBD para cada caso",
+   "a": "práctica-13--elegir-un-sgbd-para-cada-caso",
+   "p": "ud01-introduccion/ud01-practicas",
+   "n": "1.3"
+  },
+  "1.4": {
+   "t": "Diseño de la distribución de datos",
+   "a": "práctica-14--diseño-de-la-distribución-de-datos",
+   "p": "ud01-introduccion/ud01-practicas",
+   "n": "1.4"
+  },
+  "1.5": {
+   "t": "Auditoría de protección de datos",
+   "a": "práctica-15--auditoría-de-protección-de-datos",
+   "p": "ud01-introduccion/ud01-practicas",
+   "n": "1.5"
+  },
+  "1.6": {
+   "t": "De los datos a las decisiones",
+   "a": "práctica-16--de-los-datos-a-las-decisiones",
+   "p": "ud01-introduccion/ud01-practicas",
+   "n": "1.6"
+  },
+  "2.1": {
+   "t": "Biblioteca municipal: del enunciado al diagrama",
+   "a": "práctica-21--biblioteca-municipal-del-enunciado-al-diagrama",
+   "p": "ud02-modelo-er/ud02-practicas",
+   "n": "2.1"
+  },
+  "2.2": {
+   "t": "Leer y escribir cardinalidades",
+   "a": "práctica-22--leer-y-escribir-cardinalidades",
+   "p": "ud02-modelo-er/ud02-practicas",
+   "n": "2.2"
+  },
+  "2.3": {
+   "t": "Plataforma de streaming",
+   "a": "práctica-23--plataforma-de-streaming",
+   "p": "ud02-modelo-er/ud02-practicas",
+   "n": "2.3"
+  },
+  "2.4": {
+   "t": "Clínica veterinaria con jerarquías",
+   "a": "práctica-24--clínica-veterinaria-con-jerarquías",
+   "p": "ud02-modelo-er/ud02-practicas",
+   "n": "2.4"
+  },
+  "2.5": {
+   "t": "Revisión de un diseño defectuoso",
+   "a": "práctica-25--revisión-de-un-diseño-defectuoso",
+   "p": "ud02-modelo-er/ud02-practicas",
+   "n": "2.5"
+  },
+  "2.6": {
+   "t": "Autoescuela: ternaria o agregación",
+   "a": "práctica-26--autoescuela-ternaria-o-agregación",
+   "p": "ud02-modelo-er/ud02-practicas",
+   "n": "2.6"
+  },
+  "2.7": {
+   "t": "Almazara: la entrevista que no lo dice todo",
+   "a": "práctica-27--almazara-la-entrevista-que-no-lo-dice-todo",
+   "p": "ud02-modelo-er/ud02-practicas",
+   "n": "2.7"
+  },
+  "2.8": {
+   "t": "Alquiler de coches: el modelo que recuerda",
+   "a": "práctica-28--alquiler-de-coches-el-modelo-que-recuerda",
+   "p": "ud02-modelo-er/ud02-practicas",
+   "n": "2.8"
+  },
+  "2.9": {
+   "t": "Ingeniería inversa: del albarán a las entidades",
+   "a": "práctica-29--ingeniería-inversa-del-albarán-a-las-entidades",
+   "p": "ud02-modelo-er/ud02-practicas",
+   "n": "2.9"
+  },
+  "2.10": {
+   "t": "Dos diseños, un ganador",
+   "a": "práctica-210--dos-diseños-un-ganador",
+   "p": "ud02-modelo-er/ud02-practicas",
+   "n": "2.10"
+  },
+  "2.11": {
+   "t": "Festival de música: ediciones, escenarios y actuaciones",
+   "a": "práctica-211--festival-de-música-ediciones-escenarios-y-actuaciones",
+   "p": "ud02-modelo-er/ud02-practicas",
+   "n": "2.11"
+  },
+  "2.12": {
+   "t": "Editorial: obras, traducciones y derechos de autor",
+   "a": "práctica-212--editorial-obras-traducciones-y-derechos-de-autor",
+   "p": "ud02-modelo-er/ud02-practicas",
+   "n": "2.12"
+  },
+  "2.13": {
+   "t": "Taller aeronáutico: aeronaves, órdenes de trabajo y habilitaciones",
+   "a": "práctica-213--taller-aeronáutico-aeronaves-órdenes-de-trabajo-y-habilitaciones",
+   "p": "ud02-modelo-er/ud02-practicas",
+   "n": "2.13"
+  },
+  "2.14": {
+   "t": "Comunidad de propietarios: inmuebles, juntas y votaciones",
+   "a": "práctica-214--comunidad-de-propietarios-inmuebles-juntas-y-votaciones",
+   "p": "ud02-modelo-er/ud02-practicas",
+   "n": "2.14"
+  },
+  "3.1": {
+   "t": "Biblioteca: del E/R a las tablas",
+   "a": "práctica-31--biblioteca-del-er-a-las-tablas",
+   "p": "ud03-modelo-relacional/ud03-practicas",
+   "n": "3.1"
+  },
+  "3.2": {
+   "t": "Simulador de integridad referencial",
+   "a": "práctica-32--simulador-de-integridad-referencial",
+   "p": "ud03-modelo-relacional/ud03-practicas",
+   "n": "3.2"
+  },
+  "3.3": {
+   "t": "Tres formas de transformar una jerarquía",
+   "a": "práctica-33--tres-formas-de-transformar-una-jerarquía",
+   "p": "ud03-modelo-relacional/ud03-practicas",
+   "n": "3.3"
+  },
+  "3.4": {
+   "t": "Ingeniería inversa de un esquema",
+   "a": "práctica-34--ingeniería-inversa-de-un-esquema",
+   "p": "ud03-modelo-relacional/ud03-practicas",
+   "n": "3.4"
+  },
+  "3.5": {
+   "t": "Catálogo de restricciones de un hotel",
+   "a": "práctica-35--catálogo-de-restricciones-de-un-hotel",
+   "p": "ud03-modelo-relacional/ud03-practicas",
+   "n": "3.5"
+  },
+  "3.6": {
+   "t": "Entender un esquema relacional",
+   "a": "práctica-36--entender-un-esquema-relacional",
+   "p": "ud03-modelo-relacional/ud03-practicas",
+   "n": "3.6"
+  },
+  "4.1": {
+   "t": "Normalizar las facturas de un taller",
+   "a": "práctica-41--normalizar-las-facturas-de-un-taller",
+   "p": "ud04-normalizacion/ud04-practicas",
+   "n": "4.1"
+  },
+  "4.2": {
+   "t": "Dependencias, cierres y claves",
+   "a": "práctica-42--dependencias-cierres-y-claves",
+   "p": "ud04-normalizacion/ud04-practicas",
+   "n": "4.2"
+  },
+  "4.3": {
+   "t": "¿En qué forma normal está?",
+   "a": "práctica-43--en-qué-forma-normal-está",
+   "p": "ud04-normalizacion/ud04-practicas",
+   "n": "4.3"
+  },
+  "4.4": {
+   "t": "Reservas de un hotel rural",
+   "a": "práctica-44--reservas-de-un-hotel-rural",
+   "p": "ud04-normalizacion/ud04-practicas",
+   "n": "4.4"
+  },
+  "4.5": {
+   "t": "FNBC y dependencias perdidas",
+   "a": "práctica-45--fnbc-y-dependencias-perdidas",
+   "p": "ud04-normalizacion/ud04-practicas",
+   "n": "4.5"
+  },
+  "4.6": {
+   "t": "¿Normalizar o desnormalizar?",
+   "a": "práctica-46--normalizar-o-desnormalizar",
+   "p": "ud04-normalizacion/ud04-practicas",
+   "n": "4.6"
+  },
+  "5.1": {
+   "t": "Primeras tablas y restricciones en Oracle",
+   "a": "práctica-51--primeras-tablas-y-restricciones-en-oracle",
+   "p": "ud05-ddl-dcl/ud05-practicas",
+   "n": "5.1"
+  },
+  "5.2": {
+   "t": "Del diagrama de Chen al DDL de Oracle",
+   "a": "práctica-52--del-diagrama-de-chen-al-ddl-de-oracle",
+   "p": "ud05-ddl-dcl/ud05-practicas",
+   "n": "5.2"
+  },
+  "5.3": {
+   "t": "Biblioteca: script completo y batería de pruebas",
+   "a": "práctica-53--biblioteca-script-completo-y-batería-de-pruebas",
+   "p": "ud05-ddl-dcl/ud05-practicas",
+   "n": "5.3"
+  },
+  "5.4": {
+   "t": "Seis casos para implementar",
+   "a": "práctica-54--seis-casos-para-implementar",
+   "p": "ud05-ddl-dcl/ud05-practicas",
+   "n": "5.4"
+  },
+  "5.5": {
+   "t": "Evolución del esquema con ALTER",
+   "a": "práctica-55--evolución-del-esquema-con-alter",
+   "p": "ud05-ddl-dcl/ud05-practicas",
+   "n": "5.5"
+  },
+  "5.6": {
+   "t": "Índices, vistas y secuencias en EduGest",
+   "a": "práctica-56--índices-vistas-y-secuencias-en-edugest",
+   "p": "ud05-ddl-dcl/ud05-practicas",
+   "n": "5.6"
+  },
+  "5.7": {
+   "t": "Usuarios, roles y privilegios en EduGest",
+   "a": "práctica-57--usuarios-roles-y-privilegios-en-edugest",
+   "p": "ud05-ddl-dcl/ud05-practicas",
+   "n": "5.7"
+  },
+  "5.8": {
+   "t": "Depurar un script defectuoso",
+   "a": "práctica-58--depurar-un-script-defectuoso",
+   "p": "ud05-ddl-dcl/ud05-practicas",
+   "n": "5.8"
+  },
+  "6.6": {
+   "t": "Consultas resumen",
+   "a": "práctica-66--consultas-resumen",
+   "p": "ud06-consultas/ud06-practicas-avanzadas",
+   "n": "6.6"
+  },
+  "6.7": {
+   "t": "Composiciones paso a paso",
+   "a": "práctica-67--composiciones-paso-a-paso",
+   "p": "ud06-consultas/ud06-practicas-avanzadas",
+   "n": "6.7"
+  },
+  "6.8": {
+   "t": "Informes para jefatura",
+   "a": "práctica-68--informes-para-jefatura",
+   "p": "ud06-consultas/ud06-practicas-avanzadas",
+   "n": "6.8"
+  },
+  "6.9": {
+   "t": "Subconsultas",
+   "a": "práctica-69--subconsultas",
+   "p": "ud06-consultas/ud06-practicas-avanzadas",
+   "n": "6.9"
+  },
+  "6.10": {
+   "t": "Múltiples selecciones y vistas",
+   "a": "práctica-610--múltiples-selecciones-y-vistas",
+   "p": "ud06-consultas/ud06-practicas-avanzadas",
+   "n": "6.10"
+  },
+  "6.11": {
+   "t": "Optimización: medir antes y después",
+   "a": "práctica-611--optimización-medir-antes-y-después",
+   "p": "ud06-consultas/ud06-practicas-avanzadas",
+   "n": "6.11"
+  },
+  "6.12": {
+   "t": "Reto: el cuadro de mando",
+   "a": "práctica-612--reto-el-cuadro-de-mando",
+   "p": "ud06-consultas/ud06-practicas-avanzadas",
+   "n": "6.12"
+  },
+  "6.1": {
+   "t": "Primeras consultas y herramientas",
+   "a": "práctica-61--primeras-consultas-y-herramientas",
+   "p": "ud06-consultas/ud06-practicas",
+   "n": "6.1"
+  },
+  "6.2": {
+   "t": "Consultas para secretaría",
+   "a": "práctica-62--consultas-para-secretaría",
+   "p": "ud06-consultas/ud06-practicas",
+   "n": "6.2"
+  },
+  "6.3": {
+   "t": "Laboratorio de valores nulos",
+   "a": "práctica-63--laboratorio-de-valores-nulos",
+   "p": "ud06-consultas/ud06-practicas",
+   "n": "6.3"
+  },
+  "6.4": {
+   "t": "Funciones para informes",
+   "a": "práctica-64--funciones-para-informes",
+   "p": "ud06-consultas/ud06-practicas",
+   "n": "6.4"
+  },
+  "6.5": {
+   "t": "Validar datos con SQL",
+   "a": "práctica-65--validar-datos-con-sql",
+   "p": "ud06-consultas/ud06-practicas",
+   "n": "6.5"
+  },
+  "7.1": {
+   "t": "Altas, cambios y bajas en EduGest",
+   "a": "práctica-71--altas-cambios-y-bajas-en-edugest",
+   "p": "ud07-dml-transacciones/ud07-practicas",
+   "n": "7.1"
+  },
+  "7.2": {
+   "t": "Copias, históricos e INSERT … SELECT",
+   "a": "práctica-72--copias-históricos-e-insert--select",
+   "p": "ud07-dml-transacciones/ud07-practicas",
+   "n": "7.2"
+  },
+  "7.3": {
+   "t": "Modificaciones con subconsultas",
+   "a": "práctica-73--modificaciones-con-subconsultas",
+   "p": "ud07-dml-transacciones/ud07-practicas",
+   "n": "7.3"
+  },
+  "7.4": {
+   "t": "Laboratorio de transacciones",
+   "a": "práctica-74--laboratorio-de-transacciones",
+   "p": "ud07-dml-transacciones/ud07-practicas",
+   "n": "7.4"
+  },
+  "7.5": {
+   "t": "Dos sesiones, un dato: concurrencia y bloqueos",
+   "a": "práctica-75--dos-sesiones-un-dato-concurrencia-y-bloqueos",
+   "p": "ud07-dml-transacciones/ud07-practicas",
+   "n": "7.5"
+  },
+  "7.6": {
+   "t": "Carga de notas con MERGE",
+   "a": "práctica-76--carga-de-notas-con-merge",
+   "p": "ud07-dml-transacciones/ud07-practicas",
+   "n": "7.6"
+  },
+  "7.7": {
+   "t": "Reto: guion de promoción de curso",
+   "a": "práctica-77--reto-guion-de-promoción-de-curso",
+   "p": "ud07-dml-transacciones/ud07-practicas",
+   "n": "7.7"
+  },
+  "8.1": {
+   "t": "Primeros bloques: el expediente de un alumno",
+   "a": "práctica-81--primeros-bloques-el-expediente-de-un-alumno",
+   "p": "ud08-plsql/ud08-practicas",
+   "n": "8.1"
+  },
+  "8.2": {
+   "t": "Biblioteca de funciones de EduGest",
+   "a": "práctica-82--biblioteca-de-funciones-de-edugest",
+   "p": "ud08-plsql/ud08-practicas",
+   "n": "8.2"
+  },
+  "8.3": {
+   "t": "Procedimiento de matrícula con excepciones",
+   "a": "práctica-83--procedimiento-de-matrícula-con-excepciones",
+   "p": "ud08-plsql/ud08-practicas",
+   "n": "8.3"
+  },
+  "8.4": {
+   "t": "Cursores: boletines e informes",
+   "a": "práctica-84--cursores-boletines-e-informes",
+   "p": "ud08-plsql/ud08-practicas",
+   "n": "8.4"
+  },
+  "8.5": {
+   "t": "Disparadores de integridad y auditoría",
+   "a": "práctica-85--disparadores-de-integridad-y-auditoría",
+   "p": "ud08-plsql/ud08-practicas",
+   "n": "8.5"
+  },
+  "8.6": {
+   "t": "Reto: la tabla mutante",
+   "a": "práctica-86--reto-la-tabla-mutante",
+   "p": "ud08-plsql/ud08-practicas",
+   "n": "8.6"
+  },
+  "8.7": {
+   "t": "Tareas programadas",
+   "a": "práctica-87--tareas-programadas",
+   "p": "ud08-plsql/ud08-practicas",
+   "n": "8.7"
+  },
+  "8.8": {
+   "t": "Reto: el paquete de secretaría",
+   "a": "práctica-88--reto-el-paquete-de-secretaría",
+   "p": "ud08-plsql/ud08-practicas",
+   "n": "8.8"
+  },
+  "9.1": {
+   "t": "Puesta en marcha de MongoDB",
+   "a": "práctica-91--puesta-en-marcha-de-mongodb",
+   "p": "ud09-nosql/ud09-practicas",
+   "n": "9.1"
+  },
+  "9.2": {
+   "t": "CRUD sobre los expedientes",
+   "a": "práctica-92--crud-sobre-los-expedientes",
+   "p": "ud09-nosql/ud09-practicas",
+   "n": "9.2"
+  },
+  "9.3": {
+   "t": "Consultas con operadores, subdocumentos y arrays",
+   "a": "práctica-93--consultas-con-operadores-subdocumentos-y-arrays",
+   "p": "ud09-nosql/ud09-practicas",
+   "n": "9.3"
+  },
+  "9.4": {
+   "t": "Agregaciones: el mismo informe en SQL y en MongoDB",
+   "a": "práctica-94--agregaciones-el-mismo-informe-en-sql-y-en-mongodb",
+   "p": "ud09-nosql/ud09-practicas",
+   "n": "9.4"
+  },
+  "9.5": {
+   "t": "Modelado documental de un catálogo",
+   "a": "práctica-95--modelado-documental-de-un-catálogo",
+   "p": "ud09-nosql/ud09-practicas",
+   "n": "9.5"
+  },
+  "9.6": {
+   "t": "Otros modelos: clave-valor y grafos",
+   "a": "práctica-96--otros-modelos-clave-valor-y-grafos",
+   "p": "ud09-nosql/ud09-practicas",
+   "n": "9.6"
+  },
+  "9.7": {
+   "t": "Reto: ¿relacional o NoSQL?",
+   "a": "práctica-97--reto-relacional-o-nosql",
+   "p": "ud09-nosql/ud09-practicas",
+   "n": "9.7"
+  }
+ },
+ "pra2teo": {
+  "1.1": [
+   "ud01-introduccion/ud01-teoria#3",
+   "ud01-introduccion/ud01-teoria#4"
+  ],
+  "1.2": [
+   "ud01-introduccion/ud01-teoria#5",
+   "ud01-introduccion/ud01-teoria#9"
+  ],
+  "1.3": [
+   "ud01-introduccion/ud01-teoria#9",
+   "ud01-introduccion/ud01-teoria#5"
+  ],
+  "1.4": [
+   "ud01-introduccion/ud01-teoria#10"
+  ],
+  "1.5": [
+   "ud01-introduccion/ud01-teoria#12"
+  ],
+  "1.6": [
+   "ud01-introduccion/ud01-teoria#11"
+  ],
+  "2.1": [
+   "ud02-modelo-er/ud02-teoria#5",
+   "ud02-modelo-er/ud02-teoria#2"
+  ],
+  "2.2": [
+   "ud02-modelo-er/ud02-teoria#2",
+   "ud02-modelo-er/ud02-teoria#6"
+  ],
+  "2.3": [
+   "ud02-modelo-er/ud02-teoria#2",
+   "ud02-modelo-er/ud02-teoria#7"
+  ],
+  "2.4": [
+   "ud02-modelo-er/ud02-teoria#4",
+   "ud02-modelo-er/ud02-teoria#2"
+  ],
+  "2.5": [
+   "ud02-modelo-er/ud02-teoria#5",
+   "ud02-modelo-er/ud02-teoria#7"
+  ],
+  "2.6": [
+   "ud02-modelo-er/ud02-teoria#4",
+   "ud02-modelo-er/ud02-teoria#2"
+  ],
+  "2.7": [
+   "ud02-modelo-er/ud02-teoria#5",
+   "ud02-modelo-er/ud02-teoria#8"
+  ],
+  "2.8": [
+   "ud02-modelo-er/ud02-teoria#6",
+   "ud02-modelo-er/ud02-teoria#2"
+  ],
+  "2.9": [
+   "ud02-modelo-er/ud02-teoria#2",
+   "ud02-modelo-er/ud02-teoria#5"
+  ],
+  "2.10": [
+   "ud02-modelo-er/ud02-teoria#2",
+   "ud02-modelo-er/ud02-teoria#7"
+  ],
+  "2.11": [
+   "ud02-modelo-er/ud02-teoria#2",
+   "ud02-modelo-er/ud02-teoria#6"
+  ],
+  "2.12": [
+   "ud02-modelo-er/ud02-teoria#6",
+   "ud02-modelo-er/ud02-teoria#2"
+  ],
+  "2.13": [
+   "ud02-modelo-er/ud02-teoria#6",
+   "ud02-modelo-er/ud02-teoria#2"
+  ],
+  "2.14": [
+   "ud02-modelo-er/ud02-teoria#6",
+   "ud02-modelo-er/ud02-teoria#2"
+  ],
+  "3.1": [
+   "ud03-modelo-relacional/ud03-teoria#4",
+   "ud03-modelo-relacional/ud03-teoria#2"
+  ],
+  "3.2": [
+   "ud03-modelo-relacional/ud03-teoria#3"
+  ],
+  "3.3": [
+   "ud03-modelo-relacional/ud03-teoria#4",
+   "ud03-modelo-relacional/ud03-teoria#7"
+  ],
+  "3.4": [
+   "ud03-modelo-relacional/ud03-teoria#7",
+   "ud03-modelo-relacional/ud03-teoria#4"
+  ],
+  "3.5": [
+   "ud03-modelo-relacional/ud03-teoria#6",
+   "ud03-modelo-relacional/ud03-teoria#7"
+  ],
+  "3.6": [
+   "ud03-modelo-relacional/ud03-teoria#2",
+   "ud03-modelo-relacional/ud03-teoria#4"
+  ],
+  "4.1": [
+   "ud04-normalizacion/ud04-teoria#3",
+   "ud04-normalizacion/ud04-teoria#7"
+  ],
+  "4.2": [
+   "ud04-normalizacion/ud04-teoria#3",
+   "ud04-normalizacion/ud04-teoria#2"
+  ],
+  "4.3": [
+   "ud04-normalizacion/ud04-teoria#3",
+   "ud04-normalizacion/ud04-teoria#2"
+  ],
+  "4.4": [
+   "ud04-normalizacion/ud04-teoria#3",
+   "ud04-normalizacion/ud04-teoria#2"
+  ],
+  "4.5": [
+   "ud04-normalizacion/ud04-teoria#3",
+   "ud04-normalizacion/ud04-teoria#7"
+  ],
+  "4.6": [
+   "ud04-normalizacion/ud04-teoria#1",
+   "ud04-normalizacion/ud04-teoria#5"
+  ],
+  "5.1": [
+   "ud05-ddl-dcl/ud05-teoria#4",
+   "ud05-ddl-dcl/ud05-teoria#5"
+  ],
+  "5.2": [
+   "ud05-ddl-dcl/ud05-teoria#5",
+   "ud05-ddl-dcl/ud05-teoria#4"
+  ],
+  "5.3": [
+   "ud05-ddl-dcl/ud05-teoria#4",
+   "ud05-ddl-dcl/ud05-teoria#5"
+  ],
+  "5.4": [
+   "ud05-ddl-dcl/ud05-teoria#5",
+   "ud05-ddl-dcl/ud05-teoria#4"
+  ],
+  "5.5": [
+   "ud05-ddl-dcl/ud05-teoria#6"
+  ],
+  "5.6": [
+   "ud05-ddl-dcl/ud05-teoria#9",
+   "ud05-ddl-dcl/ud05-teoria#11"
+  ],
+  "5.7": [
+   "ud05-ddl-dcl/ud05-teoria#10"
+  ],
+  "5.8": [
+   "ud05-ddl-dcl/ud05-teoria#4",
+   "ud05-ddl-dcl/ud05-teoria#1"
+  ],
+  "6.6": [
+   "ud06-consultas/ud06-teoria-avanzada#2",
+   "ud06-consultas/ud06-teoria-avanzada#1"
+  ],
+  "6.7": [
+   "ud06-consultas/ud06-teoria-avanzada#3",
+   "ud06-consultas/ud06-teoria-avanzada#5"
+  ],
+  "6.8": [
+   "ud06-consultas/ud06-teoria-avanzada#5",
+   "ud06-consultas/ud06-teoria-avanzada#4"
+  ],
+  "6.9": [
+   "ud06-consultas/ud06-teoria-avanzada#6",
+   "ud06-consultas/ud06-teoria-avanzada#5"
+  ],
+  "6.10": [
+   "ud06-consultas/ud06-teoria-avanzada#8",
+   "ud06-consultas/ud06-teoria-avanzada#7"
+  ],
+  "6.11": [
+   "ud06-consultas/ud06-teoria-avanzada#10"
+  ],
+  "6.12": [
+   "ud06-consultas/ud06-teoria-avanzada#2",
+   "ud06-consultas/ud06-teoria-avanzada#5"
+  ],
+  "6.1": [
+   "ud06-consultas/ud06-teoria#1",
+   "ud06-consultas/ud06-teoria-avanzada#5"
+  ],
+  "6.2": [
+   "ud06-consultas/ud06-teoria-avanzada#2",
+   "ud06-consultas/ud06-teoria-avanzada#1"
+  ],
+  "6.3": [
+   "ud06-consultas/ud06-teoria#5",
+   "ud06-consultas/ud06-teoria#4"
+  ],
+  "6.4": [
+   "ud06-consultas/ud06-teoria#7",
+   "ud06-consultas/ud06-teoria-avanzada#1"
+  ],
+  "6.5": [
+   "ud06-consultas/ud06-teoria#7"
+  ],
+  "7.1": [
+   "ud07-dml-transacciones/ud07-teoria#2",
+   "ud07-dml-transacciones/ud07-teoria#3"
+  ],
+  "7.2": [
+   "ud07-dml-transacciones/ud07-teoria#5"
+  ],
+  "7.3": [
+   "ud07-dml-transacciones/ud07-teoria#3",
+   "ud07-dml-transacciones/ud07-teoria#2"
+  ],
+  "7.4": [
+   "ud07-dml-transacciones/ud07-teoria#6",
+   "ud07-dml-transacciones/ud07-teoria#11"
+  ],
+  "7.5": [
+   "ud07-dml-transacciones/ud07-teoria#8",
+   "ud07-dml-transacciones/ud07-teoria#7"
+  ],
+  "7.6": [
+   "ud07-dml-transacciones/ud07-teoria#5",
+   "ud07-dml-transacciones/ud07-teoria#3"
+  ],
+  "7.7": [
+   "ud07-dml-transacciones/ud07-teoria#11",
+   "ud07-dml-transacciones/ud07-teoria#7"
+  ],
+  "8.1": [
+   "ud08-plsql/ud08-teoria#4",
+   "ud08-plsql/ud08-teoria#2"
+  ],
+  "8.2": [
+   "ud08-plsql/ud08-teoria#8"
+  ],
+  "8.3": [
+   "ud08-plsql/ud08-teoria#10",
+   "ud08-plsql/ud08-teoria#1"
+  ],
+  "8.4": [
+   "ud08-plsql/ud08-teoria#7",
+   "ud08-plsql/ud08-teoria#9"
+  ],
+  "8.5": [
+   "ud08-plsql/ud08-teoria#11",
+   "ud08-plsql/ud08-teoria#9"
+  ],
+  "8.6": [
+   "ud08-plsql/ud08-teoria#11",
+   "ud08-plsql/ud08-teoria#14"
+  ],
+  "8.7": [
+   "ud08-plsql/ud08-teoria#12"
+  ],
+  "8.8": [
+   "ud08-plsql/ud08-teoria#13",
+   "ud08-plsql/ud08-teoria#1"
+  ],
+  "9.1": [
+   "ud09-nosql/ud09-teoria#4"
+  ],
+  "9.2": [
+   "ud09-nosql/ud09-teoria#5",
+   "ud09-nosql/ud09-teoria#6"
+  ],
+  "9.3": [
+   "ud09-nosql/ud09-teoria#6",
+   "ud09-nosql/ud09-teoria#5"
+  ],
+  "9.4": [
+   "ud09-nosql/ud09-teoria#7"
+  ],
+  "9.5": [
+   "ud09-nosql/ud09-teoria#8",
+   "ud09-nosql/ud09-teoria#11"
+  ],
+  "9.6": [
+   "ud09-nosql/ud09-teoria#3"
+  ],
+  "9.7": [
+   "ud09-nosql/ud09-teoria#11",
+   "ud09-nosql/ud09-teoria#3"
+  ]
+ },
+ "teo2pra": {
+  "ud01-introduccion/ud01-teoria#3": [
+   "1.1"
+  ],
+  "ud01-introduccion/ud01-teoria#4": [
+   "1.1"
+  ],
+  "ud01-introduccion/ud01-teoria#5": [
+   "1.2",
+   "1.3"
+  ],
+  "ud01-introduccion/ud01-teoria#9": [
+   "1.2",
+   "1.3"
+  ],
+  "ud01-introduccion/ud01-teoria#10": [
+   "1.4"
+  ],
+  "ud01-introduccion/ud01-teoria#12": [
+   "1.5"
+  ],
+  "ud01-introduccion/ud01-teoria#11": [
+   "1.6"
+  ],
+  "ud02-modelo-er/ud02-teoria#5": [
+   "2.1",
+   "2.5",
+   "2.7",
+   "2.9"
+  ],
+  "ud02-modelo-er/ud02-teoria#2": [
+   "2.1",
+   "2.2",
+   "2.3",
+   "2.4",
+   "2.6",
+   "2.8",
+   "2.9",
+   "2.10",
+   "2.11",
+   "2.12",
+   "2.13",
+   "2.14"
+  ],
+  "ud02-modelo-er/ud02-teoria#6": [
+   "2.2",
+   "2.8",
+   "2.11",
+   "2.12",
+   "2.13",
+   "2.14"
+  ],
+  "ud02-modelo-er/ud02-teoria#7": [
+   "2.3",
+   "2.5",
+   "2.10"
+  ],
+  "ud02-modelo-er/ud02-teoria#4": [
+   "2.4",
+   "2.6"
+  ],
+  "ud02-modelo-er/ud02-teoria#8": [
+   "2.7"
+  ],
+  "ud03-modelo-relacional/ud03-teoria#4": [
+   "3.1",
+   "3.3",
+   "3.4",
+   "3.6"
+  ],
+  "ud03-modelo-relacional/ud03-teoria#2": [
+   "3.1",
+   "3.6"
+  ],
+  "ud03-modelo-relacional/ud03-teoria#3": [
+   "3.2"
+  ],
+  "ud03-modelo-relacional/ud03-teoria#7": [
+   "3.3",
+   "3.4",
+   "3.5"
+  ],
+  "ud03-modelo-relacional/ud03-teoria#6": [
+   "3.5"
+  ],
+  "ud04-normalizacion/ud04-teoria#3": [
+   "4.1",
+   "4.2",
+   "4.3",
+   "4.4",
+   "4.5"
+  ],
+  "ud04-normalizacion/ud04-teoria#7": [
+   "4.1",
+   "4.5"
+  ],
+  "ud04-normalizacion/ud04-teoria#2": [
+   "4.2",
+   "4.3",
+   "4.4"
+  ],
+  "ud04-normalizacion/ud04-teoria#1": [
+   "4.6"
+  ],
+  "ud04-normalizacion/ud04-teoria#5": [
+   "4.6"
+  ],
+  "ud05-ddl-dcl/ud05-teoria#4": [
+   "5.1",
+   "5.2",
+   "5.3",
+   "5.4",
+   "5.8"
+  ],
+  "ud05-ddl-dcl/ud05-teoria#5": [
+   "5.1",
+   "5.2",
+   "5.3",
+   "5.4"
+  ],
+  "ud05-ddl-dcl/ud05-teoria#6": [
+   "5.5"
+  ],
+  "ud05-ddl-dcl/ud05-teoria#9": [
+   "5.6"
+  ],
+  "ud05-ddl-dcl/ud05-teoria#11": [
+   "5.6"
+  ],
+  "ud05-ddl-dcl/ud05-teoria#10": [
+   "5.7"
+  ],
+  "ud05-ddl-dcl/ud05-teoria#1": [
+   "5.8"
+  ],
+  "ud06-consultas/ud06-teoria-avanzada#2": [
+   "6.6",
+   "6.12",
+   "6.2"
+  ],
+  "ud06-consultas/ud06-teoria-avanzada#1": [
+   "6.6",
+   "6.2",
+   "6.4"
+  ],
+  "ud06-consultas/ud06-teoria-avanzada#3": [
+   "6.7"
+  ],
+  "ud06-consultas/ud06-teoria-avanzada#5": [
+   "6.7",
+   "6.8",
+   "6.9",
+   "6.12",
+   "6.1"
+  ],
+  "ud06-consultas/ud06-teoria-avanzada#4": [
+   "6.8"
+  ],
+  "ud06-consultas/ud06-teoria-avanzada#6": [
+   "6.9"
+  ],
+  "ud06-consultas/ud06-teoria-avanzada#8": [
+   "6.10"
+  ],
+  "ud06-consultas/ud06-teoria-avanzada#7": [
+   "6.10"
+  ],
+  "ud06-consultas/ud06-teoria-avanzada#10": [
+   "6.11"
+  ],
+  "ud06-consultas/ud06-teoria#1": [
+   "6.1"
+  ],
+  "ud06-consultas/ud06-teoria#5": [
+   "6.3"
+  ],
+  "ud06-consultas/ud06-teoria#4": [
+   "6.3"
+  ],
+  "ud06-consultas/ud06-teoria#7": [
+   "6.4",
+   "6.5"
+  ],
+  "ud07-dml-transacciones/ud07-teoria#2": [
+   "7.1",
+   "7.3"
+  ],
+  "ud07-dml-transacciones/ud07-teoria#3": [
+   "7.1",
+   "7.3",
+   "7.6"
+  ],
+  "ud07-dml-transacciones/ud07-teoria#5": [
+   "7.2",
+   "7.6"
+  ],
+  "ud07-dml-transacciones/ud07-teoria#6": [
+   "7.4"
+  ],
+  "ud07-dml-transacciones/ud07-teoria#11": [
+   "7.4",
+   "7.7"
+  ],
+  "ud07-dml-transacciones/ud07-teoria#8": [
+   "7.5"
+  ],
+  "ud07-dml-transacciones/ud07-teoria#7": [
+   "7.5",
+   "7.7"
+  ],
+  "ud08-plsql/ud08-teoria#4": [
+   "8.1"
+  ],
+  "ud08-plsql/ud08-teoria#2": [
+   "8.1"
+  ],
+  "ud08-plsql/ud08-teoria#8": [
+   "8.2"
+  ],
+  "ud08-plsql/ud08-teoria#10": [
+   "8.3"
+  ],
+  "ud08-plsql/ud08-teoria#1": [
+   "8.3",
+   "8.8"
+  ],
+  "ud08-plsql/ud08-teoria#7": [
+   "8.4"
+  ],
+  "ud08-plsql/ud08-teoria#9": [
+   "8.4",
+   "8.5"
+  ],
+  "ud08-plsql/ud08-teoria#11": [
+   "8.5",
+   "8.6"
+  ],
+  "ud08-plsql/ud08-teoria#14": [
+   "8.6"
+  ],
+  "ud08-plsql/ud08-teoria#12": [
+   "8.7"
+  ],
+  "ud08-plsql/ud08-teoria#13": [
+   "8.8"
+  ],
+  "ud09-nosql/ud09-teoria#4": [
+   "9.1"
+  ],
+  "ud09-nosql/ud09-teoria#5": [
+   "9.2",
+   "9.3"
+  ],
+  "ud09-nosql/ud09-teoria#6": [
+   "9.2",
+   "9.3"
+  ],
+  "ud09-nosql/ud09-teoria#7": [
+   "9.4"
+  ],
+  "ud09-nosql/ud09-teoria#8": [
+   "9.5"
+  ],
+  "ud09-nosql/ud09-teoria#11": [
+   "9.5",
+   "9.7"
+  ],
+  "ud09-nosql/ud09-teoria#3": [
+   "9.6",
+   "9.7"
+  ]
+ }
+}

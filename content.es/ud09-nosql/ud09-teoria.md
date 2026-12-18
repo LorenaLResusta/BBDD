@@ -10,11 +10,11 @@ bookToc: true
 
 Durante nueve unidades has trabajado con un único modelo de datos: el **relacional**. Has aprendido a analizar requisitos, dibujar un diagrama entidad/relación, normalizar, crear tablas con restricciones, consultar, modificar datos dentro de transacciones y programar el propio servidor. Esta última unidad no viene a desmontar nada de eso: viene a **ampliar el mapa**. Existen familias de sistemas gestores que renuncian deliberadamente a algunas garantías del modelo relacional para conseguir otras cosas (esquema flexible, escalado horizontal, latencia muy baja), y un profesional debe saber **cuándo merece la pena ese intercambio**.
 
-El término **NoSQL** agrupa a esos sistemas. Estudiaremos las cuatro grandes familias (clave-valor, documental, columnar y de grafos) y trabajaremos en profundidad una base de datos **documental**, **MongoDB Community Server 8.0**, porque es el tipo más cercano a lo que ya sabes y el más extendido en el desarrollo de aplicaciones. Para que la comparación sea honesta usaremos los **mismos datos** de siempre: una versión documental de EduGest con los 32 expedientes del curso 2025-26, de modo que cada consulta de MongoDB se pueda poner al lado de su equivalente en Oracle y comparar resultado a resultado.
+El término **{{< g "nosql" "NoSQL" >}}** agrupa a esos sistemas. Estudiaremos las cuatro grandes familias (clave-valor, documental, columnar y de grafos) y trabajaremos en profundidad una base de datos **documental**, **{{< g "mongodb" "MongoDB" >}} Community Server 8.0**, porque es el tipo más cercano a lo que ya sabes y el más extendido en el desarrollo de aplicaciones. Para que la comparación sea honesta usaremos los **mismos datos** de siempre: una versión documental de EduGest con los 32 expedientes del curso 2025-26, de modo que cada consulta de MongoDB se pueda poner al lado de su equivalente en {{< g "oracle" "Oracle" >}} y comparar resultado a resultado.
 
 El hilo conductor de la unidad no es la sintaxis de `mongosh`, sino el **criterio de elección**. En el currículo, el RA7 pide caracterizar estas bases de datos, evaluar sus tipos, identificar sus elementos y gestionar la información con las herramientas del gestor; en la práctica profesional, lo que se te va a pedir es justificar una decisión de arquitectura. Por eso la unidad termina con tres casos razonados y con una conclusión que conviene adelantar: **para la gestión académica de un centro, el modelo relacional sigue siendo la elección correcta**. Saber por qué es, exactamente, el objetivo del tema.
 
-Enlaza con la **UD01** (modelos de datos, bases distribuidas, Big Data y protección de datos), con la **UD03** y la **UD04** (el modelo relacional y la normalización, que ahora servirán de contraste), con la **UD06** (los informes que vamos a reescribir con el *pipeline* de agregación) y con la **UD07** (transacciones y propiedades ACID, que aquí se discuten en un entorno distribuido).
+Enlaza con la **UD01** (modelos de datos, bases distribuidas, Big Data y protección de datos), con la **UD03** y la **UD04** (el modelo relacional y la normalización, que ahora servirán de contraste), con la **UD06** (los informes que vamos a reescribir con el *pipeline* de agregación) y con la **UD07** (transacciones y propiedades {{< g "acid" "ACID" >}}, que aquí se discuten en un entorno distribuido).
 
 {{< ra "RA7:a,b,c,d,e" "RA1:b" >}}
 
@@ -23,11 +23,11 @@ Enlaza con la **UD01** (modelos de datos, bases distribuidas, Big Data y protecc
 Al terminar esta unidad serás capaz de:
 
 - Caracterizar las bases de datos no relacionales y explicar qué problemas motivaron su aparición.
-- Distinguir las propiedades ACID de las propiedades BASE y razonar el teorema CAP sobre un caso concreto.
+- Distinguir las propiedades ACID de las propiedades BASE y razonar el {{< g "cap" "teorema CAP" >}} sobre un caso concreto.
 - Evaluar los cuatro tipos principales de bases de datos NoSQL e identificar casos de uso adecuados para cada uno.
-- Identificar los elementos de una base de datos documental: base de datos, colección, documento, campo, tipos BSON y `_id`.
+- Identificar los elementos de una base de datos documental: base de datos, colección, {{< g "documento" "documento" >}}, campo, tipos BSON y `_id`.
 - Utilizar `mongosh` y MongoDB Compass para gestionar la información almacenada.
-- Realizar operaciones CRUD y consultas sobre subdocumentos y arrays, indicando su equivalente en SQL.
+- Realizar operaciones CRUD y consultas sobre subdocumentos y arrays, indicando su equivalente en {{< g "sql" "SQL" >}}.
 - Construir tuberías de agregación y compararlas con la consulta SQL que resuelve el mismo informe.
 - Diseñar un modelo documental decidiendo de forma justificada qué información se incrusta y qué se referencia.
 - Declarar validadores de esquema e índices, y comprobar su efecto.
@@ -64,7 +64,7 @@ A partir de la segunda mitad de los años 2000, algunas empresas se encontraron 
 
 1. **Volumen y velocidad.** Un portal con millones de usuarios simultáneos genera más escrituras de las que admite un único servidor, por grande que sea.
 2. **Variabilidad del esquema.** En un catálogo de comercio electrónico, un portátil y un ratón no comparten características. Modelarlo con tablas obliga a una tabla por tipo de producto, a una tabla *entidad-atributo-valor* o a decenas de columnas casi siempre nulas.
-3. **Datos semiestructurados.** Documentos JSON procedentes de API, registros de actividad, mensajes de dispositivos: información con forma de árbol que hay que trocear en varias tablas para guardarla y recomponer con `JOIN` para leerla.
+3. **Datos semiestructurados.** Documentos {{< g "json" "JSON" >}} procedentes de API, registros de actividad, mensajes de dispositivos: información con forma de árbol que hay que trocear en varias tablas para guardarla y recomponer con `JOIN` para leerla.
 4. **Escalado horizontal.** Resulta más barato y más tolerante a fallos repartir los datos entre veinte máquinas modestas que comprar una máquina veinte veces más potente.
 5. **Desarrollo ágil.** Si el esquema cambia cada dos semanas, cada cambio implica un `ALTER TABLE` y una migración coordinada con el despliegue de la aplicación.
 
@@ -83,7 +83,7 @@ El nombre es desafortunado y tiene origen histórico: se usó como etiqueta de u
 | Que sustituya al modelo relacional | Que **convive** con él: lo normal en una empresa es tener los dos (*persistencia políglota*, §11.4) |
 
 > [!IMPORTANT]
-> Una base de datos NoSQL no es una base de datos «sin reglas». Es una base de datos en la que **las reglas se trasladan de sitio**: del esquema declarativo del SGBD al código de la aplicación o a un validador explícito. Ese traslado tiene un coste que hay que decidir conscientemente.
+> Una base de datos NoSQL no es una base de datos «sin reglas». Es una base de datos en la que **las reglas se trasladan de sitio**: del esquema declarativo del {{< g "sgbd" "SGBD" >}} al código de la aplicación o a un validador explícito. Ese traslado tiene un coste que hay que decidir conscientemente.
 
 ### 1.3 Esquema flexible frente a esquema rígido
 
@@ -119,7 +119,7 @@ Esta flexibilidad resuelve el problema 2 del apartado anterior, pero tiene conse
 
 ### 1.4 La desnormalización como decisión de diseño
 
-En la UD04 aprendiste a eliminar la redundancia porque provoca **anomalías**: el mismo dato guardado en dos sitios acaba siendo distinto en los dos sitios. Esa conclusión era correcta **para el modelo relacional**, donde recomponer la información con `JOIN` es barato.
+En la UD04 aprendiste a eliminar la redundancia porque provoca **{{< g "anomalia" "anomalías" >}}**: el mismo dato guardado en dos sitios acaba siendo distinto en los dos sitios. Esa conclusión era correcta **para el modelo relacional**, donde recomponer la información con `JOIN` es barato.
 
 En un sistema distribuido la situación cambia: un `JOIN` entre tablas repartidas en máquinas diferentes exige tráfico de red y coordinación. Por eso el modelado documental **incrusta** (duplica) información deliberadamente, de modo que lo que se lee junto se guarde junto y cada lectura toque un solo documento y una sola máquina.
 
@@ -304,13 +304,13 @@ INCR visitas:portal              # incremento atómico
 
 ### 3.2 Documental
 
-**Estructura.** Colecciones de **documentos** autodescriptivos con formato JSON (BSON en MongoDB), con campos anidados y arrays. Admite consultas por cualquier campo, índices secundarios y agregaciones.
+**Estructura.** Colecciones de **documentos** autodescriptivos con formato JSON (BSON en MongoDB), con campos anidados y arrays. Admite consultas por cualquier campo, índices secundarios y {{< g "agregacion" "agregaciones" >}}.
 
 **Producto de referencia:** **MongoDB** (el que usaremos), CouchDB, Amazon DocumentDB, Elasticsearch (orientado a búsqueda).
 
 **Casos de uso reales:** catálogos de productos con características variables (práctica 9.5); expedientes, historiales y contenidos editoriales donde cada ficha tiene secciones distintas; perfiles de usuario y configuraciones de aplicación.
 
-**Límites:** sin integridad referencial declarativa entre colecciones; las consultas que cruzan muchas colecciones son incómodas y más lentas que un `JOIN` bien indexado; el documento tiene un **límite de 16 MB**, lo que prohíbe incrustar colecciones que crecen sin fin (como las opiniones de un producto).
+**Límites:** sin {{< g "integridad" "integridad referencial" >}} declarativa entre colecciones; las consultas que cruzan muchas colecciones son incómodas y más lentas que un `JOIN` bien indexado; el documento tiene un **límite de 16 MB**, lo que prohíbe incrustar colecciones que crecen sin fin (como las opiniones de un producto).
 
 ### 3.3 Columnar (familias de columnas)
 
@@ -324,7 +324,7 @@ INCR visitas:portal              # incremento atómico
 
 ### 3.4 Grafos
 
-**Estructura.** **Nodos** (entidades) y **aristas** (relaciones), ambos con propiedades. La relación es un elemento de primera clase, no una clave ajena: recorrer «amigos de mis amigos» no multiplica el coste como lo haría una cadena de `JOIN`.
+**Estructura.** **Nodos** (entidades) y **aristas** (relaciones), ambos con propiedades. La relación es un elemento de primera clase, no una {{< g "fk" "clave ajena" >}}: recorrer «amigos de mis amigos» no multiplica el coste como lo haría una cadena de `JOIN`.
 
 **Producto de referencia:** **Neo4j** (con el lenguaje Cypher, práctica 9.6), ArangoDB, Amazon Neptune.
 
@@ -421,6 +421,8 @@ pasos:
     resaltar: [doc]
 {{< /animacion >}}
 
+{{< practicas "ud09-nosql/ud09-teoria#3" >}}
+
 ## 4. MongoDB: elementos y herramientas
 
 ### 4.1 El servidor y sus herramientas cliente
@@ -493,7 +495,7 @@ Los documentos se escriben como JSON, pero MongoDB los almacena en **BSON** (*Bi
 
 #### El campo `_id`
 
-- Es la **clave primaria** del documento. Si no se indica, el servidor genera un `ObjectId`.
+- Es la **{{< g "pk" "clave primaria" >}}** del documento. Si no se indica, el servidor genera un `ObjectId`.
 - Tiene siempre un índice único que **no se puede eliminar**.
 - Es **inmutable**: no se puede cambiar con `$set`; habría que borrar el documento e insertarlo de nuevo.
 - Puede ser de cualquier tipo escalar. En la versión documental de EduGest usamos `_id: 1 … 32`, **los mismos valores que `id_alumno`** en Oracle, para poder comparar los dos sistemas fila a documento.
@@ -613,9 +615,11 @@ Fíjate especialmente en dos operaciones: *«La trampa del array»* y *«Reempla
 
 {{< sesion n="3" h="1" tipo="t" >}}Operaciones CRUD, subdocumentos, arrays y agregaciones{{< /sesion >}}
 
+{{< practicas "ud09-nosql/ud09-teoria#4" >}}
+
 ## 5. Operaciones CRUD
 
-**CRUD** son las cuatro operaciones básicas sobre datos: *Create*, *Read*, *Update*, *Delete*. En el modelo relacional son `INSERT`, `SELECT`, `UPDATE` y `DELETE`; en MongoDB, métodos de la colección. La tabla general de equivalencias es esta:
+**CRUD** son las cuatro operaciones básicas sobre datos: *Create*, *Read*, *Update*, *Delete*. En el modelo relacional son `INSERT`, `SELECT`, `UPDATE` y `DELETE`; en {{< g "mongodb" "MongoDB" >}}, métodos de la colección. La tabla general de equivalencias es esta:
 
 | Operación | MongoDB 8.0 | Oracle 26ai |
 |---|---|---|
@@ -627,7 +631,7 @@ Fíjate especialmente en dos operaciones: *«La trampa del array»* y *«Reempla
 | Confirmar | — (atómico por documento) | `COMMIT` / `ROLLBACK` |
 
 > [!CAUTION]
-> Los métodos **`insert()`, `update()`, `remove()`, `save()` y `count()`** que verás en tutoriales antiguos están obsoletos; `save()` ya no existe en `mongosh`. No los uses: no distinguen entre afectar a uno o a muchos documentos, que es justamente el error más caro. Usa siempre los métodos con sufijo `One` o `Many`, de modo que **la propia orden diga cuántos documentos puede tocar**.
+> Los métodos **`insert()`, `update()`, `remove()`, `save()` y `count()`** que verás en tutoriales antiguos están obsoletos; `save()` ya no existe en `mongosh`. No los uses: no distinguen entre afectar a uno o a muchos {{< g "documento" "documentos" >}}, que es justamente el error más caro. Usa siempre los métodos con sufijo `One` o `Many`, de modo que **la propia orden diga cuántos documentos puede tocar**.
 
 ### 5.1 Crear: insertOne e insertMany
 
@@ -663,7 +667,7 @@ db.expedientes.insertOne({
 { acknowledged: true, insertedId: 33 }
 ```
 
-**Equivalente en Oracle.** Hacen falta dos sentencias y una `COMMIT`, porque la información está repartida en dos tablas y el contacto en columnas: {{< sgbd "Oracle 26ai" >}}
+**Equivalente en {{< g "oracle" "Oracle" >}}.** Hacen falta dos sentencias y una `COMMIT`, porque la información está repartida en dos tablas y el contacto en columnas: {{< sgbd "Oracle 26ai" >}}
 
 ```sql
 INSERT INTO alumno (id_alumno, nia, dni, nombre, apellidos, fecha_nacimiento,
@@ -691,7 +695,7 @@ db.expedientes.insertMany([
 }
 ```
 
-**Resultado esperado.** `db.expedientes.countDocuments()` devuelve ahora 35. Observa que el segundo documento recibió un `ObjectId` generado por el servidor: una clave primaria artificial, como la columna identidad de la UD05, pero generada **en el cliente o en el servidor** sin necesidad de secuencia.
+**Resultado esperado.** `db.expedientes.countDocuments()` devuelve ahora 35. Observa que el segundo documento recibió un `ObjectId` generado por el servidor: una {{< g "pk" "clave primaria" >}} artificial, como la columna identidad de la UD05, pero generada **en el cliente o en el servidor** sin necesidad de secuencia.
 
 **Errores habituales.**
 
@@ -785,7 +789,7 @@ AND    fecha_nacimiento >= DATE '2006-01-01';
 
 #### Existencia y tipo
 
-Con esquema flexible aparecen dos preguntas que en SQL no tienen sentido: ¿existe el campo? y ¿de qué tipo es?
+Con esquema flexible aparecen dos preguntas que en {{< g "sql" "SQL" >}} no tienen sentido: ¿existe el campo? y ¿de qué tipo es?
 
 ```javascript
 db.expedientes.find({ "contacto.telefono": { $exists: false } }, { _id: 1 })   // 4, 10, 16, 22, 28
@@ -1012,6 +1016,8 @@ COMMIT;
 `{ acknowledged: true, deletedCount: 0 }`. El filtro no encuentra nada porque el campo ya no existe, así que no borra nada: es un resultado correcto, no un error. Esta es la razón por la que conviene comprobar primero con `countDocuments()` que el filtro selecciona lo que crees. Un filtro mal escrito en un `deleteMany` puede borrar cero documentos... o todos.
 {{% /details %}}
 
+{{< practicas "ud09-nosql/ud09-teoria#5" >}}
+
 ---
 
 ## 6. Consultas sobre subdocumentos y arrays
@@ -1082,7 +1088,7 @@ COMMIT;
 ```
 
 > [!IMPORTANT]
-> Observa lo que ha ocurrido: en el modelo documental, **añadir una falta y leer el expediente completo son operaciones sobre un solo documento**, atómicas y sin `JOIN`. En el relacional son dos tablas y una clave ajena, pero a cambio la falta tiene identidad propia, se puede consultar directamente («todas las faltas del 20 de mayo de todo el centro») y el SGBD garantiza que no apunte a una matrícula inexistente.
+> Observa lo que ha ocurrido: en el modelo documental, **añadir una falta y leer el expediente completo son operaciones sobre un solo documento**, atómicas y sin `JOIN`. En el relacional son dos tablas y una {{< g "fk" "clave ajena" >}}, pero a cambio la falta tiene identidad propia, se puede consultar directamente («todas las faltas del 20 de mayo de todo el centro») y el {{< g "sgbd" "SGBD" >}} garantiza que no apunte a una matrícula inexistente.
 
 ### 6.3 Consultar arrays
 
@@ -1220,6 +1226,8 @@ db.expedientes.updateOne(
   explain: "Sin `$elemMatch`, la primera opción admite que el 0485 esté en una matrícula y el suspenso en otra distinta. `$all` comprueba pertenencia de valores y el operador posicional `$` solo se usa en actualizaciones."
 {{< /quiz >}}
 
+{{< practicas "ud09-nosql/ud09-teoria#6" >}}
+
 ---
 
 
@@ -1227,7 +1235,7 @@ db.expedientes.updateOne(
 
 ### 7.1 El concepto de tubería
 
-Los `GROUP BY`, `HAVING` y funciones de grupo de la UD06 se resuelven en MongoDB con el **marco de agregación** (*aggregation framework*): una **tubería** (*pipeline*) de **etapas** por las que van pasando los documentos, transformándose en cada paso.
+Los `GROUP BY`, `HAVING` y funciones de grupo de la UD06 se resuelven en {{< g "mongodb" "MongoDB" >}} con el **marco de agregación** (*aggregation framework*): una **tubería** (*pipeline*) de **etapas** por las que van pasando los {{< g "documento" "documentos" >}}, transformándose en cada paso.
 
 ```mermaid
 flowchart LR
@@ -1238,7 +1246,7 @@ flowchart LR
 db.<coleccion>.aggregate([ <etapa1>, <etapa2>, … ])
 ```
 
-La idea es la misma que el orden de evaluación de un `SELECT` (UD06), con una diferencia importante: en SQL el orden lo decide el lenguaje y **tú no lo controlas**; en MongoDB **tú escribes el orden**, y eso tiene consecuencias de corrección y de rendimiento.
+La idea es la misma que el orden de evaluación de un `SELECT` (UD06), con una diferencia importante: en {{< g "sql" "SQL" >}} el orden lo decide el lenguaje y **tú no lo controlas**; en MongoDB **tú escribes el orden**, y eso tiene consecuencias de corrección y de rendimiento.
 
 ### 7.2 Etapas principales y su equivalente en SQL
 
@@ -1336,7 +1344,7 @@ Lectura comparada, etapa por etapa:
 > **Dos avisos sobre este informe.**
 >
 > 1. `$match` va **después** de `$unwind` porque la condición es sobre el módulo de cada matrícula. Si se pusiera antes, seleccionaría a los *alumnos* que tienen alguna matrícula de DAM y luego sumaría **todas** sus matrículas, incluidas las de otros ciclos. Es el mismo razonamiento que decidir entre `WHERE` y `HAVING`.
-> 2. `AVG` de Oracle redondea los empates hacia arriba y `$round` de MongoDB los redondea **al dígito par**. En la media de 0483 (exactamente 6,375) los dos dan 6,38, pero no siempre coincidirán; en la práctica 9.4 se analiza el caso.
+> 2. `AVG` de {{< g "oracle" "Oracle" >}} redondea los empates hacia arriba y `$round` de MongoDB los redondea **al dígito par**. En la media de 0483 (exactamente 6,375) los dos dan 6,38, pero no siempre coincidirán; en la práctica 9.4 se analiza el caso.
 
 {{% details title="¿Por qué `nombre: { $first: ... }` y no `nombre: 1` en el $group?" %}}
 Porque después de `$group` solo existen los campos que se hayan declarado en esa etapa: la clave `_id` y los acumuladores. El nombre del módulo es constante dentro de cada grupo, pero `$group` no lo sabe, así que hay que recogerlo con un acumulador (`$first`, `$last` o `$max`).
@@ -1419,15 +1427,17 @@ Cuando los datos hijos **se leen siempre junto al padre**, son pocos y no tienen
 Cuando el dato hijo es compartido por muchos documentos (el catálogo de productos) o puede crecer sin límite. Se guarda su `_id` y se consulta aparte o con `$lookup`.
 {{% /etapa %}}
 {{% etapa titulo="5. La regla" %}}
-Se diseña según **cómo se consulta**, no según cómo se normaliza. En NoSQL es habitual duplicar algo de información a cambio de lecturas más rápidas.
+Se diseña según **cómo se consulta**, no según cómo se normaliza. En {{< g "nosql" "NoSQL" >}} es habitual duplicar algo de información a cambio de lecturas más rápidas.
 {{% /etapa %}}
 {{% /paso-a-paso %}}
+
+{{< practicas "ud09-nosql/ud09-teoria#7" >}}
 
 ## 8. Modelado de información en una base documental
 
 ### 8.1 La pregunta central: ¿embebido o referenciado?
 
-En el modelo relacional, el diseño lo decide la **normalización**: una entidad, una tabla; una relación, una clave ajena o una tabla intermedia. El resultado es independiente de las consultas que se vayan a hacer.
+En el modelo relacional, el diseño lo decide la **normalización**: una entidad, una tabla; una relación, una {{< g "fk" "clave ajena" >}} o una tabla intermedia. El resultado es independiente de las consultas que se vayan a hacer.
 
 En el modelo documental no hay normalización que aplicar: la decisión es **qué se guarda junto**, y depende de **cómo se va a leer y escribir la información**. Para cada relación entre dos entidades hay dos opciones:
 
@@ -1511,7 +1521,9 @@ Al pasar del esquema de la UD03 al modelo documental, estas restricciones **deja
 | El nombre duplicado del módulo coincide con el oficial | Imposible que no coincida: está una sola vez | Proceso de actualización que propague el cambio a toda la colección |
 
 > [!CAUTION]
-> Esta tabla es el verdadero coste del modelo documental, y casi nunca aparece en los tutoriales. Cada fila de la derecha es **código que hay que escribir, probar y mantener**, y que en Oracle son tres palabras de DDL. Antes de elegir NoSQL para un sistema con muchas reglas de integridad, estima ese trabajo.
+> Esta tabla es el verdadero coste del modelo documental, y casi nunca aparece en los tutoriales. Cada fila de la derecha es **código que hay que escribir, probar y mantener**, y que en Oracle son tres palabras de {{< g "ddl" "DDL" >}}. Antes de elegir NoSQL para un sistema con muchas reglas de integridad, estima ese trabajo.
+
+{{< practicas "ud09-nosql/ud09-teoria#8" >}}
 
 ---
 
@@ -1613,7 +1625,7 @@ db.expedientes.dropIndex("ux_nia")
 | TTL (`expireAfterSeconds`) | Tarea programada que borra filas antiguas | Caducidad automática de documentos (sesiones, registros) |
 | Parcial / disperso | Índice basado en función con `CASE`, índice sobre columna nula | Indexar solo los documentos que cumplen una condición |
 
-El índice `_id_` existe siempre y no se puede eliminar, como el índice que Oracle crea al declarar una clave primaria.
+El índice `_id_` existe siempre y no se puede eliminar, como el índice que Oracle crea al declarar una {{< g "pk" "clave primaria" >}}.
 
 ### 9.3 Comprobar que se usa: `explain`
 
@@ -1751,7 +1763,7 @@ Al comparar dos tecnologías, además del rendimiento hay que poner en la balanz
 - **Aprendizaje del equipo.** SQL lo conoce todo el mundo; el *pipeline* de agregación, mucha menos gente. Un sistema que nadie sabe mantener es un riesgo.
 - **Herramientas.** Informes, cuadros de mando, migraciones, auditoría y copias están mucho más estandarizados en el mundo relacional.
 - **Operación.** Un conjunto de réplica con particionado tiene más piezas que fallar que un servidor único.
-- **Reversibilidad.** Pasar de relacional a documental es relativamente fácil (hay JSON en el propio Oracle). Volver atrás después de dos años de documentos sin esquema es mucho más caro.
+- **Reversibilidad.** Pasar de relacional a documental es relativamente fácil (hay {{< g "json" "JSON" >}} en el propio Oracle). Volver atrás después de dos años de documentos sin esquema es mucho más caro.
 - **Normativa.** Si hay datos personales o actas oficiales, la trazabilidad y la retención pesan tanto como la latencia.
 
 ### 11.4 Persistencia políglota
@@ -1777,6 +1789,8 @@ Y a la vez hay partes de un centro educativo donde el modelo documental encaja m
 > [!IMPORTANT]
 > La pregunta profesional nunca es «¿SQL o NoSQL?». Es: **«¿cómo son mis datos, cómo los voy a consultar, qué garantías necesito, cuánto van a crecer y con qué equipo lo voy a mantener?»**. Las cinco respuestas juntas determinan la tecnología. Cualquier recomendación que no venga precedida de esas cinco respuestas es una moda, no una decisión técnica.
 
+{{< practicas "ud09-nosql/ud09-teoria#11" >}}
+
 ---
 
 ## 12. Errores frecuentes
@@ -1799,12 +1813,12 @@ Y a la vez hay partes de un centro educativo donde el modelo documental encaja m
 
 - **Diseña a partir de las consultas**, no de las entidades: en el modelo documental, el patrón de acceso es el requisito principal.
 - **Declara el esquema aunque no sea obligatorio**: validador `$jsonSchema` desde el primer día e índices únicos donde el modelo relacional tendría `UNIQUE`.
-- **Usa los métodos actuales** (`insertOne`, `updateMany`, `deleteOne`…) y evita los obsoletos: la propia orden debe decir a cuántos documentos afecta.
+- **Usa los métodos actuales** (`insertOne`, `updateMany`, `deleteOne`…) y evita los obsoletos: la propia orden debe decir a cuántos {{< g "documento" "documentos" >}} afecta.
 - **Elige el tipo BSON correcto**: `ISODate` para fechas y `NumberDecimal` para notas e importes; nunca texto para ninguno de los dos.
 - **Antes de un `updateMany` o un `deleteMany`, ejecuta el filtro con `countDocuments()`**. No hay `ROLLBACK` que te salve.
 - **Duplica solo datos estables** y documenta en el repositorio qué campos están duplicados y qué proceso los mantiene coherentes.
 - **No incrustes arrays que crecen sin límite**: aplica el patrón de subconjunto antes de acercarte a los 16 MB por documento.
-- **Mide con `explain("executionStats")`** y compara `nReturned` con `totalDocsExamined`, igual que lees un plan de ejecución en Oracle.
+- **Mide con `explain("executionStats")`** y compara `nReturned` con `totalDocsExamined`, igual que lees un plan de ejecución en {{< g "oracle" "Oracle" >}}.
 - **Activa la autenticación y aplica el mínimo privilegio** antes de exponer el servicio, y nunca escribas contraseñas en los scripts (`passwordPrompt()`).
 - **Prueba la restauración** de las copias de `mongodump`, no solo su creación.
 - **Justifica por escrito la elección de tecnología** con los cinco criterios del §11.5: es lo que te pedirán en una entrevista y en la práctica 9.7.
