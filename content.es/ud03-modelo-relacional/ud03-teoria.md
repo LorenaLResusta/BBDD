@@ -1386,6 +1386,33 @@ Esta tabla reúne los **patrones generales** de los ejemplos anteriores. Es la c
 > [!TIP]
 > **Comprobación rápida de cualquier transformación:** coge cada FK y pregúntate *¿puede repetirse?* (si no, le falta UK o forma parte de la PK) y *¿puede faltar?* (si no, le falta VNN). Es el mismo razonamiento, al revés, de la [práctica 3.6](/ud03-modelo-relacional/ud03-practicas#práctica-36--entender-un-esquema-relacional).
 
+{{< animacion titulo="Transformar una relación 1:N: la clave foránea va en el lado N" alto="240" >}}
+nodos:
+  - {id: cli, x: 140, y: 60, t: "CLIENTE", sub: "dni (PK) · nombre", w: 190, h: 50, c: 1}
+  - {id: ped, x: 500, y: 60, t: "PEDIDO", sub: "numero (PK) · fecha", w: 190, h: 50, c: 2}
+  - {id: rel, x: 320, y: 60, t: "1 : N", forma: etiqueta, c: 5}
+  - {id: pk, x: 140, y: 150, t: "cliente(dni, nombre)", sub: "PK: dni", w: 210, h: 52, c: 1}
+  - {id: fk, x: 500, y: 150, t: "pedido(numero, fecha, dni)", sub: "PK: numero · FK: dni", w: 250, h: 52, c: 2}
+  - {id: tx, x: 320, y: 215, t: "", forma: texto, w: 520, h: 20}
+flechas:
+  - {id: f1, de: fk, a: pk}
+pasos:
+  - texto: "Esquema E/R: un cliente hace muchos pedidos (1:N)."
+    mostrar: [cli, ped, rel]
+  - texto: "**Regla 1:** cada entidad se convierte en una tabla, y su identificador, en clave primaria."
+    mostrar: [pk]
+    resaltar: [cli]
+  - texto: "La tabla de PEDIDO también se crea, con su clave primaria `numero`."
+    mostrar: [fk]
+    cambiar: {fk: {t: "pedido(numero, fecha)", sub: "PK: numero"}}
+    resaltar: [ped]
+  - texto: "**Regla 2:** en una relación 1:N, la clave primaria del lado **1** viaja como **clave foránea** al lado **N**. Cada pedido guarda el `dni` de su cliente."
+    mostrar: [f1, tx]
+    cambiar: {fk: {t: "pedido(numero, fecha, dni)", sub: "PK: numero · FK: dni"}, tx: "FK pedido.dni → cliente.dni (nunca al revés)"}
+    resaltar: [fk, f1]
+    viaje: [{de: pk, a: fk, t: "dni", c: 1}]
+{{< /animacion >}}
+
 ---
 
 ## 5. Colección de Ejemplos de Transformación Completa

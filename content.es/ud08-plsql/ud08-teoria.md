@@ -1256,6 +1256,36 @@ WHERE  justificada = 'N' AND fecha < DATE '2025-11-01';
   explain: "Si la tarea se puede expresar como una sola sentencia SQL, el motor SQL la ejecuta en conjunto, sin cambios de contexto por fila. El cursor se reserva para lo que SQL no puede hacer en conjunto."
 {{< /quiz >}}
 
+{{< animacion titulo="Un cursor recorre el resultado fila a fila" alto="240" >}}
+nodos:
+  - {id: q, x: 320, y: 25, t: "CURSOR c IS SELECT nombre, saldo FROM cuenta;", forma: texto, w: 560, h: 22}
+  - {id: r1, x: 150, y: 80, t: "Ana · 300", w: 150, h: 32, c: 1}
+  - {id: r2, x: 150, y: 120, t: "Luis · 80", w: 150, h: 32, c: 1}
+  - {id: r3, x: 150, y: 160, t: "Marta · 950", w: 150, h: 32, c: 1}
+  - {id: cur, x: 40, y: 80, t: "▶", forma: etiqueta, c: 5}
+  - {id: v, x: 430, y: 120, t: "v_nombre · v_saldo", sub: "variables PL/SQL", w: 190, h: 56, c: 2}
+  - {id: out, x: 560, y: 195, t: "", forma: texto, w: 260, h: 22}
+pasos:
+  - texto: "El `SELECT` devuelve varias filas, pero una variable normal solo guarda **una**. El cursor las va entregando una a una."
+    mostrar: [q, r1, r2, r3, v]
+  - texto: "`OPEN c;` ejecuta la consulta y deja el cursor **antes de la primera fila**."
+    mostrar: [cur]
+    resaltar: [cur]
+  - texto: "`FETCH c INTO v_nombre, v_saldo;` copia la fila actual a las variables y avanza el cursor."
+    mostrar: [out]
+    cambiar: {v: {t: "Ana · 300"}, out: "saldo ≥ 100 → procesa"}
+    resaltar: [r1, v]
+    viaje: [{de: r1, a: v, t: "fila 1", c: 1}]
+  - texto: "El bucle repite `FETCH`: segunda y tercera fila. Se usa `c%NOTFOUND` para saber cuándo terminar."
+    mover: {cur: [40, 160]}
+    cambiar: {v: {t: "Marta · 950"}, out: "saldo ≥ 100 → procesa"}
+    resaltar: [r3, v]
+    viaje: [{de: r3, a: v, t: "fila 3", c: 1}]
+  - texto: "Sin más filas, `c%NOTFOUND` es verdadero: sales del bucle y haces `CLOSE c;` para liberar recursos. (El `FOR … IN` lo hace todo por ti.)"
+    mover: {cur: [40, 200]}
+    cambiar: {out: "NOTFOUND → CLOSE c"}
+{{< /animacion >}}
+
 ---
 
 ## 8. Funciones de usuario
