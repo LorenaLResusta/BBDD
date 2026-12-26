@@ -1,0 +1,47 @@
+quiz:
+- q: "El centro quiere guardar la religión de cada alumno «por si acaso». ¿Qué principio del RGPD incumple?"
+  o: ["El de minimización: solo se recogen los datos necesarios", "El de exactitud", "El de integridad referencial", "Ninguno, si hay contraseña"]
+  e: "Además es una categoría especial de datos, con más protección."
+  ref: "12-legislación-sobre-protección-de-datos"
+- q: "Una secretaría guarda el teléfono del alumnado en tres ficheros distintos y ya no coinciden. ¿Cómo se llama el problema?"
+  o: ["Redundancia que acaba en inconsistencia", "Falta de cifrado", "Interbloqueo", "Independencia física"]
+  e: "Repetir un dato obliga a cambiarlo en todos los sitios. Si se olvida uno, aparecen dos versiones."
+  ref: "3-sistemas-tradicionales-basados-en-ficheros"
+- q: "¿Qué es un SGBD?"
+  o: ["El programa que crea, gestiona y protege las bases de datos", "El conjunto de los datos guardados", "El ordenador donde están los datos", "Un lenguaje de consulta"]
+  e: "Oracle, MySQL y PostgreSQL son SGBD. La base de datos es lo que ellos gestionan."
+  ref: "4-bases-de-datos-y-sistemas-gestores-sgbd"
+- q: "Cambias los ficheros de disco y las aplicaciones siguen funcionando sin tocarlas. ¿Qué propiedad lo permite?"
+  o: ["La independencia física", "La independencia lógica", "La atomicidad", "La redundancia"]
+  e: "El nivel interno puede cambiar sin afectar al esquema conceptual."
+  ref: "5-arquitectura-y-componentes-de-un-sgbd"
+- q: "Una transferencia resta dinero de una cuenta y se corta la luz antes de sumarlo en la otra. ¿Qué propiedad ACID evita el desastre?"
+  o: ["Atomicidad: o se hace todo o no se hace nada", "Aislamiento", "Durabilidad", "Consistencia eventual"]
+  e: "Al arrancar, el gestor deshace la operación que quedó a medias."
+  ref: "6-integridad-concurrencia-y-transacciones"
+- q: "¿Cómo hay que guardar las contraseñas en una base de datos?"
+  o: ["Como un hash con sal", "En texto claro, pero en una tabla oculta", "Cifradas con la misma clave para todas", "En mayúsculas para que no se confundan"]
+  e: "El hash no se puede deshacer y la sal evita que dos contraseñas iguales den el mismo resultado."
+  ref: "7-seguridad-recuperación-y-administración"
+- q: "Una cadena guarda en cada tienda solo los pedidos de su ciudad, con todas las columnas. ¿Qué fragmentación es?"
+  o: ["Horizontal", "Vertical", "Mixta", "Ninguna, eso es una réplica"]
+  e: "La horizontal reparte filas. La vertical reparte columnas."
+  ref: "10-bases-de-datos-distribuidas-y-fragmentación"
+parejas:
+- ["Nivel externo", "Lo que ve cada tipo de usuario"]
+- ["Nivel conceptual", "La estructura completa de los datos"]
+- ["Nivel interno", "Cómo se guardan en el disco"]
+- ["Durabilidad", "Lo confirmado no se pierde"]
+- ["DCL", "Dar y quitar permisos"]
+- ["Integridad referencial", "No hay referencias a filas que no existen"]
+caza:
+  titulo: "Un informe para el instituto con tres afirmaciones falsas"
+  lineas:
+  - ["Propuesta: pasar las hojas de cálculo a una base de datos."]
+  - ["1. Cada dato se guardará una sola vez."]
+  - ["2. Solo podrá usarla una persona a la vez.", "Un SGBD controla la concurrencia: muchas personas trabajan a la vez."]
+  - ["3. Cada perfil verá solo lo que necesita."]
+  - ["4. Las contraseñas se guardarán tal cual para poder recordarlas.", "Se guarda un hash con sal. Si alguien olvida la suya, se crea otra."]
+  - ["5. Se podrán deshacer las operaciones a medias."]
+  - ["6. Con un SGBD ya no hacen falta copias de seguridad.", "Un disco roto o un borrado por error siguen siendo posibles."]
+  - ["7. Las consultas se harán con SQL."]

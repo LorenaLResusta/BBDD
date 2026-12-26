@@ -1097,6 +1097,9 @@ Dos tests más para afianzar el tema. Corrige al terminar: cada pregunta explica
   explain: "Las «V» clásicas (volumen, velocidad, variedad…) caracterizan el Big Data; la inteligencia de negocio busca extraer valor de esos datos."
 {{< /quiz >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud01-introduccion/ud01-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - Silberschatz, A., Korth, H. F. y Sudarshan, S. *Fundamentos de bases de datos*. McGraw-Hill.

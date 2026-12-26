@@ -556,6 +556,9 @@ Dos tests más para afianzar el tema. Corrige al terminar: cada pregunta explica
   explain: "Se soluciona con una tabla TELEFONO(persona, numero), con una fila por teléfono."
 {{< /quiz >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud04-normalizacion/ud04-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - Codd, E. F. (1972). «Further Normalization of the Data Base Relational Model». *Data Base Systems*, Prentice-Hall.

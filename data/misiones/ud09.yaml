@@ -1,0 +1,47 @@
+quiz:
+- q: "¿Qué significa hoy NoSQL?"
+  o: ["No solo SQL: bases de datos que no siguen el modelo relacional", "Que está prohibido usar SQL", "Que no tienen seguridad", "Que no guardan los datos en disco"]
+  e: "Muchas conviven con bases relacionales en la misma empresa."
+  ref: "1-qué-son-las-bases-de-datos-nosql"
+- q: "Se corta la red entre dos nodos. Según el teorema CAP, ¿entre qué hay que elegir?"
+  o: ["Entre consistencia y disponibilidad", "Entre velocidad y precio", "Entre SQL y NoSQL", "Entre lectura y escritura"]
+  e: "Los cortes de red no se pueden evitar, así que se elige qué se sacrifica mientras duran."
+  ref: "2-transacciones-distribuidas-base-y-el-teorema-cap"
+- q: "Necesitas guardar sesiones de usuario y leerlas muy rápido por su identificador. ¿Qué tipo encaja mejor?"
+  o: ["Clave-valor", "Grafos", "Columnar", "Relacional"]
+  e: "Es el uso típico de Redis."
+  ref: "3-tipos-de-bases-de-datos-nosql"
+- q: "¿Cuál es el equivalente de una fila en MongoDB?"
+  o: ["Un documento", "Una colección", "Un campo", "Un índice"]
+  e: "La colección equivale, más o menos, a la tabla."
+  ref: "4-mongodb-elementos-y-herramientas"
+- q: "Ejecutas `updateOne({nia: 7}, {$set: {grupo: \"1B\"}})`. ¿Qué cambia?"
+  o: ["Solo el campo grupo de un documento", "El documento entero, que queda solo con grupo", "Todos los documentos con nia 7", "Nada, falta un `COMMIT`"]
+  e: "`$set` cambia los campos indicados y conserva los demás."
+  ref: "5-operaciones-crud"
+- q: "¿Qué etapa de una agregación hace lo mismo que `GROUP BY`?"
+  o: ["`$group`", "`$match`", "`$sort`", "`$project`"]
+  e: "`$match` es el `WHERE`, `$sort` el `ORDER BY` y `$project` elige los campos."
+  ref: "7-agregaciones"
+- q: "Un pedido tiene pocas líneas y siempre se leen con él. ¿Cómo lo modelas?"
+  o: ["Con las líneas embebidas en el documento del pedido", "Con una colección de líneas aparte", "Con una colección por pedido", "Con una tabla intermedia"]
+  e: "Lo que se lee junto se guarda junto, si no crece sin límite."
+  ref: "8-modelado-de-información-en-una-base-documental"
+parejas:
+- ["Documental", "MongoDB"]
+- ["Clave-valor", "Redis"]
+- ["Grafos", "Neo4j"]
+- ["Columnar", "Cassandra"]
+- ["`$match`", "Filtra documentos"]
+- ["Consistencia eventual", "Las copias se igualan al cabo de un tiempo"]
+caza:
+  titulo: "Estas órdenes de MongoDB tienen tres errores"
+  lineas:
+  - ["use edugest"]
+  - ["db.expedientes.insertOne({ nia: 7, nombre: \"Ana\", notas: [8, 9] })"]
+  - ["db.expedientes.find({ nombre: \"Ana\" })"]
+  - ["db.expedientes.find({ nia > 5 })", "Los operadores van dentro de un objeto: { nia: { $gt: 5 } }."]
+  - ["db.expedientes.updateOne({ nia: 7 }, { nombre: \"Anna\" })", "Falta $set. Sin un operador, updateOne da un error."]
+  - ["db.expedientes.updateOne({ nia: 7 }, { $push: { notas: 10 } })"]
+  - ["db.expedientes.deleteMany({ })  // borrar solo a Ana", "El filtro vacío borra todos los documentos de la colección."]
+  - ["db.expedientes.countDocuments()"]

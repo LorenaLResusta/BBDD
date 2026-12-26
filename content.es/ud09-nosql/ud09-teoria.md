@@ -1972,6 +1972,9 @@ Dos tests más para afianzar el tema. Corrige al terminar: cada pregunta explica
   explain: "No es una regla absoluta (MongoDB también soporta transacciones), pero el modelo relacional es la opción natural."
 {{< /quiz >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud09-nosql/ud09-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - [MongoDB Manual (8.0)](https://www.mongodb.com/docs/manual/): documentación oficial del servidor.

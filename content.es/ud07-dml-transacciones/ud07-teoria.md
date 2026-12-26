@@ -1973,6 +1973,9 @@ Dos tests más para afianzar el tema. Corrige al terminar: cada pregunta explica
   explain: "Oracle usa multiversión (MVCC) con los datos de deshacer (undo): no hay lecturas sucias."
 {{< /quiz >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud07-dml-transacciones/ud07-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - [Oracle AI Database 26ai: SQL Language Reference, *INSERT*](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/INSERT.html).

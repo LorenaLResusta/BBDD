@@ -1,0 +1,48 @@
+quiz:
+- q: "Cambias el teléfono de un profesor en una fila, pero sigue el antiguo en otras cinco. ¿Qué anomalía es?"
+  o: ["De actualización", "De inserción", "De borrado", "De concurrencia"]
+  e: "El mismo dato está repetido y hay que cambiarlo en todas partes."
+  ref: "1-por-qué-normalizar-las-anomalías"
+- q: "¿Qué significa la dependencia funcional nia → nombre?"
+  o: ["Cada NIA tiene un solo nombre", "Cada nombre tiene un solo NIA", "El NIA se calcula con el nombre", "Nombre es la clave primaria"]
+  e: "Conociendo el NIA sabes el nombre. Al revés no: hay personas que se llaman igual."
+  ref: "2-dependencias-funcionales"
+- q: "Una tabla está en 1FN y su clave es una sola columna. ¿Qué puedes asegurar?"
+  o: ["Que está en 2FN", "Que está en 3FN", "Que está en FNBC", "Que no tiene repetidos en ninguna columna"]
+  e: "Las dependencias parciales solo existen con claves de varias columnas."
+  ref: "3-las-formas-normales"
+- q: "`empleado(nif, nombre, id_dep, nombre_dep)`. ¿Cómo la llevas a 3FN?"
+  o: ["Sacando el nombre del departamento a otra tabla con id_dep de clave", "Borrando el nombre del departamento", "Añadiendo id_dep a la clave primaria", "Uniendo nombre y nombre_dep en una columna"]
+  e: "nombre_dep depende de id_dep, que no es clave."
+  ref: "3-las-formas-normales"
+- q: "¿Qué exige la FNBC?"
+  o: ["Que todo determinante sea clave candidata", "Que no haya valores nulos", "Que todas las tablas tengan dos columnas", "Que no haya claves compuestas"]
+  e: "Es una versión más estricta de la 3FN."
+  ref: "3-las-formas-normales"
+- q: "Al dividir una tabla, ¿cómo compruebas que no has perdido información?"
+  o: ["Al unir las partes sale exactamente la tabla original", "Las partes tienen el mismo número de filas", "Las partes no tienen columnas en común", "Hay menos columnas que antes"]
+  e: "La columna común debe ser clave en una de las partes. Si no, aparecen filas falsas."
+  ref: "4-descomposición-sin-pérdida"
+- q: "¿Cuándo tiene sentido desnormalizar?"
+  o: ["Cuando has medido un problema de rendimiento y aceptas mantener la copia", "Siempre, para escribir menos JOIN", "Al empezar cualquier diseño", "Nunca, está prohibido"]
+  e: "Primero se normaliza. Después, si hace falta, se repite algún dato a propósito y se documenta."
+  ref: "5-desnormalización-controlada"
+parejas:
+- ["1FN", "Un solo valor en cada celda"]
+- ["2FN", "Nada depende de una parte de la clave"]
+- ["3FN", "Nada depende de una columna que no es clave"]
+- ["FNBC", "Todo determinante es clave candidata"]
+- ["Cierre de X", "Todo lo que se puede deducir de X"]
+- ["Determinante", "El lado izquierdo de una dependencia"]
+caza:
+  titulo: "Una normalización con tres pasos mal razonados"
+  lineas:
+  - ["PEDIDO (num, producto, fecha, cliente, ciudad, cantidad)"]
+  - ["Clave: (num, producto)"]
+  - ["num → fecha, cliente    cliente → ciudad"]
+  - ["Está en 2FN porque no hay valores repetidos en una celda.", "Eso es la 1FN. No está en 2FN: fecha y cliente dependen solo de num."]
+  - ["Paso 1. Separo LINEA (num, producto, cantidad)."]
+  - ["Paso 2. La clave de LINEA es num.", "Un pedido tiene varios productos: la clave sigue siendo (num, producto)."]
+  - ["Paso 3. Queda CABECERA (num, fecha, cliente, ciudad)."]
+  - ["CABECERA ya está en 3FN porque su clave es simple.", "Eso asegura la 2FN. La ciudad depende de cliente, que no es clave."]
+  - ["Paso 4. Separo CLIENTE (cliente, ciudad)."]
