@@ -1,0 +1,47 @@
+quiz:
+- q: "Ejecutas `UPDATE alumno SET grupo = '1A';` y te das cuenta de que faltaba el `WHERE`. ¿Qué haces?"
+  o: ["`ROLLBACK`, porque aún no has confirmado", "`COMMIT` cuanto antes", "Cerrar la ventana y esperar", "`DROP TABLE alumno`"]
+  e: "Mientras no confirmes, puedes deshacer. Por eso conviene probar antes con un `SELECT`."
+  ref: "7-control-de-la-transacción-commit-rollback-y-savepoint"
+- q: "¿Qué diferencia importante hay entre `DELETE` y `TRUNCATE` en Oracle?"
+  o: ["`TRUNCATE` confirma solo y no se puede deshacer con `ROLLBACK`", "`DELETE` borra también la tabla", "`TRUNCATE` admite `WHERE`", "Ninguna"]
+  e: "`TRUNCATE` es DDL: lleva un `COMMIT` implícito."
+  ref: "4-borrar-filas-delete-y-truncate"
+- q: "¿Para qué sirve `MERGE`?"
+  o: ["Para insertar o actualizar según si la fila ya existe", "Para unir dos tablas en una consulta", "Para juntar dos bases de datos", "Para confirmar varias transacciones"]
+  e: "`WHEN MATCHED` actualiza y `WHEN NOT MATCHED` inserta."
+  ref: "5-insertar-desde-consultas-y-merge"
+- q: "Marta modifica una fila sin confirmar. ¿Qué ve Pau en Oracle al consultarla?"
+  o: ["El valor anterior, el último confirmado", "El valor nuevo de Marta", "Un error", "Nada: se queda esperando"]
+  e: "En Oracle las lecturas no esperan a las escrituras y nunca ven datos sin confirmar."
+  ref: "8-concurrencia-y-bloqueos"
+- q: "Dos sesiones esperan cada una una fila que tiene bloqueada la otra. ¿Cómo se llama?"
+  o: ["Interbloqueo", "Lectura sucia", "Punto de guardado", "Restricción diferida"]
+  e: "Oracle lo detecta y cancela la sentencia de una de ellas. Se evita accediendo a las filas siempre en el mismo orden."
+  ref: "9-interbloqueos"
+- q: "¿Por qué conviene escribir la lista de columnas en un `INSERT`?"
+  o: ["Porque sigue funcionando si alguien añade una columna a la tabla", "Porque es obligatorio", "Porque así no hacen falta comillas", "Porque evita el `COMMIT`"]
+  e: "Además se ve a simple vista qué valor va en cada columna."
+  ref: "2-insertar-filas-insert"
+- q: "Un guion crea datos de prueba y alguien lo ejecuta dos veces. ¿Cómo debería estar escrito?"
+  o: ["De forma idempotente: la segunda vez no duplica ni falla", "Sin `COMMIT`, para que no pase nada", "Con `TRUNCATE` de todas las tablas", "Con todo en una sola línea"]
+  e: "Por ejemplo, con `MERGE` o comprobando antes si la fila ya existe."
+  ref: "11-guiones-de-mantenimiento"
+parejas:
+- ["`COMMIT`", "Confirma los cambios"]
+- ["`ROLLBACK`", "Deshace lo no confirmado"]
+- ["`SAVEPOINT`", "Marca un punto al que volver"]
+- ["`FOR UPDATE`", "Bloquea las filas que lee"]
+- ["Atomicidad", "O se hace todo o nada"]
+- ["Restricción diferida", "Se comprueba al confirmar"]
+caza:
+  titulo: "Este guion cambia de grupo a un alumno y tiene tres errores"
+  lineas:
+  - ["-- Comprobar antes qué fila se va a tocar"]
+  - ["SELECT * FROM alumno WHERE nia = 1024;"]
+  - ["UPDATE alumno SET grupo = '1B', turno = 'tarde';", "Falta el WHERE: cambiaría a todo el alumnado."]
+  - ["SAVEPOINT cambio_grupo;"]
+  - ["INSERT INTO historial (nia, grupo, fecha) VALUES (1024, '1B');", "Hay tres columnas y solo dos valores. Falta SYSDATE."]
+  - ["-- Me he equivocado en el historial"]
+  - ["ROLLBACK SAVEPOINT cambio_grupo;", "La sintaxis de Oracle es ROLLBACK TO SAVEPOINT cambio_grupo."]
+  - ["COMMIT;"]
