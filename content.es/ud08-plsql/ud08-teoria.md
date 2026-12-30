@@ -983,6 +983,8 @@ Además de las de SQL, PL/SQL ofrece funciones y atributos que solo existen en e
 
 Cuando Oracle ejecuta una sentencia SQL reserva una zona de memoria privada (el **área de contexto**) con la sentencia analizada y las filas del resultado. Un **{{< g "cursor" "cursor" >}}** es el puntero a esa zona. `SELECT ... INTO` solo puede traer **una fila**; para recorrer un resultado de varias filas hace falta un cursor.
 
+{{< ilustra id="cursor" alt="Un cursor recorre el resultado de una consulta fila a fila. FETCH trae la fila marcada a las variables del programa y avanza a la siguiente. Cuando no quedan filas, NOTFOUND es verdadero." pie="El resultado tiene muchas filas; el programa solo ve una cada vez." >}}
+
 | Tipo | Quién lo gestiona | Se usa para |
 |---|---|---|
 | **Implícito** | Oracle, automáticamente, para cada sentencia SQL del bloque | Conocer el resultado de la última sentencia DML (`SQL%ROWCOUNT`) |
@@ -1502,6 +1504,8 @@ Si una función depende de una tabla y ésta cambia (por ejemplo, `ALTER TABLE`)
 ### 9.1 Qué es una excepción
 
 Una **{{< g "excepcion" "excepción" >}}** es un error que ocurre durante la ejecución de un bloque. Cuando se produce, el flujo normal se **interrumpe**: Oracle abandona las instrucciones restantes de la sección `BEGIN` y busca un **manejador** en la sección `EXCEPTION`.
+
+{{< ilustra id="excepcion" alt="Bloque PL/SQL con tres instrucciones. La segunda falla, la tercera no se ejecuta y el control salta a la sección EXCEPTION. Después el bloque termina." pie="Tras el error no se vuelve a la instrucción 3: se pasa a EXCEPTION y el bloque acaba." >}}
 
 ```text
 BEGIN
@@ -2134,6 +2138,8 @@ Se ejecuta **una vez** al final. Si algo falla en cualquier punto, se deshace to
 ### 11.1 Qué es un disparador y cómo se construye
 
 Un **disparador** es un bloque {{< g "plsql" "PL/SQL" >}} guardado en la base de datos y asociado a un **evento**. Nadie lo llama: {{< g "oracle" "Oracle" >}} lo ejecuta automáticamente cuando ocurre el evento. Es la herramienta con la que se implementan las reglas de integridad que el modelo lógico no puede declarar (RA6.h), la auditoría y los valores calculados que deben aplicarse **siempre**, venga el cambio de donde venga (RA4.h).
+
+{{< ilustra id="trigger" alt="Un UPDATE sobre la tabla alumno pasa por un disparador BEFORE, que puede revisar o cambiar los valores nuevos; después se guarda la fila y se lanza el disparador AFTER, que anota el cambio en la auditoría." pie="Nadie llama al disparador: salta solo cuando llega el UPDATE." >}}
 
 ```text
 CREATE [OR REPLACE] TRIGGER nombre
