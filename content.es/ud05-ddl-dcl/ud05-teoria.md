@@ -397,6 +397,8 @@ CONSTRAINT fk_matricula_alumno FOREIGN KEY (id_alumno)
 > - Una clave ajena **admite `NULL`** salvo que añadas `NOT NULL`. Una fila con la clave ajena a `NULL` no se comprueba.
 > - Oracle **no** crea índices sobre las claves ajenas. Créalos tú (apartado 8).
 
+{{< ilustra id="on-delete" alt="Se borra el grupo 1DAW, que tiene dos alumnos. Sin cláusula, Oracle rechaza el borrado. Con ON DELETE CASCADE se borran también los alumnos. Con ON DELETE SET NULL los alumnos se quedan, con el grupo a nulo." pie="La misma orden, DELETE del grupo 1DAW, con tres finales posibles." >}}
+
 ### 5.4 Restricciones CHECK
 
 Un `CHECK` es una condición que debe ser **verdadera o desconocida** (`NULL`) para cada fila:
@@ -567,6 +569,8 @@ TRUNCATE TABLE falta_asistencia;            -- vacía la tabla; no se puede desh
 > [!CAUTION]
 > `TRUNCATE` y `DROP ... PURGE` no se pueden deshacer. En un servidor de producción, antes de ejecutarlos: comprueba **a qué base de datos** estás conectado, haz una **copia de seguridad** y, si es posible, que otra persona revise la orden.
 
+{{< ilustra id="drop-truncate-delete" alt="Una misma tabla tras tres órdenes. DELETE con WHERE quita algunas filas. TRUNCATE quita todas y deja la tabla vacía. DROP elimina la tabla entera, con su estructura." pie="Qué queda después de cada orden." >}}
+
 ### 6.3 Documentar el diseño con comentarios
 
 ```sql
@@ -625,6 +629,8 @@ Una secuencia es un objeto independiente: puede compartirse entre varias tablas.
 
 Un **{{< g "indice" "índice" >}}** es una estructura adicional, normalmente un **árbol B+**, que permite localizar filas sin recorrer toda la tabla, igual que el índice alfabético de un libro.
 
+{{< ilustra id="indice-arbol" alt="Árbol B+ con números. Para buscar el 57: en la raíz, 57 es mayor o igual que 50, se va a la derecha; en el nodo 70, 57 es menor, se va a la izquierda; en la hoja está el 57, que apunta a su fila. Tres pasos en lugar de recorrer toda la tabla." pie="Buscamos el 57: tres saltos, aunque la tabla tenga miles de filas." >}}
+
 ```sql
 -- Índice simple sobre una clave ajena
 CREATE INDEX ix_alumno_grupo ON alumno (cod_grupo);
@@ -661,6 +667,8 @@ Mueve el deslizador para ver cuántos bloques lee una búsqueda con y sin índic
 ## 9. Vistas
 
 Una **{{< g "vista" "vista" >}}** es una consulta guardada con nombre que se usa como si fuera una tabla. No almacena datos: cada vez que se consulta, ejecuta su `SELECT` (RA2.f).
+
+{{< ilustra id="vista" alt="Una vista guarda la consulta, no los datos. Al consultarla, Oracle ejecuta su SELECT sobre las tablas alumno, matrícula y módulo y devuelve el resultado al momento." pie="La vista parece una tabla, pero los datos siguen en las tablas de debajo." >}}
 
 ### 9.1 Para qué sirven
 

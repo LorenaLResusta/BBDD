@@ -140,6 +140,8 @@ En un sistema distribuido la situación cambia: un `JOIN` entre tablas repartida
 | **Escalado vertical** (*scale up*) | Poner más CPU, más memoria o discos más rápidos en el **mismo** servidor | Hay un tope físico y el precio crece más rápido que la potencia; sigue habiendo un punto único de fallo |
 | **Escalado horizontal** (*scale out*) | Repartir carga y datos entre **más** servidores (nodos) | Exige coordinación entre nodos; aparecen los problemas del §2 |
 
+{{< ilustra id="escalado" alt="Escalar en vertical es cambiar el servidor por otro más grande. Escalar en horizontal es añadir más servidores iguales y repartir los datos entre ellos: A-H, I-P y Q-Z." pie="Hacia arriba hay un tope; hacia los lados se añade otro equipo." >}}
+
 Sobre el escalado horizontal se construyen dos mecanismos que ya viste en la UD01 con otros nombres:
 
 - **Réplica** (*replica set* en MongoDB): varios nodos guardan **una copia completa** de los datos. Uno es el **primario** y recibe las escrituras; los **secundarios** las replican. Mejora la disponibilidad (si cae el primario, se elige otro) y permite repartir lecturas.
@@ -312,6 +314,8 @@ INCR visitas:portal              # incremento atómico
 
 **Límites:** sin {{< g "integridad" "integridad referencial" >}} declarativa entre colecciones; las consultas que cruzan muchas colecciones son incómodas y más lentas que un `JOIN` bien indexado; el documento tiene un **límite de 16 MB**, lo que prohíbe incrustar colecciones que crecen sin fin (como las opiniones de un producto).
 
+{{< ilustra id="documental" alt="El expediente de Ana en el modelo relacional está repartido en tres tablas: alumno, matrícula y módulo. En el documental, un solo documento contiene el alumno y, dentro, la lista de sus módulos." pie="Los mismos datos: repartidos en tablas o juntos en un documento." >}}
+
 ### 3.3 Columnar (familias de columnas)
 
 **Estructura.** Filas identificadas por una **clave de partición** que se agrupan en *familias de columnas*; cada fila puede tener columnas distintas y el almacenamiento está orientado a la columna, lo que comprime muy bien y permite leer un rango enorme de una sola columna con muy poca entrada/salida. Las escrituras se añaden al final (*append*), por lo que son muy rápidas.
@@ -325,6 +329,8 @@ INCR visitas:portal              # incremento atómico
 ### 3.4 Grafos
 
 **Estructura.** **Nodos** (entidades) y **aristas** (relaciones), ambos con propiedades. La relación es un elemento de primera clase, no una {{< g "fk" "clave ajena" >}}: recorrer «amigos de mis amigos» no multiplica el coste como lo haría una cadena de `JOIN`.
+
+{{< ilustra id="grafo" alt="Grafo con cuatro personas y un módulo. Ana conoce a Luis, Luis conoce a Mar, y Mar cursa Bases de datos. Las relaciones son flechas con nombre y se recorren directamente." pie="La relación es un dato más, con nombre propio: se sigue la flecha en lugar de hacer un JOIN." >}}
 
 **Producto de referencia:** **Neo4j** (con el lenguaje Cypher, práctica 9.6), ArangoDB, Amazon Neptune.
 
@@ -1451,6 +1457,8 @@ En el modelo documental no hay normalización que aplicar: la decisión es **qu�
 // … y en otra colección
 { _id: 10002, alumnoId: 1, moduloId: 2, nota: 4.75 }
 ```
+
+{{< ilustra id="embebido-referenciado" alt="Embebido: el documento del alumno contiene dentro sus direcciones; se lee todo de una vez. Referenciado: el documento del alumno guarda solo el identificador del módulo, que es otro documento compartido por muchos alumnos." pie="Embebido si se lee junto y es solo suyo; referenciado si lo comparten muchos." >}}
 
 ### 8.2 Criterios de decisión
 
